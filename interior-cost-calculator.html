@@ -271,12 +271,28 @@
 <style>
 #m-box[hidden],#m-error[hidden]{display:none!important}
 #m-error{color:#ffb7ae;font-size:.9rem;margin:1rem 0}
-.m-advanced{margin:1.25rem 0;border:1px solid var(--border-strong);border-radius:8px;padding:1rem}
-.m-advanced summary{cursor:pointer;color:var(--accent-gold);font-weight:600}
-.m-advanced .calc-grid{margin-top:1rem}
+.m-step-heading{font-size:1rem;color:var(--text-strong);font-weight:600;text-align:left;margin:1.5rem 0 .85rem}
+.m-room-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.5rem}
+.m-room-grid .calc-field{min-width:0}
+.m-help{color:var(--text-dim);font-size:.82rem;margin:-.5rem 0 .8rem;text-align:left}
+.m-included{display:flex;flex-direction:column;gap:.25rem;margin:1.2rem 0 .6rem;padding:.85rem 1rem;border:1px solid var(--border);border-left:3px solid var(--accent-gold);border-radius:6px;text-align:left}
+.m-included strong{font-size:.88rem;color:var(--text-strong)}
+.m-included span,.m-method p{font-size:.8rem;line-height:1.6;color:var(--text-dim)}
+.m-method{margin:.65rem 0 1.25rem;text-align:left}
+.m-method summary{cursor:pointer;color:var(--accent-gold);font-size:.82rem}
+.m-method p{margin:.6rem 0 0}
+.m-item{padding:.85rem 0;border-bottom:1px solid rgba(212,163,74,.18)}
+.m-item .calc-result-row{padding:0;border:none}
+.m-item details{margin-top:.55rem}
+.m-item details summary{font-size:.8rem;cursor:pointer;color:var(--accent-gold)}
+.m-quantity{font-size:.82rem;color:var(--text-dim);margin:.4rem 0}
+#m-box .calc-note{margin:.2rem 0 1rem;text-align:left;max-width:none}
+@media(max-width:900px){.m-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.m-room-grid{grid-template-columns:1fr}}
+
 #m-box .calc-result-row{gap:1rem;flex-wrap:wrap}
 #m-box .m-row-detail{font-size:.8rem;color:var(--text-dim);line-height:1.5;margin:.3rem 0 .8rem;overflow-wrap:anywhere}
-#m-wastage+small{display:block;font-size:.75rem;color:var(--text-dim);margin-top:.4rem}
+
 </style>
 </head>
 <body class="calc-page">
@@ -353,11 +369,12 @@
         <div style="width:48px; height:3px; background:#C4141B; margin:0.7rem auto 1.1rem;"></div>
         <p style="color:var(--text-dim); font-weight:300; font-size:0.92rem; max-width:60ch; margin:0 auto; line-height:1.7;">Enter your room size once to get a combined estimate for wallpaper, flooring, false ceiling and wall moulding. For blinds, curtains and single-wall panels (which need window or wall-specific measurements), use their dedicated calculators below.</p>
       </div>
-      <div class="calc-grid" style="margin-bottom:1.8rem;">
+      <h3 class="m-step-heading">Room dimensions &amp; finish</h3>
+      <div class="calc-grid m-room-grid">
         <div class="calc-field"><label for="m-length">Room Length (ft)</label><input type="number" id="m-length" placeholder="e.g. 14" min="0" step="0.5"></div>
         <div class="calc-field"><label for="m-width">Room Width (ft)</label><input type="number" id="m-width" placeholder="e.g. 12" min="0" step="0.5"></div>
         <div class="calc-field"><label for="m-height">Wall Height (ft)</label><input type="number" id="m-height" placeholder="e.g. 9" value="9" min="0" step="0.5"></div>
-<div class="calc-field"><label for="m-wastage">Wastage / Cutting Allowance (%)</label><input type="number" id="m-wastage" value="10" min="0" max="100" step="1"><small>Applied to wallpaper, flooring and moulding. Ceiling uses actual area.</small></div>
+
         <div class="calc-field"><label for="m-tier">Quality Tier</label>
           <select id="m-tier">
             <option value="economy">Economy</option>
@@ -366,22 +383,17 @@
           </select>
         </div>
       </div>
-      <span class="calc-chip-label" style="margin-top:0.4rem;">Select Categories</span>
+      <h3 class="m-step-heading">What would you like to estimate?</h3>
+      <p class="m-help">Choose one or more categories.</p>
       <div class="calc-chip-row" id="m-chip-row">
         <button type="button" class="calc-chip" data-cat="wallpaper"><span class="chip-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Wallpaper</button>
         <button type="button" class="calc-chip" data-cat="flooring"><span class="chip-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Flooring</button>
         <button type="button" class="calc-chip" data-cat="ceiling"><span class="chip-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>False Ceiling</button>
         <button type="button" class="calc-chip" data-cat="moulding"><span class="chip-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Wall Moulding</button>
       </div>
-      <details class="m-advanced"><summary>Advanced material dimensions (optional)</summary><div class="calc-grid">
-<div class="calc-field"><label for="m-roll-width">Wallpaper roll width (cm)</label><input type="number" id="m-roll-width" value="53" min="1" step="any"></div>
-<div class="calc-field"><label for="m-roll-length">Wallpaper roll length (m)</label><input type="number" id="m-roll-length" value="10" min="0.1" step="any"></div>
-<div class="calc-field"><label for="m-repeat">Straight pattern repeat (cm)</label><input type="number" id="m-repeat" value="0" min="0" step="any"></div>
-<div class="calc-field"><label for="m-trim">Trimming per drop (cm)</label><input type="number" id="m-trim" value="10" min="0" step="any"></div>
-<div class="calc-field"><label for="m-pack-area">Flooring pack coverage (sq.ft; 0 = area only)</label><input type="number" id="m-pack-area" value="0" min="0" step="any"></div>
-<div class="calc-field"><label for="m-stock-length">Moulding stock length (ft; 0 = length only)</label><input type="number" id="m-stock-length" value="0" min="0" step="any"></div>
-<div class="calc-field"><label for="m-extra-length">Additional moulding / frame length (ft)</label><input type="number" id="m-extra-length" value="0" min="0" step="any"></div>
-</div><p class="calc-note">Wallpaper is estimated from full-height drops without deducting openings. Half-drop patterns and offcut reuse need a site-specific cutting plan.</p></details>
+      <div class="m-included"><strong>10% cutting allowance included automatically</strong><span>For wallpaper, flooring and wall moulding. Ceiling is estimated on actual area.</span></div>
+      <details class="m-method"><summary>How is this estimate calculated?</summary><p>Wallpaper uses standard 53 cm × 10 m rolls, plain pattern, 10 cm trimming per drop and a conservative full-wall layout. Flooring uses square feet and moulding uses room perimeter. For patterned wallpaper, pack sizes or custom frames, use the dedicated calculators below. Rates are indicative; final quantities and prices require a site check.</p></details>
+
       <p id="m-error" role="alert" hidden></p>
       <button class="calc-btn" id="m-calc-btn" type="button">Calculate Total Estimate</button>
       <div class="calc-result" id="m-box" aria-live="polite" hidden>
@@ -413,7 +425,7 @@
       <span class="wf-eyebrow" style="justify-content:center;">How It Works</span>
       <h2 style="font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem); color:var(--text-strong); margin:0.6rem 0 1rem;">Indicative Estimates, <em style="font-style:italic; color:var(--accent-gold); font-weight:400;">Clear Quantities</em></h2>
       <p style="color:var(--text-dim); font-weight:300; max-width:68ch; margin:0 auto; line-height:1.75; font-size:0.95rem;">Each category calculator uses real material price ranges (economy / standard / premium) gathered from our own showroom price lists in Rawalpindi &amp; Islamabad, combined with typical installation costs for that category (10-25% of material cost depending on complexity). Enter your room's length, width and height once above to get a combined range across wallpaper, flooring, false ceiling, and wall moulding — or use the dedicated calculators for blinds, curtains, and single-wall panel projects which need window or wall-specific measurements instead of full-room dimensions. Every estimate ends with a one-tap WhatsApp button so you can send your numbers straight to our team for a free, no-obligation site visit and final quote.</p>
-      <p style="color:var(--text-dim); font-weight:300; max-width:68ch; margin:1rem auto 0; line-height:1.75; font-size:0.93rem;"><strong style="color:var(--accent-gold); font-weight:600;">Sizing Rules for Pakistani Homes:</strong> Wallpaper estimates automatically multiply room perimeter by wall height using full-height drops on standard 53 cm × 10 m rolls, selected pattern and cutting allowance. Flooring and false ceiling calculations use exact floor square footage (Length × Width), with your selected cutting allowance on flooring. For full-house DHA or Bahria Town projects, calculate bedroom, drawing room, and TV lounge zones individually—selecting Economy vinyl/PVC for rental spaces, Standard waterproof SPC and non-woven paper for daily family rooms, or Premium herringbone, PU wainscoting, and motorized drapery for formal areas.</p>
+      <p style="color:var(--text-dim); font-weight:300; max-width:68ch; margin:1rem auto 0; line-height:1.75; font-size:0.93rem;"><strong style="color:var(--accent-gold); font-weight:600;">Sizing Rules for Pakistani Homes:</strong> Wallpaper estimates automatically multiply room perimeter by wall height using full-height drops on standard 53 cm × 10 m rolls, plain pattern and fixed 10% cutting allowance. Flooring and false ceiling calculations use exact floor square footage (Length × Width), with a fixed 10% cutting allowance on flooring. For full-house DHA or Bahria Town projects, calculate bedroom, drawing room, and TV lounge zones individually—selecting Economy vinyl/PVC for rental spaces, Standard waterproof SPC and non-woven paper for daily family rooms, or Premium herringbone, PU wainscoting, and motorized drapery for formal areas.</p>
     </div>
 
     <div class="calc-card calc-faq">
@@ -449,30 +461,37 @@
       chip.setAttribute('aria-pressed',String(chip.classList.contains('active')));
       chip.addEventListener('click',()=>{chip.classList.toggle('active');chip.setAttribute('aria-pressed',String(chip.classList.contains('active')));invalidate();});
     });
-    ['length','width','height','wastage','tier','roll-width','roll-length','repeat','trim','pack-area','stock-length','extra-length'].forEach(id=>{get('m-'+id).addEventListener('input',invalidate);get('m-'+id).addEventListener('change',invalidate);});
+    ['length','width','height','tier'].forEach(id=>{get('m-'+id).addEventListener('input',invalidate);get('m-'+id).addEventListener('change',invalidate);});
     get('m-calc-btn').addEventListener('click',()=>{
       invalidate();
       if(!window.WFCalc||typeof WFCalc.estimateRoom!=='function'){fail('Calculator update not loaded. Refresh the page and try again.');return;}
       const n=id=>WFCalc.num('m-'+id);
-      const L=n('length'),W=n('width'),H=n('height'),waste=n('wastage'),tier=get('m-tier').value;
+      const L=n('length'),W=n('width'),H=n('height'),waste=10,tier=get('m-tier').value;
       const categories=chips.filter(c=>c.classList.contains('active')).map(c=>c.dataset.cat);
-      if(![L,W,H].every(v=>Number.isFinite(v)&&v>0)||!Number.isFinite(waste)||waste<0||waste>100){fail('Enter positive room measurements and wastage between 0 and 100%.');return;}
+      if(![L,W,H].every(v=>Number.isFinite(v)&&v>0)){fail('Enter valid room length, width and wall height.');return;}
       if(!categories.length){fail('Select at least one category.');return;}
-      const result=WFCalc.estimateRoom(categories,{length:L,width:W,height:H,wastage:waste,tier,options:{wallpaper:{rollWidth:n('roll-width'),rollLength:n('roll-length'),repeat:n('repeat'),trim:n('trim')},flooring:{packArea:n('pack-area')},moulding:{stockLength:n('stock-length'),extraLength:n('extra-length')}}});
-      if(!result){fail('One or more selected categories cannot be estimated. Check the advanced dimensions and material sizes. No partial total is shown.');return;}
+      const result=WFCalc.estimateRoom(categories,{length:L,width:W,height:H,wastage:waste,tier,options:{wallpaper:{rollWidth:53,rollLength:10,repeat:0,trim:10},flooring:{packArea:0},moulding:{stockLength:0,extraLength:0}}});
+      if(!result){fail('One or more selected categories cannot be estimated. Check room measurements or try a dedicated calculator. No partial total is shown.');return;}
       const money=(a,b)=>WFCalc.fmtPKR(a)+' – '+WFCalc.fmtPKR(b);
       const summary=[];
       result.rows.forEach(r=>{
+        const item=document.createElement('div');item.className='m-item';
         const row=document.createElement('div');row.className='calc-result-row';
-        const name=document.createElement('span');name.textContent=labels[r.category]+' ('+r.qtyLabel+')';
-        const cost=document.createElement('span');cost.textContent=money(r.totalMin,r.totalMax);row.append(name,cost);lines.appendChild(row);
+        const name=document.createElement('span');name.textContent=labels[r.category];
+        const cost=document.createElement('span');cost.textContent=money(r.totalMin,r.totalMax);row.append(name,cost);item.appendChild(row);
+        const quantity=document.createElement('p');quantity.className='m-quantity';
+        quantity.textContent='Estimated quantity: '+r.qtyLabel+(r.category==='ceiling'?'':' (10% allowance included)');
+        item.appendChild(quantity);
+        const details=document.createElement('details'),toggle=document.createElement('summary');
+        toggle.textContent='View cost & quantity breakdown';details.appendChild(toggle);
         const detail=document.createElement('p');detail.className='m-row-detail';
         let basis='';
-        if(r.category==='wallpaper'){const m=r.measurement;basis='Wall area '+fmt(r.area)+' sq.ft | '+m.baseDrops+' base drops + '+(m.requiredDrops-m.baseDrops)+' allowance drops ('+waste+'%) | '+m.dropsPerRoll+' drops/roll | '+m.baseRolls+' base rolls → '+r.qty+' purchase rolls.';}
-        if(r.category==='flooring')basis='Floor area '+fmt(r.area)+' sq.ft | Cutting allowance '+fmt(r.area*waste/100)+' sq.ft ('+waste+'%) | Purchase quantity '+fmt(r.qty)+' sq.ft (including rounding/pack sizes).';
-        if(r.category==='ceiling')basis='Ceiling area '+fmt(r.area)+' sq.ft | No extra wastage applied to area-based ceiling estimate.';
-        if(r.category==='moulding'){const base=r.area+n('extra-length');basis='Perimeter '+fmt(r.area)+' ft + extra trim '+fmt(n('extra-length'))+' ft | Allowance '+fmt(base*waste/100)+' ft ('+waste+'%) | Purchase length '+fmt(r.qty)+' ft.';}
-        detail.textContent=basis+' Material: '+money(r.matMin,r.matMax)+'; estimated installation: '+money(r.installMin,r.installMax)+'.';lines.appendChild(detail);
+        if(r.category==='wallpaper'){const m=r.measurement;basis='Wall area: '+fmt(r.area)+' sq.ft. '+m.baseDrops+' full drops + '+(m.requiredDrops-m.baseDrops)+' allowance drops. '+m.dropsPerRoll+' drops per roll. '+m.baseRolls+' rolls before allowance; '+r.qty+' rolls to purchase.';}
+        if(r.category==='flooring')basis='Floor area: '+fmt(r.area)+' sq.ft. Cutting allowance: '+fmt(r.area*waste/100)+' sq.ft. Purchase quantity: '+fmt(r.qty)+' sq.ft (rounded up).';
+        if(r.category==='ceiling')basis='Ceiling area: '+fmt(r.area)+' sq.ft. No additional cutting allowance applied.';
+        if(r.category==='moulding')basis='Room perimeter: '+fmt(r.area)+' ft. Cutting allowance: '+fmt(r.area*waste/100)+' ft. Purchase length: '+fmt(r.qty)+' ft (rounded up).';
+        detail.textContent=basis+' Material: '+money(r.matMin,r.matMax)+'. Estimated installation: '+money(r.installMin,r.installMax)+'.';
+        details.appendChild(detail);item.appendChild(details);lines.appendChild(item);
         summary.push(labels[r.category]+': '+r.qtyLabel+', '+money(r.totalMin,r.totalMax)+'; '+basis);
       });
       get('m-assumptions').textContent='Room '+L+' × '+W+' × '+H+' ft | '+waste+'% cutting allowance where applicable | '+tier+' tier';
