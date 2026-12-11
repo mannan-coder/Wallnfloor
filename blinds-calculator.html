@@ -257,6 +257,7 @@
   }
 </script>
 <link rel="stylesheet" href="assets/css/calculator-directory.css?v=1">
+<link rel="stylesheet" href="assets/css/calculator-report.css?v=1">
 </head>
 <body class="calc-page">
 <noscript>
@@ -327,7 +328,7 @@
   <div class="calc-wrap">
     <div class="calc-card">
       <h2 class="calc-h2" style="text-align:center;">Enter Window Details</h2>
-      <div class="calc-grid">
+      <a class="wf-calc-return" href="interior-cost-calculator.html">← All calculators &amp; room estimate</a><div class="calc-grid wf-calc-fields">
         <div class="calc-field"><label for="c-length">Window Width (ft)</label><input type="number" id="c-length" placeholder="e.g. 5" min="0" step="0.5"></div>
         <div class="calc-field"><label for="c-width">Window Height (ft)</label><input type="number" id="c-width" placeholder="e.g. 6" min="0" step="0.5"></div>
         <div class="calc-field"><label for="c-qty">Number of Windows</label><input type="number" id="c-qty" value="1" min="1" step="1"></div>
@@ -339,19 +340,11 @@
           </select>
         </div>
       </div>
-      <details style="margin:1rem 0"><summary>Advanced material sizes and quoted extras</summary><div class="calc-grid"><div class="calc-field"><label for="c-minimum-area">Minimum billable area per window (sq.ft)</label><input type="number" id="c-minimum-area" value="0" min="0" step="any"></div>
-<div class="calc-field"><label for="c-extra-min">Extra quoted costs minimum (PKR)</label><input type="number" id="c-extra-min" value="0" min="0" step="any"></div>
-<div class="calc-field"><label for="c-extra-max">Extra quoted costs maximum (PKR)</label><input type="number" id="c-extra-max" value="0" min="0" step="any"></div></div><p class="calc-note">Optional extras are entered from your supplier's quotation (for example tracks, motors, lighting or trims). Set both minimum and maximum. Existing rates are indicative, not a confirmed stock or price quote.</p></details>
-<button class="calc-btn" id="c-calc-btn">Calculate Cost</button>
-      <div class="calc-result" id="c-box" hidden>
-        <div class="calc-result-row"><span>Total Blind Area</span><span id="c-qty-out"></span></div>
-        <div class="calc-result-row"><span>Material Tier</span><span id="c-tier-label"></span></div>
-        <div class="calc-result-row"><span>Material Cost</span><span id="c-material"></span></div>
-        <div class="calc-result-row"><span>Installation Cost</span><span id="c-install"></span></div>
-        <div class="calc-result-row calc-result-total"><span>Total Estimated Cost</span><span id="c-total"></span></div>
-        <a href="#" id="c-wa" target="_blank" rel="noopener" class="calc-wa-btn">Get Exact Quote on WhatsApp</a>
-      </div>
-      <p class="calc-note">Installation is priced at 10% of material cost (bracket fitting + tracks). Prices last reviewed September 2026. Actual material prices may vary with ongoing market rate changes — confirm the latest rate with our team before purchase.</p>
+      <p class="wf-fixed-allowance">Assumes identical windows. Minimum billable area is optional; motor and hardware costs need a quotation.</p><section class="wf-calc-group"><h3>Material details</h3><p>Use defaults if product dimensions are unknown.</p><div class="calc-grid wf-calc-fields"><div class="calc-field"><label for="c-minimum-area">Minimum billable area per window (sq.ft)</label><input type="number" id="c-minimum-area" value="0" min="0" step="any"></div></div></section><section class="wf-calc-group"><h3>Additional quoted costs (optional)</h3><p>Leave at zero if no separate quote is available.</p><div class="calc-grid wf-calc-fields"><div class="calc-field"><label for="c-extra-min">Extra quoted costs minimum (PKR)</label><input type="number" id="c-extra-min" value="0" min="0" step="any"></div>
+<div class="calc-field"><label for="c-extra-max">Extra quoted costs maximum (PKR)</label><input type="number" id="c-extra-max" value="0" min="0" step="any"></div></div></section><p id="c-error" role="alert" hidden></p>
+<button class="calc-btn" id="c-calc-btn" type="button">Calculate Cost</button>
+      <section class="calc-result" id="c-box" data-category="blinds" hidden aria-labelledby="wf-report-heading"><p class="wf-report-kicker">ITEMIZED BUDGET ESTIMATE · PKR</p><h3 id="wf-report-heading">Your blinds estimate</h3><p id="wf-report-sub"></p><div class="wf-report-grid"><section class="wf-report-panel"><h4>Quantity &amp; measurements</h4><dl class="wf-report-data" id="wf-report-quantity"></dl></section><section class="wf-report-panel"><h4>Cost breakdown</h4><dl class="wf-report-data" id="wf-report-cost"></dl></section></div><div class="wf-report-total"><span>Total estimated cost</span><span id="wf-report-total" aria-live="polite"></span></div><p id="wf-report-note"></p><a id="c-wa" target="_blank" rel="noopener noreferrer" class="calc-wa-btn">Get Exact Quote on WhatsApp</a></section>
+<p class="calc-note">Installation is priced at 10% of material cost (bracket fitting + tracks). Prices last reviewed September 2026. Actual material prices may vary with ongoing market rate changes — confirm the latest rate with our team before purchase.</p>
     </div>
     <div class="calc-card">
         <h2 class="calc-h2">Price Guide</h2>
@@ -405,20 +398,7 @@
     </div>
   </div>
   <script>
-  document.getElementById('c-calc-btn').addEventListener('click', function () {
-    document.getElementById('c-box').hidden = true;
-    var L = WFCalc.num('c-length'), W = WFCalc.num('c-width'), qty = WFCalc.num('c-qty');
-    var tier = WFCalc.sel('c-tier');
-    if (!L || !W) { alert('Please enter window width and height.'); return; }
-    var r = WFCalc.run('blinds', { length: L, width: W, qty: qty, tier: tier, minimumArea: WFCalc.num('c-minimum-area'), extraMin: WFCalc.num('c-extra-min'), extraMax: WFCalc.num('c-extra-max') }, {
-      qty: 'c-qty-out', tierLabel: 'c-tier-label', material: 'c-material', install: 'c-install', total: 'c-total', box: 'c-box'
-    });
-    if (!r) { alert('Check all measurements, quantities and optional cost ranges.'); return; }
-    if (r) {
-      document.getElementById('c-wa').href = WFCalc.waLink('Hi Wall & Floor, I used the blinds calculator for ' + qty + ' window(s) of ' + L + 'x' + W + ' ft (' + tier + ' tier, ' + r.qtyLabel + ') and got an estimate of ' + WFCalc.fmtPKR(r.totalMin) + ' - ' + WFCalc.fmtPKR(r.totalMax) + '. I would like a free site visit and exact quote.');
-    }
-  });
-  </script>
+</script>
 <footer class="wf-footer" style="background:var(--bg-deep); border-top:1px solid var(--border); padding-block:1.2rem 1.2rem;">
     <div class="wf-footer-container">
       <div class="wf-footer-brand">
@@ -445,7 +425,8 @@
       </div>
     </div>
   </footer>
-<script src="assets/js/cost-calculator.js"></script>
+<script src="assets/js/cost-calculator.js?v=20261212-1"></script>
+<script src="assets/js/calculator-report.js?v=1" defer></script>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer onload="lucide.createIcons()"></script>
 </body>
 </html>

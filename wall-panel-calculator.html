@@ -257,6 +257,7 @@
   }
 </script>
 <link rel="stylesheet" href="assets/css/calculator-directory.css?v=1">
+<link rel="stylesheet" href="assets/css/calculator-report.css?v=1">
 </head>
 <body class="calc-page">
 <noscript>
@@ -327,10 +328,10 @@
   <div class="calc-wrap">
     <div class="calc-card">
       <h2 class="calc-h2" style="text-align:center;">Enter Wall Details</h2>
-      <div class="calc-grid">
+      <a class="wf-calc-return" href="interior-cost-calculator.html">← All calculators &amp; room estimate</a><div class="calc-grid wf-calc-fields">
         <div class="calc-field"><label for="c-length">Wall Width (ft)</label><input type="number" id="c-length" placeholder="e.g. 12" min="0" step="0.5"></div>
         <div class="calc-field"><label for="c-height">Wall Height (ft)</label><input type="number" id="c-height" placeholder="e.g. 9" value="9" min="0" step="0.5"></div>
-        <div class="calc-field"><label for="c-wastage">Wastage / Cutting Loss (%)</label><input type="number" id="c-wastage" value="10" min="0" step="1"></div>
+        
         <div class="calc-field"><label for="c-tier">Quality Tier</label>
           <select id="c-tier">
             <option value="economy">Economy — PVC / WPC Panel</option>
@@ -339,20 +340,12 @@
           </select>
         </div>
       </div>
-      <details style="margin:1rem 0"><summary>Advanced material sizes and quoted extras</summary><div class="calc-grid"><div class="calc-field"><label for="c-panel-width">Usable panel width (ft; 0 for area only)</label><input type="number" id="c-panel-width" value="0" min="0" step="any"></div>
-<div class="calc-field"><label for="c-panel-height">Stock panel length (ft; 0 for area only)</label><input type="number" id="c-panel-height" value="0" min="0" step="any"></div>
-<div class="calc-field"><label for="c-extra-min">Extra quoted costs minimum (PKR)</label><input type="number" id="c-extra-min" value="0" min="0" step="any"></div>
-<div class="calc-field"><label for="c-extra-max">Extra quoted costs maximum (PKR)</label><input type="number" id="c-extra-max" value="0" min="0" step="any"></div></div><p class="calc-note">Optional extras are entered from your supplier's quotation (for example tracks, motors, lighting or trims). Set both minimum and maximum. Existing rates are indicative, not a confirmed stock or price quote.</p></details>
-<button class="calc-btn" id="c-calc-btn">Calculate Cost</button>
-      <div class="calc-result" id="c-box" hidden>
-        <div class="calc-result-row"><span>Wall Area</span><span id="c-qty"></span></div>
-        <div class="calc-result-row"><span>Material Tier</span><span id="c-tier-label"></span></div>
-        <div class="calc-result-row"><span>Material Cost</span><span id="c-material"></span></div>
-        <div class="calc-result-row"><span>Installation Cost</span><span id="c-install"></span></div>
-        <div class="calc-result-row calc-result-total"><span>Total Estimated Cost</span><span id="c-total"></span></div>
-        <a href="#" id="c-wa" target="_blank" rel="noopener" class="calc-wa-btn">Get Exact Quote on WhatsApp</a>
-      </div>
-      <p class="calc-note">Installation is priced at 20% of material cost (framing + adhesive + finishing). Prices last reviewed September 2026. Actual material prices may vary with ongoing market rate changes — confirm the latest rate with our team before purchase.</p>
+      <p class="wf-fixed-allowance">10% cutting allowance included. Enter both stock panel dimensions or leave both at zero for an area estimate.</p><section class="wf-calc-group"><h3>Material details</h3><p>Use defaults if product dimensions are unknown.</p><div class="calc-grid wf-calc-fields"><div class="calc-field"><label for="c-panel-width">Usable panel width (ft; 0 for area only)</label><input type="number" id="c-panel-width" value="0" min="0" step="any"></div>
+<div class="calc-field"><label for="c-panel-height">Stock panel length (ft; 0 for area only)</label><input type="number" id="c-panel-height" value="0" min="0" step="any"></div></div></section><section class="wf-calc-group"><h3>Additional quoted costs (optional)</h3><p>Leave at zero if no separate quote is available.</p><div class="calc-grid wf-calc-fields"><div class="calc-field"><label for="c-extra-min">Extra quoted costs minimum (PKR)</label><input type="number" id="c-extra-min" value="0" min="0" step="any"></div>
+<div class="calc-field"><label for="c-extra-max">Extra quoted costs maximum (PKR)</label><input type="number" id="c-extra-max" value="0" min="0" step="any"></div></div></section><p id="c-error" role="alert" hidden></p>
+<button class="calc-btn" id="c-calc-btn" type="button">Calculate Cost</button>
+      <section class="calc-result" id="c-box" data-category="wall-panel" hidden aria-labelledby="wf-report-heading"><p class="wf-report-kicker">ITEMIZED BUDGET ESTIMATE · PKR</p><h3 id="wf-report-heading">Your wall panel estimate</h3><p id="wf-report-sub"></p><div class="wf-report-grid"><section class="wf-report-panel"><h4>Quantity &amp; measurements</h4><dl class="wf-report-data" id="wf-report-quantity"></dl></section><section class="wf-report-panel"><h4>Cost breakdown</h4><dl class="wf-report-data" id="wf-report-cost"></dl></section></div><div class="wf-report-total"><span>Total estimated cost</span><span id="wf-report-total" aria-live="polite"></span></div><p id="wf-report-note"></p><a id="c-wa" target="_blank" rel="noopener noreferrer" class="calc-wa-btn">Get Exact Quote on WhatsApp</a></section>
+<p class="calc-note">Installation is priced at 20% of material cost (framing + adhesive + finishing). Prices last reviewed September 2026. Actual material prices may vary with ongoing market rate changes — confirm the latest rate with our team before purchase.</p>
     </div>
     <div class="calc-card">
         <h2 class="calc-h2">Price Guide</h2>
@@ -406,20 +399,7 @@
     </div>
   </div>
   <script>
-  document.getElementById('c-calc-btn').addEventListener('click', function () {
-    document.getElementById('c-box').hidden = true;
-    var L = WFCalc.num('c-length'), H = WFCalc.num('c-height');
-    var wastage = WFCalc.num('c-wastage'), tier = WFCalc.sel('c-tier');
-    if (!L || !H) { alert('Please enter wall width and height.'); return; }
-    var r = WFCalc.run('wall-panel', { length: L, height: H, wastage: wastage, tier: tier, panelWidth: WFCalc.num('c-panel-width'), panelHeight: WFCalc.num('c-panel-height'), extraMin: WFCalc.num('c-extra-min'), extraMax: WFCalc.num('c-extra-max') }, {
-      qty: 'c-qty', tierLabel: 'c-tier-label', material: 'c-material', install: 'c-install', total: 'c-total', box: 'c-box'
-    });
-    if (!r) { alert('Check all measurements, quantities and optional cost ranges.'); return; }
-    if (r) {
-      document.getElementById('c-wa').href = WFCalc.waLink('Hi Wall & Floor, I used the wall panel calculator for a ' + L + 'x' + H + ' ft wall (' + tier + ' tier, ' + r.qtyLabel + ') and got an estimate of ' + WFCalc.fmtPKR(r.totalMin) + ' - ' + WFCalc.fmtPKR(r.totalMax) + '. I would like a free site visit and exact quote.');
-    }
-  });
-  </script>
+</script>
 <footer class="wf-footer" style="background:var(--bg-deep); border-top:1px solid var(--border); padding-block:1.2rem 1.2rem;">
     <div class="wf-footer-container">
       <div class="wf-footer-brand">
@@ -446,7 +426,8 @@
       </div>
     </div>
   </footer>
-<script src="assets/js/cost-calculator.js"></script>
+<script src="assets/js/cost-calculator.js?v=20261212-1"></script>
+<script src="assets/js/calculator-report.js?v=1" defer></script>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer onload="lucide.createIcons()"></script>
 </body>
 </html>
