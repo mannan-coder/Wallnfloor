@@ -9,7 +9,7 @@
     RewriteBase /
 
     # Force HTTPS and WWW Canonical Hostname (redirect non-www or http to https://www.wallnfloor.com)
-    RewriteCond %{HTTP_HOST} !^www\. [NC,OR]
+    RewriteCond %{HTTP_HOST} !^www\.wallnfloor\.com$ [NC,OR]
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://www.wallnfloor.com/$1 [R=301,L]
 
@@ -74,3 +74,8 @@
 
 # 4. CUSTOM ERROR PAGES
 ErrorDocument 404 /404.html
+
+# Restrict development and repository files if accidentally uploaded.
+<FilesMatch "(^\.|\.(py|cjs|md|log)$|^business-listing-info\.txt$)">
+    Require all denied
+</FilesMatch>

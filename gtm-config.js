@@ -1,50 +1,48 @@
-/**
- * Google Tag Manager (GTM) Dynamic Live Config
- * ============================================
- * Live Hosting instructions:
- * Edit the GTM_ID value below in Hostinger File Manager to change GTM ID across the ENTIRE site live!
- */
-
-(function() {
-    // CHANGE YOUR GTM ID HERE ON LIVE HOSTING:
-    var GTM_ID = "GTM-MC8M8FPG";
-
-    if (!GTM_ID || GTM_ID === "GTM-XXXXXXX") return;
-
-    window.GTM_ID = GTM_ID;
-
-    // 1. Head Script Injection
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer', GTM_ID);
-
-    // 2. Noscript iframe Injection
-    function injectNoscript() {
-        if (!document.body || document.getElementById('gtm-noscript')) return;
-        var ns = document.createElement('noscript');
-        ns.id = 'gtm-noscript';
-        var iframe = document.createElement('iframe');
-        iframe.src = 'https://www.googletagmanager.com/ns.html?id=' + GTM_ID;
-        iframe.height = '0';
-        iframe.width = '0';
-        iframe.style.display = 'none';
-        iframe.style.visibility = 'hidden';
-        ns.appendChild(iframe);
-        document.body.insertBefore(ns, document.body.firstChild);
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', injectNoscript);
-    } else {
-        injectNoscript();
-    }
-
+/* Consent-controlled analytics. Advertising stays disabled until certified CMP setup is verified. */
+(function(){
+"use strict";
+const production=location.protocol==="https:"&&location.hostname==="www.wallnfloor.com";
+const key="wf_consent_v2";
+const GTM_ID="GTM-MC8M8FPG";
+window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+const denied={ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"};
+window.gtag("consent","default",denied);
+let preference=null,loaded=false;
+try{preference=localStorage.getItem(key);}catch(e){}
+function apply(choice){
+ window.gtag("consent","update",{...denied,analytics_storage:choice==="analytics"&&production?"granted":"denied"});
+ if(choice==="analytics"&&production&&!loaded){
+ loaded=true;window.GTM_ID=GTM_ID;
+ window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});
+ const script=document.createElement("script");script.async=true;script.src="https://www.googletagmanager.com/gtm.js?id="+GTM_ID;document.head.appendChild(script);
+ }
+}
+if(preference==="analytics"||preference==="essential")apply(preference);
+function init(){
+ if(document.getElementById("wf-cookie-settings"))return;
+ const settings=document.createElement("button");settings.id="wf-cookie-settings";settings.type="button";settings.textContent="Cookie settings";
+ settings.style.cssText="display:block;margin:12px auto;padding:8px 12px;background:#201b16;color:#e8e2d5;border:1px solid #9b8055;border-radius:5px;cursor:pointer";
+ const footer=document.querySelector("footer");(footer||document.body).appendChild(settings);
+ function open(){
+ if(document.getElementById("wf-cookie-banner"))return;
+ const box=document.createElement("section");box.id="wf-cookie-banner";box.setAttribute("aria-label","Privacy preferences");box.style.cssText="position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 2rem));z-index:99990;background:#171310;color:#f3eee4;border:1px solid #a88b57;border-radius:10px;padding:1rem;box-sizing:border-box;box-shadow:0 8px 30px #0008;font:inherit";
+ const text=document.createElement("p");text.textContent="Essential functionality works without optional analytics. You can allow analytics or keep essential functionality only. Advertising is disabled pending consent configuration. Change your choice at any time using Cookie settings.";box.appendChild(text);
+ const link=document.createElement("a");link.href="privacy-policy.html";link.textContent="Privacy policy";link.style.color="#e4ba72";box.appendChild(link);
+ const actions=document.createElement("div");actions.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px";
+ for(const [label,value] of [["Essential only","essential"],["Allow analytics","analytics"]]){
+ const btn=document.createElement("button");btn.type="button";btn.textContent=label;btn.style.cssText="padding:10px 14px;border:1px solid #a88b57;color:#fff;background:#30271d;border-radius:5px;cursor:pointer";
+ btn.addEventListener("click",()=>{const reload=loaded&&value==="essential";preference=value;try{localStorage.setItem(key,value);}catch(e){}apply(value);box.remove();settings.focus();if(reload)location.reload();});actions.appendChild(btn);
+ }box.appendChild(actions);document.body.appendChild(box);
+ }
+ settings.addEventListener("click",open);
+ if(!preference)open();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
     // --- Add Category name to WhatsApp Links ---
     document.addEventListener('click', function(e) {
-        var link = e.target.closest('a[href*="wa.me"]');
-        if (!link) return;
+        var link = e.target instanceof Element && e.target.closest('a[href*="wa.me"]');
+        if (!link || !link.href.startsWith('https://wa.me/923002444460')) return;
         
         var h1 = document.querySelector('h1');
         var categoryName = "";
@@ -76,56 +74,5 @@
         }
     }, true);
 
-    // --- Lightweight GDPR / Cookie & AdSense Consent Notice ---
-    function initCookieConsent() {
-        try {
-            if (localStorage.getItem('wf_cookie_consent')) return;
-        } catch(e) { return; }
-        if (!document.body || document.getElementById('wf-cookie-banner')) return;
 
-        var banner = document.createElement('div');
-        banner.id = 'wf-cookie-banner';
-        banner.setAttribute('role', 'dialog');
-        banner.setAttribute('aria-label', 'Cookie and privacy notice');
-        banner.style.cssText = 'position:fixed; bottom:1rem; left:50%; transform:translateX(-50%); width:min(680px, calc(100% - 2rem)); z-index:99990; background:rgba(16,13,11,0.96); border:1px solid rgba(212,163,74,0.45); border-radius:10px; padding:1rem 1.25rem; box-shadow:0 16px 40px rgba(0,0,0,0.65); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.9rem; font-family:inherit; color:#E8E2D5; font-size:0.82rem; line-height:1.5;';
-
-        var text = document.createElement('div');
-        text.style.cssText = 'flex:1 1 300px; min-width:220px;';
-        text.innerHTML = 'We use cookies for site functionality, analytics, and Google AdSense advertising. By continuing, you agree to our <a href="privacy-policy.html" style="color:#D4A34A; text-decoration:underline;">Privacy Policy</a>.';
-
-        var actions = document.createElement('div');
-        actions.style.cssText = 'display:flex; align-items:center; gap:0.6rem; flex-shrink:0;';
-
-        var btnEssential = document.createElement('button');
-        btnEssential.type = 'button';
-        btnEssential.textContent = 'Essential Only';
-        btnEssential.style.cssText = 'background:transparent; color:#D4A34A; border:1px solid rgba(212,163,74,0.5); padding:0.45rem 0.85rem; border-radius:4px; font-size:0.75rem; font-weight:600; cursor:pointer;';
-
-        var btnAccept = document.createElement('button');
-        btnAccept.type = 'button';
-        btnAccept.textContent = 'Accept All';
-        btnAccept.style.cssText = 'background:#C4141B; color:#FFFFFF; border:1px solid #C4141B; padding:0.45rem 0.95rem; border-radius:4px; font-size:0.75rem; font-weight:700; cursor:pointer;';
-
-        function saveChoice(val) {
-            try { localStorage.setItem('wf_cookie_consent', val); } catch(e) {}
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({ event: 'wf_cookie_consent_updated', consent_choice: val });
-            if (banner.parentNode) banner.parentNode.removeChild(banner);
-        }
-
-        btnEssential.addEventListener('click', function() { saveChoice('essential'); });
-        btnAccept.addEventListener('click', function() { saveChoice('all'); });
-
-        actions.appendChild(btnEssential);
-        actions.appendChild(btnAccept);
-        banner.appendChild(text);
-        banner.appendChild(actions);
-        document.body.appendChild(banner);
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initCookieConsent);
-    } else {
-        initCookieConsent();
-    }
 })();
