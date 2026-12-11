@@ -340,7 +340,13 @@
           </select>
         </div>
       </div>
-      <button class="calc-btn" id="c-calc-btn">Calculate Cost</button>
+      <details style="margin:1rem 0"><summary>Advanced material sizes and quoted extras</summary><div class="calc-grid"><div class="calc-field"><label for="c-roll-width">Roll width (cm)</label><input type="number" id="c-roll-width" value="53" min="1" step="any"></div>
+<div class="calc-field"><label for="c-roll-length">Roll length (m)</label><input type="number" id="c-roll-length" value="10" min="0.1" step="any"></div>
+<div class="calc-field"><label for="c-repeat">Straight pattern repeat (cm; 0 for plain)</label><input type="number" id="c-repeat" value="0" min="0" step="any"></div>
+<div class="calc-field"><label for="c-trim">Trimming per drop (cm)</label><input type="number" id="c-trim" value="10" min="0" step="any"></div>
+<div class="calc-field"><label for="c-extra-min">Extra quoted costs minimum (PKR)</label><input type="number" id="c-extra-min" value="0" min="0" step="any"></div>
+<div class="calc-field"><label for="c-extra-max">Extra quoted costs maximum (PKR)</label><input type="number" id="c-extra-max" value="0" min="0" step="any"></div></div><p class="calc-note">Optional extras are entered from your supplier's quotation (for example tracks, motors, lighting or trims). Set both minimum and maximum. Existing rates are indicative, not a confirmed stock or price quote.</p></details>
+<button class="calc-btn" id="c-calc-btn">Calculate Cost</button>
       <div class="calc-result" id="c-box" hidden>
         <div class="calc-result-row"><span>Rolls Needed</span><span id="c-qty"></span></div>
         <div class="calc-result-row"><span>Material Tier</span><span id="c-tier-label"></span></div>
@@ -349,7 +355,7 @@
         <div class="calc-result-row calc-result-total"><span>Total Estimated Cost</span><span id="c-total"></span></div>
         <a href="#" id="c-wa" target="_blank" rel="noopener" class="calc-wa-btn">Get Exact Quote on WhatsApp</a>
       </div>
-      <p class="calc-note">Based on a standard 53cm × 10m wallpaper roll (~50 sq.ft coverage per roll). Installation is priced at 15% of material cost. Prices last reviewed September 2026. Actual material prices may vary with ongoing market rate changes — confirm the latest rate with our team before purchase.</p>
+      <p class="calc-note">Full-height straight-match drops are calculated using roll dimensions, repeat and trimming. Openings are not deducted from stock requirements without a cut layout; estimates are conservative and half-drop patterns need a site check. Installation is priced at 15% of material cost. Prices last reviewed September 2026. Actual material prices may vary with ongoing market rate changes — confirm the latest rate with our team before purchase.</p>
     </div>
     <div class="calc-card">
         <h2 class="calc-h2">Price Guide</h2>
@@ -386,7 +392,7 @@
       <h2 class="calc-h2">Frequently Asked Questions</h2>
           <details>
             <summary>How many rolls of wallpaper do I need for a 12x14 room?</summary>
-            <div class="a">For a 12ft × 14ft room with a 9ft ceiling, gross wall area is roughly 468 sq.ft. After subtracting windows/doors and adding 10% wastage, you typically need 9–10 rolls at our standard 50 sq.ft/roll coverage.</div>
+            <div class="a">For a 12ft × 14ft room with a 9ft ceiling, gross wall area is 468 sq.ft. Roll requirements depend on full drops, roll width, repeat, trimming and contingency. Use the advanced fields for your roll specification.</div>
           </details>
           <details>
             <summary>Does the price include installation?</summary>
@@ -404,12 +410,14 @@
   </div>
   <script>
   document.getElementById('c-calc-btn').addEventListener('click', function () {
+    document.getElementById('c-box').hidden = true;
     var L = WFCalc.num('c-length'), W = WFCalc.num('c-width'), H = WFCalc.num('c-height');
     var openings = WFCalc.num('c-openings'), wastage = WFCalc.num('c-wastage'), tier = WFCalc.sel('c-tier');
     if (!L || !W) { alert('Please enter room length and width.'); return; }
-    var r = WFCalc.run('wallpaper', { length: L, width: W, height: H, openings: openings, wastage: wastage, tier: tier }, {
+    var r = WFCalc.run('wallpaper', { length: L, width: W, height: H, openings: openings, wastage: wastage, tier: tier, rollWidth: WFCalc.num('c-roll-width'), rollLength: WFCalc.num('c-roll-length'), repeat: WFCalc.num('c-repeat'), trim: WFCalc.num('c-trim'), extraMin: WFCalc.num('c-extra-min'), extraMax: WFCalc.num('c-extra-max') }, {
       qty: 'c-qty', tierLabel: 'c-tier-label', material: 'c-material', install: 'c-install', total: 'c-total', box: 'c-box'
     });
+    if (!r) { alert('Check all measurements, quantities and optional cost ranges.'); return; }
     if (r) {
       document.getElementById('c-wa').href = WFCalc.waLink('Hi Wall & Floor, I used the wallpaper calculator for a ' + L + 'x' + W + ' ft room (' + tier + ' tier, ' + r.qtyLabel + ') and got an estimate of ' + WFCalc.fmtPKR(r.totalMin) + ' - ' + WFCalc.fmtPKR(r.totalMax) + '. I would like a free site visit and exact quote.');
     }

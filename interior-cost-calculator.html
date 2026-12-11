@@ -391,7 +391,7 @@
       <span class="wf-eyebrow" style="justify-content:center;">How It Works</span>
       <h2 style="font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem); color:var(--text-strong); margin:0.6rem 0 1rem;">Real Prices, <em style="font-style:italic; color:var(--accent-gold); font-weight:400;">Zero Guesswork</em></h2>
       <p style="color:var(--text-dim); font-weight:300; max-width:68ch; margin:0 auto; line-height:1.75; font-size:0.95rem;">Each category calculator uses real material price ranges (economy / standard / premium) gathered from our own showroom price lists in Rawalpindi &amp; Islamabad, combined with typical installation costs for that category (10-25% of material cost depending on complexity). Enter your room's length, width and height once above to get a combined range across wallpaper, flooring, false ceiling, and wall moulding — or use the dedicated calculators for blinds, curtains, and single-wall panel projects which need window or wall-specific measurements instead of full-room dimensions. Every estimate ends with a one-tap WhatsApp button so you can send your numbers straight to our team for a free, no-obligation site visit and final quote.</p>
-      <p style="color:var(--text-dim); font-weight:300; max-width:68ch; margin:1rem auto 0; line-height:1.75; font-size:0.93rem;"><strong style="color:var(--accent-gold); font-weight:600;">Sizing Rules for Pakistani Homes:</strong> Wallpaper estimates automatically multiply room perimeter by wall height while deducting standard door/window openings and adding 10% roll-match wastage. Flooring and false ceiling calculations use exact floor square footage (Length × Width), with a 10% cutting allowance on planks. For full-house DHA or Bahria Town projects, calculate bedroom, drawing room, and TV lounge zones individually—selecting Economy vinyl/PVC for rental spaces, Standard waterproof SPC and non-woven paper for daily family rooms, or Premium herringbone, PU wainscoting, and motorized drapery for formal areas.</p>
+      <p style="color:var(--text-dim); font-weight:300; max-width:68ch; margin:1rem auto 0; line-height:1.75; font-size:0.93rem;"><strong style="color:var(--accent-gold); font-weight:600;">Sizing Rules for Pakistani Homes:</strong> Wallpaper estimates automatically multiply room perimeter by wall height using full-height drops on standard 53 cm × 10 m rolls, plain pattern and 10% contingency. Flooring and false ceiling calculations use exact floor square footage (Length × Width), with a 10% cutting allowance on planks. For full-house DHA or Bahria Town projects, calculate bedroom, drawing room, and TV lounge zones individually—selecting Economy vinyl/PVC for rental spaces, Standard waterproof SPC and non-woven paper for daily family rooms, or Premium herringbone, PU wainscoting, and motorized drapery for formal areas.</p>
     </div>
 
     <div class="calc-card calc-faq">
@@ -419,9 +419,10 @@
     chip.addEventListener('click', function () { chip.classList.toggle('active'); });
   });
   document.getElementById('m-calc-btn').addEventListener('click', function () {
-    var L = WFCalc.num('m-length'), W = WFCalc.num('m-width'), H = WFCalc.num('m-height') || 9;
+    var L = WFCalc.num('m-length'), W = WFCalc.num('m-width'), H = WFCalc.num('m-height');
     var tier = WFCalc.sel('m-tier');
-    if (!L || !W) { alert('Please enter room length and width.'); return; }
+    document.getElementById('m-box').hidden = true;
+    if (![L,W,H].every(v => Number.isFinite(v) && v > 0)) { alert('Enter valid positive room dimensions.'); return; }
 
     var cats = Array.prototype.map.call(document.querySelectorAll('#m-chip-row .calc-chip.active'), function (c) { return c.getAttribute('data-cat'); });
     if (!cats.length) { alert('Please select at least one category.'); return; }
@@ -430,20 +431,7 @@
     var totalMin = 0, totalMax = 0, lines = [];
 
     cats.forEach(function (cat) {
-      var hiddenIds = {
-        qty: '__tmp_qty', tierLabel: '__tmp_tier', material: '__tmp_material',
-        install: '__tmp_install', total: '__tmp_total', box: '__tmp_box'
-      };
-      // Create temporary offscreen nodes so WFCalc.run has somewhere to write
-      Object.keys(hiddenIds).forEach(function (k) {
-        if (!document.getElementById(hiddenIds[k])) {
-          var el = document.createElement(k === 'box' ? 'div' : 'span');
-          el.id = hiddenIds[k];
-          el.style.display = 'none';
-          document.body.appendChild(el);
-        }
-      });
-      var r = WFCalc.run(cat, { length: L, width: W, height: H, tier: tier }, hiddenIds);
+      var r = WFCalc.estimate(cat, { length: L, width: W, height: H, tier: tier });
       if (r) {
         totalMin += r.totalMin;
         totalMax += r.totalMax;
@@ -451,6 +439,7 @@
       }
     });
 
+    if (lines.length !== cats.length) { alert('One or more selected categories could not be estimated. Check the dimensions.'); return; }
     document.getElementById('m-lines').innerHTML = lines.join('');
     document.getElementById('m-total').textContent = WFCalc.fmtPKR(totalMin) + ' – ' + WFCalc.fmtPKR(totalMax);
     document.getElementById('m-wa').href = WFCalc.waLink('Hi Wall & Floor, I used the cost calculator for a ' + L + 'x' + W + ' ft room (' + tier + ' tier) covering ' + cats.map(function(c){return labels[c];}).join(', ') + ' and got a combined estimate of ' + WFCalc.fmtPKR(totalMin) + ' - ' + WFCalc.fmtPKR(totalMax) + '. I would like a free site visit and exact quote.');

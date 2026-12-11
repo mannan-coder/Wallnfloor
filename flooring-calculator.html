@@ -338,7 +338,10 @@
           </select>
         </div>
       </div>
-      <button class="calc-btn" id="c-calc-btn">Calculate Cost</button>
+      <details style="margin:1rem 0"><summary>Advanced material sizes and quoted extras</summary><div class="calc-grid"><div class="calc-field"><label for="c-pack-area">Pack coverage (sq.ft; 0 for area only)</label><input type="number" id="c-pack-area" value="0" min="0" step="any"></div>
+<div class="calc-field"><label for="c-extra-min">Extra quoted costs minimum (PKR)</label><input type="number" id="c-extra-min" value="0" min="0" step="any"></div>
+<div class="calc-field"><label for="c-extra-max">Extra quoted costs maximum (PKR)</label><input type="number" id="c-extra-max" value="0" min="0" step="any"></div></div><p class="calc-note">Optional extras are entered from your supplier's quotation (for example tracks, motors, lighting or trims). Set both minimum and maximum. Existing rates are indicative, not a confirmed stock or price quote.</p></details>
+<button class="calc-btn" id="c-calc-btn">Calculate Cost</button>
       <div class="calc-result" id="c-box" hidden>
         <div class="calc-result-row"><span>Floor Area</span><span id="c-qty"></span></div>
         <div class="calc-result-row"><span>Material Tier</span><span id="c-tier-label"></span></div>
@@ -402,12 +405,14 @@
   </div>
   <script>
   document.getElementById('c-calc-btn').addEventListener('click', function () {
+    document.getElementById('c-box').hidden = true;
     var L = WFCalc.num('c-length'), W = WFCalc.num('c-width');
     var wastage = WFCalc.num('c-wastage'), tier = WFCalc.sel('c-tier');
     if (!L || !W) { alert('Please enter room length and width.'); return; }
-    var r = WFCalc.run('flooring', { length: L, width: W, wastage: wastage, tier: tier }, {
+    var r = WFCalc.run('flooring', { length: L, width: W, wastage: wastage, tier: tier, packArea: WFCalc.num('c-pack-area'), extraMin: WFCalc.num('c-extra-min'), extraMax: WFCalc.num('c-extra-max') }, {
       qty: 'c-qty', tierLabel: 'c-tier-label', material: 'c-material', install: 'c-install', total: 'c-total', box: 'c-box'
     });
+    if (!r) { alert('Check all measurements, quantities and optional cost ranges.'); return; }
     if (r) {
       document.getElementById('c-wa').href = WFCalc.waLink('Hi Wall & Floor, I used the flooring calculator for a ' + L + 'x' + W + ' ft room (' + tier + ' tier, ' + r.qtyLabel + ') and got an estimate of ' + WFCalc.fmtPKR(r.totalMin) + ' - ' + WFCalc.fmtPKR(r.totalMax) + '. I would like a free site visit and exact quote.');
     }

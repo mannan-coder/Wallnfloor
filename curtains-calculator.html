@@ -344,7 +344,11 @@
           </select>
         </div>
       </div>
-      <button class="calc-btn" id="c-calc-btn">Calculate Cost</button>
+      <details style="margin:1rem 0"><summary>Advanced material sizes and quoted extras</summary><div class="calc-grid"><div class="calc-field"><label for="c-fabric-width">Usable fabric width (ft; 0 for area only)</label><input type="number" id="c-fabric-width" value="0" min="0" step="any"></div>
+<div class="calc-field"><label for="c-hem">Total drop trimming and hems (ft)</label><input type="number" id="c-hem" value="0" min="0" step="any"></div>
+<div class="calc-field"><label for="c-extra-min">Extra quoted costs minimum (PKR)</label><input type="number" id="c-extra-min" value="0" min="0" step="any"></div>
+<div class="calc-field"><label for="c-extra-max">Extra quoted costs maximum (PKR)</label><input type="number" id="c-extra-max" value="0" min="0" step="any"></div></div><p class="calc-note">Optional extras are entered from your supplier's quotation (for example tracks, motors, lighting or trims). Set both minimum and maximum. Existing rates are indicative, not a confirmed stock or price quote.</p></details>
+<button class="calc-btn" id="c-calc-btn">Calculate Cost</button>
       <div class="calc-result" id="c-box" hidden>
         <div class="calc-result-row"><span>Fabric Needed</span><span id="c-qty-out"></span></div>
         <div class="calc-result-row"><span>Material Tier</span><span id="c-tier-label"></span></div>
@@ -408,12 +412,14 @@
   </div>
   <script>
   document.getElementById('c-calc-btn').addEventListener('click', function () {
+    document.getElementById('c-box').hidden = true;
     var L = WFCalc.num('c-length'), W = WFCalc.num('c-width');
     var fullness = parseFloat(WFCalc.sel('c-fullness')) || 2, tier = WFCalc.sel('c-tier');
     if (!L || !W) { alert('Please enter track width and drop height.'); return; }
-    var r = WFCalc.run('curtains', { length: L, width: W, fullness: fullness, tier: tier }, {
+    var r = WFCalc.run('curtains', { length: L, width: W, fullness: fullness, tier: tier, fabricWidth: WFCalc.num('c-fabric-width'), hem: WFCalc.num('c-hem'), extraMin: WFCalc.num('c-extra-min'), extraMax: WFCalc.num('c-extra-max') }, {
       qty: 'c-qty-out', tierLabel: 'c-tier-label', material: 'c-material', install: 'c-install', total: 'c-total', box: 'c-box'
     });
+    if (!r) { alert('Check all measurements, quantities and optional cost ranges.'); return; }
     if (r) {
       document.getElementById('c-wa').href = WFCalc.waLink('Hi Wall & Floor, I used the curtains calculator for a ' + L + 'ft track x ' + W + 'ft drop (' + tier + ' tier, ' + r.qtyLabel + ') and got an estimate of ' + WFCalc.fmtPKR(r.totalMin) + ' - ' + WFCalc.fmtPKR(r.totalMax) + '. I would like a free site visit and exact quote.');
     }

@@ -1,40 +1,5 @@
-/* Wall & Floor — Shared Interior Cost Calculator Engine */
-(function () {
-  "use strict";
-
-  const WA_NUMBER = "923002444460";
-
-  function fmtPKR(n) {
-    return "PKR " + Math.round(n).toLocaleString("en-PK");
-  }
-
-  function waLink(text) {
-    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
-  }
-
-  function num(id) {
-    const el = document.getElementById(id);
-    if (!el) return 0;
-    const v = parseFloat(el.value);
-    return !Number.isFinite(v) || v < 0 ? 0 : v;
-  }
-
-  function sel(id) {
-    const el = document.getElementById(id);
-    return el ? el.value : "";
-  }
-
-  function setText(id, text) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
-  }
-
-  function show(id, on) {
-    const el = document.getElementById(id);
-    if (el) el.hidden = !on;
-  }
-
-  // Material price ranges (PKR), gathered from the site's own category pages
+/* Wall & Floor — estimate engine; rates remain indicative until business verification. */
+(function(){ "use strict";
   const RATES = {
     wallpaper: {
       unit: "roll", coverage: 50, // sq.ft per roll (53cm x 10m)
@@ -101,94 +66,72 @@
     },
   };
 
-  function computeQuantity(category, inputs) {
-    const L = Number(inputs.length ?? 0);
-    const W = Number(inputs.width ?? 0);
-    const H = Number(inputs.height ?? 8);
-    const waste = Number(inputs.wastage ?? 10);
-    const valid = n => Number.isFinite(n) && n > 0;
-    if (!valid(L) || !valid(category === 'wall-panel' ? H : W) || (category === 'wallpaper' && !valid(H)) || !Number.isFinite(waste) || waste < 0 || waste > 100) return { qty: 0, qtyLabel: '0', area: 0 };
-    const wastage = waste / 100;
 
-    switch (category) {
-      case "wallpaper": {
-        const wallArea = 2 * (L + W) * H;
-        const netWallArea = Math.max(wallArea - (inputs.openings || 0), 0);
-        const withWastage = netWallArea * (1 + wastage);
-        const rolls = Math.ceil(withWastage / RATES.wallpaper.coverage);
-        return { qty: rolls, qtyLabel: rolls + " rolls", area: netWallArea };
-      }
-      case "flooring": {
-        const floorArea = L * W;
-        const withWastage = floorArea * (1 + wastage);
-        return { qty: withWastage, qtyLabel: Math.ceil(withWastage) + " sq.ft", area: floorArea };
-      }
-      case "wall-panel": {
-        const wallArea = L * H; // single selected wall
-        const withWastage = wallArea * (1 + wastage);
-        return { qty: withWastage, qtyLabel: Math.ceil(withWastage) + " sq.ft", area: wallArea };
-      }
-      case "blinds": {
-        const qty = Number(inputs.qty ?? 1);
-        if (!Number.isInteger(qty) || qty < 1) return { qty: 0, qtyLabel: '0', area: 0 };
-        const area = L * W * qty; // L=width(ft), W=height(ft) here
-        return { qty: area, qtyLabel: Math.ceil(area) + " sq.ft (" + qty + " window" + (qty > 1 ? "s" : "") + ")", area };
-      }
-      case "curtains": {
-        const fullness = Number(inputs.fullness ?? 2);
-        if (!Number.isFinite(fullness) || fullness < 1 || fullness > 4) return { qty: 0, qtyLabel: '0', area: 0 };
-        const fabricWidth = L * fullness; // track width * fullness
-        const area = fabricWidth * W; // x drop height
-        return { qty: area, qtyLabel: Math.ceil(area) + " sq.ft fabric", area };
-      }
-      case "ceiling": {
-        const area = L * W;
-        return { qty: area, qtyLabel: Math.ceil(area) + " sq.ft", area };
-      }
-      case "moulding": {
-        const perimeter = 2 * (L + W) * (1 + wastage);
-        return { qty: perimeter, qtyLabel: Math.ceil(perimeter) + " ft", area: perimeter };
-      }
-      default:
-        return { qty: 0, qtyLabel: "0", area: 0 };
+function createAPI(RATES) {
+ const WA_NUMBER="923002444460";
+ const fmtPKR=n=>"PKR "+Math.round(n).toLocaleString("en-PK");
+ const waLink=text=>"https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(text);
+ const byId=id=>typeof document!=="undefined"&&document.getElementById(id);
+ const num=id=>{const e=byId(id);if(!e||!String(e.value).trim())return NaN;return Number(e.value);};
+ const sel=id=>{const e=byId(id);return e?e.value:"";};
+ const setText=(id,text)=>{const e=byId(id);if(e)e.textContent=text;};
+ const show=(id,on)=>{const e=byId(id);if(e)e.hidden=!on;};
+ const read=(o,k,d,min,max)=>{const raw=o[k]??d;const n=typeof raw==="string"&&!raw.trim()?NaN:Number(raw);if(!Number.isFinite(n)||n<min||n>max)throw Error("Invalid "+k);return n;};
+ const ceil=n=>Math.ceil(n-1e-9);
+ function estimate(category,inputs) {
+  try {
+   if(!Object.prototype.hasOwnProperty.call(RATES,category))return null;
+   const r=RATES[category], key=inputs.tier??"standard";
+   if(!Object.prototype.hasOwnProperty.call(r.tiers,key))return null;
+   const tier=r.tiers[key], L=read(inputs,"length",NaN,.01,1000), W=category==="wall-panel"?0:read(inputs,"width",NaN,.01,1000), H=["wallpaper","wall-panel"].includes(category)?read(inputs,"height",9,.01,100):0, waste=read(inputs,"wastage",10,0,100)/100;
+   let qty,qtyLabel,area,detail="";
+   switch(category){
+    case "wallpaper":{
+     const width=read(inputs,"rollWidth",53,1,300)/100, length=read(inputs,"rollLength",10,.1,100), repeat=read(inputs,"repeat",0,0,300)/100, trim=read(inputs,"trim",10,0,100)/100;
+     area=2*(L+W)*H;const openings=read(inputs,"openings",0,0,area);const raw=H*.3048+trim, drop=repeat>0?ceil(raw/repeat)*repeat:raw;
+     const per=Math.floor((length+1e-9)/drop);if(per<1)return null;
+     const strips=2*(ceil(L*.3048/width)+ceil(W*.3048/width));
+     qty=ceil(ceil(strips*(1+waste))/per);qtyLabel=qty+" rolls";
+     detail=stripText(strips,per,drop,openings);break;
     }
-  }
-
-  window.WFCalc = {
-    RATES: RATES,
-    fmtPKR: fmtPKR,
-    waLink: waLink,
-    num: num,
-    sel: sel,
-    setText: setText,
-    show: show,
-
-    run: function (category, inputs, resultIds) {
-      const { qty, qtyLabel, area } = computeQuantity(category, inputs);
-      const rates = RATES[category];
-      if (!rates || !Number.isFinite(qty) || qty <= 0) {
-        show(resultIds.box, false);
-        return null;
-      }
-
-      const tierKey = inputs.tier || "standard";
-      const tier = Object.prototype.hasOwnProperty.call(rates.tiers, tierKey) ? rates.tiers[tierKey] : null;
-      if (!tier) { show(resultIds.box, false); return null; }
-      const matMin = qty * tier.min;
-      const matMax = qty * tier.max;
-      const installMin = matMin * rates.installPct;
-      const installMax = matMax * rates.installPct;
-      const totalMin = matMin + installMin;
-      const totalMax = matMax + installMax;
-
-      setText(resultIds.qty, qtyLabel);
-      setText(resultIds.tierLabel, tier.label);
-      setText(resultIds.material, fmtPKR(matMin) + " – " + fmtPKR(matMax));
-      setText(resultIds.install, fmtPKR(installMin) + " – " + fmtPKR(installMax));
-      setText(resultIds.total, fmtPKR(totalMin) + " – " + fmtPKR(totalMax));
-      show(resultIds.box, true);
-
-      return { qty, qtyLabel, tier, matMin, matMax, installMin, installMax, totalMin, totalMax };
-    },
-  };
+    case "flooring":{
+     area=L*W;const pack=read(inputs,"packArea",0,0,1000), cut=area*(1+waste);
+     qty=pack>0?ceil(cut/pack)*pack:ceil(cut);
+     qtyLabel=pack>0?ceil(cut/pack)+" packs ("+round(qty)+" sq.ft)":qty+" sq.ft";break;
+    }
+    case "wall-panel":{
+     area=L*H;const pw=read(inputs,"panelWidth",0,0,100),ph=read(inputs,"panelHeight",0,0,100);
+     if((pw===0)!==(ph===0))return null;
+     if(pw>0){if(ph<H)return null;const n=ceil(ceil(L/pw)*(1+waste));qty=n*pw*ph;qtyLabel=n+" panels ("+round(qty)+" sq.ft stock)";}
+     else{qty=ceil(area*(1+waste));qtyLabel=qty+" sq.ft";}break;
+    }
+    case "blinds":{
+     const count=read(inputs,"qty",1,1,10000);if(!Number.isInteger(count))return null;
+     const minimum=read(inputs,"minimumArea",0,0,10000);area=L*W*count;qty=Math.max(L*W,minimum)*count;qtyLabel=round(qty)+" billable sq.ft ("+count+" windows)";break;
+    }
+    case "curtains":{
+     const fullness=read(inputs,"fullness",2,1,4),fw=read(inputs,"fabricWidth",0,0,100),hem=read(inputs,"hem",0,0,10);
+     area=L*W*fullness;
+     if(fw>0){const panels=ceil(L*fullness/fw);qty=panels*fw*(W+hem);qtyLabel=panels+" fabric drops ("+round(qty)+" sq.ft)";}
+     else{qty=L*fullness*(W+hem);qtyLabel=round(qty)+" sq.ft fabric";}break;
+    }
+    case "ceiling":area=L*W;qty=area;qtyLabel=round(qty)+" sq.ft ceiling";break;
+    case "moulding":{
+     area=2*(L+W);const extra=read(inputs,"extraLength",0,0,10000),stock=read(inputs,"stockLength",0,0,100),total=(area+extra)*(1+waste);
+     qty=stock>0?ceil(total/stock)*stock:ceil(total);
+     qtyLabel=stock>0?ceil(total/stock)+" lengths ("+round(qty)+" ft)":qty+" ft";break;
+    }
+   }
+   const extraMin=read(inputs,"extraMin",0,0,1e9),extraMax=read(inputs,"extraMax",extraMin,extraMin,1e9);
+   const matMin=qty*tier.min,matMax=qty*tier.max,installMin=matMin*r.installPct,installMax=matMax*r.installPct,totalMin=matMin+installMin+extraMin,totalMax=matMax+installMax+extraMax;
+   if(!Number.isFinite(totalMax)||qty<=0)return null;
+   return {qty,qtyLabel,area,detail,tier,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax};
+  }catch(e){return null;}
+ }
+ function round(n){return Math.round(n*100)/100;}
+ function stripText(s,p,d,o){return s+" full drops; "+p+" per roll; "+round(d)+" m per matched drop. "+(o>0?"Openings recorded, but not deducted from full-drop purchasing estimate. ":"")+"Straight match; offcut reuse and half-drop patterns require a layout check.";}
+ function run(category,inputs,ids){const r=estimate(category,inputs);show(ids.box,!!r);if(!r)return null;setText(ids.qty,r.qtyLabel);setText(ids.tierLabel,r.tier.label);setText(ids.material,fmtPKR(r.matMin)+" – "+fmtPKR(r.matMax));setText(ids.install,fmtPKR(r.installMin)+" – "+fmtPKR(r.installMax));setText(ids.total,fmtPKR(r.totalMin)+" – "+fmtPKR(r.totalMax));setText(ids.detail,r.detail);return r;}
+ return {RATES,fmtPKR,waLink,num,sel,setText,show,estimate,run};
+}
+const api=createAPI(RATES); if(typeof module==="object"&&module.exports)module.exports=api; if(typeof window!=="undefined")window.WFCalc=api;
 })();
