@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- EARLY-CSS-INJECT: loads design system CSS immediately to prevent flash of unstyled content -->
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/colors.css">
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css">
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/base.css">
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/components/ui.css">
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles.css?v=10">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8770030989673919" crossorigin="anonymous"></script>
+<link rel="icon" type="image/webp" href="assets/mark-light.webp?v=10">
+<link rel="icon" type="image/png" href="assets/mark-light.png?v=10">
+<link rel="shortcut icon" href="favicon.ico?v=10">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-8770030989673919">
+<script src="assets/js/react.production.min.js" defer></script>
+<script src="assets/js/react-dom.production.min.js" defer></script>
+<script src="./support.js?v=2" defer></script>
+
+
+<style>
+/* Related Blog Articles Section on Subcategory Pages */
+.subcat-related-blogs {
+    padding-block: 4rem 4.5rem;
+    background: rgba(20, 17, 15, 0.95);
+    border-top: 1px solid rgba(212, 163, 74, 0.25);
+    position: relative;
+    z-index: 2;
+}
+.subcat-blogs-container {
+    width: min(1240px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
+}
+.subcat-blogs-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+.subcat-blogs-eyebrow {
+    font-family: var(--font-serif);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    display: block;
+    margin-bottom: 0.4rem;
+}
+.subcat-blogs-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.subcat-blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+}
+.subcat-blog-card {
+    background: rgba(34, 30, 27, 0.75);
+    border: 1px solid rgba(212, 163, 74, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.38s ease;
+}
+.subcat-blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.45);
+    border-color: var(--accent-gold);
+}
+.subcat-blog-img-box {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+}
+.subcat-blog-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.subcat-blog-card:hover .subcat-blog-img {
+    transform: scale(1.08);
+}
+.subcat-blog-content {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.subcat-blog-cat {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+.subcat-blog-card-h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: #ffffff !important;
+    line-height: 1.35;
+    margin: 0 0 0.6rem;
+}
+.subcat-blog-card-h3 span {
+    color: #ffffff !important;
+    background-image: linear-gradient(#C4141B, #C4141B);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: 2px;
+    display: inline;
+}
+.subcat-blog-card:hover .subcat-blog-card-h3 span {
+    background-size: 100% 2px;
+}
+.subcat-blog-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+  .subcat-blogs-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 640px) {
+        .wf-global-back-btn {
+    display: flex !important;
+    top: 76px !important;
+    left: 14px !important;
+    width: 36px !important;
+    height: 36px !important;
+    background: rgba(16, 13, 11, 0.8) !important;
+    border: 1px solid rgba(212, 163, 74, 0.5) !important;
+    z-index: 10001 !important;
+    top: 95px !important;
+    left: 16px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+  }
+  .subcat-blogs-grid { grid-template-columns: 1fr !important; gap: 1.2rem !important; }
+  .subcat-related-blogs { padding-block: 2.5rem 3rem !important; }
+}
+
+  
+
+  
+
+  /* Mobile & Desktop Touch / Hover Feedback System */
+  .header-nav-desktop a {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--text-dim) !important;
+    white-space: nowrap;
+    flex: none;
+    text-decoration: none !important;
+    position: relative;
+    padding-block: 0.25rem;
+    transition: color 0.25s ease, transform 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .header-nav-desktop a:hover,
+  .header-nav-desktop a:focus,
+  .header-nav-desktop a:active {
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+  }
+  .header-nav-desktop a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #C4141B;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .header-nav-desktop a:hover::after,
+  .header-nav-desktop a:focus::after,
+  .header-nav-desktop a:active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Mobile Touch Tap Feedback */
+  a:active, button:active, .wf-btn:active {
+    opacity: 0.88;
+    transform: scale(0.97);
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+
+
+  /* Universal Blog Card & Interactive Element Mobile Touch Animations */
+  .blog-post-card:hover .blog-card-content h2 span,
+  .blog-post-card:active .blog-card-content h2 span,
+  .blog-post-card:focus .blog-card-content h2 span,
+  .blog-post-card:focus-within .blog-card-content h2 span {
+    background-size: 100% 2px !important;
+  }
+
+  .blog-post-card:hover .blog-card-img-wrapper img,
+  .blog-post-card:active .blog-card-img-wrapper img,
+  .blog-post-card:focus .blog-card-img-wrapper img {
+    transform: scale(1.08) !important;
+  }
+
+  .blog-post-card:hover,
+  .blog-post-card:active,
+  .blog-post-card:focus {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.4) !important;
+    border-color: rgba(212, 163, 74, 0.4) !important;
+  }
+
+
+  
+
+  .blog-post-card:hover .blog-card-img-wrapper img,
+  .blog-post-card:active .blog-card-img-wrapper img,
+  .blog-post-card.touch-active .blog-card-img-wrapper img {
+    transform: scale(1.08) !important;
+  }
+
+  .blog-post-card:hover,
+  .blog-post-card:active,
+  .blog-post-card.touch-active {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(212, 163, 74, 0.4) !important;
+  }
+
+  @media (hover: none) {
+    .blog-post-card:active .blog-card-content h2 span,
+    .blog-post-card.touch-active .blog-card-content h2 span {
+      background-size: 100% 2px !important;
+    }
+    .blog-post-card:active .blog-card-img-wrapper img,
+    .blog-post-card.touch-active .blog-card-img-wrapper img {
+      transform: scale(1.08) !important;
+    }
+  }
+
+  /* Original Luxury Card Hover & Mobile Touch System (Neutral Gold Border + Red Title Underline) */
+  .blog-post-card {
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, border-color 0.4s ease !important;
+  }
+
+  .blog-post-card:hover,
+  .blog-post-card:active,
+  .blog-post-card:focus,
+  .blog-post-card.touch-active {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.4) !important;
+    border-color: rgba(212, 163, 74, 0.4) !important;
+  }
+
+  .blog-post-card:hover .blog-card-content h2 span,
+  .blog-post-card:active .blog-card-content h2 span,
+  .blog-post-card:focus .blog-card-content h2 span,
+  .blog-post-card.touch-active .blog-card-content h2 span {
+    background-size: 100% 2px !important;
+  }
+
+  .blog-post-card:hover .blog-card-img-wrapper img,
+  .blog-post-card:active .blog-card-img-wrapper img,
+  .blog-post-card:focus .blog-card-img-wrapper img,
+  .blog-post-card.touch-active .blog-card-img-wrapper img {
+    transform: scale(1.08) !important;
+  }
+
+  /* Universal Mobile Touch Animation System */
+  .blog-post-card:hover .blog-card-content h2 span,
+  .blog-post-card:active .blog-card-content h2 span,
+  .blog-post-card.touch-active .blog-card-content h2 span {
+    background-size: 100% 2px !important;
+  }
+
+  .blog-post-card:hover .blog-card-img-wrapper img,
+  .blog-post-card:active .blog-card-img-wrapper img,
+  .blog-post-card.touch-active .blog-card-img-wrapper img {
+    transform: scale(1.08) !important;
+  }
+
+  .blog-post-card:hover,
+  .blog-post-card:active,
+  .blog-post-card.touch-active {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(212, 163, 74, 0.4) !important;
+  }
+
+  @media (hover: none) {
+    .blog-post-card:active .blog-card-content h2 span,
+    .blog-post-card.touch-active .blog-card-content h2 span {
+      background-size: 100% 2px !important;
+    }
+    .blog-post-card:active .blog-card-img-wrapper img,
+    .blog-post-card.touch-active .blog-card-img-wrapper img {
+      transform: scale(1.08) !important;
+    }
+  }
+
+  
+    }
+
+  
+    }
+
+  
+    /* --- MOBILE CONTENT VISIBILITY ONLY --- */
+    @media (max-width: 640px) {
+      .wf-reveal, .wf-reveal-child {
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+      }
+    }
+
+  
+.wf-mobile-drawer {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100 !important;
+  background: rgba(16,13,11,0.97) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  overflow-y: auto !important;
+  opacity: 0;
+  transform: translateX(100%);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease !important;
+}
+
+
+
+/* Page loader */
+@keyframes wfPageFadeOut {
+  0% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@keyframes wfPulse {
+  0% { transform: scale(0.95); opacity: 0.4; }
+  50% { transform: scale(1.05); opacity: 0.85; }
+  100% { transform: scale(0.95); opacity: 0.4; }
+}
+.wf-page-loader {
+  position: fixed !important;
+  inset: 0 !important;
+  background: #100D0B !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  animation: wfPageFadeOut 0.4s ease-out 0.2s forwards !important;
+  pointer-events: none !important;
+}
+.wf-page-loader.wf-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  display: none !important;
+}
+
+
+    .wf-mobile-drawer.is-open, .wf-mobile-drawer.open {
+      opacity: 1 !important;
+      transform: translateX(0) !important;
+      pointer-events: auto !important;
+      visibility: visible !important;
+    }
+
+</style>
+
+
+<!-- Google Tag Manager -->
+<script src="gtm-config.js" defer></script>
+<!-- End Google Tag Manager -->
+
+
+<!-- Core Technical SEO -->
+<title>Roller Blinds & Window Shades Rawalpindi & Islamabad</title>
+<meta name="description" content="Sleek fabric roller blinds, sun-screen shades, and custom window roller blinds in Rawalpindi & Islamabad. Perfect for homes & offices." />
+<meta name="keywords" content="Roller Blinds Rawalpindi, Sunscreen Shades Islamabad, Fabric Roller Blinds, Modern Window Shades" />
+<link rel="canonical" href="https://www.wallnfloor.com/roller-blinds.html" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="author" content="Wall & Floor Home Interior" />
+<meta name="theme-color" content="#100D0B" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<!-- Open Graph / Facebook / WhatsApp -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Wall & Floor Home Interior" />
+<meta property="og:locale" content="en_PK" />
+<meta property="og:title" content="Roller Blinds & Window Shades in Rawalpindi & Islamabad | Wall & Floor" />
+<meta property="og:description" content="Sleek fabric roller blinds, sun-screen shades, and custom window roller blinds in Rawalpindi & Islamabad. Perfect for homes & offices." />
+<meta property="og:url" content="https://www.wallnfloor.com/roller-blinds.html" />
+<meta property="og:image" content="https://www.wallnfloor.com/assets/mark-light.webp" />
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Roller Blinds & Window Shades in Rawalpindi & Islamabad | Wall & Floor" />
+<meta name="twitter:description" content="Sleek fabric roller blinds, sun-screen shades, and custom window roller blinds in Rawalpindi & Islamabad. Perfect for homes & offices." />
+<meta name="twitter:image" content="https://www.wallnfloor.com/assets/mark-light.webp" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "LocalBusiness",
+    "HomeAndConstructionBusiness"
+  ],
+  "@id": "https://www.wallnfloor.com/#organization",
+  "name": "Wall & Floor Home Interior",
+  "legalName": "Wall & Floor Home Interior Pakistan",
+  "url": "https://www.wallnfloor.com",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.wallnfloor.com/assets/mark-light.webp"
+  },
+  "image": "https://www.wallnfloor.com/assets/mark-light.webp",
+  "telephone": "+923002444460",
+  "email": "info@wallnfloor.com",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road",
+    "addressLocality": "Rawalpindi",
+    "addressRegion": "Punjab",
+    "postalCode": "46000",
+    "addressCountry": "PK"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 33.5550243,
+    "longitude": 73.0564749
+  },
+  "areaServed": [
+    "Rawalpindi",
+    "Islamabad",
+    "Lahore",
+    "Karachi",
+    "Peshawar",
+    "Multan",
+    "Faisalabad"
+  ],
+  "openingHoursSpecification": [
+    {
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "09:00",
+      "closes": "21:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/wallnfloor16/",
+    "https://www.instagram.com/wallnfloor_lnterior/",
+    "https://www.linkedin.com/company/wallnfloor"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.wallnfloor.com/roller-blinds.html#webpage",
+  "url": "https://www.wallnfloor.com/roller-blinds.html",
+  "name": "Roller Blinds & Window Shades in Rawalpindi & Islamabad | Wall & Floor",
+  "description": "Sleek fabric roller blinds, sun-screen shades, and custom window roller blinds in Rawalpindi & Islamabad. Perfect for homes & offices.",
+  "isPartOf": {
+    "@id": "https://www.wallnfloor.com/#website"
+  },
+  "about": {
+    "@id": "https://www.wallnfloor.com/#organization"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.wallnfloor.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blinds",
+      "item": "https://www.wallnfloor.com/roller-blinds.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long do roller blinds last?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quality roller blinds with proper care last 7–10 years. Motorized units may need motor replacement after 5–7 years of heavy daily use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can roller blinds be motorized?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, most roller blinds can be fitted with motorized mechanisms. Retrofit motors can also be added to existing manual blinds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are roller blinds available in custom sizes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, all our roller blinds are custom-made to your exact window measurements. We do not sell standard sizes — every blind is made to order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the warranty on roller blinds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We offer a 2-year warranty on manual mechanisms and a 3–5 year warranty on motorized systems. Fabric warranties vary by type."
+      }
+    }
+  ]
+}
+</script>
+<script>
+  function wfToggleMenu(e) {
+    if (e) { if (e.stopPropagation) e.stopPropagation(); }
+    var drawer = document.querySelector('.wf-mobile-drawer');
+    if (!drawer) return;
+    var isOpen = drawer.classList.contains('is-open') || drawer.getAttribute('data-open') === 'true';
+    if (isOpen) {
+      wfCloseMenu(e);
+    } else {
+      drawer.classList.add('is-open', 'open');
+      drawer.setAttribute('data-open', 'true');
+      drawer.style.cssText = 'position:fixed !important; inset:0 !important; z-index:100000 !important; background:rgba(16,13,11,0.98) !important; backdrop-filter:blur(12px) !important; -webkit-backdrop-filter:blur(12px) !important; display:flex !important; flex-direction:column !important; align-items:stretch !important; overflow-y:auto !important; opacity:1 !important; transform:translateX(0) !important; pointer-events:auto !important; visibility:visible !important; transition:opacity 0.3s ease, transform 0.3s ease !important;';
+    }
+  }
+  function wfCloseMenu(e) {
+    if (e) { if (e.stopPropagation) e.stopPropagation(); }
+    var drawer = document.querySelector('.wf-mobile-drawer');
+    if (!drawer) return;
+    drawer.classList.remove('is-open', 'open');
+    drawer.setAttribute('data-open', 'false');
+    drawer.style.cssText = 'position:fixed !important; inset:0 !important; z-index:100000 !important; background:rgba(16,13,11,0.98) !important; backdrop-filter:blur(12px) !important; -webkit-backdrop-filter:blur(12px) !important; display:flex !important; flex-direction:column !important; align-items:stretch !important; overflow-y:auto !important; opacity:0 !important; transform:translateX(100%) !important; pointer-events:none !important; transition:opacity 0.3s ease, transform 0.3s ease !important;';
+  }
+</script>
+</head>
+<body>
+<noscript>
+  <div style="padding:2rem; max-width:920px; margin:0 auto; font-family:sans-serif; color:#E8E2D5; background:#120E0B; line-height:1.65;">
+    <h1>Premium Roller Blinds</h1>
+    <p>Sleek fabric roller blinds, sun-screen shades, and custom window roller blinds in Rawalpindi & Islamabad. Perfect for homes & offices.</p>
+    <p><strong>Wall &amp; Floor Home Interior</strong> — Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road, Rawalpindi | Phone: 0300-2444460 | Email: info@wallnfloor.com</p>
+    <p><a href="index.html" style="color:#D4A34A;">Home</a> | <a href="wallpapers.html" style="color:#D4A34A;">Wallpapers</a> | <a href="wall-panels.html" style="color:#D4A34A;">Wall Panels</a> | <a href="flooring.html" style="color:#D4A34A;">Flooring</a> | <a href="interior-cost-calculator.html" style="color:#D4A34A;">Cost Calculator</a> | <a href="blog.html" style="color:#D4A34A;">Blog</a> | <a href="about-us.html" style="color:#D4A34A;">About</a> | <a href="contact-us.html" style="color:#D4A34A;">Contact</a> | <a href="privacy-policy.html" style="color:#D4A34A;">Privacy Policy</a> | <a href="terms-conditions.html" style="color:#D4A34A;">Terms</a></p>
+  </div>
+</noscript>
+
+<x-dc>
+
+<helmet>
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/base.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/components/ui.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles.css?v=10">
+  <script src="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/_ds_bundle.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); overflow-x: hidden; }
+    a { color: var(--accent-gold); }
+    a:hover { color: var(--text-strong); }
+    
+    img, video { display: block; max-width: 100%; height: auto; }
+    ::selection { background: var(--accent-gold); color: var(--wf-ink-950); }
+    @keyframes wfCardIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes wfPageFade { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+    @keyframes wfHeroFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes wfPulse { 0% { transform: scale(0.95); opacity: 0.3; } 50% { transform: scale(1.05); opacity: 0.7; } 100% { transform: scale(0.95); opacity: 0.3; } }
+    .wf-page-loader { position: fixed; inset: 0; background: var(--bg); z-index: 38; display: flex; align-items: center; justify-content: center; pointer-events: none; animation: wfPageFade 0.6s ease-out 0.2s forwards; }
+    .wf-page-loader.wf-navigating { animation: none; opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+    .wf-hero-anim { opacity: 0; animation: wfHeroFadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.4s forwards; }
+    .wf-hero-anim-delay { opacity: 0; animation: wfHeroFadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.55s forwards; }
+    .wf-reveal { opacity: 1; transform: translateY(32px); transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+    .wf-revealed { opacity: 1; transform: translateY(0); }
+    .wf-reveal-child { opacity: 1; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+    .wf-revealed .wf-reveal-child { opacity: 1; transform: translateY(0); }
+    .wf-revealed .wf-reveal-child:nth-child(1) { transition-delay: 0.1s; }
+    .wf-revealed .wf-reveal-child:nth-child(2) { transition-delay: 0.25s; }
+    .wf-revealed .wf-reveal-child:nth-child(3) { transition-delay: 0.4s; }
+    .wf-btn { transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; }
+    .wf-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  
+    /* â”€â”€â”€ MOBILE HEADER FIX (â‰¤ 640px) â”€â”€â”€ */
+    @media (max-width: 640px) {
+        .wf-global-back-btn {
+    display: flex !important;
+    top: 76px !important;
+    left: 14px !important;
+    width: 36px !important;
+    height: 36px !important;
+    background: rgba(16, 13, 11, 0.8) !important;
+    border: 1px solid rgba(212, 163, 74, 0.5) !important;
+    z-index: 10001 !important;
+    top: 95px !important;
+    left: 16px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+  }
+      .header-nav-desktop { display: none !important; }
+      header > div > div > a.wf-btn { display: none !important; }
+      header > div > div:last-child { gap: 0 !important; }
+      header > div { grid-template-columns: 1fr auto !important; gap: 0.5rem !important; }
+      .wf-logo-text span:last-child { display: flex !important; }
+    }
+
+  </style>
+</helmet>
+
+<div style="background:var(--bg); color:var(--text); font-family:var(--font-body); position:relative;">
+  
+
+    <!-- 01 HEADER -->
+  <header style="position:fixed; inset:0 0 auto; z-index:40; background:rgba(16,13,11,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:background 0.3s ease, border-color 0.3s ease;">
+    <div style="width:min(1320px, 100% - 2 * var(--gutter)); margin-inline:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.2rem; padding-block:1rem;">
+      <a href="index.html" class="wf-logo" aria-label="Wall & Floor home">
+        <img decoding="async" loading="eager" fetchpriority="high" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" width="150" height="151" />
+        <span class="wf-logo-text">
+          <span class="wf-logo-title">WALL <span class="wf-amp">&amp;</span> FLOOR</span>
+          <span class="wf-logo-sub"><span class="wf-logo-sub-text">Home <span class="wf-red-text">Interior</span></span></span>
+        </span>
+      </a>
+      <nav style="display:flex; align-items:center; gap:1.6rem; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; justify-self:center;" class="header-nav-desktop">
+        <a href="index.html">Home</a>
+        <a href="about-us.html">About</a>
+        <a href="contact-us.html">Contact Us</a>
+        <a href="blog.html">Blog</a>
+      <a href="interior-cost-calculator.html">Quick Estimate</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:1rem; flex:none; justify-self:end;">
+        <a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20am%20interested%20in%20your%20interior%20services." target="_blank" rel="noopener" class="wf-btn wf-btn--primary wf-get-quote-btn" style="white-space:nowrap; padding:0.5rem 0.9rem; font-size:0.68rem;">Get Quote</a>
+        <button onClick="{{ toggleMenu }}" aria-label="Open menu" onclick="wfToggleMenu(event)" style="display:inline-flex; align-items:center; justify-content:center; width:2.4rem; height:2.4rem; border-radius:var(--radius-xs); border:1px solid var(--border-strong); background:rgba(255,255,255,0.04); color:var(--text-strong); cursor:pointer;" class="header-menu-btn">
+          <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- mobile / full drawer -->
+  <div class="wf-mobile-drawer" style="{{ drawerStyle }}">
+    <!-- Top bar: label + close -->
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:1.2rem 1.4rem; border-bottom:1px solid rgba(212,163,74,0.25); flex-shrink:0;">
+      <span style="font-family:var(--font-display); font-size:0.9rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent-gold);">WALL &amp; FLOOR</span>
+      <button onClick="{{ closeMenu }}" aria-label="Close menu" onclick="wfCloseMenu(event)" style="width:2.4rem; height:2.4rem; display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(212,163,74,0.4); background:rgba(255,255,255,0.06); color:#FFFFFF; cursor:pointer; border-radius:4px;">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <!-- Nav links in a row -->
+    <div style="display:flex; align-items:stretch; border-bottom:1px solid rgba(212,163,74,0.25); flex-shrink:0; background:rgba(255,255,255,0.02);">
+      <a href="index.html" onClick="{{ closeMenu }}" style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.1rem 0.5rem; font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFFFFF; border-right:1px solid rgba(212,163,74,0.2); text-align:center; text-decoration:none; transition:background 0.2s, color 0.2s;">Home</a>
+      <a href="about-us.html" onClick="{{ closeMenu }}" style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.1rem 0.5rem; font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFFFFF; border-right:1px solid rgba(212,163,74,0.2); text-align:center; text-decoration:none; transition:background 0.2s, color 0.2s;">About</a>
+      <a href="contact-us.html" onClick="{{ closeMenu }}" style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.1rem 0.5rem; font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFFFFF; border-right:1px solid rgba(212,163,74,0.2); text-align:center; text-decoration:none; transition:background 0.2s, color 0.2s;">Contact</a>
+      <a href="blog.html" onClick="{{ closeMenu }}" style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.1rem 0.5rem; font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFFFFF; border-right:1px solid rgba(212,163,74,0.2); text-align:center; text-decoration:none; transition:background 0.2s, color 0.2s;">Blog</a>
+    <a href="interior-cost-calculator.html" onClick="{{ closeMenu }}" style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.1rem 0.5rem; font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFFFFF; text-align:center; text-decoration:none; transition:background 0.2s, color 0.2s;">Quick Estimate</a>
+    </div>
+    <!-- Categories accordion -->
+    <div style="flex-shrink:0; border-bottom:1px solid rgba(212,163,74,0.25);">
+      <button onClick="{{ toggleDrawerCats }}" style="width:100%; display:flex; align-items:center; justify-content:space-between; padding:1.1rem 1.4rem; background:transparent; border:none; cursor:pointer; color:#FFFFFF;">
+        <span style="font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-gold);">Categories</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" style="{{ drawerCatsChevronStyle }}"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <sc-if value="{{ drawerCatsOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.6rem; padding:0.4rem 1.2rem 1.2rem; background:rgba(0,0,0,0.3);">
+          <a href="index.html#wallpapers" onClick="{{ closeMenu }}" style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Wallpapers</a>
+          <a href="index.html#wall-panels" onClick="{{ closeMenu }}" style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Wall Panels</a>
+          <a href="index.html#wall-blinds" onClick="{{ closeMenu }}" style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Wall Blinds</a>
+          <a href="index.html#ceiling" onClick="{{ closeMenu }}" style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Ceiling</a>
+          <a href="index.html#moulding" onClick="{{ closeMenu }}" style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Moulding</a>
+          <a href="index.html#flooring" onClick="{{ closeMenu }}" style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Flooring</a>
+          <a href="index.html#curtains" onClick="{{ closeMenu }}" style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Motorized Curtains</a>
+          <a href="index.html#turnkey" onClick="{{ closeMenu }}" style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Turnkey Interior</a>
+        </div>
+      </sc-if>
+    </div>
+    <!-- Get Quote -->
+    <div style="padding:1.4rem; flex-shrink:0;">
+      <a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20am%20interested%20in%20your%20interior%20services." target="_blank" rel="noopener" onClick="{{ closeMenu }}" class="wf-btn wf-btn--primary" style="width:100%; text-align:center; display:block; box-sizing:border-box; padding:0.9rem; font-size:0.85rem; font-weight:700; letter-spacing:0.08em;">Get Quote on WhatsApp</a>
+    </div>
+  </div>
+
+
+  <section class="wf-reveal" style="position:relative; min-height:65vh; padding-top:140px; padding-bottom:var(--section-y); display:flex; align-items:center; overflow:hidden;">
+    <img decoding="async" src="assets/blinds_showcase.webp" alt="Roller Blinds" onerror="this.src='assets/wf-wallpaper.webp'" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;"  width="1024" height="1024"  loading="lazy" decoding="async" />
+    <div style="position:absolute; inset:0; background:rgba(12,10,8,0.65); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:1;"></div>
+    
+    <div style="position:relative; z-index:2; width:min(1240px, 100% - 2 * var(--gutter)); margin-inline:auto; text-align:center;">
+      <span class="wf-eyebrow wf-reveal-child" style="letter-spacing:0.15em; font-weight:500;">Premium Collection</span>
+      <h1 class="wf-reveal-child" style="font-family:var(--font-display); font-weight:500; text-transform:uppercase; font-size:clamp(2.4rem, 2rem + 3vw, 4.2rem); color:var(--text-strong); margin:0.6rem 0 1.2rem; line-height:1.1;">Premium <em style="font-style:italic; color:var(--accent-gold); font-weight:400;">Roller</em> Blinds</h1>
+      <p class="wf-reveal-child" style="color:var(--text-dim); font-weight:300; font-size:1.05rem; max-width:58ch; margin:0 auto 2.4rem; line-height:1.65;">Sleek, minimalist, and highly functional. Our luxury roller blinds offer perfect light control wrapped in contemporary architectural elegance.</p>
+    </div>
+  </section>
+
+  <!-- SEO CONTENT SECTION -->
+  <section class="wf-reveal" style="padding-block:calc(var(--section-y) * 1.5); background:var(--bg);">
+    <div style="width:min(1000px, 100% - 2 * var(--gutter)); margin-inline:auto; color:var(--text-dim); font-size:1.05rem; line-height:1.75; font-weight:300;">
+      
+      <h2 style="font-family:var(--font-display); font-weight:500; text-transform:uppercase; font-size:clamp(1.8rem, 1.5rem + 1vw, 2.4rem); color:var(--text-strong); margin:0 0 1.4rem;">Why Choose Premium Roller Blinds?</h2>
+      <p style="margin-bottom:2rem;">Roller blinds are the quintessential choice for modern, uncluttered interiors. When rolled up, they practically disappear into the window frame, maximizing your view. When lowered, they present a perfectly flat, clean canvas that complements sleek interior architecture.</p>
+
+      <h3 style="font-family:var(--font-display); font-weight:500; font-size:1.4rem; color:var(--text-strong); margin:2rem 0 1rem;">Key Features &amp; Benefits</h3>
+      <ul style="margin-bottom:2.4rem; padding-left:1.4rem;">
+        <li style="margin-bottom:0.8rem;"><strong style="color:var(--accent-gold); font-weight:500;">Minimalist Aesthetics:</strong> The flat, sleek design eliminates the visual bulk associated with traditional heavy drapery.</li>
+        <li style="margin-bottom:0.8rem;"><strong style="color:var(--accent-gold); font-weight:500;">Precise Light Control:</strong> Available in a range of fabrics from sheer light-filtering screens to 100% blackout materials for ultimate privacy and sleep comfort.</li>
+        <li style="margin-bottom:0.8rem;"><strong style="color:var(--accent-gold); font-weight:500;">Motorized Options:</strong> Easily integrate with smart home systems for push-button convenience and perfectly synchronized rolling across large window spans.</li>
+      </ul>
+
+      <h3 style="font-family:var(--font-display); font-weight:500; font-size:1.4rem; color:var(--text-strong); margin:2rem 0 1rem;">Design Styles Available</h3>
+      <p style="margin-bottom:3rem;">Choose from subtle textured weaves, striking solid colors, thermal-backed fabrics for energy efficiency, and moisture-resistant PVC for bathrooms and kitchens.</p>
+
+      <p style="margin-bottom:2rem;">Roller blinds remain the cleanest single-layer window treatment for modern Pakistani homes and offices because the fabric rolls tight into a compact 4–6 cm cassette, leaving full daylight clearance when raised. Choose 5% sunscreen mesh for lounges where you want daytime privacy without losing garden views, or 3-pass blackout coated polyester for bedrooms.</p>
+      <p style="margin-bottom:2rem;">Pricing in Rawalpindi and Islamabad depends on fabric openness, cassette finish, and clutch quality—typically starting from PKR 320–650 per sq.ft installed for manual stainless-chain rollers. Our showroom carries anti-fray Korean and Turkish fabric books you can hold against natural daylight before ordering.</p>
+
+      <h3 style="font-family:var(--font-display); font-weight:500; font-size:1.4rem; color:var(--text-strong); margin:3rem 0 1rem;">Technical Specifications</h3>
+      <div style="overflow-x:auto; margin-bottom:2.4rem;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(212,163,74,0.15);">
+              <td style="padding:0.7rem 1rem; font-weight:500; color:var(--accent-gold); white-space:nowrap; width:40%;">Type</td>
+              <td style="padding:0.7rem 1rem; color:var(--text-dim);">Roller Blinds</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(212,163,74,0.15);">
+              <td style="padding:0.7rem 1rem; font-weight:500; color:var(--accent-gold); white-space:nowrap; width:40%;">Operating Systems</td>
+              <td style="padding:0.7rem 1rem; color:var(--text-dim);">Manual chain, Spring-loaded, or Motorized</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(212,163,74,0.15);">
+              <td style="padding:0.7rem 1rem; font-weight:500; color:var(--accent-gold); white-space:nowrap; width:40%;">Fabric Options</td>
+              <td style="padding:0.7rem 1rem; color:var(--text-dim);">Light-filtering, Sunscreen, Dim-out, Blackout</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(212,163,74,0.15);">
+              <td style="padding:0.7rem 1rem; font-weight:500; color:var(--accent-gold); white-space:nowrap; width:40%;">Width Range</td>
+              <td style="padding:0.7rem 1rem; color:var(--text-dim);">30 cm – 300 cm (custom sizes available)</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(212,163,74,0.15);">
+              <td style="padding:0.7rem 1rem; font-weight:500; color:var(--accent-gold); white-space:nowrap; width:40%;">Drop Height</td>
+              <td style="padding:0.7rem 1rem; color:var(--text-dim);">Up to 300 cm standard</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(212,163,74,0.15);">
+              <td style="padding:0.7rem 1rem; font-weight:500; color:var(--accent-gold); white-space:nowrap; width:40%;">Fire Rating</td>
+              <td style="padding:0.7rem 1rem; color:var(--text-dim);">FR fabrics available for commercial use</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(212,163,74,0.15);">
+              <td style="padding:0.7rem 1rem; font-weight:500; color:var(--accent-gold); white-space:nowrap; width:40%;">Warranty</td>
+              <td style="padding:0.7rem 1rem; color:var(--text-dim);">2–5 years on mechanism</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(212,163,74,0.15);">
+              <td style="padding:0.7rem 1rem; font-weight:500; color:var(--accent-gold); white-space:nowrap; width:40%;">Installation</td>
+              <td style="padding:0.7rem 1rem; color:var(--text-dim);">Professional wall or ceiling mount</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="font-family:var(--font-display); font-weight:500; font-size:1.4rem; color:var(--text-strong); margin:2rem 0 1rem;">Ideal Applications</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:0.6rem; margin-bottom:2.4rem;">
+        <div class="wf-app-item"><span style="color:var(--accent-gold); font-size:0.85rem;">&#10003;</span><span style="color:var(--text-dim); font-size:0.92rem;">Modern minimalist homes and apartments</span></div>
+        <div class="wf-app-item"><span style="color:var(--accent-gold); font-size:0.85rem;">&#10003;</span><span style="color:var(--text-dim); font-size:0.92rem;">Kitchens and small windows</span></div>
+        <div class="wf-app-item"><span style="color:var(--accent-gold); font-size:0.85rem;">&#10003;</span><span style="color:var(--text-dim); font-size:0.92rem;">Budget-conscious rental properties</span></div>
+        <div class="wf-app-item"><span style="color:var(--accent-gold); font-size:0.85rem;">&#10003;</span><span style="color:var(--text-dim); font-size:0.92rem;">First-time smart home upgrades</span></div>
+        <div class="wf-app-item"><span style="color:var(--accent-gold); font-size:0.85rem;">&#10003;</span><span style="color:var(--text-dim); font-size:0.92rem;">Restaurants and cafes</span></div>
+        <div class="wf-app-item"><span style="color:var(--accent-gold); font-size:0.85rem;">&#10003;</span><span style="color:var(--text-dim); font-size:0.92rem;">Healthcare and educational facilities</span></div>
+      </div>
+      <h3 style="font-family:var(--font-display); font-weight:500; font-size:1.4rem; color:var(--text-strong); margin:2rem 0 1rem;">Installation Process</h3>
+      <ol style="margin-bottom:2.4rem; padding-left:1.4rem; counter-reset:steps;">
+        <li style="margin-bottom:1rem; color:var(--text-dim); line-height:1.65;"><strong style="color:var(--text-strong); font-weight:500;">Measurement</strong> — Our technician measures each window precisely, accounting for recess depth, obstruction clearances, and operating space.</li>
+        <li style="margin-bottom:1rem; color:var(--text-dim); line-height:1.65;"><strong style="color:var(--text-strong); font-weight:500;">Fabrication</strong> — Roller Blinds are custom-made to your exact measurements in our workshop.</li>
+        <li style="margin-bottom:1rem; color:var(--text-dim); line-height:1.65;"><strong style="color:var(--text-strong); font-weight:500;">Bracket Installation</strong> — Mount brackets level at the top of the window frame (inside or outside mount per your preference).</li>
+        <li style="margin-bottom:1rem; color:var(--text-dim); line-height:1.65;"><strong style="color:var(--text-strong); font-weight:500;">Blind Fitting</strong> — Click the roller blinds headrail into the installed brackets and test the operating mechanism.</li>
+        <li style="margin-bottom:1rem; color:var(--text-dim); line-height:1.65;"><strong style="color:var(--text-strong); font-weight:500;">Final Adjustment</strong> — Adjust chain length, motor limits, or tilt angle for optimal operation.</li>
+      </ol>
+      <h3 style="font-family:var(--font-display); font-weight:500; font-size:1.4rem; color:var(--text-strong); margin:2rem 0 1rem;">Care &amp; Maintenance</h3>
+      <ul style="margin-bottom:2.4rem; padding-left:1.4rem;">
+        <li style="margin-bottom:0.8rem; color:var(--text-dim); line-height:1.65;">Dust roller blinds fabric regularly with a soft cloth or vacuum brush attachment.</li>
+        <li style="margin-bottom:0.8rem; color:var(--text-dim); line-height:1.65;">Spot-clean stains with a damp cloth and mild detergent. Avoid soaking the fabric.</li>
+        <li style="margin-bottom:0.8rem; color:var(--text-dim); line-height:1.65;">Lubricate chain mechanisms annually for smooth operation.</li>
+        <li style="margin-bottom:0.8rem; color:var(--text-dim); line-height:1.65;">For motorized units, check battery levels or power connections every 6 months.</li>
+      </ul>
+      <div style="display:inline-flex; align-items:center; gap:0.6rem; padding:0.6rem 1.2rem; background:rgba(212,163,74,0.08); border:1px solid rgba(212,163,74,0.2); border-radius:6px; margin-bottom:2.4rem;">
+        <span style="color:var(--accent-gold); font-weight:600; font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase;">Price Range:</span>
+        <span style="color:var(--text-strong); font-weight:500; font-size:0.95rem;">Mid-Range</span>
+      </div>
+
+      <h3 style="font-family:var(--font-display); font-weight:500; font-size:1.4rem; color:var(--text-strong); margin:3rem 0 1.2rem;">Frequently Asked Questions</h3>
+      <details class="wf-faq-item">
+        <summary class="wf-faq-summary">How long do roller blinds last?<span class="wf-faq-plus">+</span></summary>
+        <div class="wf-faq-answer">Quality roller blinds with proper care last 7–10 years. Motorized units may need motor replacement after 5–7 years of heavy daily use.</div>
+      </details>
+      <details class="wf-faq-item">
+        <summary class="wf-faq-summary">Can roller blinds be motorized?<span class="wf-faq-plus">+</span></summary>
+        <div class="wf-faq-answer">Yes, most roller blinds can be fitted with motorized mechanisms. Retrofit motors can also be added to existing manual blinds.</div>
+      </details>
+      <details class="wf-faq-item">
+        <summary class="wf-faq-summary">Are roller blinds available in custom sizes?<span class="wf-faq-plus">+</span></summary>
+        <div class="wf-faq-answer">Yes, all our roller blinds are custom-made to your exact window measurements. We do not sell standard sizes — every blind is made to order.</div>
+      </details>
+      <details class="wf-faq-item">
+        <summary class="wf-faq-summary">What is the warranty on roller blinds?<span class="wf-faq-plus">+</span></summary>
+        <div class="wf-faq-answer">We offer a 2-year warranty on manual mechanisms and a 3–5 year warranty on motorized systems. Fabric warranties vary by type.</div>
+      </details>
+
+      <!-- IMAGE GALLERY -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-bottom:4rem;">
+        <img decoding="async" loading="lazy" src="assets/blinds_showcase.webp" alt="Motorized Zebra Blinds" class="wf-gallery-img"  width="1024" height="1024" />
+        <img decoding="async" loading="lazy" src="assets/blinds_showcase_2.webp" alt="Wooden Venetians & Roller Blinds" class="wf-gallery-img"  width="1024" height="1024" />
+        <img decoding="async" loading="lazy" src="assets/cat_blinds.webp" alt="Blackout & Office Window Blinds" class="wf-gallery-img"  width="1024" height="1024" />
+      </div>
+
+      
+      <!-- RELATED BLOG ARTICLES & DESIGN GUIDES -->
+      <div class="subcat-related-blogs">
+          <div class="subcat-blogs-header">
+              <span class="subcat-blogs-eyebrow">Design Inspiration &amp; Tips</span>
+              <h2 class="subcat-blogs-title">Related Blinds Guides</h2>
+          </div>
+          <div class="subcat-blogs-grid">
+              
+        <a href="blog-motorized-vertical-zebra.html" class="subcat-blog-card">
+            <div class="subcat-blog-img-box">
+                <img decoding="async" loading="lazy" src="assets/cat_blinds.webp" alt="Modern Window Coverings: Motorized, Vertical, Zebra, and Roller Blinds" class="subcat-blog-img" width="1024" height="1024">
+            </div>
+            <div class="subcat-blog-content">
+                <span class="subcat-blog-cat">Blinds Guide</span>
+                <h3 class="subcat-blog-card-h3"><span>Modern Window Coverings: Motorized, Vertical, Zebra, and Roller Blinds</span></h3>
+                <p class="subcat-blog-desc">Master dual-layer light control with motorized zebra shades, classic vertical blinds, and sleek rollers.</p>
+            </div>
+        </a>
+        
+        <a href="blog-office-outdoor-wooden.html" class="subcat-blog-card">
+            <div class="subcat-blog-img-box">
+                <img decoding="async" loading="lazy" src="assets/blinds_showcase.webp" alt="Functional Elegance: Office, Outdoor, Wooden, and Blackout Blinds" class="subcat-blog-img" width="1024" height="1024">
+            </div>
+            <div class="subcat-blog-content">
+                <span class="subcat-blog-cat">Blinds Guide</span>
+                <h3 class="subcat-blog-card-h3"><span>Functional Elegance: Office, Outdoor, Wooden, and Blackout Blinds</span></h3>
+                <p class="subcat-blog-desc">Select heavy-duty office window blinds, natural wooden venetians, and weather-proof outdoor blinds.</p>
+            </div>
+        </a>
+        
+        <a href="blog-curtain-styles-sheer.html" class="subcat-blog-card">
+            <div class="subcat-blog-img-box">
+                <img decoding="async" loading="lazy" src="assets/blinds_showcase_2.webp" alt="A Guide to Curtain Styles, Sheer, Blackout, Pleated, and Roman Folds" class="subcat-blog-img" width="1024" height="1024">
+            </div>
+            <div class="subcat-blog-content">
+                <span class="subcat-blog-cat">Blinds Guide</span>
+                <h3 class="subcat-blog-card-h3"><span>A Guide to Curtain Styles, Sheer, Blackout, Pleated, and Roman Folds</span></h3>
+                <p class="subcat-blog-desc">Explore classic Roman fold mechanisms, elegant ripple folds, and layered sheer-blackout combos.</p>
+            </div>
+        </a>
+        
+          </div>
+      </div>
+    
+
+      <div style="text-align:center; padding:clamp(1.2rem, 4vw, 2.5rem); background:rgba(212,163,74,0.05); border:1px solid rgba(212,163,74,0.15); border-radius:var(--radius-lg); overflow:hidden; position:relative; box-sizing:border-box;">
+        <h3 style="font-family:var(--font-display); font-weight:500; font-size:1.6rem; color:var(--text-strong); margin:0 0 1rem;">Ready to Transform Your Space?</h3>
+        <p style="max-width:60ch; margin:0 auto 2rem; line-height:1.6;">Compare sunscreen, dim-out, and full blackout roller swatches at our Adyala Road showroom or request a free on-site measurement.</p>
+        <a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20free%20quote." target="_blank" rel="noopener" class="wf-btn wf-btn--primary" style="padding:1rem 2rem; font-size:1.1rem; display:inline-flex;">Get a Free Quote</a>
+      </div>
+
+    </div>
+  </section>
+
+  
+    
+    
+      <!-- FOOTER -->
+  <style>
+  .wf-footer-container {
+    width: min(1240px, 100% - 2 * var(--gutter, 1.2rem));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .wf-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .wf-footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+  }
+  .wf-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 768px) {
+    footer.wf-footer {
+      padding-block: 1.8rem 5.5rem !important;
+    }
+    .wf-footer-container {
+      flex-direction: column !important;
+      text-align: center !important;
+      gap: 1.2rem !important;
+    }
+    .wf-footer-brand {
+      justify-content: center !important;
+    }
+    .wf-footer-nav {
+      justify-content: center !important;
+      gap: 0.6rem 0.8rem !important;
+      padding-inline: 0.5rem;
+    }
+    .wf-footer-right {
+      flex-direction: column !important;
+      justify-content: center !important;
+      gap: 0.8rem !important;
+    }
+    .wf-footer-divider {
+      display: none !important;
+    }
+  }
+  </style>
+
+    <!-- FOOTER -->
+  <style>
+  .wf-footer-container {
+    width: min(1240px, 100% - 2 * var(--gutter, 1.2rem));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .wf-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .wf-footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+  }
+  .wf-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 768px) {
+    footer.wf-footer {
+      padding-block: 1.8rem 5.5rem !important;
+    }
+    .wf-footer-container {
+      flex-direction: column !important;
+      text-align: center !important;
+      gap: 1.2rem !important;
+    }
+    .wf-footer-brand {
+      justify-content: center !important;
+    }
+    .wf-footer-nav {
+      justify-content: center !important;
+      gap: 0.6rem 0.8rem !important;
+      padding-inline: 0.5rem;
+    }
+    .wf-footer-right {
+      flex-direction: column !important;
+      justify-content: center !important;
+      gap: 0.8rem !important;
+    }
+    .wf-footer-divider {
+      display: none !important;
+    }
+  }
+  </style>
+
+    <!-- FOOTER -->
+  <style>
+  .wf-footer-container {
+    width: min(1240px, 100% - 2 * var(--gutter, 1.2rem));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .wf-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .wf-footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+  }
+  .wf-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 768px) {
+    footer.wf-footer {
+      padding-block: 1.5rem 1.6rem !important;
+    }
+    .wf-footer-container {
+      flex-direction: column !important;
+      text-align: center !important;
+      gap: 1rem !important;
+    }
+    .wf-footer-brand {
+      justify-content: center !important;
+    }
+    .wf-footer-nav {
+      justify-content: center !important;
+      gap: 0.5rem 0.7rem !important;
+      padding-inline: 0.5rem;
+    }
+    .wf-footer-right {
+      flex-direction: column !important;
+      justify-content: center !important;
+      gap: 0.7rem !important;
+    }
+    .wf-footer-divider {
+      display: none !important;
+    }
+  }
+  </style>
+
+  <footer class="wf-footer" style="background:var(--bg-deep); border-top:1px solid var(--border); padding-block:1.2rem 1.2rem;">
+    <div class="wf-footer-container">
+      <div class="wf-footer-brand">
+        <img decoding="async" loading="lazy" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" style="width:22px; height:22px; object-fit:contain;"  width="150" height="151" />
+        <span style="font-family:var(--font-display); font-weight:700; letter-spacing:0.06em; color:var(--text-strong); font-size:0.88rem; text-transform:uppercase;">WALL &amp; FLOOR</span>
+      </div>
+
+      <div class="wf-footer-nav">
+        <a href="index.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Home</a>
+        <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+        <a href="interior-cost-calculator.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Quick Estimate</a>
+        <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+        <a href="about-us.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">About</a>
+        <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+        <a href="contact-us.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Contact</a>
+        <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+        <a href="blog.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Blog</a>
+        <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+        <a href="privacy-policy.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Privacy Policy</a>
+        <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+        <a href="terms-conditions.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Terms &amp; Conditions</a>
+      </div>
+
+      <div class="wf-footer-right">
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <a href="https://www.facebook.com/wallnfloor16/" target="_blank" rel="noopener" aria-label="Facebook" style="color:var(--text-dim); text-decoration:none; font-size:0.8rem; display:inline-flex; align-items:center; gap:0.35rem; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+          </a>
+          <a href="https://www.instagram.com/wallnfloor_lnterior/" target="_blank" rel="noopener" aria-label="Instagram" style="color:var(--text-dim); text-decoration:none; font-size:0.8rem; display:inline-flex; align-items:center; gap:0.35rem; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram
+          </a>
+        </div>
+        <span class="wf-footer-divider" style="color:rgba(255,255,255,0.15);">|</span>
+        <small style="color:var(--text-muted); font-size:0.75rem;">© 2026 Wall &amp; Floor. All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20am%20interested%20in%20your%20interior%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="position:fixed; bottom:1.6rem; right:1.6rem; z-index:45; width:3.4rem; height:3.4rem; border-radius:999px; background:var(--wf-success); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-lift);">
+    <i data-lucide="message-circle" style="width:22px; height:22px; color:white;"></i>
+  </a>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsappNumber&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;923002444460&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contact&quot;}, &quot;phoneNumber&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;0300-2444460&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contact&quot;}, &quot;email&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;info@wallnfloor.com&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contact&quot;}, &quot;address&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road, Rawalpindi&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contact&quot;}}">
+const MAIN_PAGE = 'index.html';
+
+const CATEGORY_LINKS = [
+  { id: 'wallpapers', title: 'Wallpapers' },
+  { id: 'wall-panels', title: 'Wall Panels' },
+  { id: 'wall-blinds', title: 'Wall Blinds' },
+  { id: 'ceiling', title: 'Ceiling' },
+  { id: 'flooring', title: 'Flooring' },
+  { id: 'turnkey', title: 'Turnkey Works' }
+];
+
+const INTEREST_OPTIONS = ['Wallpapers', 'Wall Panels', 'Wall Blinds', 'Ceiling', 'Moulding', 'Flooring', 'Motorized Curtains', 'Turnkey Interior Works', 'Not Sure Yet'];
+
+class Component extends DCLogic {
+  state = {drawerCatsOpen: false, 
+    scrolled: false, menuOpen: false
+  };
+  toggleDrawerCats = () => this.setState((s) => ({ drawerCatsOpen: !s.drawerCatsOpen }));
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const y = window.scrollY || 0;
+      if ((y > 30) !== this.state.scrolled) this.setState({ scrolled: y > 30 });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+    this._refreshIcons();
+
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('wf-revealed');
+          this._io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
+    
+    setTimeout(() => {
+      document.querySelectorAll('.wf-reveal').forEach(el => this._io.observe(el));
+    }, 100);
+
+  }
+  componentDidUpdate() { this._refreshIcons(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); }
+  _refreshIcons() { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); }
+
+  toggleMenu = () => this.setState((s) => ({ menuOpen: !s.menuOpen }));
+  closeMenu = () => this.setState({ menuOpen: false });
+
+  renderVals() {
+    const waNumber = (this.props.whatsappNumber || '923002444460').replace(/[^0-9]/g, '');
+    const phoneNumber = this.props.phoneNumber ?? '0300-2444460';
+    const email = this.props.email ?? 'info@wallnfloor.com';
+    const address = this.props.address ?? 'Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road, Rawalpindi';
+    const waLink = (text) => `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+
+    return {
+      phoneNumber, email, address,
+      phoneDigits: phoneNumber.replace(/[^0-9]/g, ''),
+      waLinkGeneral: waLink("Hi Wall & Floor, I'd like a free consultation."),
+      waLinkSpecific: waLink("Hi Wall & Floor, I am interested in Roller Blinds and would like to see the catalog."),
+      mapLink: 'https://www.google.com/maps/place/Wallnfloor+Interiors/@33.5550243,73.0564749,17z/data=!3m1!4b1!4m6!3m5!1s0x38df93194d9b0acb:0xedbe56767ccb83da!8m2!3d33.5550199!4d73.0590498!16s%2Fg%2F11dym6dp0j?entry=ttu&g_ep=EgoyMDI2MDcyMi4wIKXMDSoASAFQAw%3D%3D',
+      categories: CATEGORY_LINKS.map((c) => ({ ...c, href: `${MAIN_PAGE}#${c.id}` })),
+      interestOptions: INTEREST_OPTIONS,
+      onNameChange: this.onNameChange,
+      onPhoneChange: this.onPhoneChange,
+      onInterestChange: this.onInterestChange,
+      onMessageChange: this.onMessageChange,
+      submitForm: this.submitForm,
+      menuOpen: this.state.menuOpen,
+      drawerCatsOpen: this.state.drawerCatsOpen,
+      toggleDrawerCats: this.toggleDrawerCats,
+      drawerCatsChevronStyle: this.state.drawerCatsOpen ? 'transform:rotate(180deg); transition:transform 0.25s ease;' : 'transition:transform 0.25s ease;',
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+      headerStyle: {
+        position: 'fixed', inset: '0 0 auto', zIndex: 40,
+        background: this.state.scrolled ? 'rgba(16,13,11,0.82)' : 'rgba(16,13,11,0.55)',
+        backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
+        borderBottom: this.state.scrolled ? '1px solid var(--border)' : '1px solid transparent',
+        transition: 'background 0.3s ease, border-color 0.3s ease'
+      },
+      drawerClass: this.state.menuOpen ? 'wf-mobile-drawer is-open open' : 'wf-mobile-drawer',
+      drawerStyle: {
+        position: 'fixed', inset: 0, zIndex: 100,
+        background: 'rgba(16,13,11,0.97)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
+        display: 'flex', flexDirection: 'column', alignItems: 'stretch', overflowY: 'auto',
+        opacity: this.state.menuOpen ? 1 : 0,
+        transform: this.state.menuOpen ? 'translateX(0)' : 'translateX(100%)',
+        pointerEvents: this.state.menuOpen ? 'auto' : 'none',
+        transition: 'opacity 0.28s ease, transform 0.28s ease'
+      }
+    };
+  }
+}
+</script>
+
+<!-- Global Back Button -->
+<!-- Global Back Button -->
+<!-- Global Back Button -->
+<!-- Global Back Button -->
+<a href="index.html" aria-label="Go back" class="wf-global-back-btn" style="position:fixed; top:84px; left:20px; z-index:10001; width:40px; height:40px; border-radius:50%; background:rgba(18,14,11,0.88); border:1.5px solid #D4A34A; color:#D4A34A; display:flex; align-items:center; justify-content:center; text-decoration:none; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:0 4px 14px rgba(0,0,0,0.5), 0 0 10px rgba(212,163,74,0.25); transition:transform 0.3s ease, border-color 0.3s ease;">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#D4A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+</a>
+
+
+<!-- Background Music Player -->
+<button id="bgMusicToggle" aria-label="Toggle Background Music" style="position:fixed; bottom:1.6rem; left:1.6rem; z-index:45; display:inline-flex; align-items:center; justify-content:center; width:3.4rem; height:3.4rem; border-radius:50%; border:1px solid rgba(212,163,74,0.5); background:rgba(16,13,11,0.75); color:var(--accent-gold); cursor:pointer; backdrop-filter:blur(8px); box-shadow:0 4px 16px rgba(0,0,0,0.4);">
+  <svg id="bgMusicIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>
+  </svg>
+</button>
+<audio id="bgMusic" loop preload="none">
+  <source src="assets/the_mountain-design-171609.mp3" type="audio/mpeg">
+</audio>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const music = document.getElementById('bgMusic');
+    const toggle = document.getElementById('bgMusicToggle');
+    const icon = document.getElementById('bgMusicIcon');
+    if (!music || !toggle || !icon) return;
+    
+    const muteSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+    const playSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+
+    let isPlaying = sessionStorage.getItem('bgMusicPlaying') === 'true';
+    const savedTime = sessionStorage.getItem('bgMusicTime');
+    
+    if (savedTime) {
+      music.currentTime = parseFloat(savedTime);
+    }
+    if (isPlaying) {
+      icon.innerHTML = playSvg;
+    }
+
+    let hasInteracted = false;
+
+    music.addEventListener('timeupdate', () => {
+      sessionStorage.setItem('bgMusicTime', music.currentTime);
+    });
+
+    const attemptPlay = () => {
+      music.play().then(() => {
+        isPlaying = true;
+        sessionStorage.setItem('bgMusicPlaying', 'true');
+        icon.innerHTML = playSvg;
+      }).catch(e => {
+        console.log('Autoplay prevented by browser');
+        isPlaying = false;
+        icon.innerHTML = muteSvg;
+      });
+    };
+    isPlaying = false;
+    icon.innerHTML = muteSvg;
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hasInteracted = true;
+      if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+        sessionStorage.setItem('bgMusicPlaying', 'false');
+        icon.innerHTML = muteSvg;
+      } else {
+        attemptPlay();
+      }
+    });
+  });
+</script>
+</body>
+</html>

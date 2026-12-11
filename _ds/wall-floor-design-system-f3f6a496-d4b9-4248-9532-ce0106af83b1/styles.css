@@ -1,0 +1,348 @@
+/* ============================================================
+   Wall & Floor — Design System
+   Global stylesheet entry point. Consumers link THIS file.
+   ============================================================ */
+@import url("tokens/fonts.css");
+@import url("tokens/colors.css");
+@import url("tokens/typography.css");
+@import url("tokens/spacing.css");
+@import url("tokens/base.css");
+@import url("components/ui.css");
+
+/* ============================================================
+   MOBILE RESPONSIVE OVERRIDES  (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* 1. HEADER */
+  .header-nav-desktop {
+    display: none !important;
+  }
+  header div[style*="display:grid"] {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+
+  /* 2. CATEGORY SECTIONS
+     Keep height:100vh so the background image fills the screen.
+     But reduce the bottom padding so there is enough room for buttons to wrap.
+     overflow stays hidden — buttons simply wrap within the section. */
+  section[style*="height:100vh"] > div[style*="position:relative"][style*="z-index:2"],
+  section[style*="height:100svh"] > div[style*="position:relative"][style*="z-index:2"] {
+    padding-block: 1.5rem 2rem !important;
+  }
+
+  /* 3. CHIP BUTTONS — don't stretch, wrap naturally
+     Works because flex-wrap:wrap is now in the inline HTML style */
+  .wf-hero-chip,
+  .wf-btn.wf-btn--gold[style*="flex:1"],
+  .wf-btn.wf-btn--primary[style*="flex:1"] {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 0.62rem !important;
+    padding: 0.35rem 0.65rem !important;
+  }
+
+  /* 4. TEXT — allow wrapping on narrow screens */
+  h1[style*="white-space:nowrap"],
+  h2[style*="white-space:nowrap"],
+  p[style*="white-space:nowrap"] {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* 5. GRIDS */
+  div[style*="grid-template-columns:1fr 1fr"],
+  div[style*="grid-template-columns: 1fr 1fr"],
+  div[style*="grid-template-columns:1fr 1.5fr"],
+  div[style*="grid-template-columns: 1fr 1.5fr"],
+  div[style*="grid-template-columns:1.5fr 1fr"],
+  div[style*="grid-template-columns: 1.5fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* 6. FOOTER */
+  footer div[style*="display:flex"] {
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* ============================================================
+   GLOBAL CONTENT VISIBILITY FIX (All categories & mobile)
+   ============================================================ */
+.wf-reveal, .wf-reveal-child {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/* ============================================================
+   MOBILE CATEGORY CONTENT TYPOGRAPHY FIX (Matching Blog Page Size)
+   ============================================================ */
+@media (max-width: 640px) {
+  /* Paragraphs and general content text */
+  section div[style*="font-size:1.05rem"],
+  section div[style*="font-size: 1.05rem"],
+  section div[style*="color:var(--text-dim)"] p,
+  section p {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Section Headings */
+  section h2 {
+    font-size: 1.35rem !important;
+    margin-bottom: 1rem !important;
+    line-height: 1.25 !important;
+  }
+
+  section h3 {
+    font-size: 1.15rem !important;
+    margin: 1.5rem 0 0.8rem !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Specification & Data Tables */
+  section table {
+    font-size: 0.82rem !important;
+  }
+
+  section table td,
+  section table th {
+    padding: 0.45rem 0.6rem !important;
+    font-size: 0.82rem !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Lists */
+  section ul li,
+  section ol li {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* FAQ details */
+  section details summary {
+    font-size: 0.88rem !important;
+    padding: 0.7rem 0.9rem !important;
+  }
+
+  section details div {
+    font-size: 0.85rem !important;
+    padding: 0.6rem 0.9rem !important;
+  }
+}
+
+/* ============================================================
+   SHARP BOX VIBRANT RED BUTTON ("GET QUOTE", "EXPLORE TYPES", ETC.)
+   ============================================================ */
+.wf-btn,
+.wf-btn--primary,
+.wf-btn--gold,
+.wf-btn--outline,
+.wf-get-quote-btn,
+.wf-hero-chip,
+.wf-cat-chip {
+  border-radius: 0px !important;
+}
+
+.wf-btn--primary,
+.wf-get-quote-btn,
+.wf-btn-red {
+  background: #C4141B !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border: 1px solid #C4141B !important;
+  border-radius: 0px !important;
+  box-shadow: 0 4px 14px rgba(196, 20, 27, 0.45) !important;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.wf-btn--primary:hover,
+.wf-get-quote-btn:hover,
+.wf-btn-red:hover {
+  background: #E61C24 !important;
+  border-color: #E61C24 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(230, 28, 36, 0.6) !important;
+}
+
+.wf-btn--primary:active,
+.wf-get-quote-btn:active,
+.wf-btn-red:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 8px rgba(196, 20, 27, 0.4) !important;
+}
+
+/* ============================================================
+   EXACT BRAND LOGO MATCHING REFERENCE IMAGE — 100% RESPONSIVE
+   ============================================================ */
+.wf-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: clamp(0.3rem, 1vw, 0.45rem) !important;
+  text-decoration: none !important;
+  background: transparent !important;
+  max-width: 100% !important;
+}
+
+.wf-logo img {
+  width: clamp(28px, 4vw, 40px) !important;
+  height: clamp(28px, 4vw, 40px) !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 2px 6px rgba(196, 20, 27, 0.4)) !important;
+  transition: transform 0.3s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.wf-logo:hover img {
+  transform: scale(1.08) !important;
+}
+
+.wf-logo-text,
+.wf-logo > span {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  line-height: 1.15 !important;
+  width: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* "W A L L  &  F L O O R" — Forced Single Row Flex Layout */
+.wf-logo-title,
+.wf-logo > span > span:first-child {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  font-family: 'Montserrat', 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 300 !important;
+  font-size: clamp(0.72rem, 2.2vw, 1.05rem) !important;
+  letter-spacing: 0.26em !important;
+  margin-right: -0.26em !important;
+  color: #FFFFFF !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+}
+
+/* Red "&" symbol — Forced Inline Element (Never breaks line) */
+.wf-logo .wf-amp,
+.wf-logo-title .wf-amp,
+.wf-logo-title span.wf-amp {
+  display: inline !important;
+  float: none !important;
+  color: #C4141B !important;
+  font-weight: 500 !important;
+  margin-inline: 0.15em !important;
+}
+
+/* "────── Home Interior ──────" — Fluid End-to-End Line Alignment */
+.wf-logo-sub,
+.wf-logo > span > span:last-child {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  white-space: nowrap !important;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(0.38rem, 1.2vw, 0.52rem) !important;
+  letter-spacing: 0.16em !important;
+  margin-right: -0.16em !important;
+  color: #E2E8F0 !important;
+  text-transform: uppercase !important;
+  margin-top: 0.15rem !important;
+  box-sizing: border-box !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Grouped subtitle text wrapper — Ensures clean gap so lines NEVER overlap Home or Interior */
+.wf-logo-sub-text {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding-inline: 0.45rem !important; /* CLEAN GAP BETWEEN LINES AND HOME INTERIOR TEXT */
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Red "Interior" text */
+.wf-logo .wf-red-text {
+  color: #C4141B !important;
+  font-weight: 600 !important;
+  display: inline !important;
+  margin-left: 0.25em !important;
+}
+
+/* Side accent lines — Fluid End-to-End Solid White Lines */
+.wf-logo-sub::before,
+.wf-logo-sub::after {
+  content: "" !important;
+  flex: 1 !important;
+  min-width: 4px !important;
+  height: 1px !important;
+  background: #FFFFFF !important;
+  opacity: 0.85 !important;
+}
+
+
+/* Mobile fine-tuning fallback */
+@media (max-width: 640px) {
+  .wf-logo .wf-amp,
+  .wf-logo-title .wf-amp {
+    color: #E0231C !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Fix for raw template images showing as broken links during load */
+img[src*='{{'], video[src*='{{'], video[poster*='{{'] { visibility: hidden !important; opacity: 0 !important; }
+
+
+img[src*='%7B%7B'], video[src*='%7B%7B'], video[poster*='%7B%7B'] { visibility: hidden !important; opacity: 0 !important; }
+
+
+/* Shared utility classes extracted from repeated inline styles (perf: reduces HTML payload) */
+.wf-eyebrow-badge { display:inline-flex; align-items:center; gap:0.5rem; padding:0.35rem 1rem; background:rgba(212,163,74,0.1); border:1px solid rgba(212,163,74,0.3); border-radius:20px; font-family:var(--font-serif); font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent-gold); margin-bottom:1.2rem; }
+.wf-faq-item { margin-bottom:0.8rem; border:1px solid rgba(212,163,74,0.15); border-radius:8px; overflow:hidden; }
+.wf-faq-summary { padding:1rem 1.2rem; cursor:pointer; font-weight:500; color:var(--text-strong); font-size:0.95rem; background:rgba(212,163,74,0.04); list-style:none; display:flex; align-items:center; justify-content:space-between; }
+.wf-faq-answer { padding:0.8rem 1.2rem 1rem; color:var(--text-dim); font-size:0.92rem; line-height:1.65; border-top:1px solid rgba(212,163,74,0.1); }
+.wf-faq-plus { color:var(--accent-gold); font-size:1.2rem; transition:transform 0.2s; }
+.wf-gallery-img { width:100%; height:220px; object-fit:cover; border-radius:var(--radius-md); box-shadow:0 8px 24px rgba(0,0,0,0.3); }
+.wf-app-item { display:flex; align-items:center; gap:0.6rem; padding:0.65rem 0.9rem; background:rgba(212,163,74,0.05); border:1px solid rgba(212,163,74,0.12); border-radius:6px; }
+
+/* Shared footer layout (was previously only inline on index.html) */
+.wf-footer-container { width: min(1240px, 100% - 2 * var(--gutter, 1.2rem)); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap; }
+.wf-footer-brand { display: flex; align-items: center; gap: 0.6rem; }
+.wf-footer-nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem 0.9rem; font-size: 0.8rem; }
+.wf-footer-right { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+@media (max-width: 768px) {
+  footer.wf-footer { padding-block: 1.8rem 5.5rem !important; }
+  .wf-footer-container { flex-direction: column !important; text-align: center !important; gap: 1.2rem !important; }
+  .wf-footer-brand { justify-content: center !important; }
+  .wf-footer-nav { justify-content: center !important; gap: 0.6rem 0.8rem !important; padding-inline: 0.5rem; }
+  .wf-footer-right { flex-direction: column !important; justify-content: center !important; gap: 0.8rem !important; }
+  .wf-footer-divider { display: none !important; }
+}

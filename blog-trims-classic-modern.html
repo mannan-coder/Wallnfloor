@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- EARLY-CSS-INJECT: loads design system CSS immediately to prevent flash of unstyled content -->
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/base.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/components/ui.css">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles.css?v=10">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8770030989673919"
+    crossorigin="anonymous"></script>
+  <link rel="icon" type="image/webp" href="assets/mark-light.webp?v=10">
+  <link rel="icon" type="image/png" href="assets/mark-light.png?v=10">
+  <link rel="shortcut icon" href="favicon.ico?v=10">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+
+
+
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-8770030989673919">
+  <script src="assets/js/react.production.min.js" defer></script>
+  <script src="assets/js/react-dom.production.min.js" defer></script>
+  <script src="./support.js?v=2" defer></script>
+
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .blog-post-wrapper {
+      padding-top: 130px;
+      padding-bottom: 5rem;
+      background: var(--bg);
+    }
+
+    .blog-post-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    /* Header Area */
+    .blog-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+      width: 100%;
+    }
+
+    .blog-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .blog-intro-text {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Main Image */
+    .blog-main-img-box {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      border: 1px solid rgba(212, 163, 74, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      box-sizing: border-box;
+    }
+
+    .blog-main-img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Table of Contents (TOC) Box */
+    .blog-toc-box {
+      background: rgba(20, 17, 15, 0.9);
+      border: 1px solid rgba(212, 163, 74, 0.35);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+      margin: 2rem 0;
+    }
+
+    .blog-toc-heading {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--accent-gold);
+      margin: 0 0 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .blog-toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .blog-toc-list li a {
+      color: #dedede;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+      display: inline-block;
+    }
+
+    .blog-toc-list li a:hover {
+      color: var(--accent-gold);
+      padding-left: 4px;
+    }
+
+    /* Key Takeaways Box */
+    .blog-highlight-box {
+      background: rgba(34, 30, 27, 0.85);
+      border: 1px solid rgba(212, 163, 74, 0.3);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      margin: 2.2rem 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .blog-highlight-box .blog-highlight-heading, .blog-highlight-box h4 {
+      font-family: var(--font-display);
+      color: var(--accent-gold);
+      margin-top: 0;
+      margin-bottom: 0.8rem;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid rgba(212, 163, 74, 0.2);
+      padding-bottom: 0.4rem;
+    }
+
+    .blog-key-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .blog-key-bullets li {
+      font-size: 0.95rem;
+      color: #e5e5e5;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      line-height: 1.5;
+    }
+
+    .blog-key-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .red-dash {
+      color: #C4141B;
+      font-weight: 800;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* Body Content */
+    .blog-body {
+      font-size: 1.02rem;
+      color: #dedede;
+      line-height: 1.85;
+      text-align: justify;
+      text-justify: inter-word;
+      width: 100%;
+      padding: 0 1.6rem;
+      box-sizing: border-box;
+    }
+
+    .blog-body p {
+      margin-bottom: 1.6rem;
+      width: 100%;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .blog-body h2,
+    .blog-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: #ffffff;
+      margin: 2.5rem 0 1rem;
+      padding-left: 0.8rem;
+      border-left: 3px solid #C4141B;
+      line-height: 1.3;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+      scroll-margin-top: 100px;
+    }
+
+    .blog-body a {
+      color: var(--accent-gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .blog-body a:hover {
+      color: #ffffff;
+    }
+
+    /* Related Articles Section */
+    .related-articles-section {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(212, 163, 74, 0.25);
+    }
+
+    .related-articles-heading {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .related-articles-heading::before {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      background: var(--accent-gold);
+      border-radius: 2px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .related-card {
+      background: rgba(34, 30, 27, 0.7);
+      border: 1px solid rgba(212, 163, 74, 0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .related-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+    }
+
+    .related-card-img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+    }
+
+    .related-card-content {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex-grow: 1;
+    }
+
+    .related-card-cat {
+      font-size: 0.68rem;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .related-card-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: #ffffff;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    /* Compact CTA Box & Small Responsive Button */
+    .blog-cta-box {
+      background: linear-gradient(135deg, rgba(34, 30, 27, 0.95), rgba(16, 13, 11, 0.95));
+      border: 1px solid rgba(212, 163, 74, 0.35);
+      border-radius: 12px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      margin-top: 3rem;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      box-sizing: border-box;
+    }
+
+    .blog-cta-box h3 {
+      font-family: var(--font-display);
+      color: #ffffff;
+      font-size: 1.35rem;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      border-left: none;
+      padding-left: 0;
+    }
+
+    .blog-cta-box p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .blog-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #C4141B;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.6rem 1.3rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: transform 0.25s ease, background 0.25s ease;
+      box-sizing: border-box;
+    }
+
+    .blog-cta-btn:hover {
+      background: #e01b23;
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+
+    /* â”€â”€â”€ MOBILE RESPONSIVE (â‰¤ 640px) â”€â”€â”€ */
+    @media (max-width: 640px) {
+      .wf-global-back-btn {
+        display: flex !important;
+        top: 76px !important;
+        left: 14px !important;
+        width: 36px !important;
+        height: 36px !important;
+        background: rgba(16, 13, 11, 0.8) !important;
+        border: 1px solid rgba(212, 163, 74, 0.5) !important;
+        z-index: 10001 !important;
+        top: 95px !important;
+        left: 16px !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+      }
+
+      .blog-post-wrapper {
+        padding-top: 100px !important;
+        padding-bottom: 3rem !important;
+      }
+
+      .blog-post-container {
+        padding: 0 1rem !important;
+      }
+
+      .blog-title {
+        font-size: 1.45rem !important;
+        line-height: 1.3 !important;
+      }
+
+      .blog-intro-text {
+        font-size: 0.88rem !important;
+        text-align: center !important;
+      }
+
+      .blog-main-img-box {
+        margin-bottom: 1.6rem !important;
+        border-radius: 8px !important;
+      }
+
+      .blog-main-img {
+        max-height: 220px !important;
+      }
+
+      .blog-body {
+        padding: 0 0.9rem !important;
+      }
+
+      .blog-body,
+      .blog-body p {
+        font-size: 0.92rem !important;
+        line-height: 1.75 !important;
+        text-align: justify !important;
+        text-justify: inter-word !important;
+      }
+
+      .blog-body h2,
+      .blog-body h3 {
+        font-size: 1.2rem !important;
+        margin: 1.8rem 0 0.8rem !important;
+        text-align: left !important;
+      }
+
+      .blog-highlight-box {
+        padding: 1rem 0.9rem !important;
+        margin: 1.5rem 0 !important;
+      }
+
+      .blog-key-bullets li {
+        font-size: 0.85rem !important;
+        text-align: left !important;
+      }
+
+      .related-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .blog-cta-box {
+        padding: 1.2rem 0.8rem !important;
+        margin-top: 2.2rem !important;
+      }
+
+      .blog-cta-box h3 {
+        font-size: 1.15rem !important;
+      }
+
+      .blog-cta-box p {
+        font-size: 0.82rem !important;
+        margin-bottom: 1rem !important;
+        text-align: center !important;
+      }
+
+      .blog-cta-btn {
+        font-size: 0.65rem !important;
+        padding: 0.5rem 0.9rem !important;
+        width: auto !important;
+        max-width: 90% !important;
+        display: inline-flex !important;
+      }
+    }
+
+
+
+
+
+    /* Mobile & Desktop Touch / Hover Feedback System */
+    .header-nav-desktop a {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text-dim) !important;
+      white-space: nowrap;
+      flex: none;
+      text-decoration: none !important;
+      position: relative;
+      padding-block: 0.25rem;
+      transition: color 0.25s ease, transform 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .header-nav-desktop a:hover,
+    .header-nav-desktop a:focus,
+    .header-nav-desktop a:active {
+      color: #FFFFFF !important;
+      transform: translateY(-1px);
+    }
+
+    .header-nav-desktop a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #C4141B;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .header-nav-desktop a:hover::after,
+    .header-nav-desktop a:focus::after,
+    .header-nav-desktop a:active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Mobile Touch Tap Feedback */
+    a:active,
+    button:active,
+    .wf-btn:active {
+      opacity: 0.88;
+      transform: scale(0.97);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+
+    /* Universal Blog Card & Interactive Element Mobile Touch Animations */
+    .blog-post-card:hover .blog-card-content h2 span,
+    .blog-post-card:active .blog-card-content h2 span,
+    .blog-post-card:focus .blog-card-content h2 span,
+    .blog-post-card:focus-within .blog-card-content h2 span {
+      background-size: 100% 2px !important;
+    }
+
+    .blog-post-card:hover .blog-card-img-wrapper img,
+    .blog-post-card:active .blog-card-img-wrapper img,
+    .blog-post-card:focus .blog-card-img-wrapper img {
+      transform: scale(1.08) !important;
+    }
+
+    .blog-post-card:hover,
+    .blog-post-card:active,
+    .blog-post-card:focus {
+      transform: translateY(-4px) !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+      border-color: rgba(212, 163, 74, 0.4) !important;
+    }
+
+
+
+
+    .blog-post-card:hover .blog-card-img-wrapper img,
+    .blog-post-card:active .blog-card-img-wrapper img,
+    .blog-post-card.touch-active .blog-card-img-wrapper img {
+      transform: scale(1.08) !important;
+    }
+
+    .blog-post-card:hover,
+    .blog-post-card:active,
+    .blog-post-card.touch-active {
+      transform: translateY(-4px) !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+      border-color: rgba(212, 163, 74, 0.4) !important;
+    }
+
+    @media (hover: none) {
+
+      .blog-post-card:active .blog-card-content h2 span,
+      .blog-post-card.touch-active .blog-card-content h2 span {
+        background-size: 100% 2px !important;
+      }
+
+      .blog-post-card:active .blog-card-img-wrapper img,
+      .blog-post-card.touch-active .blog-card-img-wrapper img {
+        transform: scale(1.08) !important;
+      }
+    }
+
+    /* Original Luxury Card Hover & Mobile Touch System (Neutral Gold Border + Red Title Underline) */
+    .blog-post-card {
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, border-color 0.4s ease !important;
+    }
+
+    .blog-post-card:hover,
+    .blog-post-card:active,
+    .blog-post-card:focus,
+    .blog-post-card.touch-active {
+      transform: translateY(-6px) !important;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4) !important;
+      border-color: rgba(212, 163, 74, 0.4) !important;
+    }
+
+    .blog-post-card:hover .blog-card-content h2 span,
+    .blog-post-card:active .blog-card-content h2 span,
+    .blog-post-card:focus .blog-card-content h2 span,
+    .blog-post-card.touch-active .blog-card-content h2 span {
+      background-size: 100% 2px !important;
+    }
+
+    .blog-post-card:hover .blog-card-img-wrapper img,
+    .blog-post-card:active .blog-card-img-wrapper img,
+    .blog-post-card:focus .blog-card-img-wrapper img,
+    .blog-post-card.touch-active .blog-card-img-wrapper img {
+      transform: scale(1.08) !important;
+    }
+
+    /* Universal Mobile Touch Animation System */
+    .blog-post-card:hover .blog-card-content h2 span,
+    .blog-post-card:active .blog-card-content h2 span,
+    .blog-post-card.touch-active .blog-card-content h2 span {
+      background-size: 100% 2px !important;
+    }
+
+    .blog-post-card:hover .blog-card-img-wrapper img,
+    .blog-post-card:active .blog-card-img-wrapper img,
+    .blog-post-card.touch-active .blog-card-img-wrapper img {
+      transform: scale(1.08) !important;
+    }
+
+    .blog-post-card:hover,
+    .blog-post-card:active,
+    .blog-post-card.touch-active {
+      transform: translateY(-4px) !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+      border-color: rgba(212, 163, 74, 0.4) !important;
+    }
+
+    @media (hover: none) {
+
+      .blog-post-card:active .blog-card-content h2 span,
+      .blog-post-card.touch-active .blog-card-content h2 span {
+        background-size: 100% 2px !important;
+      }
+
+      .blog-post-card:active .blog-card-img-wrapper img,
+      .blog-post-card.touch-active .blog-card-img-wrapper img {
+        transform: scale(1.08) !important;
+      }
+    }
+
+
+    }
+
+
+    }
+
+
+    /* --- MOBILE CONTENT VISIBILITY ONLY --- */
+    @media (max-width: 640px) {
+
+      .wf-reveal,
+      .wf-reveal-child {
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+      }
+    }
+
+
+    .wf-mobile-drawer {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 100 !important;
+      background: rgba(16, 13, 11, 0.97) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      overflow-y: auto !important;
+      opacity: 0;
+      transform: translateX(100%);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease !important;
+    }
+
+
+
+    /* Page loader */
+@keyframes wfPageFadeOut {
+  0% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@keyframes wfPulse {
+  0% { transform: scale(0.95); opacity: 0.4; }
+  50% { transform: scale(1.05); opacity: 0.85; }
+  100% { transform: scale(0.95); opacity: 0.4; }
+}
+.wf-page-loader {
+  position: fixed !important;
+  inset: 0 !important;
+  background: #100D0B !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  animation: wfPageFadeOut 0.4s ease-out 0.2s forwards !important;
+  pointer-events: none !important;
+}
+.wf-page-loader.wf-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  display: none !important;
+}
+
+
+    .wf-mobile-drawer.is-open,
+    .wf-mobile-drawer.open {
+      opacity: 1 !important;
+      transform: translateX(0) !important;
+      pointer-events: auto !important;
+      visibility: visible !important;
+    }
+  </style>
+
+  <!-- OpenGraph Social SEO & Schema -->
+
+
+  <!-- Google Tag Manager -->
+  <script src="gtm-config.js" defer></script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Core Technical SEO -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ImageObject",
+  "@id": "https://www.wallnfloor.com/blog-trims-classic-modern.html#primaryimage",
+  "contentUrl": "https://www.wallnfloor.com/assets/wall-moulding-classic-living-room.webp",
+  "width": 1536,
+  "height": 558,
+  "caption": "AI-generated wall moulding design inspiration"
+}
+</script>
+  <title>Wall Trims &amp; Border Designs in Pakistan | Wall &amp; Floor</title>
+  <meta name="description"
+    content="Explore classic and modern wall trims, PU, PS and wooden mouldings, design ideas and installation tips for homes in Islamabad and Rawalpindi." />
+  <link rel="canonical" href="https://www.wallnfloor.com/blog-trims-classic-modern.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Wall & Floor Home Interior" />
+  <meta name="theme-color" content="#100D0B" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Wall & Floor Home Interior" />
+  <meta property="og:locale" content="en_PK" />
+  <meta property="og:title" content="Classic and Modern Wall Trims and Border Designs for Pakistani Homes" />
+  <meta property="og:description"
+    content="Explore classic and modern wall trims, PU, PS and wooden mouldings, design ideas and installation tips for homes in Islamabad and Rawalpindi." />
+  <meta property="og:url" content="https://www.wallnfloor.com/blog-trims-classic-modern.html" />
+  <meta property="og:image" content="https://www.wallnfloor.com/assets/wall-trims-social.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt"
+    content="Cream living room with symmetrical decorative wall moulding, warm lighting and neutral furnishings" />
+  <meta property="article:published_time" content="2026-01-15" />
+  <meta property="article:modified_time" content="2026-12-11" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Classic and Modern Wall Trims and Border Designs for Pakistani Homes" />
+  <meta name="twitter:description"
+    content="Explore classic and modern wall trims, PU, PS and wooden mouldings, design ideas and installation tips for homes in Islamabad and Rawalpindi." />
+  <meta name="twitter:image" content="https://www.wallnfloor.com/assets/wall-trims-social.jpg" />
+  <meta name="twitter:image:alt"
+    content="Cream living room with symmetrical decorative wall moulding, warm lighting and neutral furnishings" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "LocalBusiness",
+    "HomeAndConstructionBusiness"
+  ],
+  "@id": "https://www.wallnfloor.com/#organization",
+  "name": "Wall & Floor Home Interior",
+  "legalName": "Wall & Floor Home Interior Pakistan",
+  "url": "https://www.wallnfloor.com",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.wallnfloor.com/assets/mark-light.webp"
+  },
+  "image": "https://www.wallnfloor.com/assets/mark-light.webp",
+  "telephone": "+923002444460",
+  "email": "info@wallnfloor.com",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road",
+    "addressLocality": "Rawalpindi",
+    "addressRegion": "Punjab",
+    "postalCode": "46000",
+    "addressCountry": "PK"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 33.5550243,
+    "longitude": 73.0564749
+  },
+  "areaServed": [
+    "Rawalpindi",
+    "Islamabad",
+    "Lahore",
+    "Karachi",
+    "Peshawar",
+    "Multan",
+    "Faisalabad"
+  ],
+  "openingHoursSpecification": [
+    {
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "09:00",
+      "closes": "21:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/wallnfloor16/",
+    "https://www.instagram.com/wallnfloor_lnterior/",
+    "https://www.linkedin.com/company/wallnfloor"
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.wallnfloor.com/blog-trims-classic-modern.html#webpage",
+  "url": "https://www.wallnfloor.com/blog-trims-classic-modern.html",
+  "name": "Classic and Modern Wall Trims and Border Designs for Pakistani Homes",
+  "description": "Explore classic and modern wall trims, PU, PS and wooden mouldings, design ideas and installation tips for homes in Islamabad and Rawalpindi.",
+  "isPartOf": {
+    "@id": "https://www.wallnfloor.com/#website"
+  },
+  "about": {
+    "@id": "https://www.wallnfloor.com/#organization"
+  },
+  "inLanguage": "en-PK",
+  "dateModified": "2026-12-11",
+  "primaryImageOfPage": {
+    "@id": "https://www.wallnfloor.com/blog-trims-classic-modern.html#primaryimage"
+  },
+  "mainEntity": {
+    "@id": "https://www.wallnfloor.com/blog-trims-classic-modern.html#article"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.wallnfloor.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://www.wallnfloor.com/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Wall Moulding",
+      "item": "https://www.wallnfloor.com/blog-trims-classic-modern.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://www.wallnfloor.com/blog-trims-classic-modern.html#article",
+  "headline": "Classic and Modern Wall Trims and Border Designs for Pakistani Homes",
+  "description": "Explore classic and modern wall trims, PU, PS and wooden mouldings, design ideas and installation tips for homes in Islamabad and Rawalpindi.",
+  "image": [
+    "https://www.wallnfloor.com/assets/wall-trims-16x9.webp",
+    "https://www.wallnfloor.com/assets/wall-trims-4x3.webp",
+    "https://www.wallnfloor.com/assets/wall-trims-1x1.webp"
+  ],
+  "datePublished": "2026-01-15",
+  "dateModified": "2026-12-11",
+  "author": {
+    "@id": "https://www.wallnfloor.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://www.wallnfloor.com/#organization"
+  },
+  "mainEntityOfPage": {
+    "@id": "https://www.wallnfloor.com/blog-trims-classic-modern.html#webpage"
+  },
+  "inLanguage": "en-PK",
+  "articleSection": "Wall Moulding and Trims",
+  "url": "https://www.wallnfloor.com/blog-trims-classic-modern.html"
+}
+</script>
+
+  <style>
+    /* Wall & Floor — SEO Additions (Share & Author Bio) */
+    .wf-seo-share-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 1.8rem 0 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(212, 163, 74, 0.12);
+    }
+
+    .wf-seo-share-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: rgba(212, 163, 74, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      flex-shrink: 0;
+      margin-right: 0.3rem;
+      line-height: 1;
+      align-self: center;
+    }
+
+    .wf-seo-author {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      background: rgba(20, 17, 15, 0.9);
+      border: 1px solid rgba(212, 163, 74, 0.35);
+      border-left: 4px solid var(--accent-gold, #D4A34A);
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+      margin: 2rem 0;
+      box-sizing: border-box;
+    }
+
+    .wf-seo-avatar {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #C4141B, #8b0d12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+      font-family: var(--font-display, serif);
+      box-shadow: 0 4px 12px rgba(196, 20, 27, 0.35);
+    }
+
+    .wf-seo-author-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wf-seo-author-top {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+
+    .wf-seo-author-name {
+      font-family: var(--font-display, serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .wf-seo-author-tag {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent-gold, #D4A34A);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      background: rgba(212, 163, 74, 0.12);
+      padding: 0.15rem 0.55rem;
+      border-radius: 3px;
+      border: 1px solid rgba(212, 163, 74, 0.25);
+    }
+
+    .wf-seo-author-desc {
+      font-size: 0.82rem;
+      color: #dedede;
+      line-height: 1.65;
+      margin: 0 0 0.6rem 0;
+    }
+
+    .wf-seo-author-creds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.1rem;
+      font-size: 0.72rem;
+      color: var(--accent-gold, #D4A34A);
+      font-weight: 500;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 600px) {
+      .wf-seo-share-row {
+        gap: 0.4rem;
+      }
+
+      .wf-seo-share-label {
+        flex-basis: 100%;
+        margin-right: 0;
+        margin-bottom: 0.2rem;
+      }
+
+      .wf-seo-share-row .wf-btn {
+        flex: 1 1 calc(50% - 0.4rem);
+      }
+
+      .wf-seo-author {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem 1.1rem;
+      }
+
+      .wf-seo-author-creds {
+        gap: 0.25rem 0.7rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .wf-seo-share-row .wf-btn {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+  <script>
+    function wfToggleMenu(e) {
+      if (e) { if (e.stopPropagation) e.stopPropagation(); }
+      var drawer = document.querySelector('.wf-mobile-drawer');
+      if (!drawer) return;
+      var isOpen = drawer.classList.contains('is-open') || drawer.getAttribute('data-open') === 'true';
+      if (isOpen) {
+        wfCloseMenu(e);
+      } else {
+        drawer.classList.add('is-open', 'open');
+        drawer.setAttribute('data-open', 'true');
+        drawer.style.cssText = 'position:fixed !important; inset:0 !important; z-index:100000 !important; background:rgba(16,13,11,0.98) !important; backdrop-filter:blur(12px) !important; -webkit-backdrop-filter:blur(12px) !important; display:flex !important; flex-direction:column !important; align-items:stretch !important; overflow-y:auto !important; opacity:1 !important; transform:translateX(0) !important; pointer-events:auto !important; visibility:visible !important; transition:opacity 0.3s ease, transform 0.3s ease !important;';
+      }
+    }
+    function wfCloseMenu(e) {
+      if (e) { if (e.stopPropagation) e.stopPropagation(); }
+      var drawer = document.querySelector('.wf-mobile-drawer');
+      if (!drawer) return;
+      drawer.classList.remove('is-open', 'open');
+      drawer.setAttribute('data-open', 'false');
+      drawer.style.cssText = 'position:fixed !important; inset:0 !important; z-index:100000 !important; background:rgba(16,13,11,0.98) !important; backdrop-filter:blur(12px) !important; -webkit-backdrop-filter:blur(12px) !important; display:flex !important; flex-direction:column !important; align-items:stretch !important; overflow-y:auto !important; opacity:0 !important; transform:translateX(100%) !important; pointer-events:none !important; transition:opacity 0.3s ease, transform 0.3s ease !important;';
+    }
+  </script>
+  <style>
+    /* Scoped article SEO and media additions */
+    .blog-post-container .wf-article-figure {
+      margin: 1.5rem 0 2rem;
+    }
+
+    .blog-post-container .wf-article-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 163, 74, .25);
+      box-sizing: border-box;
+    }
+
+    .blog-post-container .wf-article-figure figcaption {
+      font-size: .82rem;
+      line-height: 1.5;
+      color: var(--text-dim, #b9b0a7);
+      text-align: left;
+      margin-top: .55rem;
+    }
+
+    .blog-post-container .wf-article-faq h3 {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      border: 0;
+      padding: 0;
+      margin: 1.3rem 0 .45rem;
+    }
+
+    .blog-post-container .wf-article-faq p {
+      margin-bottom: 1rem;
+    }
+
+    .blog-post-container .wf-article-notes {
+      text-align: left;
+      line-height: 1.6;
+      font-size: .82rem;
+      color: var(--text-dim, #b9b0a7);
+    }
+
+    /* Article-only responsive image and typography balance */
+    .blog-post-container .blog-main-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      max-height: none;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .blog-post-container .blog-main-img-box {
+      margin-top: .65rem;
+      margin-bottom: 1rem;
+    }
+
+    .blog-post-container .wf-article-figure {
+      margin-inline: -1.6rem;
+    }
+
+    .blog-post-container .wf-article-figure img {
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @media (max-width: 640px) {
+      .blog-post-container .blog-main-img {
+        aspect-ratio: 4 / 3;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .blog-post-container .blog-main-img-box {
+        margin-bottom: .8rem !important;
+      }
+
+      .blog-post-container .blog-header {
+        margin-bottom: .85rem;
+      }
+
+      .blog-post-container .blog-body {
+        padding-inline: 0 !important;
+        font-size: .92rem !important;
+        line-height: 1.7 !important;
+        text-align: left !important;
+      }
+
+      .blog-post-container .blog-body p {
+        font-size: .92rem !important;
+        line-height: 1.7 !important;
+        text-align: left !important;
+        margin-bottom: 1.15rem;
+      }
+
+      .blog-post-container .wf-article-figure {
+        margin: 1rem 0 1.5rem;
+      }
+
+      .blog-post-container .wf-article-figure img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        height: auto !important;
+        max-height: none !important;
+      }
+
+      .blog-post-container .wf-article-figure figcaption,
+      .blog-post-container .wf-article-notes {
+        font-size: .78rem;
+        line-height: 1.5;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<noscript>
+  <div style="padding:2rem; max-width:920px; margin:0 auto; font-family:sans-serif; color:#E8E2D5; background:#120E0B; line-height:1.65;">
+    <h1>Classic and Modern Wall Trims and Border Designs for Pakistani Homes</h1>
+    <p>Explore classic and modern wall trims, PU, PS and wooden mouldings, design ideas and installation tips for homes in Islamabad and Rawalpindi.</p>
+    <p><strong>Wall &amp; Floor Home Interior</strong> — Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road, Rawalpindi | Phone: 0300-2444460 | Email: info@wallnfloor.com</p>
+    <p><a href="index.html" style="color:#D4A34A;">Home</a> | <a href="wallpapers.html" style="color:#D4A34A;">Wallpapers</a> | <a href="wall-panels.html" style="color:#D4A34A;">Wall Panels</a> | <a href="flooring.html" style="color:#D4A34A;">Flooring</a> | <a href="interior-cost-calculator.html" style="color:#D4A34A;">Cost Calculator</a> | <a href="blog.html" style="color:#D4A34A;">Blog</a> | <a href="about-us.html" style="color:#D4A34A;">About</a> | <a href="contact-us.html" style="color:#D4A34A;">Contact</a> | <a href="privacy-policy.html" style="color:#D4A34A;">Privacy Policy</a> | <a href="terms-conditions.html" style="color:#D4A34A;">Terms</a></p>
+  </div>
+</noscript>
+
+  <x-dc>
+
+    <helmet>
+      <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/fonts.css">
+      <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/colors.css">
+      <link rel="stylesheet"
+        href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css">
+      <link rel="stylesheet"
+        href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css">
+      <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/base.css">
+      <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/components/ui.css">
+      <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles.css?v=10">
+      <script src="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/_ds_bundle.js"></script>
+      <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+      <style>
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          margin: 0;
+          background: var(--bg);
+          overflow-x: hidden;
+        }
+
+        a {
+          color: var(--accent-gold);
+        }
+
+        a:hover {
+          color: var(--text-strong);
+        }
+
+        img,
+        video {
+          display: block;
+          max-width: 100%;
+          height: auto;
+        }
+
+        ::selection {
+          background: var(--accent-gold);
+          color: var(--wf-ink-950);
+        }
+
+        @keyframes wfCardIn {
+          from {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes wfPageFade {
+          from {
+            opacity: 1;
+            visibility: visible;
+          }
+
+          to {
+            opacity: 0;
+            visibility: hidden;
+          }
+        }
+
+        @keyframes wfHeroFadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(24px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes wfPulse {
+          0% {
+            transform: scale(0.95);
+            opacity: 0.3;
+          }
+
+          50% {
+            transform: scale(1.05);
+            opacity: 0.7;
+          }
+
+          100% {
+            transform: scale(0.95);
+            opacity: 0.3;
+          }
+        }
+
+        .wf-page-loader {
+          position: fixed;
+          inset: 0;
+          background: var(--bg);
+          z-index: 38;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          pointer-events: none;
+          animation: wfPageFade 0.6s ease-out 0.2s forwards;
+        }
+
+        .wf-page-loader.wf-navigating {
+          animation: none;
+          opacity: 1;
+          visibility: visible;
+          transition: opacity 0.3s ease;
+        }
+
+        .wf-hero-anim {
+          opacity: 0;
+          animation: wfHeroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+        }
+
+        .wf-hero-anim-delay {
+          opacity: 0;
+          animation: wfHeroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+        }
+
+        .wf-reveal {
+          opacity: 1;
+          transform: translateY(32px);
+          transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .wf-revealed {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        .wf-reveal-child {
+          opacity: 1;
+          transform: translateY(24px);
+          transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .wf-revealed .wf-reveal-child {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        .wf-revealed .wf-reveal-child:nth-child(1) {
+          transition-delay: 0.1s;
+        }
+
+        .wf-revealed .wf-reveal-child:nth-child(2) {
+          transition-delay: 0.25s;
+        }
+
+        .wf-revealed .wf-reveal-child:nth-child(3) {
+          transition-delay: 0.4s;
+        }
+
+        .wf-btn {
+          transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .wf-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* â”€â”€â”€ MOBILE RESPONSIVE FIX (â‰¤ 640px) â”€â”€â”€ */
+        @media (max-width: 640px) {
+          .wf-global-back-btn {
+            display: flex !important;
+            top: 76px !important;
+            left: 14px !important;
+            width: 36px !important;
+            height: 36px !important;
+            background: rgba(16, 13, 11, 0.8) !important;
+            border: 1px solid rgba(212, 163, 74, 0.5) !important;
+            z-index: 10001 !important;
+            top: 95px !important;
+            left: 16px !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+          }
+
+          .header-nav-desktop {
+            display: none !important;
+          }
+
+          header>div>div>a.wf-btn {
+            display: none !important;
+          }
+
+          header>div>div:last-child {
+            gap: 0 !important;
+          }
+
+          header>div {
+            grid-template-columns: 1fr auto !important;
+            gap: 0.5rem !important;
+          }
+
+          .wf-logo-text span:last-child {
+            display: flex !important;
+          }
+
+          section[style*="min-height:100vh"] {
+            padding-top: 100px !important;
+            padding-bottom: 2.5rem !important;
+            min-height: auto !important;
+          }
+
+          section[style*="min-height:100vh"]>div[style*="grid-template-columns"] {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+          }
+
+          div[style*="background:rgba(255,255,255,0.03)"] {
+            padding: 1.4rem 1rem !important;
+            border-radius: var(--radius-md) !important;
+          }
+
+          h1 {
+            font-size: 2.1rem !important;
+            line-height: 1.2 !important;
+          }
+
+          h3 {
+            font-size: 1.25rem !important;
+          }
+
+          /* Info column spacing */
+          div[style*="display:flex; flex-direction:column; gap:1.4rem"] {
+            gap: 0.9rem !important;
+            margin-bottom: 1.5rem !important;
+          }
+
+          div[style*="display:flex; flex-direction:column; gap:1.4rem"] span[style*="font-size:1.1rem"] {
+            font-size: 0.92rem !important;
+          }
+
+          /* Map height */
+          image-slot#contact-map {
+            aspect-ratio: 16/10 !important;
+            min-height: 260px !important;
+          }
+        }
+      </style>
+    </helmet>
+
+    <div style="background:var(--bg); color:var(--text); font-family:var(--font-body); position:relative;">
+
+
+      <!-- 01 HEADER -->
+      <header
+        style="position:fixed; inset:0 0 auto; z-index:40; background:rgba(16,13,11,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:background 0.3s ease, border-color 0.3s ease;">
+        <div
+          style="width:min(1320px, 100% - 2 * var(--gutter)); margin-inline:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.2rem; padding-block:1rem;">
+          <a href="index.html" class="wf-logo" aria-label="Wall & Floor home">
+            <img decoding="async" loading="eager" fetchpriority="high" src="assets/mark-dark.webp?v=10"
+              alt="Wall & Floor Logo" width="150" height="151" />
+            <span class="wf-logo-text">
+              <span class="wf-logo-title">WALL <span class="wf-amp">&amp;</span> FLOOR</span>
+              <span class="wf-logo-sub"><span class="wf-logo-sub-text">Home <span
+                    class="wf-red-text">Interior</span></span></span>
+            </span>
+          </a>
+          <nav
+            style="display:flex; align-items:center; gap:1.6rem; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; justify-self:center;"
+            class="header-nav-desktop">
+            <a href="index.html">Home</a>
+            <a href="about-us.html">About</a>
+            <a href="contact-us.html">Contact Us</a>
+            <a href="blog.html">Blog</a>
+            <a href="interior-cost-calculator.html">Quick Estimate</a>
+          </nav>
+          <div style="display:flex; align-items:center; gap:1rem; flex:none; justify-self:end;">
+            <a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20am%20interested%20in%20your%20interior%20services."
+              target="_blank" rel="noopener" class="wf-btn wf-btn--primary wf-get-quote-btn"
+              style="white-space:nowrap; padding:0.5rem 0.9rem; font-size:0.68rem;">Get Quote</a>
+            <button onClick="{{ toggleMenu }}" aria-label="Open menu" onclick="wfToggleMenu(event)"
+              style="display:inline-flex; align-items:center; justify-content:center; width:2.4rem; height:2.4rem; border-radius:var(--radius-xs); border:1px solid var(--border-strong); background:rgba(255,255,255,0.04); color:var(--text-strong); cursor:pointer;"
+              class="header-menu-btn">
+              <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.6">
+                <line x1="3" y1="7" x2="21" y2="7" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="17" x2="21" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- mobile / full drawer -->
+      <div class="wf-mobile-drawer" style="{{ drawerStyle }}">
+        <!-- Top bar: label + close -->
+        <div
+          style="display:flex; align-items:center; justify-content:space-between; padding:1.2rem 1.4rem; border-bottom:1px solid rgba(212,163,74,0.25); flex-shrink:0;">
+          <span
+            style="font-family:var(--font-display); font-size:0.9rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent-gold);">WALL
+            &amp; FLOOR</span>
+          <button onClick="{{ closeMenu }}" aria-label="Close menu" onclick="wfCloseMenu(event)"
+            style="width:2.4rem; height:2.4rem; display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(212,163,74,0.4); background:rgba(255,255,255,0.06); color:#FFFFFF; cursor:pointer; border-radius:4px;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <!-- Nav links in a row -->
+        <div
+          style="display:flex; align-items:stretch; border-bottom:1px solid rgba(212,163,74,0.25); flex-shrink:0; background:rgba(255,255,255,0.02);">
+          <a href="index.html" onClick="{{ closeMenu }}"
+            style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.1rem 0.5rem; font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFFFFF; border-right:1px solid rgba(212,163,74,0.2); text-align:center; text-decoration:none; transition:background 0.2s, color 0.2s;">Home</a>
+          <a href="about-us.html" onClick="{{ closeMenu }}"
+            style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.1rem 0.5rem; font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFFFFF; border-right:1px solid rgba(212,163,74,0.2); text-align:center; text-decoration:none; transition:background 0.2s, color 0.2s;">About</a>
+          <a href="contact-us.html" onClick="{{ closeMenu }}"
+            style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.1rem 0.5rem; font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFFFFF; border-right:1px solid rgba(212,163,74,0.2); text-align:center; text-decoration:none; transition:background 0.2s, color 0.2s;">Contact</a>
+          <a href="blog.html" onClick="{{ closeMenu }}"
+            style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.1rem 0.5rem; font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFFFFF; border-right:1px solid rgba(212,163,74,0.2); text-align:center; text-decoration:none; transition:background 0.2s, color 0.2s;">Blog</a>
+          <a href="interior-cost-calculator.html" onClick="{{ closeMenu }}"
+            style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.1rem 0.5rem; font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#FFFFFF; text-align:center; text-decoration:none; transition:background 0.2s, color 0.2s;">Quick
+            Estimate</a>
+        </div>
+        <!-- Categories accordion -->
+        <div style="flex-shrink:0; border-bottom:1px solid rgba(212,163,74,0.25);">
+          <button onClick="{{ toggleDrawerCats }}"
+            style="width:100%; display:flex; align-items:center; justify-content:space-between; padding:1.1rem 1.4rem; background:transparent; border:none; cursor:pointer; color:#FFFFFF;">
+            <span
+              style="font-family:var(--font-display); font-size:0.85rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-gold);">Categories</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+              style="{{ drawerCatsChevronStyle }}">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <sc-if value="{{ drawerCatsOpen }}" hint-placeholder-val="{{ false }}">
+            <div
+              style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.6rem; padding:0.4rem 1.2rem 1.2rem; background:rgba(0,0,0,0.3);">
+              <a href="index.html#wallpapers" onClick="{{ closeMenu }}"
+                style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Wallpapers</a>
+              <a href="index.html#wall-panels" onClick="{{ closeMenu }}"
+                style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Wall
+                Panels</a>
+              <a href="index.html#wall-blinds" onClick="{{ closeMenu }}"
+                style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Wall
+                Blinds</a>
+              <a href="index.html#ceiling" onClick="{{ closeMenu }}"
+                style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Ceiling</a>
+              <a href="index.html#moulding" onClick="{{ closeMenu }}"
+                style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Moulding</a>
+              <a href="index.html#flooring" onClick="{{ closeMenu }}"
+                style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Flooring</a>
+              <a href="index.html#curtains" onClick="{{ closeMenu }}"
+                style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Motorized
+                Curtains</a>
+              <a href="index.html#turnkey" onClick="{{ closeMenu }}"
+                style="padding:0.75rem 0.5rem; font-family:var(--font-display); font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#FFFFFF; background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,74,0.3); text-align:center; display:block; text-decoration:none; border-radius:2px;">Turnkey
+                Interior</a>
+            </div>
+          </sc-if>
+        </div>
+        <!-- Get Quote -->
+        <div style="padding:1.4rem; flex-shrink:0;">
+          <a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20am%20interested%20in%20your%20interior%20services."
+            target="_blank" rel="noopener" onClick="{{ closeMenu }}" class="wf-btn wf-btn--primary"
+            style="width:100%; text-align:center; display:block; box-sizing:border-box; padding:0.9rem; font-size:0.85rem; font-weight:700; letter-spacing:0.08em;">Get
+            Quote on WhatsApp</a>
+        </div>
+      </div>
+
+
+
+      <section class="blog-post-wrapper">
+        <div class="blog-post-container">
+
+
+          <!-- Visual Breadcrumb Navigation -->
+          <nav aria-label="Breadcrumb" style="margin-bottom:1.4rem;">
+            <span style="font-size:0.73rem;color:rgba(255,255,255,0.3);">
+              <a href="index.html" style="color:rgba(212,163,74,0.6);text-decoration:none;">Home</a>
+              <span style="margin:0 0.35rem;opacity:0.35;">&#x203A;</span>
+              <a href="blog.html" style="color:rgba(212,163,74,0.6);text-decoration:none;">Blog</a>
+              <span style="margin:0 0.35rem;opacity:0.35;">&#x203A;</span>
+              <span style="color:rgba(255,255,255,0.45);">Wall Moulding</span>
+            </span>
+          </nav>
+
+          <!-- Header Section -->
+          <div class="blog-header">
+            <h1 class="blog-title">Classic and Modern Wall Trims and Border Designs for Pakistani Homes</h1>
+            <p class="blog-intro-text">A plain wall can feel surprisingly different with a few well-placed lines and
+              borders. Whether you prefer timeless detail or a clean contemporary finish, this guide explains how to use
+              <a href="wall-moulding.html">Mouldings & Trims</a>, <a href="classic-wall-frames.html">Classic Wall
+                Frames</a>, <a href="modern-wall-frames.html">Modern Wall Frames</a>, <a
+                href="panel-moulding.html">Panel Moulding</a>, <a href="corner-moulding.html">Corner Moulding</a>, <a
+                href="decorative-trims.html">Decorative Trims</a>, and <a href="gold-accent-trims.html">Gold Accent
+                Trims</a> to bring character to your home without overwhelming the room.
+            </p>
+          </div>
+
+
+          <!-- Reading Time -->
+          <div
+            style="display:inline-flex;align-items:center;gap:0.45rem;margin-top:0.75rem;font-size:0.75rem;color:rgba(255,255,255,0.38);">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
+              style="flex-shrink:0;">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span id="wf-article-reading-time">10 min read</span>
+            <span style="opacity:0.5;">&#xB7;</span>
+            <span>Updated <time datetime="2026-12-11">11 December 2026</time></span>
+          </div>
+
+          <!-- Main Hero Image -->
+          <div class="blog-main-img-box">
+            <img decoding="async" loading="eager" fetchpriority="high"
+              src="assets/wall-moulding-classic-living-room.webp"
+              srcset="assets/wall-moulding-classic-living-room-768.webp 768w, assets/wall-moulding-classic-living-room.webp 1536w"
+              sizes="(max-width: 780px) 100vw, 780px"
+              alt="Cream living room with symmetrical decorative wall moulding, warm lighting and neutral furnishings"
+              class="blog-main-img" width="1536" height="558">
+          </div>
+
+          <p class="wf-article-notes">Design images in this article are AI-generated inspiration, not photographs of
+            completed Wall &amp; Floor projects.</p>
+          <!-- Key Takeaways Highlight Box -->
+          <div class="blog-highlight-box">
+            <div class="blog-highlight-heading">Key Takeaways</div>
+
+            <ul class="blog-key-bullets">
+              <li><span class="red-dash">—</span> Choose classic or modern wall frames according to the room’s
+                proportions, furniture and lighting.</li>
+              <li><span class="red-dash">—</span> Compare PU, PS and wooden trims, and check wall condition before
+                deciding on a material.</li>
+              <li><span class="red-dash">—</span> Plan the frame layout, paint finish and installation details before
+                requesting a quote in Rawalpindi or Islamabad.</li>
+            </ul>
+
+          </div>
+
+          <!-- Table of Contents -->
+
+          <div class="blog-toc-box">
+            <div class="blog-toc-heading">Table of Contents</div>
+            <ul class="blog-toc-list">
+              <li><a href="#exploring-mouldings-trims">Choosing Mouldings & Trims for your walls</a></li>
+              <li><a href="#exploring-classic-wall-frames">Classic Wall Frames: timeless character</a></li>
+              <li><a href="#exploring-modern-wall-frames">Modern Wall Frames: clean lines and simplicity</a></li>
+              <li><a href="#exploring-panel-moulding">Panel Moulding: giving plain walls depth</a></li>
+              <li><a href="#exploring-corner-moulding">Corner Moulding: finishing the edges</a></li>
+              <li><a href="#exploring-decorative-trims">Decorative Trims: small details that matter</a></li>
+              <li><a href="#exploring-gold-accent-trims">Gold Accent Trims: adding warmth without excess</a></li>
+              <li><a href="#wall-moulding-cost">Cost and installation planning</a></li>
+              <li><a href="#wall-trim-faq">Frequently asked questions</a></li>
+              <li><a href="#conclusion">Choosing the right design for your home</a></li>
+
+            </ul>
+          </div>
+
+
+          <!-- Article Body -->
+          <div class="blog-body">
+            <p>Sometimes a room has good furniture, fresh paint and plenty of light, yet it still feels unfinished. The
+              walls may simply need a little definition. A narrow border around a doorway, a set of rectangular frames
+              behind a sofa or a carefully placed gold accent can give the room a sense of order without a major
+              renovation. In Pakistani homes, particularly in Rawalpindi and Islamabad, it is also worth thinking about
+              dust, monsoon moisture and how often surfaces will need cleaning. Below, we look at Mouldings & Trims,
+              Classic Wall Frames, Modern Wall Frames, Panel Moulding, Corner Moulding, Decorative Trims, and Gold
+              Accent Trims, with practical ideas for choosing a design that will still look good after the furniture is
+              in place and everyday life resumes.</p>
+            <h2 id="exploring-mouldings-trims">Choosing <a href="wall-moulding.html">Mouldings & Trims</a> for your
+              walls</h2>
+            <p>Start by deciding what the wall actually needs. Mouldings & Trims can define the edge of a ceiling, frame
+              a doorway or create a border around a painted feature wall. A slim, flat profile works well when the
+              furniture already has plenty of detail. A wider, curved profile can give a more formal drawing room the
+              architectural character it is missing. Material matters too: polyurethane (PU) is lightweight and
+              generally moisture-resistant, polystyrene (PS) is another lightweight decorative option, while wood offers
+              a natural finish but needs more care around moisture and pests. Check the specific product rather than
+              assuming every trim performs the same way.</p>
+            <p>Before ordering Mouldings & Trims, measure the actual lengths of the walls and note windows, switches,
+              door frames and awkward corners. Linear footage, the profile size, corner cuts, surface preparation and
+              paint all influence the final cost. A dusty, uneven or damp wall should be addressed before installation.
+              It is much easier to check those details at the start than to discover gaps, visible joints or lifting
+              edges after the room has been painted.</p>
+            <h2 id="exploring-classic-wall-frames"><a href="classic-wall-frames.html">Classic Wall Frames</a>: timeless
+              character</h2>
+            <figure class="wf-article-figure"><img src="assets/classic-wall-frame-design.webp"
+                alt="Ornate cream picture-frame wall mouldings above a sofa with matching wall sconces" width="760"
+                height="516" loading="lazy" decoding="async">
+              <figcaption>Classic inspiration: curved corner details and symmetrical frames create a more formal look.
+              </figcaption>
+            </figure>
+            <p>Think of the traditional drawing room: a pair of sofas, curtains with a soft drape and a central wall
+              that needs something more than a picture. Classic Wall Frames suit this setting particularly well. Tall
+              rectangles with gently curved or stepped moulding profiles introduce symmetry without making the room feel
+              crowded. Warm white, ivory and soft beige are easy colours to work with, especially alongside dark wooden
+              furniture. Painting the frames in the same shade as the wall produces a quieter, more understated version
+              of the classic look.</p>
+            <p>When choosing Classic Wall Frames, resist the temptation to copy a large European-style wall arrangement
+              straight from a photograph. The original room may have higher ceilings and considerably more space. In a
+              compact bedroom or drawing room, fewer frames with generous gaps often look better than several narrow
+              ones. Take measurements and a photo of your furniture to our Adyala Road showroom so you can compare
+              profile sizes and finishes before deciding. Older walls may also need extra preparation, which should be
+              reflected in the quote.</p>
+            <h2 id="exploring-modern-wall-frames"><a href="modern-wall-frames.html">Modern Wall Frames</a>: clean lines
+              and simplicity</h2>
+            <figure class="wf-article-figure"><img src="assets/modern-wall-frame-design.webp"
+                alt="Minimal rectangular greige wall frames behind a contemporary beige sofa" width="770" height="476"
+                loading="lazy" decoding="async">
+              <figcaption>Modern inspiration: slim tone-on-tone frames keep the room calm and uncluttered.</figcaption>
+            </figure>
+            <p>The appeal of Modern Wall Frames is in their simplicity. Flat or lightly stepped strips, clean rectangles
+              and well-balanced spacing can make a TV lounge or bedroom feel more considered without adding visual
+              clutter. A tone-on-tone arrangement in greige, muted sage or warm white works beautifully with
+              contemporary furniture. If the wall is already covered in textured wallpaper or has a bold TV panel, a
+              single restrained border may be all you need.</p>
+            <p>Plan Modern Wall Frames around the furniture rather than treating the empty wall as a blank canvas.
+              Behind a bed, for example, align the central frame with the headboard and leave enough space for bedside
+              lights. On a TV wall, keep sockets and cable access clear. During Islamabad's humid months, choose a
+              suitable material and resolve any dampness before installation. The schedule will depend on wall
+              preparation, the number of frames and the finish required, so confirm the timeline when the room is
+              measured.</p>
+            <h2 id="exploring-panel-moulding"><a href="panel-moulding.html">Panel Moulding</a>: giving plain walls depth
+            </h2>
+            <p>Panel Moulding is a good way to give a long, empty wall some depth without covering the whole surface in
+              cladding. In a dining room, a series of rectangular panels can bring structure to a wall that otherwise
+              feels bare. In a hallway, a lower framed section can add character while leaving the upper wall light and
+              open. The frames can also be used to outline a contrasting paint colour or a selected section of
+              wallpaper.</p>
+            <p>The most important part of Panel Moulding is the layout. Mark out the rectangles with low-tack painter's
+              tape first, then stand at the usual entrance to the room and see how the arrangement looks. Check the
+              relationship with chairs, wall lights, artwork and skirting. Even spacing and neatly finished corner
+              joints usually make more difference than an expensive profile. If you are choosing an imported finish, ask
+              about availability before finalising the installation date.</p>
+            <h2 id="exploring-corner-moulding"><a href="corner-moulding.html">Corner Moulding</a>: finishing the edges
+            </h2>
+            <p>A room can have lovely paint and carefully selected furniture, but unfinished junctions can draw the eye
+              for all the wrong reasons. Corner Moulding helps give those transitions a more deliberate appearance,
+              whether at an internal corner, an exposed edge or a meeting point between two surfaces. Choose a profile
+              that suits the type of corner and the surrounding wall treatment. In busy corridors or family spaces, an
+              appropriate edge profile may also help protect vulnerable corners from everyday knocks.</p>
+            <p>With Corner Moulding, a neat fit is more important than a complicated design. Real walls are not always
+              perfectly square, so corners need to be measured and cut carefully instead of assuming every angle is
+              exactly 90 degrees. Match the finish to the adjacent wall or trim, and check that the joints sit flush.
+              Moulding can disguise a small cosmetic gap, but it should never be used to cover an active leak, damp
+              patch or underlying wall damage.</p>
+            <h2 id="exploring-decorative-trims"><a href="decorative-trims.html">Decorative Trims</a>: small details that
+              matter</h2>
+            <p>Decorative Trims are useful when you want to draw attention to a particular part of the room rather than
+              decorate every surface. A narrow border around wallpaper, a framed section behind a console table or a
+              subtle line beside a doorway can make the design feel complete. In a smaller room, keep the number of
+              different profiles low. Repeating one simple shape often creates a more cohesive finish than combining
+              several ornate patterns.</p>
+            <p>When comparing Decorative Trims, look at the actual sample in daylight and under warm evening lighting.
+              Some painted or metallic finishes appear quite different in person than they do in online photos. Ask
+              whether the quote includes adhesive, cutting, joint finishing and painting, or only the trim itself. These
+              details matter when you are comparing prices between suppliers. The most suitable option is the one that
+              fits both the room and your budget, not necessarily the most decorative one.</p>
+            <h2 id="exploring-gold-accent-trims"><a href="gold-accent-trims.html">Gold Accent Trims</a>: adding warmth
+              without excess</h2>
+            <figure class="wf-article-figure"><img src="assets/gold-accent-wall-trim.webp"
+                alt="Thin gold borders on charcoal and beige accent walls with warm lighting" width="1536" height="496"
+                loading="lazy" decoding="async">
+              <figcaption>Gold trim inspiration: narrow metallic lines work well as a restrained accent.</figcaption>
+            </figure>
+            <p>Gold Accent Trims work best when they have something to relate to in the room: a brass pendant, a warm
+              metallic mirror frame or the handles on a sideboard. A thin brushed-gold border on a deep charcoal or warm
+              neutral wall can look refined without dominating the space. In a formal drawing room, a narrow metallic
+              detail inside a larger painted frame is another option. Avoid filling every wall with shiny gold; a few
+              well-chosen accents usually have a stronger effect.</p>
+            <p>Before selecting Gold Accent Trims, compare matte, brushed and glossy finishes in the room's lighting. A
+              glossy strip may reflect more light than expected, especially near windows or spotlights. Check the
+              material and finish for suitability in humid areas, and follow the supplier's cleaning instructions. A
+              soft cloth is a sensible starting point; avoid abrasive cleaners that could damage the decorative surface.
+              Good alignment and tidy joins are especially noticeable on metallic trims, so take care with the
+              installation.</p>
+            <h2 id="wall-moulding-cost">Wall moulding cost and installation in Islamabad and Rawalpindi</h2>
+            <p>When comparing wall trim prices, ask what is included in the installed rate. A simple rectangular frame
+              and an ornate arrangement may use similar lengths of moulding but require very different amounts of
+              cutting, filling and painting. Calculate the running feet of all four sides of each frame, then allow for
+              corner cuts and wastage. Request a quotation that separates profiles, adhesive, labour, wall repairs and
+              finishing.</p>
+            <p>Before work begins, agree on the frame spacing, profile width, corner finish and paint sample. Clear the
+              positions of electrical sockets and switches, and ask how long the adhesive and finish need to cure. If
+              you are renovating an older house or see peeling paint after the monsoon, resolve the moisture problem
+              first. For help planning the wider room, use our <a href="interior-cost-calculator.html">interior cost
+                calculator</a> as a starting point or <a href="contact-us.html">contact our showroom</a> for a
+              project-specific quotation.</p>
+            <h2 id="wall-trim-faq">Frequently asked questions</h2>
+            <details class="wf-faq-item">
+              <summary class="wf-faq-summary">What is the difference between classic and modern wall trims?<span
+                  class="wf-faq-plus">+</span></summary>
+              <div class="wf-faq-answer">Classic trims tend to have curved, layered or ornamental profiles. Modern trims
+                generally use flat or
+                lightly stepped profiles with simpler rectangular layouts. Choose the profile that suits your room and
+                furniture.</div>
+            </details>
+            <details class="wf-faq-item">
+              <summary class="wf-faq-summary">Which material is best for wall moulding in Pakistan?<span
+                  class="wf-faq-plus">+</span></summary>
+              <div class="wf-faq-answer">PU and PS are lightweight decorative options; wood provides a natural finish.
+                The right choice depends
+                on the product specification, wall condition, exposure to moisture, paint compatibility and budget. Fix
+                active dampness before installing any trim.</div>
+            </details>
+            <details class="wf-faq-item">
+              <summary class="wf-faq-summary">How much does wall moulding cost in Islamabad or Rawalpindi?<span
+                  class="wf-faq-plus">+</span></summary>
+              <div class="wf-faq-answer">The installed cost depends on the total running feet, material, profile size,
+                number of corners, wall
+                preparation, paint and labour. Ask for an itemised quotation after measuring the space rather than
+                comparing material-only rates.</div>
+            </details>
+            <details class="wf-faq-item">
+              <summary class="wf-faq-summary">Can wall trims be painted the same colour as the wall?<span
+                  class="wf-faq-plus">+</span></summary>
+              <div class="wf-faq-answer">Yes, many paintable profiles can be finished in the same colour as the wall for
+                a subtle effect. Follow
+                the manufacturer’s instructions for primer and compatible paint.</div>
+            </details>
+            <details class="wf-faq-item">
+              <summary class="wf-faq-summary">Can moulding be installed on a damp wall?<span
+                  class="wf-faq-plus">+</span></summary>
+              <div class="wf-faq-answer">Do not install decorative trim over active dampness or loose paint. Identify
+                and repair the moisture
+                source, allow the surface to dry, then prepare it according to the adhesive and trim specifications.
+              </div>
+            </details>
+            <details class="wf-faq-item">
+              <summary class="wf-faq-summary">How do I choose a wall frame layout for a small room?<span
+                  class="wf-faq-plus">+</span></summary>
+              <div class="wf-faq-answer">Use fewer, larger frames with consistent gaps. Mark the design with painter’s
+                tape, then check the
+                proportions from the doorway and against furniture, sockets and lights before installation.</div>
+            </details>
+            <h2 id="conclusion">Choosing the right design for your home</h2>
+            <p>There is no need to use every type of trim in one room. Start with what suits your space: Mouldings &
+              Trims for architectural definition, Classic Wall Frames for traditional character, Modern Wall Frames for
+              a simpler look, Panel Moulding for depth, Corner Moulding for neat transitions, Decorative Trims for
+              selected details and Gold Accent Trims for a touch of warmth. Decide on a layout, compare physical samples
+              and work out the full installed cost before committing. If you live in Rawalpindi or Islamabad and are
+              unsure where to begin, bring a few room photos and approximate measurements to the Wall & Floor showroom
+              on Adyala Road. Seeing the profiles in person can make it much easier to choose a design you will enjoy
+              living with, rather than one that only looks good in a photograph.</p>
+          </div>
+
+
+
+          <!-- Social Share Buttons -->
+          <div class="wf-seo-share-row">
+            <span class="wf-seo-share-label">Share</span>
+            <a href="https://wa.me/?text=Classic+and+Modern+Wall+Trims+and+Border+Designs+for+Pakistani+Homes+%2D+https%3A%2F%2Fwww.wallnfloor.com%2Fblog-trims-classic-modern.html"
+              class="wf-btn wf-btn--outline wf-btn--sm" target="_blank" rel="noopener noreferrer"
+              aria-label="Share on WhatsApp">WhatsApp</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wallnfloor.com%2Fblog-trims-classic-modern.html"
+              class="wf-btn wf-btn--outline wf-btn--sm" target="_blank" rel="noopener noreferrer"
+              aria-label="Share on Facebook">Facebook</a>
+            <a href="https://twitter.com/share?url=https%3A%2F%2Fwww.wallnfloor.com%2Fblog-trims-classic-modern.html&amp;text=Classic+and+Modern+Wall+Trims+and+Border+Designs+for+Pakistani+Homes"
+              class="wf-btn wf-btn--outline wf-btn--sm" target="_blank" rel="noopener noreferrer"
+              aria-label="Share on Twitter">Twitter</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.wallnfloor.com%2Fblog-trims-classic-modern.html"
+              class="wf-btn wf-btn--outline wf-btn--sm" target="_blank" rel="noopener noreferrer"
+              aria-label="Share on LinkedIn">LinkedIn</a>
+            <a href="https://www.instagram.com/wallnfloor_lnterior/" class="wf-btn wf-btn--outline wf-btn--sm"
+              onclick="if (navigator.share) { navigator.share({ title: document.title, url: window.location.href }).catch(function(){}); } else { navigator.clipboard.writeText(window.location.href); alert('Article link copied to clipboard! Paste it on Instagram.'); window.open('https://www.instagram.com/wallnfloor_lnterior/', '_blank'); } return false;"
+              aria-label="Share on Instagram">Instagram</a>
+          </div>
+
+          <!-- Author Bio — E-E-A-T Trust Signal -->
+          <div class="wf-seo-author">
+            <div class="wf-seo-avatar">W</div>
+            <div class="wf-seo-author-body">
+              <div class="wf-seo-author-top">
+                <span class="wf-seo-author-name">Wall &amp; Floor Interior Team</span>
+                <span class="wf-seo-author-tag">Author</span>
+              </div>
+              <p class="wf-seo-author-desc">The Wall &amp; Floor Interior Team shares practical advice on wall finishes,
+                flooring, curtains and interior design. Visit our Adyala Road showroom in Rawalpindi to compare
+                materials and discuss your project.</p>
+              <div class="wf-seo-author-creds">
+                <span>Rawalpindi &amp; Islamabad</span>
+                <span><a href="about-us.html">About Wall &amp; Floor</a></span>
+                <span><a href="contact-us.html">Showroom &amp; contact details</a></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Articles Internal Links -->
+          <div class="related-articles-section">
+            <h3 class="related-articles-heading">Related Articles</h3>
+            <div class="related-grid">
+
+              <a href="blog-gypsum-false-pvc.html" class="related-card">
+                <img decoding="async" loading="lazy" src="assets/cat_ceiling.webp"
+                  alt="Transforming Spaces: Gypsum, False Ceiling, and PVC Panels" class="related-card-img" width="1024"
+                  height="1024">
+                <div class="related-card-content">
+                  <span class="related-card-cat">Ceiling</span>
+                  <h4 class="related-card-title">Transforming Spaces: Gypsum, False Ceiling, and PVC Panels</h4>
+                </div>
+              </a>
+
+              <a href="blog-3d-moulding-led.html" class="related-card">
+                <img decoding="async" loading="lazy" src="assets/ceiling_showcase.webp"
+                  alt="Modern Aesthetics: 3D Ceiling Designs, Ceiling Moulding, and LED" class="related-card-img"
+                  width="1024" height="1024">
+                <div class="related-card-content">
+                  <span class="related-card-cat">Ceiling</span>
+                  <h4 class="related-card-title">Modern Aesthetics: 3D Ceiling Designs, Ceiling Moulding, and LED</h4>
+                </div>
+              </a>
+
+              <a href="blog-wooden-ps-charcoal-panels.html" class="related-card">
+                <img decoding="async" loading="lazy" src="assets/cat_panels.webp"
+                  alt="The Ultimate Guide to Wooden, PS Solid, and Charcoal Wall Panels" class="related-card-img"
+                  width="1024" height="1024">
+                <div class="related-card-content">
+                  <span class="related-card-cat">Wall Panels</span>
+                  <h4 class="related-card-title">The Ultimate Guide to Wooden, PS Solid, and Charcoal Wall Panels</h4>
+                </div>
+              </a>
+
+            </div>
+          </div>
+
+          <!-- Compact Interactive CTA Banner -->
+          <div class="blog-cta-box">
+            <h3>Find the Right Wall Trim for Your Space</h3>
+            <p>Not sure which moulding profile, wall frame or decorative border will suit your room? Share a few photos
+              and measurements with our interior team for a free consultation.</p>
+            <a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20read%20your%20article%20on%20wall%20trims%20and%20moulding%20and%20would%20like%20a%20free%20consultation."
+              target="_blank" rel="noopener" class="blog-cta-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              Get Free WhatsApp Quote
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- FOOTER -->
+      <style>
+        .wf-footer-container {
+          width: min(1240px, 100% - 2 * var(--gutter, 1.2rem));
+          margin-inline: auto;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1.2rem;
+          flex-wrap: wrap;
+        }
+
+        .wf-footer-brand {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+        }
+
+        .wf-footer-nav {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 0.5rem 0.9rem;
+          font-size: 0.8rem;
+        }
+
+        .wf-footer-right {
+          display: flex;
+          align-items: center;
+          gap: 1.2rem;
+          flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+          footer.wf-footer {
+            padding-block: 1.8rem 5.5rem !important;
+          }
+
+          .wf-footer-container {
+            flex-direction: column !important;
+            text-align: center !important;
+            gap: 1.2rem !important;
+          }
+
+          .wf-footer-brand {
+            justify-content: center !important;
+          }
+
+          .wf-footer-nav {
+            justify-content: center !important;
+            gap: 0.6rem 0.8rem !important;
+            padding-inline: 0.5rem;
+          }
+
+          .wf-footer-right {
+            flex-direction: column !important;
+            justify-content: center !important;
+            gap: 0.8rem !important;
+          }
+
+          .wf-footer-divider {
+            display: none !important;
+          }
+        }
+      </style>
+
+      <!-- FOOTER -->
+      <style>
+        .wf-footer-container {
+          width: min(1240px, 100% - 2 * var(--gutter, 1.2rem));
+          margin-inline: auto;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1.2rem;
+          flex-wrap: wrap;
+        }
+
+        .wf-footer-brand {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+        }
+
+        .wf-footer-nav {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 0.5rem 0.9rem;
+          font-size: 0.8rem;
+        }
+
+        .wf-footer-right {
+          display: flex;
+          align-items: center;
+          gap: 1.2rem;
+          flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+          footer.wf-footer {
+            padding-block: 1.8rem 5.5rem !important;
+          }
+
+          .wf-footer-container {
+            flex-direction: column !important;
+            text-align: center !important;
+            gap: 1.2rem !important;
+          }
+
+          .wf-footer-brand {
+            justify-content: center !important;
+          }
+
+          .wf-footer-nav {
+            justify-content: center !important;
+            gap: 0.6rem 0.8rem !important;
+            padding-inline: 0.5rem;
+          }
+
+          .wf-footer-right {
+            flex-direction: column !important;
+            justify-content: center !important;
+            gap: 0.8rem !important;
+          }
+
+          .wf-footer-divider {
+            display: none !important;
+          }
+        }
+      </style>
+
+      <!-- FOOTER -->
+      <style>
+        .wf-footer-container {
+          width: min(1240px, 100% - 2 * var(--gutter, 1.2rem));
+          margin-inline: auto;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1.2rem;
+          flex-wrap: wrap;
+        }
+
+        .wf-footer-brand {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+        }
+
+        .wf-footer-nav {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 0.5rem 0.9rem;
+          font-size: 0.8rem;
+        }
+
+        .wf-footer-right {
+          display: flex;
+          align-items: center;
+          gap: 1.2rem;
+          flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+          footer.wf-footer {
+            padding-block: 1.5rem 1.6rem !important;
+          }
+
+          .wf-footer-container {
+            flex-direction: column !important;
+            text-align: center !important;
+            gap: 1rem !important;
+          }
+
+          .wf-footer-brand {
+            justify-content: center !important;
+          }
+
+          .wf-footer-nav {
+            justify-content: center !important;
+            gap: 0.5rem 0.7rem !important;
+            padding-inline: 0.5rem;
+          }
+
+          .wf-footer-right {
+            flex-direction: column !important;
+            justify-content: center !important;
+            gap: 0.7rem !important;
+          }
+
+          .wf-footer-divider {
+            display: none !important;
+          }
+        }
+      </style>
+
+      <footer class="wf-footer"
+        style="background:var(--bg-deep); border-top:1px solid var(--border); padding-block:1.2rem 1.2rem;">
+        <div class="wf-footer-container">
+          <div class="wf-footer-brand">
+            <img decoding="async" loading="lazy" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo"
+              style="width:22px; height:22px; object-fit:contain;" width="150" height="151" />
+            <span
+              style="font-family:var(--font-display); font-weight:700; letter-spacing:0.06em; color:var(--text-strong); font-size:0.88rem; text-transform:uppercase;">WALL
+              &amp; FLOOR</span>
+          </div>
+
+          <div class="wf-footer-nav">
+            <a href="index.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;"
+              onmouseover="this.style.color='var(--accent-gold)'"
+              onmouseout="this.style.color='var(--text-dim)'">Home</a>
+            <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+            <a href="interior-cost-calculator.html"
+              style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;"
+              onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Quick
+              Estimate</a>
+            <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+            <a href="about-us.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;"
+              onmouseover="this.style.color='var(--accent-gold)'"
+              onmouseout="this.style.color='var(--text-dim)'">About</a>
+            <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+            <a href="contact-us.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;"
+              onmouseover="this.style.color='var(--accent-gold)'"
+              onmouseout="this.style.color='var(--text-dim)'">Contact</a>
+            <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+            <a href="blog.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;"
+              onmouseover="this.style.color='var(--accent-gold)'"
+              onmouseout="this.style.color='var(--text-dim)'">Blog</a>
+            <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+            <a href="privacy-policy.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;"
+              onmouseover="this.style.color='var(--accent-gold)'"
+              onmouseout="this.style.color='var(--text-dim)'">Privacy Policy</a>
+            <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
+            <a href="terms-conditions.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;"
+              onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Terms
+              &amp; Conditions</a>
+          </div>
+
+          <div class="wf-footer-right">
+            <div style="display:flex; align-items:center; gap:0.8rem;">
+              <a href="https://www.facebook.com/wallnfloor16/" target="_blank" rel="noopener" aria-label="Facebook"
+                style="color:var(--text-dim); text-decoration:none; font-size:0.8rem; display:inline-flex; align-items:center; gap:0.35rem; transition:color 0.25s;"
+                onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg> Facebook
+              </a>
+              <a href="https://www.instagram.com/wallnfloor_lnterior/" target="_blank" rel="noopener"
+                aria-label="Instagram"
+                style="color:var(--text-dim); text-decoration:none; font-size:0.8rem; display:inline-flex; align-items:center; gap:0.35rem; transition:color 0.25s;"
+                onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg> Instagram
+              </a>
+            </div>
+            <span class="wf-footer-divider" style="color:rgba(255,255,255,0.15);">|</span>
+            <small style="color:var(--text-muted); font-size:0.75rem;">© 2026 Wall &amp; Floor. All rights
+              reserved.</small>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Floating WhatsApp button -->
+      <a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20am%20interested%20in%20your%20interior%20services."
+        target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+        style="position:fixed; bottom:1.6rem; right:1.6rem; z-index:45; width:3.4rem; height:3.4rem; border-radius:999px; background:var(--wf-success); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-lift);">
+        <i data-lucide="message-circle" style="width:22px; height:22px; color:white;"></i>
+      </a>
+
+    </div>
+
+  </x-dc>
+  <script type="text/x-dc" data-dc-script
+    data-props="{&quot;whatsappNumber&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;923002444460&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contact&quot;}, &quot;phoneNumber&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;0300-2444460&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contact&quot;}, &quot;email&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;info@wallnfloor.com&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contact&quot;}, &quot;address&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road, Rawalpindi&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contact&quot;}}">
+const MAIN_PAGE = 'index.html';
+
+const CATEGORY_LINKS = [
+  { id: 'wallpapers', title: 'Wallpapers' },
+  { id: 'wall-panels', title: 'Wall Panels' },
+  { id: 'wall-blinds', title: 'Wall Blinds' },
+  { id: 'ceiling', title: 'Ceiling' },
+  { id: 'flooring', title: 'Flooring' },
+  { id: 'turnkey', title: 'Turnkey Works' }
+];
+
+const INTEREST_OPTIONS = ['Wallpapers', 'Wall Panels', 'Wall Blinds', 'Ceiling', 'Moulding', 'Flooring', 'Motorized Curtains', 'Turnkey Interior Works', 'Not Sure Yet'];
+
+class Component extends DCLogic {
+  state = {drawerCatsOpen: false, 
+    scrolled: false, menuOpen: false,
+    formName: '', formPhone: '', formInterest: INTEREST_OPTIONS[0], formMessage: ''
+  };
+  toggleDrawerCats = () => this.setState((s) => ({ drawerCatsOpen: !s.drawerCatsOpen }));
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const y = window.scrollY || 0;
+      if ((y > 30) !== this.state.scrolled) this.setState({ scrolled: y > 30 });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+    this._refreshIcons();
+
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('wf-revealed');
+          this._io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
+    
+    setTimeout(() => {
+      document.querySelectorAll('.wf-reveal').forEach(el => this._io.observe(el));
+    }, 100);
+
+  }
+  componentDidUpdate() { this._refreshIcons(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); }
+  _refreshIcons() { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); }
+
+  toggleMenu = () => this.setState((s) => ({ menuOpen: !s.menuOpen }));
+  closeMenu = () => this.setState({ menuOpen: false });
+
+  onNameChange = (e) => this.setState({ formName: e.target.value });
+  onPhoneChange = (e) => this.setState({ formPhone: e.target.value });
+  onInterestChange = (e) => this.setState({ formInterest: e.target.value });
+  onMessageChange = (e) => this.setState({ formMessage: e.target.value });
+
+  submitForm = () => {
+    const waNumber = (this.props.whatsappNumber || '923002444460').replace(/[^0-9]/g, '');
+    const { formName, formPhone, formInterest, formMessage } = this.state;
+    const lines = [
+      `Hi Wall & Floor, I'd like a consultation.`,
+      formName ? `Name: ${formName}` : null,
+      formPhone ? `Phone: ${formPhone}` : null,
+      `Interested in: ${formInterest}`,
+      formMessage ? `Details: ${formMessage}` : null
+    ].filter(Boolean).join('\n');
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
+  };
+
+  renderVals() {
+    const waNumber = (this.props.whatsappNumber || '923002444460').replace(/[^0-9]/g, '');
+    const phoneNumber = this.props.phoneNumber ?? '0300-2444460';
+    const email = this.props.email ?? 'info@wallnfloor.com';
+    const address = this.props.address ?? 'Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road, Rawalpindi';
+    const waLink = (text) => `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+
+    return {
+      phoneNumber, email, address,
+      phoneDigits: phoneNumber.replace(/[^0-9]/g, ''),
+      waLinkGeneral: waLink("Hi Wall & Floor, I'd like a free consultation for my space."),
+      mapLink: 'https://www.google.com/maps/place/Wallnfloor+Interiors/@33.5550243,73.0564749,17z/data=!3m1!4b1!4m6!3m5!1s0x38df93194d9b0acb:0xedbe56767ccb83da!8m2!3d33.5550199!4d73.0590498!16s%2Fg%2F11dym6dp0j?entry=ttu&g_ep=EgoyMDI2MDcyMi4wIKXMDSoASAFQAw%3D%3D',
+      categories: CATEGORY_LINKS.map((c) => ({ ...c, href: `${MAIN_PAGE}#${c.id}` })),
+      interestOptions: INTEREST_OPTIONS,
+      formName: this.state.formName,
+      formPhone: this.state.formPhone,
+      formInterest: this.state.formInterest,
+      formMessage: this.state.formMessage,
+      onNameChange: this.onNameChange,
+      onPhoneChange: this.onPhoneChange,
+      onInterestChange: this.onInterestChange,
+      onMessageChange: this.onMessageChange,
+      submitForm: this.submitForm,
+      menuOpen: this.state.menuOpen,
+      drawerCatsOpen: this.state.drawerCatsOpen,
+      toggleDrawerCats: this.toggleDrawerCats,
+      drawerCatsChevronStyle: this.state.drawerCatsOpen ? 'transform:rotate(180deg); transition:transform 0.25s ease;' : 'transition:transform 0.25s ease;',
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+      headerStyle: {
+        position: 'fixed', inset: '0 0 auto', zIndex: 40,
+        background: this.state.scrolled ? 'rgba(16,13,11,0.82)' : 'rgba(16,13,11,0.55)',
+        backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
+        borderBottom: this.state.scrolled ? '1px solid var(--border)' : '1px solid transparent',
+        transition: 'background 0.3s ease, border-color 0.3s ease'
+      },
+      drawerClass: this.state.menuOpen ? 'wf-mobile-drawer is-open open' : 'wf-mobile-drawer',
+      drawerStyle: {
+        position: 'fixed', inset: 0, zIndex: 100,
+        background: 'rgba(16,13,11,0.97)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
+        display: 'flex', flexDirection: 'column', alignItems: 'stretch', overflowY: 'auto',
+        opacity: this.state.menuOpen ? 1 : 0,
+        transform: this.state.menuOpen ? 'translateX(0)' : 'translateX(100%)',
+        pointerEvents: this.state.menuOpen ? 'auto' : 'none',
+        transition: 'opacity 0.28s ease, transform 0.28s ease'
+      }
+    };
+  }
+}
+</script>
+
+
+  <!-- Global Back Button -->
+  <!-- Global Back Button -->
+  <!-- Global Back Button -->
+  <!-- Global Back Button -->
+  <a href="blog.html" aria-label="Go back" class="wf-global-back-btn"
+    style="position:fixed; top:84px; left:20px; z-index:10001; width:40px; height:40px; border-radius:50%; background:rgba(18,14,11,0.88); border:1.5px solid #D4A34A; color:#D4A34A; display:flex; align-items:center; justify-content:center; text-decoration:none; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:0 4px 14px rgba(0,0,0,0.5), 0 0 10px rgba(212,163,74,0.25); transition:transform 0.3s ease, border-color 0.3s ease;">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#D4A34A" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12" />
+      <polyline points="12 19 5 12 12 5" />
+    </svg>
+  </a>
+
+  <!-- Background Music Player -->
+  <button id="bgMusicToggle" aria-label="Toggle Background Music"
+    style="position:fixed; bottom:1.6rem; left:1.6rem; z-index:45; display:inline-flex; align-items:center; justify-content:center; width:3.4rem; height:3.4rem; border-radius:50%; border:1px solid rgba(212,163,74,0.5); background:rgba(16,13,11,0.75); color:var(--accent-gold); cursor:pointer; backdrop-filter:blur(8px); box-shadow:0 4px 16px rgba(0,0,0,0.4);">
+    <svg id="bgMusicIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/the_mountain-design-171609.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const music = document.getElementById('bgMusic');
+      const toggle = document.getElementById('bgMusicToggle');
+      const icon = document.getElementById('bgMusicIcon');
+      if (!music || !toggle || !icon) return;
+
+      const muteSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+      const playSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+
+      let isPlaying = sessionStorage.getItem('bgMusicPlaying') === 'true';
+      const savedTime = sessionStorage.getItem('bgMusicTime');
+
+      if (savedTime) {
+        music.currentTime = parseFloat(savedTime);
+      }
+      if (isPlaying) {
+        icon.innerHTML = playSvg;
+      }
+
+      let hasInteracted = false;
+
+      music.addEventListener('timeupdate', () => {
+        sessionStorage.setItem('bgMusicTime', music.currentTime);
+      });
+
+      const attemptPlay = () => {
+        music.play().then(() => {
+          isPlaying = true;
+          sessionStorage.setItem('bgMusicPlaying', 'true');
+          icon.innerHTML = playSvg;
+        }).catch(e => {
+          console.log('Autoplay prevented by browser');
+          isPlaying = false;
+          icon.innerHTML = muteSvg;
+        });
+      };
+    isPlaying = false;
+    icon.innerHTML = muteSvg;
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        hasInteracted = true;
+        if (isPlaying) {
+          music.pause();
+          isPlaying = false;
+          sessionStorage.setItem('bgMusicPlaying', 'false');
+          icon.innerHTML = muteSvg;
+        } else {
+          attemptPlay();
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
