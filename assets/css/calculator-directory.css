@@ -1,0 +1,17 @@
+/* Responsive calculator directory shared across all eight tools. */
+.calc-card .calc-tools-grid.wf-premium-directory{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}
+.wf-premium-directory .calc-tool-card{grid-column:span 2;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:210px;padding:18px 16px;border:1px solid rgba(212,163,74,.25);border-radius:10px;background:linear-gradient(145deg,rgba(212,163,74,.08),transparent 70%),var(--surface-card,#211c17);text-align:left;transition:transform .22s,border-color .22s,box-shadow .22s;box-sizing:border-box}
+.wf-premium-directory .calc-tool-card:nth-child(5){grid-column:2/span 2}
+.wf-premium-directory .calc-tool-card:hover{transform:translateY(-3px);border-color:var(--accent-gold);box-shadow:0 10px 24px #0003}
+.wf-premium-directory .calc-tool-card:focus-visible{outline:2px solid var(--accent-gold);outline-offset:3px}
+.wf-premium-directory .wf-tool-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(212,163,74,.25);border-radius:8px;background:rgba(212,163,74,.08);color:var(--accent-gold)}
+.wf-premium-directory .wf-tool-icon svg{width:22px;height:22px}
+.wf-premium-directory .calc-tool-card strong{font-family:var(--font-body,Arial,sans-serif);font-size:1rem;line-height:1.4;text-transform:none;letter-spacing:0}
+.wf-premium-directory .wf-tool-desc{font-size:.82rem;line-height:1.55;color:var(--text-dim);margin:0;max-width:none}
+.wf-premium-directory .wf-tool-action{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(212,163,74,.18);color:var(--accent-gold);font-size:.76rem;font-weight:600}
+.wf-premium-directory .wf-tool-action svg{width:16px;height:16px;flex:none}
+.wf-tool-intro{color:var(--text-dim);font-size:.88rem;line-height:1.6;margin:.65rem auto 0}
+@media(max-width:1100px){.calc-card .calc-tools-grid.wf-premium-directory{grid-template-columns:repeat(6,minmax(0,1fr))}.wf-premium-directory .calc-tool-card:nth-child(5){grid-column:span 2}.wf-premium-directory .calc-tool-card:last-child{grid-column:3/span 2}}
+@media(max-width:760px){.calc-card .calc-tools-grid.wf-premium-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wf-premium-directory .calc-tool-card,.wf-premium-directory .calc-tool-card:nth-child(5){grid-column:auto;min-height:180px;padding:14px}.wf-premium-directory .calc-tool-card:last-child{grid-column:1/-1;min-height:150px}}
+@media(max-width:360px){.calc-card .calc-tools-grid.wf-premium-directory{grid-template-columns:1fr}.wf-premium-directory .calc-tool-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.wf-premium-directory .calc-tool-card{transition:none!important;transform:none!important}}
