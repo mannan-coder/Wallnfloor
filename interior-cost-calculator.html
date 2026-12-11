@@ -271,28 +271,52 @@
 <style>
 #m-box[hidden],#m-error[hidden]{display:none!important}
 #m-error{color:#ffb7ae;font-size:.9rem;margin:1rem 0}
-.m-step-heading{font-size:1rem;color:var(--text-strong);font-weight:600;text-align:left;margin:1.5rem 0 .85rem}
+.m-step-heading{font-family:var(--font-body,Arial,sans-serif);font-size:1rem;color:var(--text-strong);font-weight:600;text-align:left;margin:1.65rem 0 .85rem}
 .m-room-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.5rem}
 .m-room-grid .calc-field{min-width:0}
-.m-help{color:var(--text-dim);font-size:.82rem;margin:-.5rem 0 .8rem;text-align:left}
-.m-included{display:flex;flex-direction:column;gap:.25rem;margin:1.2rem 0 .6rem;padding:.85rem 1rem;border:1px solid var(--border);border-left:3px solid var(--accent-gold);border-radius:6px;text-align:left}
-.m-included strong{font-size:.88rem;color:var(--text-strong)}
-.m-included span,.m-method p{font-size:.8rem;line-height:1.6;color:var(--text-dim)}
-.m-method{margin:.65rem 0 1.25rem;text-align:left}
-.m-method summary{cursor:pointer;color:var(--accent-gold);font-size:.82rem}
-.m-method p{margin:.6rem 0 0}
-.m-item{padding:.85rem 0;border-bottom:1px solid rgba(212,163,74,.18)}
-.m-item .calc-result-row{padding:0;border:none}
-.m-item details{margin-top:.55rem}
-.m-item details summary{font-size:.8rem;cursor:pointer;color:var(--accent-gold)}
-.m-quantity{font-size:.82rem;color:var(--text-dim);margin:.4rem 0}
-#m-box .calc-note{margin:.2rem 0 1rem;text-align:left;max-width:none}
-@media(max-width:900px){.m-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:360px){.m-room-grid{grid-template-columns:1fr}}
-
-#m-box .calc-result-row{gap:1rem;flex-wrap:wrap}
-#m-box .m-row-detail{font-size:.8rem;color:var(--text-dim);line-height:1.5;margin:.3rem 0 .8rem;overflow-wrap:anywhere}
-
+.m-help{color:var(--text-dim);font-size:.85rem;margin:-.35rem 0 .85rem;text-align:left;max-width:none}
+#m-chip-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;border:0;padding:0;background:transparent}
+#m-chip-row .calc-chip{width:100%;min-width:0;min-height:48px;white-space:normal;line-height:1.3;padding:.75rem .6rem;border-radius:6px;justify-content:center}
+#m-chip-row .calc-chip:focus-visible,#m-calc-btn:focus-visible,#m-wa:focus-visible{outline:2px solid var(--accent-gold);outline-offset:3px}
+.m-included{margin:1.2rem 0;padding:1rem 1.15rem;border:1px solid rgba(212,163,74,.24);border-radius:8px;text-align:left;background:rgba(212,163,74,.045)}
+.m-included h4{font:600 .92rem var(--font-body,Arial,sans-serif);color:var(--text-strong);margin:0 0 .6rem}
+.m-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem 1.25rem;margin:0;font-size:.82rem;line-height:1.55;color:var(--text-dim)}
+.m-rules div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:baseline}
+.m-rules dt,.m-rules dd{margin:0}
+.m-rules dd{color:var(--text-strong);font-weight:500;text-align:right}
+.m-included .m-help{margin:.75rem 0 0;font-size:.8rem;line-height:1.65}
+#m-calc-btn{display:block;width:100%;max-width:360px;margin:1.3rem auto 0;min-height:48px;border-radius:6px}
+#m-box{margin-top:2rem;padding:clamp(1rem,2.5vw,1.75rem);background:rgba(0,0,0,.13);border:1px solid rgba(212,163,74,.35);border-radius:12px;text-align:left;scroll-margin-top:110px;min-width:0}
+.m-report-head{padding-bottom:1.1rem;border-bottom:1px solid rgba(212,163,74,.22)}
+.m-report-kicker{margin:0 0 .4rem;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-gold);font-weight:600}
+#m-box h3.m-report-title{font:600 clamp(1.2rem,2.2vw,1.65rem) var(--font-body,Arial,sans-serif);color:var(--text-strong);margin:0 0 .55rem;text-align:left}
+#m-assumptions{font-size:.85rem;line-height:1.55;color:var(--text-dim);margin:0;max-width:none;text-align:left}
+.m-item{margin:1rem 0 0;border:1px solid rgba(212,163,74,.2);border-radius:9px;background:rgba(255,255,255,.025);overflow:hidden;min-width:0}
+.m-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.7rem 1rem;padding:1rem 1.15rem;background:rgba(212,163,74,.055);border-bottom:1px solid rgba(212,163,74,.16);flex-wrap:wrap}
+.m-item-head h4{font:600 1rem var(--font-body,Arial,sans-serif);color:var(--text-strong);margin:0;text-align:left}
+.m-item-head p{font-size:.78rem;line-height:1.5;color:var(--text-dim);margin:.3rem 0 0;max-width:none}
+.m-item-price{font-size:.96rem;color:var(--accent-gold);font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.m-item-body{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;padding:1rem 1.15rem;min-width:0}
+.m-report-section{min-width:0}
+.m-report-section h5{font:600 .76rem var(--font-body,Arial,sans-serif);letter-spacing:.065em;text-transform:uppercase;color:var(--accent-gold);margin:0 0 .5rem}
+.m-data{margin:0;display:grid;gap:0}
+.m-data div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:baseline;gap:.5rem;padding:.52rem 0;border-bottom:1px solid rgba(212,163,74,.10)}
+.m-data div:last-child{border-bottom:0}
+.m-data dt,.m-data dd{font-size:.82rem;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.m-data dt{color:var(--text-dim)}
+.m-data dd{color:var(--text-strong);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.m-data .m-key-row dd{color:var(--accent-gold);font-weight:700}
+.m-item-note{font-size:.78rem;line-height:1.6;color:var(--text-dim);margin:0;padding:0 1.15rem .95rem;max-width:none;text-align:left}
+.m-grand{margin:1.2rem 0 0;padding:1.1rem 1.2rem;border-radius:8px;border:1px solid rgba(212,163,74,.35);background:rgba(212,163,74,.07)}
+.m-grand .m-data div{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.m-grand-total{display:flex;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;align-items:baseline;border-top:1px solid rgba(212,163,74,.35);margin-top:.6rem;padding-top:1rem;color:var(--text-strong);font-weight:600}
+#m-total{color:var(--accent-gold);font-size:clamp(1.12rem,2.3vw,1.5rem);font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#m-box .m-report-disclaimer{font-size:.8rem;line-height:1.65;color:var(--text-dim);margin:1rem 0;text-align:left;max-width:none}
+#m-box .calc-wa-btn{display:block;width:fit-content;max-width:100%;margin:1rem auto 0;text-align:center;box-sizing:border-box;white-space:normal;border-radius:6px}
+@media(max-width:900px){.m-room-grid,#m-chip-row{grid-template-columns:repeat(2,minmax(0,1fr))}.m-item-body{grid-template-columns:1fr;gap:1rem}}
+@media(max-width:560px){.m-rules{grid-template-columns:1fr}.m-item-head,.m-item-body{padding:.85rem}.m-item-note{padding:0 .85rem .85rem}.m-data dt,.m-data dd{font-size:.8rem}.m-grand{padding:.85rem}}
+@media(max-width:360px){.m-room-grid{grid-template-columns:1fr}#m-chip-row .calc-chip{font-size:.7rem}.m-data div,.m-grand .m-data div{grid-template-columns:1fr;gap:.15rem}.m-data dd{text-align:left}}
+@media(prefers-reduced-motion:reduce){#m-chip-row .calc-chip,#m-calc-btn{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body class="calc-page">
@@ -391,17 +415,35 @@
         <button type="button" class="calc-chip" data-cat="ceiling"><span class="chip-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>False Ceiling</button>
         <button type="button" class="calc-chip" data-cat="moulding"><span class="chip-check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Wall Moulding</button>
       </div>
-      <div class="m-included"><strong>10% cutting allowance included automatically</strong><span>For wallpaper, flooring and wall moulding. Ceiling is estimated on actual area.</span></div>
-      <details class="m-method"><summary>How is this estimate calculated?</summary><p>Wallpaper uses standard 53 cm × 10 m rolls, plain pattern, 10 cm trimming per drop and a conservative full-wall layout. Flooring uses square feet and moulding uses room perimeter. For patterned wallpaper, pack sizes or custom frames, use the dedicated calculators below. Rates are indicative; final quantities and prices require a site check.</p></details>
-
+      <div class="m-included">
+        <h4>Automatic calculation settings</h4>
+        <dl class="m-rules">
+          <div><dt>Wallpaper, flooring &amp; moulding</dt><dd>10% allowance</dd></div>
+          <div><dt>False ceiling</dt><dd>Actual area</dd></div>
+          <div><dt>Standard wallpaper roll</dt><dd>53 cm × 10 m</dd></div>
+          <div><dt>Wallpaper trimming</dt><dd>10 cm / drop</dd></div>
+        </dl>
+        <p class="m-help">Plain wallpaper pattern assumed; openings are not deducted. For specific roll patterns, flooring packs or custom frames, use the dedicated calculators below.</p>
+      </div>
       <p id="m-error" role="alert" hidden></p>
       <button class="calc-btn" id="m-calc-btn" type="button">Calculate Total Estimate</button>
-      <div class="calc-result" id="m-box" aria-live="polite" hidden>
-        <p id="m-assumptions" class="calc-note"></p>
+      <section class="calc-result" id="m-box" aria-labelledby="m-report-title" hidden>
+        <header class="m-report-head">
+          <p class="m-report-kicker">Itemized budget estimate · PKR</p>
+          <h3 class="m-report-title" id="m-report-title">Your room estimate</h3>
+          <p id="m-assumptions"></p>
+        </header>
         <div id="m-lines"></div>
-        <div class="calc-result-row calc-result-total"><span>Combined Total</span><span id="m-total"></span></div>
-        <a href="#" id="m-wa" target="_blank" rel="noopener" class="calc-wa-btn">Get Exact Quote on WhatsApp</a>
-      </div>
+        <div class="m-grand">
+          <dl class="m-data">
+            <div><dt>Total material cost</dt><dd id="m-material-total"></dd></div>
+            <div><dt>Total estimated installation</dt><dd id="m-install-total"></dd></div>
+          </dl>
+          <div class="m-grand-total"><span>Combined estimated cost</span><span id="m-total" aria-live="polite"></span></div>
+        </div>
+        <p class="m-report-disclaimer">Indicative budget only. Actual material specifications, cutting layouts, site preparation, accessories and installation conditions may change the final quotation.</p>
+        <a id="m-wa" target="_blank" rel="noopener noreferrer" class="calc-wa-btn">Get Exact Quote on WhatsApp</a>
+      </section>
       <p class="calc-note">This is an approximate estimate based on average PKR rates. Final pricing depends on material brand, room condition, and site measurement. Prices last reviewed September 2026. Actual material prices may vary with ongoing market rate changes — confirm the latest rate with our team before purchase.</p>
     </div>
 
@@ -455,7 +497,7 @@
     const box=get('m-box'), error=get('m-error'), lines=get('m-lines'), total=get('m-total'), quote=get('m-wa');
     const labels={wallpaper:'Wallpaper',flooring:'Flooring',ceiling:'False Ceiling',moulding:'Wall Moulding'};
     const fmt=n=>Number(n.toFixed(2)).toLocaleString('en-PK');
-    function invalidate(){box.hidden=true;lines.replaceChildren();total.textContent='';quote.removeAttribute('href');error.hidden=true;error.textContent='';}
+    function invalidate(){box.hidden=true;lines.replaceChildren();total.textContent='';get('m-material-total').textContent='';get('m-install-total').textContent='';quote.removeAttribute('href');error.hidden=true;error.textContent='';}
     function fail(message){error.textContent=message;error.hidden=false;}
     chips.forEach(chip=>{
       chip.setAttribute('aria-pressed',String(chip.classList.contains('active')));
@@ -474,27 +516,42 @@
       if(!result){fail('One or more selected categories cannot be estimated. Check room measurements or try a dedicated calculator. No partial total is shown.');return;}
       const money=(a,b)=>WFCalc.fmtPKR(a)+' – '+WFCalc.fmtPKR(b);
       const summary=[];
+      function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+      function dataSection(title,entries){
+        const section=node('div','m-report-section'),heading=node('h5','',title),dl=node('dl','m-data');
+        section.appendChild(heading);
+        entries.forEach(([label,value,highlight])=>{const row=node('div',highlight?'m-key-row':'');row.append(node('dt','',label),node('dd','',value));dl.appendChild(row);});
+        section.appendChild(dl);return section;
+      }
+      let matMin=0,matMax=0,installMin=0,installMax=0;
       result.rows.forEach(r=>{
-        const item=document.createElement('div');item.className='m-item';
-        const row=document.createElement('div');row.className='calc-result-row';
-        const name=document.createElement('span');name.textContent=labels[r.category];
-        const cost=document.createElement('span');cost.textContent=money(r.totalMin,r.totalMax);row.append(name,cost);item.appendChild(row);
-        const quantity=document.createElement('p');quantity.className='m-quantity';
-        quantity.textContent='Estimated quantity: '+r.qtyLabel+(r.category==='ceiling'?'':' (10% allowance included)');
-        item.appendChild(quantity);
-        const details=document.createElement('details'),toggle=document.createElement('summary');
-        toggle.textContent='View cost & quantity breakdown';details.appendChild(toggle);
-        const detail=document.createElement('p');detail.className='m-row-detail';
-        let basis='';
-        if(r.category==='wallpaper'){const m=r.measurement;basis='Wall area: '+fmt(r.area)+' sq.ft. '+m.baseDrops+' full drops + '+(m.requiredDrops-m.baseDrops)+' allowance drops. '+m.dropsPerRoll+' drops per roll. '+m.baseRolls+' rolls before allowance; '+r.qty+' rolls to purchase.';}
-        if(r.category==='flooring')basis='Floor area: '+fmt(r.area)+' sq.ft. Cutting allowance: '+fmt(r.area*waste/100)+' sq.ft. Purchase quantity: '+fmt(r.qty)+' sq.ft (rounded up).';
-        if(r.category==='ceiling')basis='Ceiling area: '+fmt(r.area)+' sq.ft. No additional cutting allowance applied.';
-        if(r.category==='moulding')basis='Room perimeter: '+fmt(r.area)+' ft. Cutting allowance: '+fmt(r.area*waste/100)+' ft. Purchase length: '+fmt(r.qty)+' ft (rounded up).';
-        detail.textContent=basis+' Material: '+money(r.matMin,r.matMax)+'. Estimated installation: '+money(r.installMin,r.installMax)+'.';
-        details.appendChild(detail);item.appendChild(details);lines.appendChild(item);
-        summary.push(labels[r.category]+': '+r.qtyLabel+', '+money(r.totalMin,r.totalMax)+'; '+basis);
+        const item=node('article','m-item'),head=node('header','m-item-head'),name=node('div','');
+        name.append(node('h4','',labels[r.category]),node('p','',r.tier.label));
+        head.append(name,node('span','m-item-price',money(r.totalMin,r.totalMax)));item.appendChild(head);
+        const body=node('div','m-item-body');
+        let measures=[],note='',unit=WFCalc.RATES[r.category].unit;
+        if(r.category==='wallpaper'){
+          const m=r.measurement;
+          measures=[['Gross wall area',fmt(r.area)+' sq.ft'],['Full-height drops',String(m.baseDrops)],['10% cutting allowance',(m.requiredDrops-m.baseDrops)+' extra drops (rounded)'],['Trimmed drop length',fmt(m.dropLength)+' m'],['Usable drops per roll',String(m.dropsPerRoll)],['Rolls before allowance',String(m.baseRolls)],['Purchase quantity',r.qty+' rolls',true]];
+          note='Standard 53 cm × 10 m roll, plain pattern, 10 cm trimming. No deduction for openings or reuse of offcuts.';
+        }else if(r.category==='flooring'){
+          measures=[['Actual floor area',fmt(r.area)+' sq.ft'],['10% cutting allowance',fmt(r.area*waste/100)+' sq.ft'],['Purchase quantity',fmt(r.qty)+' sq.ft',true]];
+          note='Rounded up to whole square feet. Supplier pack sizes can change the final purchase quantity.';
+        }else if(r.category==='ceiling'){
+          measures=[['Actual ceiling area',fmt(r.area)+' sq.ft'],['Additional allowance','Not applied'],['Estimated quantity',fmt(r.qty)+' sq.ft',true]];
+          note='Area-based estimate. Special framing, lighting and electrical components require a separate quotation.';
+        }else{
+          measures=[['Room perimeter',fmt(r.area)+' ft'],['10% cutting allowance',fmt(r.area*waste/100)+' ft'],['Purchase quantity',fmt(r.qty)+' ft',true]];
+          note='Perimeter trim only. Individual decorative frames, stock lengths and corners require a separate layout.';
+        }
+        const costs=[['Material rate / '+unit,money(r.tier.min,r.tier.max)],['Material cost',money(r.matMin,r.matMax)],['Installation rate',fmt(WFCalc.RATES[r.category].installPct*100)+'% of material'],['Estimated installation',money(r.installMin,r.installMax)],['Category total',money(r.totalMin,r.totalMax),true]];
+        body.append(dataSection('Quantity & cutting allowance',measures),dataSection('Cost breakdown',costs));item.appendChild(body);item.appendChild(node('p','m-item-note',note));lines.appendChild(item);
+        matMin+=r.matMin;matMax+=r.matMax;installMin+=r.installMin;installMax+=r.installMax;
+        summary.push(labels[r.category]+': '+measures.map(([k,v])=>k+' '+v).join('; ')+' | '+costs.map(([k,v])=>k+' '+v).join('; '));
       });
-      get('m-assumptions').textContent='Room '+L+' × '+W+' × '+H+' ft | '+waste+'% cutting allowance where applicable | '+tier+' tier';
+      get('m-material-total').textContent=money(matMin,matMax);
+      get('m-install-total').textContent=money(installMin,installMax);
+      get('m-assumptions').textContent='Room: '+L+' × '+W+' × '+H+' ft  |  Finish: '+tier.charAt(0).toUpperCase()+tier.slice(1)+'  |  '+result.rows.length+' selected categories';
       total.textContent=money(result.totalMin,result.totalMax);
       quote.href=WFCalc.waLink('Hi Wall & Floor, my room is '+L+'x'+W+'x'+H+' ft, '+tier+' tier, wastage '+waste+'%. '+summary.join(' | ')+' | Combined estimate: '+total.textContent+'. Please confirm the final quotation.');
       box.hidden=false;
