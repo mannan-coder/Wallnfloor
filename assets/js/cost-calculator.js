@@ -16,7 +16,7 @@
     const el = document.getElementById(id);
     if (!el) return 0;
     const v = parseFloat(el.value);
-    return isNaN(v) || v < 0 ? 0 : v;
+    return !Number.isFinite(v) || v < 0 ? 0 : v;
   }
 
   function sel(id) {
@@ -102,10 +102,13 @@
   };
 
   function computeQuantity(category, inputs) {
-    const L = inputs.length || 0;
-    const W = inputs.width || 0;
-    const H = inputs.height || 8;
-    const wastage = (inputs.wastage || 10) / 100;
+    const L = Number(inputs.length ?? 0);
+    const W = Number(inputs.width ?? 0);
+    const H = Number(inputs.height ?? 8);
+    const waste = Number(inputs.wastage ?? 10);
+    const valid = n => Number.isFinite(n) && n > 0;
+    if (!valid(L) || !valid(category === 'wall-panel' ? H : W) || (category === 'wallpaper' && !valid(H)) || !Number.isFinite(waste) || waste < 0 || waste > 100) return { qty: 0, qtyLabel: '0', area: 0 };
+    const wastage = waste / 100;
 
     switch (category) {
       case "wallpaper": {
@@ -126,12 +129,14 @@
         return { qty: withWastage, qtyLabel: Math.ceil(withWastage) + " sq.ft", area: wallArea };
       }
       case "blinds": {
-        const qty = inputs.qty || 1;
+        const qty = Number(inputs.qty ?? 1);
+        if (!Number.isInteger(qty) || qty < 1) return { qty: 0, qtyLabel: '0', area: 0 };
         const area = L * W * qty; // L=width(ft), W=height(ft) here
         return { qty: area, qtyLabel: Math.ceil(area) + " sq.ft (" + qty + " window" + (qty > 1 ? "s" : "") + ")", area };
       }
       case "curtains": {
-        const fullness = inputs.fullness || 2;
+        const fullness = Number(inputs.fullness ?? 2);
+        if (!Number.isFinite(fullness) || fullness < 1 || fullness > 4) return { qty: 0, qtyLabel: '0', area: 0 };
         const fabricWidth = L * fullness; // track width * fullness
         const area = fabricWidth * W; // x drop height
         return { qty: area, qtyLabel: Math.ceil(area) + " sq.ft fabric", area };
@@ -161,13 +166,14 @@
     run: function (category, inputs, resultIds) {
       const { qty, qtyLabel, area } = computeQuantity(category, inputs);
       const rates = RATES[category];
-      if (!rates || qty <= 0) {
+      if (!rates || !Number.isFinite(qty) || qty <= 0) {
         show(resultIds.box, false);
         return null;
       }
 
       const tierKey = inputs.tier || "standard";
-      const tier = rates.tiers[tierKey];
+      const tier = Object.prototype.hasOwnProperty.call(rates.tiers, tierKey) ? rates.tiers[tierKey] : null;
+      if (!tier) { show(resultIds.box, false); return null; }
       const matMin = qty * tier.min;
       const matMax = qty * tier.max;
       const installMin = matMin * rates.installPct;

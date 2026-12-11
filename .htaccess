@@ -34,7 +34,8 @@
 # 3. BROWSER CACHING HEADERS (1 Year for Static WebP & Assets)
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresDefault "access plus 1 month"
+    ExpiresDefault "access plus 1 hour"
+    ExpiresByType text/html "access plus 0 seconds"
 
     # Images & WebP Assets
     ExpiresByType image/webp "access plus 1 year"
@@ -46,9 +47,9 @@
     ExpiresByType image/x-icon "access plus 1 year"
 
     # CSS & JavaScript
-    ExpiresByType text/css "access plus 1 month"
-    ExpiresByType application/javascript "access plus 1 month"
-    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType text/css "access plus 0 seconds"
+    ExpiresByType application/javascript "access plus 0 seconds"
+    ExpiresByType text/javascript "access plus 0 seconds"
 
     # Fonts
     ExpiresByType font/woff2 "access plus 1 year"
@@ -57,14 +58,17 @@
 </IfModule>
 
 <IfModule mod_headers.c>
-    <FilesMatch "\.(webp|png|jpg|jpeg|gif|ico|svg|css|js)$">
+    <FilesMatch "\.(webp|png|jpg|jpeg|gif|ico|svg)$">
         Header set Cache-Control "max-age=31536000, public"
+    </FilesMatch>
+
+    <FilesMatch "\.(html|css|js|xml|txt)$">
+        Header set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
 
     # Security Headers
     Header set X-Content-Type-Options "nosniff"
     Header set X-Frame-Options "SAMEORIGIN"
-    Header set X-XSS-Protection "1; mode=block"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
