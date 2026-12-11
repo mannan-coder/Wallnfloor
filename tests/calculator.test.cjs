@@ -18,3 +18,10 @@ assert.equal(q('flooring',{length:Infinity}),null);
 assert.equal(q('flooring',{tier:'constructor'}),null);
 assert.equal(q('flooring',{length:''}),null);
 console.log('17 calculator regression assertions passed');
+
+const room=c.estimateRoom(['wallpaper','flooring'],{length:12,width:9,height:9,wastage:10,tier:'standard'});
+assert.equal(room.rows.length,2);assert.equal(room.rows[0].qty,10);assert.equal(room.rows[1].qty,119);assert.equal(Math.round(room.totalMin),53383);assert.equal(Math.round(room.totalMax),120727);
+assert.equal(c.estimateRoom(['wallpaper','flooring'],{length:12,width:9,height:9,wastage:10,options:{flooring:{packArea:-1}}}),null);
+assert.equal(c.estimateRoom(['flooring','flooring'],{length:12,width:9,height:9}),null);
+const noWaste=c.estimateRoom(['wallpaper','flooring'],{length:12,width:9,height:9,wastage:0});assert.equal(noWaste.rows[0].qty,9);assert.equal(noWaste.rows[1].qty,108);
+console.log('Combined room regression assertions passed');

@@ -84,7 +84,7 @@ function createAPI(RATES) {
    const r=RATES[category], key=inputs.tier??"standard";
    if(!Object.prototype.hasOwnProperty.call(r.tiers,key))return null;
    const tier=r.tiers[key], L=read(inputs,"length",NaN,.01,1000), W=category==="wall-panel"?0:read(inputs,"width",NaN,.01,1000), H=["wallpaper","wall-panel"].includes(category)?read(inputs,"height",9,.01,100):0, waste=read(inputs,"wastage",10,0,100)/100;
-   let qty,qtyLabel,area,detail="";
+   let qty,qtyLabel,area,detail="", measurement={};
    switch(category){
     case "wallpaper":{
      const width=read(inputs,"rollWidth",53,1,300)/100, length=read(inputs,"rollLength",10,.1,100), repeat=read(inputs,"repeat",0,0,300)/100, trim=read(inputs,"trim",10,0,100)/100;
@@ -92,6 +92,7 @@ function createAPI(RATES) {
      const per=Math.floor((length+1e-9)/drop);if(per<1)return null;
      const strips=2*(ceil(L*.3048/width)+ceil(W*.3048/width));
      qty=ceil(ceil(strips*(1+waste))/per);qtyLabel=qty+" rolls";
+     measurement={baseDrops:strips,requiredDrops:ceil(strips*(1+waste)),dropsPerRoll:per,dropLength:round(drop),baseRolls:ceil(strips/per)};
      detail=stripText(strips,per,drop,openings);break;
     }
     case "flooring":{
@@ -125,13 +126,25 @@ function createAPI(RATES) {
    const extraMin=read(inputs,"extraMin",0,0,1e9),extraMax=read(inputs,"extraMax",extraMin,extraMin,1e9);
    const matMin=qty*tier.min,matMax=qty*tier.max,installMin=matMin*r.installPct,installMax=matMax*r.installPct,totalMin=matMin+installMin+extraMin,totalMax=matMax+installMax+extraMax;
    if(!Number.isFinite(totalMax)||qty<=0)return null;
-   return {qty,qtyLabel,area,detail,tier,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax};
+   return {qty,qtyLabel,area,detail,measurement,tier,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax};
   }catch(e){return null;}
  }
  function round(n){return Math.round(n*100)/100;}
  function stripText(s,p,d,o){return s+" full drops; "+p+" per roll; "+round(d)+" m per matched drop. "+(o>0?"Openings recorded, but not deducted from full-drop purchasing estimate. ":"")+"Straight match; offcut reuse and half-drop patterns require a layout check.";}
  function run(category,inputs,ids){const r=estimate(category,inputs);show(ids.box,!!r);if(!r)return null;setText(ids.qty,r.qtyLabel);setText(ids.tierLabel,r.tier.label);setText(ids.material,fmtPKR(r.matMin)+" – "+fmtPKR(r.matMax));setText(ids.install,fmtPKR(r.installMin)+" – "+fmtPKR(r.installMax));setText(ids.total,fmtPKR(r.totalMin)+" – "+fmtPKR(r.totalMax));setText(ids.detail,r.detail);return r;}
- return {RATES,fmtPKR,waLink,num,sel,setText,show,estimate,run};
+ function estimateRoom(categories,inputs){
+  const allowed=["wallpaper","flooring","ceiling","moulding"];
+  if(!Array.isArray(categories)||!categories.length||new Set(categories).size!==categories.length)return null;
+  const rows=[];
+  for(const category of categories){
+   if(!allowed.includes(category))return null;
+   const r=estimate(category,{...inputs,...(inputs.options?.[category]||{})});
+   if(!r)return null;
+   rows.push({category,...r});
+  }
+  return {rows,totalMin:rows.reduce((sum,r)=>sum+r.totalMin,0),totalMax:rows.reduce((sum,r)=>sum+r.totalMax,0)};
+ }
+ return {RATES,fmtPKR,waLink,num,sel,setText,show,estimate,estimateRoom,run};
 }
 const api=createAPI(RATES); if(typeof module==="object"&&module.exports)module.exports=api; if(typeof window!=="undefined")window.WFCalc=api;
 })();
