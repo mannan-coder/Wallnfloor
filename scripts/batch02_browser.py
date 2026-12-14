@@ -7,7 +7,10 @@ from playwright.async_api import async_playwright
 ROOT=Path(__file__).resolve().parents[1]
 async def main():
     pages=['blog.html']+[p.name for p in sorted(ROOT.glob('blog-*.html'))]
-    issues=[];screens=ROOT/'batch02-screenshots';screens.mkdir(exist_ok=True)
+    pages += sorted(p.name for p in ROOT.glob('*-calculator.html'))
+    assert len(pages)==43, pages
+    titles={slug+'.html': title for f in sorted((ROOT/'scripts/editorial-content').glob('part-*.json')) for slug,title,dek,kind,sections in json.loads(f.read_text(encoding='utf-8'))}
+    issues=[];calculator_checks=0;title_checks=0;screens=ROOT/'batch02-screenshots';screens.mkdir(exist_ok=True)
     async with async_playwright() as pw:
         browser=await pw.chromium.launch(headless=True)
         for w,h in [(375,812),(768,1024),(1440,900)]:
@@ -21,6 +24,8 @@ async def main():
                     response=await page.goto('http://127.0.0.1:8765/'+name,wait_until='domcontentloaded',timeout=20000)
                     if not response or response.status!=200:issues.append(f'{name} {w}px HTTP error')
                     await page.locator('h1:visible').first.wait_for(timeout=10000)
+                    consent=page.get_by_role('button',name='Essential only',exact=True)
+                    if await consent.count() and await consent.first.is_visible():await consent.first.click()
                     await page.evaluate("document.querySelectorAll('img').forEach(i => i.loading='eager')")
                     await page.evaluate("Promise.all(Array.from(document.images).map(i => i.decode().catch(()=>{})))")
                     data=await page.evaluate("""() => ({
@@ -31,18 +36,41 @@ async def main():
                     if data['width']>data['viewport']+2:issues.append(f'{name} {w}px overflow: {data["width"]}')
                     if data['badImages']:issues.append(f'{name} {w}px broken images: {data["badImages"]}')
                     if data['visibleH1']!=1:issues.append(f'{name} {w}px visible H1: {data["visibleH1"]}')
+                    if name in titles:
+                        if (await page.locator('h1:visible').first.inner_text()).strip()!=titles[name]:issues.append(f'{name} {w}px visible title differs from manifest')
+                        else:title_checks+=1
+                    if name=='blog.html':
+                        cards=await page.locator('.blog-post-card').evaluate_all("(cards)=>Object.fromEntries(cards.map(a=>[a.getAttribute('href'),a.querySelector('h3')?.textContent.trim()]))")
+                        if cards!=titles:issues.append(f'{name} {w}px card titles mismatch')
+                    if name.endswith('-calculator.html'):
+                        article_links=await page.locator('.wf-journal-calc-grid a').evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
+                        if len(set(article_links))!=3 or not all(a in titles for a in article_links):issues.append(f'{name} {w}px calculator article links')
+                        prefix='m' if name=='interior-cost-calculator.html' else 'c'
+                        for field,value in [('length','12'),('width','10'),('height','9')]:
+                            input_field=page.locator('#'+prefix+'-'+field)
+                            if await input_field.count() and await input_field.is_visible():await input_field.fill(value)
+                        if prefix=='m':
+                            chip=page.locator('.calc-chip[data-cat="flooring"]')
+                            if await chip.count() and 'active' not in (await chip.get_attribute('class') or '').split() and 'selected' not in (await chip.get_attribute('class') or '').split():await chip.click()
+                        await page.locator('#'+prefix+'-calc-btn').click()
+                        total=page.locator('#m-total' if prefix=='m' else '#wf-report-total')
+                        await total.wait_for(state='visible',timeout=5000)
+                        number=await total.inner_text()
+                        if not any(ch.isdigit() and ch!='0' for ch in number):issues.append(f'{name} {w}px no positive-looking report total: {number}')
+                        else:calculator_checks+=1
                     faq=page.locator('details:visible > summary').first
                     if await faq.count():
                         await faq.click(timeout=5000)
                         if not await faq.evaluate("(el)=>el.parentElement.open"):issues.append(f'{name} {w}px FAQ did not open')
                         await faq.click(timeout=5000)
-                    if name in ['blog.html','blog-kids-suede-vinyl.html','blog-office-gym-laminate.html','blog-remote-living-curtains.html','blog-customized-3d-wallpapers-living-room-bedroom.html']:
+                    if name in ['blog.html','blog-kids-suede-vinyl.html','blog-office-gym-laminate.html','blog-remote-living-curtains.html','blog-customized-3d-wallpapers-living-room-bedroom.html','flooring-calculator.html']:
+                        await page.evaluate('window.scrollTo(0,0)')
                         await page.screenshot(path=str(screens/f'{name[:-5]}-{w}.png'),full_page=True,animations='disabled',timeout=20000)
                 except Exception as e:issues.append(f'{name} {w}px {e}')
                 finally:await page.close()
             await context.close()
         await browser.close()
-    report={'pages':len(pages),'viewports':3,'render_checks':len(pages)*3,'issues':issues}
+    report={'pages':len(pages),'viewports':3,'render_checks':len(pages)*3,'article_title_checks':title_checks,'calculator_smoke_checks':calculator_checks,'issues':issues}
     (ROOT/'batch02-browser-report.json').write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2))
     if issues:raise SystemExit(1)
