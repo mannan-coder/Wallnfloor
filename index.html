@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <!-- EARLY-CSS-INJECT: loads design system CSS immediately to prevent flash of unstyled content -->
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/fonts.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/colors.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/base.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/components/ui.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles.css?v=10">
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles-batch04-85b249dabe27.css">
+
+
+
+
+
+
 
 <!-- Advertising disabled pending certified consent configuration. -->
 <link rel="icon" type="image/webp" href="assets/mark-light.webp?v=10">
@@ -30,10 +30,6 @@
 
 
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-<link rel="preconnect" href="https://unpkg.com" crossorigin>
-
-
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-8770030989673919">
@@ -191,6 +187,9 @@
 <meta name="twitter:image:alt" content="Wallpapers" />
 
 <meta property="og:image:type" content="image/webp" />
+<script src="assets/js/homepage-motion.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/css/homepage-motion.css?v=1">
+<link rel="preload" as="image" href="assets/Hero-2-poster.webp" fetchpriority="high" data-wf-lcp="true">
 </head>
 <body>
 <noscript>
@@ -222,15 +221,15 @@
 </template>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/fonts.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/colors.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/base.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/components/ui.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles.css?v=10">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles-batch04-85b249dabe27.css">
+  
+  
+  
+  
+  
+  
   <script src="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/_ds_bundle.js" defer></script>
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/lucide-0.468.0.min.js" defer></script>
   <style>
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); overflow-x: hidden; }
@@ -613,7 +612,7 @@
   <header style="position:fixed; inset:0 0 auto; z-index:40; background:rgba(16,13,11,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:background 0.3s ease, border-color 0.3s ease;">
     <div style="width:min(1320px, 100% - 2 * var(--gutter)); margin-inline:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.2rem; padding-block:1rem;">
       <a href="index.html" class="wf-logo" aria-label="Wall & Floor home">
-        <img decoding="async" loading="eager" fetchpriority="high" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" width="150" height="151" />
+        <img loading="eager" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" width="150" height="151" decoding="async" />
         <span class="wf-logo-text">
           <span class="wf-logo-title">WALL <span class="wf-amp">&amp;</span> FLOOR</span>
           <span class="wf-logo-sub"><span class="wf-logo-sub-text">Home <span class="wf-red-text">Interior</span></span></span>
@@ -680,42 +679,10 @@
 
   <!-- 02 HERO -->
   <section id="top" style="position:relative; height:100svh; min-height:640px; overflow:hidden; display:flex; align-items:flex-end;">
-    <video ref="{{ setVideoRef }}" autoplay muted loop playsinline preload="metadata" poster="assets/Hero-2-poster.webp" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;">
-      <source src="assets/Hero-2.mp4" type="video/mp4" />
-    </video>
-    <script>
-      (function() {
-        function playHeroVideo() {
-          var vid = document.querySelector('#top video');
-          if (vid) {
-            vid.muted = true;
-            vid.defaultMuted = true;
-            vid.setAttribute('muted', '');
-            vid.setAttribute('playsinline', '');
-            if (vid.paused) {
-              var p = vid.play();
-              if (p && p.catch) {
-                p.catch(function(err) { console.log('Autoplay fallback trigger:', err); });
-              }
-            }
-          }
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', playHeroVideo);
-        } else {
-          playHeroVideo();
-        }
-        
-        // Fix for mobile power-saving modes and framework re-renders
-        setInterval(playHeroVideo, 1500);
-        document.addEventListener('touchstart', playHeroVideo, { passive: true });
-        document.addEventListener('click', playHeroVideo, { passive: true });
-        document.addEventListener('scroll', function() {
-          var vid = document.querySelector('#top video');
-          if (vid && vid.paused) playHeroVideo();
-        }, { passive: true });
-      })();
-    </script>
+    <video ref="{{ setVideoRef }}" muted loop playsinline poster="assets/Hero-2-poster.webp" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;" preload="none" data-wf-motion="true">
+      <source data-wf-src="assets/Hero-2.mp4" type="video/mp4" />
+    </video><button type="button" id="wf-motion-toggle" aria-pressed="false">Play background motion</button>
+    
     <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.28) 0%, rgba(16,13,11,0) 22%); z-index:1;"></div>
     <div style="position:relative; z-index:2; width:min(1240px, 100% - 2 * var(--gutter)); margin-inline:auto; padding-bottom:2rem;">
       <div style="margin-bottom:clamp(8rem, 28vh, 18rem); display:flex; flex-direction:column; align-items:center; text-align:center;">
@@ -738,10 +705,10 @@
 
   <!-- 03-10 CATEGORY SECTIONS -->
     <section id="wallpapers" ref="{{ catById.wallpapers.setRef }}" class="wf-cat-section" style="{{ catById.wallpapers.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
-      <img decoding="async" loading="lazy" src="assets/wf-wallpapers-poster.webp" alt="Wallpapers" style="{{ catById.wallpapers.imageStyle }}" />
+      <img src="assets/wf-wallpapers-poster.webp" alt="Wallpapers" style="{{ catById.wallpapers.imageStyle }}" decoding="async" loading="lazy" width="1280" height="720" />
       <sc-if value="{{ catById.wallpapers.showVideo }}" hint-placeholder-val="{{ false }}">
-        <video ref="{{ catById.wallpapers.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" poster="assets/wf-wallpapers-poster.webp" style="{{ catById.wallpapers.imageStyle }}">
-          <source src="assets/wf-wallpapers-video.mp4" type="video/mp4" />
+        <video ref="{{ catById.wallpapers.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-wallpapers-poster.webp" style="{{ catById.wallpapers.imageStyle }}" preload="none" data-wf-motion="true">
+          <source data-wf-src="assets/wf-wallpapers-video.mp4" type="video/mp4" />
         </video>
       </sc-if>
       <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.45) 0%, transparent 55%); z-index:1;"></div>
@@ -835,10 +802,10 @@
       </sc-if>
     </section>
     <section id="wall-panels" ref="{{ catById.wallPanels.setRef }}" class="wf-cat-section" style="{{ catById.wallPanels.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
-      <img decoding="async" loading="lazy" src="assets/wf-wallpanels-poster.webp" alt="Wall Panels" style="{{ catById.wallPanels.imageStyle }}" />
+      <img src="assets/wf-wallpanels-poster.webp" alt="Wall Panels" style="{{ catById.wallPanels.imageStyle }}" decoding="async" loading="lazy" width="1280" height="720" />
       <sc-if value="{{ catById.wallPanels.showVideo }}" hint-placeholder-val="{{ false }}">
-        <video ref="{{ catById.wallPanels.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" poster="assets/wf-wallpanels-poster.webp" style="{{ catById.wallPanels.imageStyle }}">
-          <source src="assets/wf-wallpanels-video.mp4" type="video/mp4" />
+        <video ref="{{ catById.wallPanels.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-wallpanels-poster.webp" style="{{ catById.wallPanels.imageStyle }}" preload="none" data-wf-motion="true">
+          <source data-wf-src="assets/wf-wallpanels-video.mp4" type="video/mp4" />
         </video>
       </sc-if>
       <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.45) 0%, transparent 55%); z-index:1;"></div>
@@ -928,10 +895,10 @@
       </sc-if>
     </section>
     <section id="wall-blinds" ref="{{ catById.wallBlinds.setRef }}" class="wf-cat-section" style="{{ catById.wallBlinds.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
-      <img decoding="async" loading="lazy" src="assets/wf-blinds-poster.webp" alt="Wall Blinds" style="{{ catById.wallBlinds.imageStyle }}" />
+      <img src="assets/wf-blinds-poster.webp" alt="Wall Blinds" style="{{ catById.wallBlinds.imageStyle }}" decoding="async" loading="lazy" width="1280" height="720" />
       <sc-if value="{{ catById.wallBlinds.showVideo }}" hint-placeholder-val="{{ false }}">
-        <video ref="{{ catById.wallBlinds.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" poster="assets/wf-blinds-poster.webp" style="{{ catById.wallBlinds.imageStyle }}">
-          <source src="assets/wf-blinds-video.mp4" type="video/mp4" />
+        <video ref="{{ catById.wallBlinds.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-blinds-poster.webp" style="{{ catById.wallBlinds.imageStyle }}" preload="none" data-wf-motion="true">
+          <source data-wf-src="assets/wf-blinds-video.mp4" type="video/mp4" />
         </video>
       </sc-if>
       <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.45) 0%, transparent 55%); z-index:1;"></div>
@@ -1009,10 +976,10 @@
       </sc-if>
     </section>
     <section id="ceiling" ref="{{ catById.ceiling.setRef }}" class="wf-cat-section" style="{{ catById.ceiling.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
-      <img decoding="async" loading="lazy" src="assets/wf-ceiling-poster.webp" alt="Ceiling" style="{{ catById.ceiling.imageStyle }}" />
+      <img src="assets/wf-ceiling-poster.webp" alt="Ceiling" style="{{ catById.ceiling.imageStyle }}" decoding="async" loading="lazy" width="1280" height="720" />
       <sc-if value="{{ catById.ceiling.showVideo }}" hint-placeholder-val="{{ false }}">
-        <video ref="{{ catById.ceiling.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" poster="assets/wf-ceiling-poster.webp" style="{{ catById.ceiling.imageStyle }}">
-          <source src="assets/wf-ceiling-video.mp4" type="video/mp4" />
+        <video ref="{{ catById.ceiling.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-ceiling-poster.webp" style="{{ catById.ceiling.imageStyle }}" preload="none" data-wf-motion="true">
+          <source data-wf-src="assets/wf-ceiling-video.mp4" type="video/mp4" />
         </video>
       </sc-if>
       <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.45) 0%, transparent 55%); z-index:1;"></div>
@@ -1090,10 +1057,10 @@
       </sc-if>
     </section>
     <section id="moulding" ref="{{ catById.moulding.setRef }}" class="wf-cat-section" style="{{ catById.moulding.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
-      <img decoding="async" loading="lazy" src="assets/wf-moulding-poster.webp" alt="Moulding" style="{{ catById.moulding.imageStyle }}" />
+      <img src="assets/wf-moulding-poster.webp" alt="Moulding" style="{{ catById.moulding.imageStyle }}" decoding="async" loading="lazy" width="1280" height="720" />
       <sc-if value="{{ catById.moulding.showVideo }}" hint-placeholder-val="{{ false }}">
-        <video ref="{{ catById.moulding.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" poster="assets/wf-moulding-poster.webp" style="{{ catById.moulding.imageStyle }}">
-          <source src="assets/wf-moulding-video.mp4" type="video/mp4" />
+        <video ref="{{ catById.moulding.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-moulding-poster.webp" style="{{ catById.moulding.imageStyle }}" preload="none" data-wf-motion="true">
+          <source data-wf-src="assets/wf-moulding-video.mp4" type="video/mp4" />
         </video>
       </sc-if>
       <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.45) 0%, transparent 55%); z-index:1;"></div>
@@ -1171,10 +1138,10 @@
       </sc-if>
     </section>
     <section id="flooring" ref="{{ catById.flooring.setRef }}" class="wf-cat-section" style="{{ catById.flooring.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
-      <img decoding="async" loading="lazy" src="assets/wf-flooring-poster.webp" alt="Flooring" style="{{ catById.flooring.imageStyle }}" />
+      <img src="assets/wf-flooring-poster.webp" alt="Flooring" style="{{ catById.flooring.imageStyle }}" decoding="async" loading="lazy" width="1280" height="720" />
       <sc-if value="{{ catById.flooring.showVideo }}" hint-placeholder-val="{{ false }}">
-        <video ref="{{ catById.flooring.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" poster="assets/wf-flooring-poster.webp" style="{{ catById.flooring.imageStyle }}">
-          <source src="assets/wf-flooring-video.mp4" type="video/mp4" />
+        <video ref="{{ catById.flooring.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-flooring-poster.webp" style="{{ catById.flooring.imageStyle }}" preload="none" data-wf-motion="true">
+          <source data-wf-src="assets/wf-flooring-video.mp4" type="video/mp4" />
         </video>
       </sc-if>
       <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.45) 0%, transparent 55%); z-index:1;"></div>
@@ -1260,10 +1227,10 @@
       </sc-if>
     </section>
     <section id="curtains" ref="{{ catById.curtains.setRef }}" class="wf-cat-section" style="{{ catById.curtains.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
-      <img decoding="async" loading="lazy" src="assets/wf-curtains-poster.webp" alt="Motorized Curtains" style="{{ catById.curtains.imageStyle }}" />
+      <img src="assets/wf-curtains-poster.webp" alt="Motorized Curtains" style="{{ catById.curtains.imageStyle }}" decoding="async" loading="lazy" width="1280" height="720" />
       <sc-if value="{{ catById.curtains.showVideo }}" hint-placeholder-val="{{ false }}">
-        <video ref="{{ catById.curtains.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" poster="assets/wf-curtains-poster.webp" style="{{ catById.curtains.imageStyle }}">
-          <source src="assets/wf-curtains-video.mp4" type="video/mp4" />
+        <video ref="{{ catById.curtains.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-curtains-poster.webp" style="{{ catById.curtains.imageStyle }}" preload="none" data-wf-motion="true">
+          <source data-wf-src="assets/wf-curtains-video.mp4" type="video/mp4" />
         </video>
       </sc-if>
       <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.45) 0%, transparent 55%); z-index:1;"></div>
@@ -1345,10 +1312,10 @@
       </sc-if>
     </section>
     <section id="turnkey" ref="{{ catById.turnkey.setRef }}" class="wf-cat-section" style="{{ catById.turnkey.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
-      <img decoding="async" loading="lazy" src="assets/wf-turnkey-poster.webp" alt="Turnkey Interior Works" style="{{ catById.turnkey.imageStyle }}" />
+      <img src="assets/wf-turnkey-poster.webp" alt="Turnkey Interior Works" style="{{ catById.turnkey.imageStyle }}" decoding="async" loading="lazy" width="1280" height="720" />
       <sc-if value="{{ catById.turnkey.showVideo }}" hint-placeholder-val="{{ false }}">
-        <video ref="{{ catById.turnkey.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" poster="assets/wf-turnkey-poster.webp" style="{{ catById.turnkey.imageStyle }}">
-          <source src="assets/wf-turnkey-video.mp4" type="video/mp4" />
+        <video ref="{{ catById.turnkey.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-turnkey-poster.webp" style="{{ catById.turnkey.imageStyle }}" preload="none" data-wf-motion="true">
+          <source data-wf-src="assets/wf-turnkey-video.mp4" type="video/mp4" />
         </video>
       </sc-if>
       <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.45) 0%, transparent 55%); z-index:1;"></div>
@@ -1611,7 +1578,7 @@
   <footer class="wf-footer" style="background:var(--bg-deep); border-top:1px solid var(--border); padding-block:1.2rem 1.2rem;">
     <div class="wf-footer-container">
       <div class="wf-footer-brand">
-        <img decoding="async" loading="lazy" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" style="width:22px; height:22px; object-fit:contain;"  width="150" height="151" />
+        <img loading="lazy" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" style="width:22px; height:22px; object-fit:contain;"  width="150" height="151" decoding="async" />
         <span style="font-family:var(--font-display); font-weight:700; letter-spacing:0.06em; color:var(--text-strong); font-size:0.88rem; text-transform:uppercase;">WALL &amp; FLOOR</span>
       </div>
 
@@ -1745,9 +1712,7 @@ class Component extends DCLogic {
             }));
             this._io.unobserve(entry.target);
             const vid = this._catVideoEls[id];
-            if (vid) {
-              try { vid.load(); const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
-            }
+            
           }
         }
       });
@@ -1805,20 +1770,7 @@ class Component extends DCLogic {
   }
 
   setRoot = (el) => { this._root = el; };
-  setVideoRef = (el) => {
-    if (!el || this._videoEl === el) return;
-    this._videoEl = el;
-    try {
-      const isMobile = window.innerWidth <= 640;
-      if (isMobile) {
-        el.preload = 'none';
-        return;
-      }
-      const tryPlay = () => { try { const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
-      tryPlay();
-      el.addEventListener('canplay', tryPlay);
-    } catch (e) {}
-  };
+  setVideoRef = (el) => { this._videoEl = el; };
 
   registerCatVideo(id) {
     this._catVideoRefs = this._catVideoRefs || {};
@@ -1827,9 +1779,7 @@ class Component extends DCLogic {
       this._catVideoRefs[id] = (el) => {
         if (!el) return;
         this._catVideoEls[id] = el;
-        if (this.state.revealed[id]) {
-          try { const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
-        }
+        
       };
     }
     return this._catVideoRefs[id];

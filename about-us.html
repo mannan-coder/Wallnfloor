@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <!-- EARLY-CSS-INJECT: loads design system CSS immediately to prevent flash of unstyled content -->
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/fonts.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/colors.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/base.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/components/ui.css">
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles.css?v=10">
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles-batch04-85b249dabe27.css">
+
+
+
+
+
+
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8770030989673919" crossorigin="anonymous"></script>
 <link rel="icon" type="image/webp" href="assets/mark-light.webp?v=10">
@@ -201,6 +201,7 @@
 <meta property="og:image:height" content="533" />
 
 <meta property="og:image:type" content="image/webp" />
+<link rel="preload" as="image" href="assets/room-classic.webp" fetchpriority="high" data-wf-lcp="true">
 </head>
 <body>
 <noscript>
@@ -215,15 +216,15 @@
 <x-dc>
 
 <helmet>
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/fonts.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/colors.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/base.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/components/ui.css">
-  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles.css?v=10">
+  <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles-batch04-85b249dabe27.css">
+  
+  
+  
+  
+  
+  
   <script src="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/_ds_bundle.js"></script>
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/lucide-0.468.0.min.js" defer></script>
   <style>
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); overflow-x: hidden; font-family: var(--font-body); }
@@ -579,7 +580,7 @@
   <header style="position:fixed; inset:0 0 auto; z-index:40; background:rgba(16,13,11,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:background 0.3s ease, border-color 0.3s ease;">
     <div style="width:min(1320px, 100% - 2 * var(--gutter)); margin-inline:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.2rem; padding-block:1rem;">
       <a href="index.html" class="wf-logo" aria-label="Wall & Floor home">
-        <img decoding="async" loading="eager" fetchpriority="high" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" width="150" height="151" />
+        <img loading="eager" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" width="150" height="151" decoding="async" />
         <span class="wf-logo-text">
           <span class="wf-logo-title">WALL <span class="wf-amp">&amp;</span> FLOOR</span>
           <span class="wf-logo-sub"><span class="wf-logo-sub-text">Home <span class="wf-red-text">Interior</span></span></span>
@@ -653,7 +654,7 @@
 
 
   <section style="position:relative; height:56vh; min-height:400px; overflow:hidden; display:flex; align-items:flex-end;">
-    <img decoding="async" src="assets/room-classic.webp" alt="Wall & Floor finished interior" style="position:absolute; inset:-10% 0; width:100%; height:120%; object-fit:cover; z-index:0; transform:translateY({{ parallaxY }}px);"  width="875" height="533"  loading="lazy" decoding="async" />
+    <img src="assets/room-classic.webp" alt="Wall & Floor finished interior" style="position:absolute; inset:-10% 0; width:100%; height:120%; object-fit:cover; z-index:0; transform:translateY({{ parallaxY }}px);" decoding="async" loading="eager" fetchpriority="high" width="875" height="533" />
     <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.92) 0%, rgba(16,13,11,0.4) 60%, rgba(16,13,11,0.15) 100%); z-index:1;"></div>
     <div style="position:relative; z-index:2; width:min(1240px, 100% - 2 * var(--gutter)); margin-inline:auto; padding-bottom:3.2rem;">
       <span class="wf-eyebrow wf-hero-anim" style="font-family:var(--font-body); font-weight:500; letter-spacing:0.15em;">Who We Are</span>
@@ -802,7 +803,7 @@
 
   <!-- WHY CHOOSE US (moved from home) -->
   <section class="wf-reveal" style="position:relative; padding-block:calc(var(--section-y) * 1.2); border-block:1px solid var(--border); overflow:hidden;">
-    <img decoding="async" src="assets/dark_moody_interior.webp" alt="Interior Background" style="position:absolute; inset:-10% 0; width:100%; height:120%; object-fit:cover; z-index:0; transform:translateY({{ parallaxY2 }}px);"  width="1024" height="1024"  loading="lazy" decoding="async" />
+    <img src="assets/dark_moody_interior.webp" alt="Interior Background" style="position:absolute; inset:-10% 0; width:100%; height:120%; object-fit:cover; z-index:0; transform:translateY({{ parallaxY2 }}px);" decoding="async" loading="lazy" width="1024" height="1024" />
     <div style="position:absolute; inset:0; background:rgba(12,10,8,0.85); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:1;"></div>
     
     <div style="position:relative; z-index:2; width:min(1240px, 100% - 2 * var(--gutter)); margin-inline:auto;">
@@ -865,7 +866,7 @@
 
   <!-- VISUAL BREAK -->
   <section class="wf-reveal" style="position:relative; height:50vh; min-height:360px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-    <img decoding="async" alt="Modern Bedroom - Wall & Floor Home Interior" src="assets/modern_bedroom.webp" style="position:absolute; inset:-15% 0; width:100%; height:130%; object-fit:cover; transform:translateY({{ parallaxY2 }}px); z-index:0;"  width="1024" height="1024"  loading="lazy" decoding="async" />
+    <img alt="Modern Bedroom - Wall & Floor Home Interior" src="assets/modern_bedroom.webp" style="position:absolute; inset:-15% 0; width:100%; height:130%; object-fit:cover; transform:translateY({{ parallaxY2 }}px); z-index:0;" decoding="async" loading="lazy" width="1024" height="1024" />
     <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.7) 0%, rgba(16,13,11,0.3) 100%); z-index:1;"></div>
     <div style="position:relative; z-index:2; text-align:center; padding:2rem;">
       <h3 class="wf-reveal-child" style="font-family:var(--font-serif); font-size:clamp(1.8rem, 1.2rem + 2vw, 3rem); color:var(--accent-gold); font-style:italic; font-weight:400; max-width:24ch; line-height:1.35;">"Transforming spaces into reflections of your distinct style."</h3>
@@ -963,56 +964,56 @@
             
 <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:1.2rem;">
                 <div class="wf-cap-card "  style="position:relative; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border); aspect-ratio:4/5; background:var(--surface-card);">
-            <img decoding="async" loading="lazy" src="assets/blog_custom_3d_wallpapers.webp" alt="Wallpapers" style="width:100%; height:100%; object-fit:cover;" />
+            <img src="assets/blog_custom_3d_wallpapers.webp" alt="Wallpapers" style="width:100%; height:100%; object-fit:cover;" decoding="async" loading="lazy" width="1024" height="1024" />
             <div style="position:absolute; inset:auto 0 0; padding:1.2rem; display:flex; align-items:flex-end; justify-content:space-between; gap:0.6rem; background:linear-gradient(0deg, rgba(16,13,11,0.75) 0%, transparent 65%);">
               <span style="font-family:var(--font-display); font-weight:600; text-transform:uppercase; font-size:1rem; color:var(--text-strong); max-width:16ch; text-shadow:0 1px 6px rgba(0,0,0,0.7);">Wallpapers</span>
               <button onClick="{{ openWallpaperShowcase }}" style="flex:none; background:transparent; font-family:var(--font-body); font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.7rem; cursor:pointer;">View Project</button>
             </div>
           </div>
         <div class="wf-cap-card "  style="position:relative; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border); aspect-ratio:4/5; background:var(--surface-card);">
-            <img decoding="async" loading="lazy" src="assets/blog_pvc_wpc_wall_panels.webp" alt="Wall Panels" style="width:100%; height:100%; object-fit:cover;" />
+            <img src="assets/blog_pvc_wpc_wall_panels.webp" alt="Wall Panels" style="width:100%; height:100%; object-fit:cover;" decoding="async" loading="lazy" width="1024" height="1024" />
             <div style="position:absolute; inset:auto 0 0; padding:1.2rem; display:flex; align-items:flex-end; justify-content:space-between; gap:0.6rem; background:linear-gradient(0deg, rgba(16,13,11,0.75) 0%, transparent 65%);">
               <span style="font-family:var(--font-display); font-weight:600; text-transform:uppercase; font-size:1rem; color:var(--text-strong); max-width:16ch; text-shadow:0 1px 6px rgba(0,0,0,0.7);">Wall Panels</span>
               <button onClick="{{ openTvShowcase }}" style="flex:none; background:transparent; font-family:var(--font-body); font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.7rem; cursor:pointer;">View Project</button>
             </div>
           </div>
         <div class="wf-cap-card "  style="position:relative; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border); aspect-ratio:4/5; background:var(--surface-card);">
-            <img decoding="async" loading="lazy" src="assets/blog_zebra_roller_blinds.webp" alt="Window Blinds" style="width:100%; height:100%; object-fit:cover;" />
+            <img src="assets/blog_zebra_roller_blinds.webp" alt="Window Blinds" style="width:100%; height:100%; object-fit:cover;" decoding="async" loading="lazy" width="1024" height="1024" />
             <div style="position:absolute; inset:auto 0 0; padding:1.2rem; display:flex; align-items:flex-end; justify-content:space-between; gap:0.6rem; background:linear-gradient(0deg, rgba(16,13,11,0.75) 0%, transparent 65%);">
               <span style="font-family:var(--font-display); font-weight:600; text-transform:uppercase; font-size:1rem; color:var(--text-strong); max-width:16ch; text-shadow:0 1px 6px rgba(0,0,0,0.7);">Window Blinds</span>
               <button onClick="{{ openBlindsShowcase }}" style="flex:none; background:transparent; font-family:var(--font-body); font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.7rem; cursor:pointer;">View Project</button>
             </div>
           </div>
         <div class="wf-cap-card "  style="position:relative; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border); aspect-ratio:4/5; background:var(--surface-card);">
-            <img decoding="async" loading="lazy" src="assets/blog_modern_false_ceiling.webp" alt="False Ceilings" style="width:100%; height:100%; object-fit:cover;" />
+            <img src="assets/blog_modern_false_ceiling.webp" alt="False Ceilings" style="width:100%; height:100%; object-fit:cover;" decoding="async" loading="lazy" width="1024" height="1024" />
             <div style="position:absolute; inset:auto 0 0; padding:1.2rem; display:flex; align-items:flex-end; justify-content:space-between; gap:0.6rem; background:linear-gradient(0deg, rgba(16,13,11,0.75) 0%, transparent 65%);">
               <span style="font-family:var(--font-display); font-weight:600; text-transform:uppercase; font-size:1rem; color:var(--text-strong); max-width:16ch; text-shadow:0 1px 6px rgba(0,0,0,0.7);">False Ceilings</span>
               <button onClick="{{ openCeilingShowcase }}" style="flex:none; background:transparent; font-family:var(--font-body); font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.7rem; cursor:pointer;">View Project</button>
             </div>
           </div>
         <div class="wf-cap-card "  style="position:relative; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border); aspect-ratio:4/5; background:var(--surface-card);">
-            <img decoding="async" loading="lazy" src="assets/blog_spc_flooring_comparison.webp" alt="Luxury Flooring" style="width:100%; height:100%; object-fit:cover;" />
+            <img src="assets/blog_spc_flooring_comparison.webp" alt="Luxury Flooring" style="width:100%; height:100%; object-fit:cover;" decoding="async" loading="lazy" width="1024" height="1024" />
             <div style="position:absolute; inset:auto 0 0; padding:1.2rem; display:flex; align-items:flex-end; justify-content:space-between; gap:0.6rem; background:linear-gradient(0deg, rgba(16,13,11,0.75) 0%, transparent 65%);">
               <span style="font-family:var(--font-display); font-weight:600; text-transform:uppercase; font-size:1rem; color:var(--text-strong); max-width:16ch; text-shadow:0 1px 6px rgba(0,0,0,0.7);">Luxury Flooring</span>
               <button onClick="{{ openFlooringShowcase }}" style="flex:none; background:transparent; font-family:var(--font-body); font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.7rem; cursor:pointer;">View Project</button>
             </div>
           </div>
         <div class="wf-cap-card "  style="position:relative; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border); aspect-ratio:4/5; background:var(--surface-card);">
-            <img decoding="async" loading="lazy" src="assets/blog_smart_motorized_curtains.webp" alt="Motorized Curtains" style="width:100%; height:100%; object-fit:cover;" />
+            <img src="assets/blog_smart_motorized_curtains.webp" alt="Motorized Curtains" style="width:100%; height:100%; object-fit:cover;" decoding="async" loading="lazy" width="1024" height="1024" />
             <div style="position:absolute; inset:auto 0 0; padding:1.2rem; display:flex; align-items:flex-end; justify-content:space-between; gap:0.6rem; background:linear-gradient(0deg, rgba(16,13,11,0.75) 0%, transparent 65%);">
               <span style="font-family:var(--font-display); font-weight:600; text-transform:uppercase; font-size:1rem; color:var(--text-strong); max-width:16ch; text-shadow:0 1px 6px rgba(0,0,0,0.7);">Motorized Curtains</span>
               <button onClick="{{ openCurtainsShowcase }}" style="flex:none; background:transparent; font-family:var(--font-body); font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.7rem; cursor:pointer;">View Project</button>
             </div>
           </div>
         <div class="wf-cap-card "  style="position:relative; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border); aspect-ratio:4/5; background:var(--surface-card);">
-            <img decoding="async" loading="lazy" src="assets/blog_pu_moulding_wainscoting.webp" alt="Wall Moulding" style="width:100%; height:100%; object-fit:cover;" />
+            <img src="assets/blog_pu_moulding_wainscoting.webp" alt="Wall Moulding" style="width:100%; height:100%; object-fit:cover;" decoding="async" loading="lazy" width="1024" height="1024" />
             <div style="position:absolute; inset:auto 0 0; padding:1.2rem; display:flex; align-items:flex-end; justify-content:space-between; gap:0.6rem; background:linear-gradient(0deg, rgba(16,13,11,0.75) 0%, transparent 65%);">
               <span style="font-family:var(--font-display); font-weight:600; text-transform:uppercase; font-size:1rem; color:var(--text-strong); max-width:16ch; text-shadow:0 1px 6px rgba(0,0,0,0.7);">Wall Moulding</span>
               <button onClick="{{ openMouldingShowcase }}" style="flex:none; background:transparent; font-family:var(--font-body); font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.7rem; cursor:pointer;">View Project</button>
             </div>
           </div>
         <div class="wf-cap-card "  style="position:relative; border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--border); aspect-ratio:4/5; background:var(--surface-card);">
-            <img decoding="async" loading="lazy" src="assets/blog_best_interior_designer_islamabad.webp" alt="Turnkey Interiors" style="width:100%; height:100%; object-fit:cover;" />
+            <img src="assets/blog_best_interior_designer_islamabad.webp" alt="Turnkey Interiors" style="width:100%; height:100%; object-fit:cover;" decoding="async" loading="lazy" width="1024" height="1024" />
             <div style="position:absolute; inset:auto 0 0; padding:1.2rem; display:flex; align-items:flex-end; justify-content:space-between; gap:0.6rem; background:linear-gradient(0deg, rgba(16,13,11,0.75) 0%, transparent 65%);">
               <span style="font-family:var(--font-display); font-weight:600; text-transform:uppercase; font-size:1rem; color:var(--text-strong); max-width:16ch; text-shadow:0 1px 6px rgba(0,0,0,0.7);">Turnkey Interiors</span>
               <button onClick="{{ openTurnkeyShowcase }}" style="flex:none; background:transparent; font-family:var(--font-body); font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.7rem; cursor:pointer;">View Project</button>
@@ -1213,7 +1214,7 @@
   <footer class="wf-footer" style="background:var(--bg-deep); border-top:1px solid var(--border); padding-block:1.2rem 1.2rem;">
     <div class="wf-footer-container">
       <div class="wf-footer-brand">
-        <img decoding="async" loading="lazy" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" style="width:22px; height:22px; object-fit:contain;"  width="150" height="151" />
+        <img loading="lazy" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" style="width:22px; height:22px; object-fit:contain;"  width="150" height="151" decoding="async" />
         <span style="font-family:var(--font-display); font-weight:700; letter-spacing:0.06em; color:var(--text-strong); font-size:0.88rem; text-transform:uppercase;">WALL &amp; FLOOR</span>
       </div>
 

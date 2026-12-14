@@ -1,0 +1,74 @@
+{
+  "Hero-2.mp4": {
+    "file": "Hero-2.mp4",
+    "before": 2639155,
+    "after": 1046598,
+    "original_width": 1280,
+    "duration_seconds": 10.0,
+    "sha256": "6ca47487a503602ce121a239925cb1f4f243e1114cd9521bd11f268bf05c2df8"
+  },
+  "wf-blinds-video.mp4": {
+    "file": "wf-blinds-video.mp4",
+    "before": 5829314,
+    "after": 797702,
+    "original_width": 1280,
+    "duration_seconds": 6.041667,
+    "sha256": "6b7e44e4bd595760b5d60352d751d7853890c82893c52dcc7457cf232f276115"
+  },
+  "wf-ceiling-video.mp4": {
+    "file": "wf-ceiling-video.mp4",
+    "before": 2441199,
+    "after": 1228642,
+    "original_width": 1280,
+    "duration_seconds": 10.0,
+    "sha256": "9979d3e6b3a3eba87739541235788f8cf8ca5fa6b532350133e61d4ac1561018"
+  },
+  "wf-curtains-video.mp4": {
+    "file": "wf-curtains-video.mp4",
+    "before": 4210641,
+    "after": 368539,
+    "original_width": 1280,
+    "duration_seconds": 4.666667,
+    "sha256": "3a2d55a31e790811d927a034bae460c03483d33937ce5ce8c6b41822180a0f80"
+  },
+  "wf-flooring-video.mp4": {
+    "file": "wf-flooring-video.mp4",
+    "before": 5962702,
+    "after": 982202,
+    "original_width": 1280,
+    "duration_seconds": 6.25,
+    "sha256": "cf496bd5c0767a3fd25457fff61af615f798a23b8659ade212df647ba15325df"
+  },
+  "wf-moulding-video.mp4": {
+    "file": "wf-moulding-video.mp4",
+    "before": 2061634,
+    "after": 646926,
+    "original_width": 1280,
+    "duration_seconds": 8.0,
+    "sha256": "4562dbacc23493eac1df8e42a106b86615a5afd1f2ecd69a87fb111225c4f0e2"
+  },
+  "wf-turnkey-video.mp4": {
+    "file": "wf-turnkey-video.mp4",
+    "before": 1931550,
+    "after": 685602,
+    "original_width": 1280,
+    "duration_seconds": 8.0,
+    "sha256": "b491583265b059be5ee3fd447b3c3cb2642a51293892851447f43492bb4aa1a5"
+  },
+  "wf-wallpanels-video.mp4": {
+    "file": "wf-wallpanels-video.mp4",
+    "before": 2447890,
+    "after": 1361001,
+    "original_width": 1280,
+    "duration_seconds": 10.0,
+    "sha256": "81a4b1fac2556cd68876407bb8c38d94ea3828a6d27f3af846c079804f3b2473"
+  },
+  "wf-wallpapers-video.mp4": {
+    "file": "wf-wallpapers-video.mp4",
+    "before": 2405865,
+    "after": 1597942,
+    "original_width": 1280,
+    "duration_seconds": 10.0,
+    "sha256": "10a30a67b7e6bc7c252bda07d2200c72f02bcf66f8aecfc966d6bb350cdd97d7"
+  }
+}

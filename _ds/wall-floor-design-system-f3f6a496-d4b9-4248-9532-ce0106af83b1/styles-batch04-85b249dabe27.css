@@ -1,0 +1,1430 @@
+/* tokens/fonts.css */
+/* Locally hosted original Google Fonts; SIL OFL notices in ../fonts. */
+/* latin-ext */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/8fc2606f8ae6c569f444.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/09941fb1c169c38fd414.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/8fc2606f8ae6c569f444.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/09941fb1c169c38fd414.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/8fc2606f8ae6c569f444.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/09941fb1c169c38fd414.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/8fc2606f8ae6c569f444.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/09941fb1c169c38fd414.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/0f53d1c03b3918d744a8.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/6c18d579fd87c3776be0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/0f53d1c03b3918d744a8.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/6c18d579fd87c3776be0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/0f53d1c03b3918d744a8.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/6c18d579fd87c3776be0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/0f53d1c03b3918d744a8.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/6c18d579fd87c3776be0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/0f53d1c03b3918d744a8.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/6c18d579fd87c3776be0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/2b016e18145f89b6b998.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/9a08f3c0730f6311b18a.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/b02fdf18a2d7b09f409b.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/eabce94d4a69e439cd05.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/c108681cba6a9820bff5.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ef6446229b59773e6710.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/42898ad49a6b23f32b10.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/e0c764a8e9e1cce92163.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/c108681cba6a9820bff5.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ef6446229b59773e6710.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/42898ad49a6b23f32b10.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/e0c764a8e9e1cce92163.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/c108681cba6a9820bff5.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/ef6446229b59773e6710.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/42898ad49a6b23f32b10.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/e0c764a8e9e1cce92163.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/4970f7e484700a2518be.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/54737a23b85d7b05bfb9.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/8bdc0f1b580aa381668e.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/e3d33148aa32c737949f.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/c46a510ab43925a55ecf.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/b275d1258601dda240fc.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/38e3b8fd8045048eb311.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/153fc85b70298beeb1d6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/c46a510ab43925a55ecf.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/b275d1258601dda240fc.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/38e3b8fd8045048eb311.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/153fc85b70298beeb1d6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/c46a510ab43925a55ecf.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/b275d1258601dda240fc.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/38e3b8fd8045048eb311.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/153fc85b70298beeb1d6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/c46a510ab43925a55ecf.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/b275d1258601dda240fc.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/38e3b8fd8045048eb311.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/153fc85b70298beeb1d6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/c46a510ab43925a55ecf.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/b275d1258601dda240fc.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/38e3b8fd8045048eb311.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/153fc85b70298beeb1d6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* tokens/colors.css */
+/* ============================================================
+   Wall & Floor — Color tokens
+   Sampled from the brand brochure (WallnFloor.pdf).
+   Warm, architectural palette: bone paper, ink black,
+   a crimson brand red, and copper/bronze metallic accents.
+   ============================================================ */
+:root {
+  /* ---- Brand core ---- */
+  --wf-red:         #C4141B; /* primary brand red (brochure headline accent) */
+  --wf-red-bright:  #E0231C; /* hover / active on dark */
+  --wf-red-deep:    #8E0F13; /* pressed / deep */
+  --wf-red-tint:    rgba(196, 20, 27, 0.12);
+
+  --wf-copper:      #B0896A; /* metallic accent (hairlines, "Home Interior") */
+  --wf-gold:        #C9A279; /* lighter gold for hairlines on dark */
+  --wf-bronze:      #6E533B; /* deep bronze */
+
+  /* ---- Warm neutrals (ink → bone) ---- */
+  --wf-ink-950:     #100D0B;
+  --wf-ink-900:     #14110F; /* primary dark background */
+  --wf-ink-850:     #1A1613;
+  --wf-ink-800:     #211B17; /* elevated surface */
+  --wf-ink-750:     #29221D;
+  --wf-ink-700:     #33291F;
+  --wf-stone-600:   #6B605A; /* muted text on dark */
+  --wf-stone-500:   #8A7F76;
+  --wf-stone-400:   #B8ADA4;
+  --wf-bone-300:    #D8CEC6;
+  --wf-bone-200:    #EFE7DF; /* primary light text on dark */
+  --wf-bone-100:    #F3EBE8; /* brand paper / cream */
+  --wf-bone-050:    #FAF6F3;
+  --wf-white:       #FFFFFF;
+
+  /* ---- Feedback ---- */
+  --wf-success:     #5E8C6A;
+  --wf-warning:     #C9A279;
+  --wf-danger:      #C4141B;
+
+  /* ============================================================
+     Semantic aliases — DARK theme is the default surface
+     (the marketing site is dark, Mireya-style).
+     Use .theme-light to flip a region to the cream paper theme.
+     ============================================================ */
+  --bg:             var(--wf-ink-900);
+  --bg-deep:        var(--wf-ink-950);
+  --bg-elevated:    var(--wf-ink-850);
+  --surface-card:   var(--wf-ink-800);
+  --surface-raised: var(--wf-ink-750);
+
+  --text:           var(--wf-bone-200);
+  --text-strong:    var(--wf-bone-050);
+  --text-dim:       var(--wf-stone-400);
+  --text-muted:     var(--wf-stone-500);
+
+  --border:         rgba(239, 231, 223, 0.12);
+  --border-strong:  rgba(239, 231, 223, 0.22);
+  --hairline:       rgba(201, 162, 121, 0.45); /* gold hairline */
+
+  --accent:         var(--wf-red);
+  --accent-hover:   var(--wf-red-bright);
+  --accent-contrast:var(--wf-bone-050);
+  --accent-gold:    var(--wf-gold);
+
+  --overlay-scrim:  rgba(16, 13, 11, 0.62); /* image darkening scrim */
+}
+
+/* ---- Light (cream paper) theme scope ---- */
+.theme-light {
+  --bg:             var(--wf-bone-100);
+  --bg-deep:        var(--wf-bone-050);
+  --bg-elevated:    var(--wf-white);
+  --surface-card:   var(--wf-white);
+  --surface-raised: var(--wf-bone-050);
+
+  --text:           var(--wf-ink-900);
+  --text-strong:    var(--wf-ink-950);
+  --text-dim:       #5A5049;
+  --text-muted:     #877D74;
+
+  --border:         rgba(20, 17, 15, 0.12);
+  --border-strong:  rgba(20, 17, 15, 0.20);
+  --hairline:       rgba(176, 137, 106, 0.55);
+
+  --accent-contrast:var(--wf-bone-050);
+  --overlay-scrim:  rgba(16, 13, 11, 0.45);
+}
+
+/* tokens/typography.css */
+/* ============================================================
+   Wall & Floor — Typography tokens
+   Modern-luxury 2026 direction: confident variable display type
+   paired with a clean geometric body/UI face. (Direction chosen
+   deliberately — not the brochure's engraved/condensed look.)
+     • Bricolage Grotesque → display headlines, wordmark
+     • Manrope             → body copy, UI, eyebrow labels (wide-tracked)
+   ============================================================ */
+:root {
+  --font-serif:   'Playfair Display', serif;
+  --font-display: 'Playfair Display', serif;
+  --font-body:    'Outfit', sans-serif;
+
+  /* ---- Weights ---- */
+  --fw-light:    300; /* @kind font */
+  --fw-regular:  400; /* @kind font */
+  --fw-medium:   500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold:     700; /* @kind font */
+
+  /* ---- Fluid display scale (marketing) ---- */
+  --fs-display:  clamp(3.4rem, 9vw, 6.5rem); /* @kind font */
+  --fs-h1:       clamp(2.4rem, 6.5vw, 3.6rem); /* @kind font */
+  --fs-h2:       clamp(1.9rem, 4.5vw, 2.6rem); /* @kind font */
+  --fs-h3:       clamp(1.4rem, 3vw, 1.75rem); /* @kind font */
+  --fs-h4:       1.25rem; /* @kind font */
+
+  /* ---- Body scale ---- */
+  --fs-lead:     1.15rem; /* @kind font */
+  --fs-body:     1rem; /* @kind font */
+  --fs-sm:       0.875rem; /* @kind font */
+  --fs-xs:       0.78rem; /* @kind font */
+
+  /* ---- Eyebrow / label ---- */
+  --fs-eyebrow:  0.8rem; /* @kind font */
+
+  /* ---- Line heights ---- */
+  --lh-tight:    1.02; /* @kind font */
+  --lh-snug:     1.18; /* @kind font */
+  --lh-body:     1.7; /* @kind font */
+  --lh-relaxed:  1.85; /* @kind font */
+
+  /* ---- Tracking ---- */
+  --ls-display: -0.03em; /* @kind font */
+  --ls-eyebrow:  0.2em; /* @kind font */
+  --ls-wordmark: 0.02em; /* @kind font */
+  --ls-body:     0; /* @kind font */
+}
+
+/* tokens/spacing.css */
+/* ============================================================
+   Wall & Floor — Spacing, radii, borders, shadows, motion
+   Architectural feel: sharp small radii, generous section
+   rhythm, restrained shadows, one signature diagonal cut.
+   ============================================================ */
+:root {
+  /* ---- Spacing (4px base) ---- */
+  --sp-1:  0.25rem;  /*  4 */
+  --sp-2:  0.5rem;   /*  8 */
+  --sp-3:  0.75rem;  /* 12 */
+  --sp-4:  1rem;     /* 16 */
+  --sp-5:  1.5rem;   /* 24 */
+  --sp-6:  2rem;     /* 32 */
+  --sp-7:  3rem;     /* 48 */
+  --sp-8:  4rem;     /* 64 */
+  --sp-9:  6rem;     /* 96 */
+  --sp-10: 8rem;     /* 128 */
+
+  /* section vertical rhythm */
+  --section-y: clamp(4rem, 2rem + 8vw, 9rem); /* @kind spacing */
+  --gutter:    clamp(1.25rem, 0.5rem + 3vw, 3rem); /* @kind spacing */
+  --maxw:      1240px; /* @kind spacing */
+  --maxw-text: 62ch; /* @kind spacing */
+
+  /* ---- Radii (architectural, mostly sharp) ---- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;   /* buttons, inputs */
+  --radius-md: 8px;   /* image tiles */
+  --radius-lg: 14px;  /* large media cards */
+  --radius-pill: 999px;
+
+  /* ---- Borders ---- */
+  --bw:       1px; /* @kind spacing */
+  --bw-thick: 2px; /* @kind spacing */
+
+  /* ---- Shadows (restrained, warm) ---- */
+  --shadow-sm:   0 1px 2px rgba(0,0,0,0.35);
+  --shadow-card: 0 22px 55px -28px rgba(0,0,0,0.7);
+  --shadow-lift: 0 34px 80px -30px rgba(0,0,0,0.78);
+  --shadow-glow-red: 0 14px 40px -14px rgba(196,20,27,0.45);
+
+  /* ---- Motion ---- */
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+  --dur-fast:   160ms; /* @kind other */
+  --dur:        280ms; /* @kind other */
+  --dur-slow:   520ms; /* @kind other */
+
+  /* ---- Signature diagonal clip (brochure motif) ---- */
+  --diagonal: polygon(14% 0, 100% 0, 100% 100%, 0 100%); /* @kind other */
+}
+
+/* tokens/base.css */
+/* ============================================================
+   Wall & Floor — Base element defaults
+   Applies the token system to raw HTML so specimens, cards,
+   components and UI kits share one baseline.
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Display headings ---- */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-display);
+  color: var(--text-strong);
+  margin: 0 0 0.5em;
+}
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); letter-spacing: 0; }
+
+p { margin: 0 0 1em; max-width: var(--maxw-text); }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+strong { font-weight: var(--fw-medium); }
+
+/* ---- Signature helpers ---- */
+
+/* two-tone headline: wrap the accented word in <em> */
+h1 em, h2 em, .wf-display em { font-style: normal; color: var(--accent); }
+
+/* plain tracked eyebrow with a short red dash (not engraved/serif) */
+.wf-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.wf-eyebrow::before {
+  content: "";
+  width: 1.4rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* oversized brand display */
+.wf-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  color: var(--text-strong);
+  margin: 0;
+}
+
+/* gold hairline divider with center notch */
+.wf-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--accent-gold);
+}
+.wf-rule::before, .wf-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--hairline), transparent);
+}
+
+/* diagonal-cut media (structural motif) */
+.wf-diagonal { clip-path: var(--diagonal); }
+
+/* components/ui.css */
+/* ============================================================
+   Wall & Floor — Component styles
+   Class-based styling for the React primitives. Theme-aware via
+   semantic tokens, so every component flips with .theme-light.
+   ============================================================ */
+
+/* ---------------- Button ---------------- */
+.wf-btn {
+  --_bg: var(--accent);
+  --_fg: var(--accent-contrast);
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.6em;
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+  line-height: 1;
+  padding: 0.95em 1.9em;
+  border: var(--bw) solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wf-btn:active { transform: translateY(1px); }
+.wf-btn:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
+
+.wf-btn--primary { background: var(--_bg); color: var(--_fg); box-shadow: 0 10px 30px -12px rgba(196,20,27,0.55); }
+.wf-btn--primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(196,20,27,0.6); }
+
+.wf-btn--outline {
+  background: transparent; color: var(--text);
+  border-color: var(--border-strong);
+}
+.wf-btn--outline:hover { border-color: var(--text-strong); color: var(--text-strong); background: rgba(239,231,223,0.06); }
+
+.wf-btn--gold {
+  background: transparent; color: var(--accent-gold);
+  border-color: var(--hairline);
+}
+.wf-btn--gold:hover { background: var(--accent-gold); color: var(--wf-ink-950); border-color: var(--accent-gold); }
+
+.wf-btn--ghost { background: transparent; color: var(--text-dim); padding-left: 0.4em; padding-right: 0.4em; }
+.wf-btn--ghost:hover { color: var(--accent-gold); }
+
+.wf-btn--lg { font-size: 0.9rem; padding: 1.15em 2.4em; }
+.wf-btn--sm { font-size: 0.72rem; padding: 0.7em 1.3em; }
+.wf-btn[disabled], .wf-btn--disabled { opacity: 0.4; pointer-events: none; }
+.wf-btn__icon { display: inline-flex; width: 1.05em; height: 1.05em; }
+.wf-btn__icon svg { width: 100%; height: 100%; }
+
+/* ---------------- IconButton ---------------- */
+.wf-iconbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem;
+  border: var(--bw) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent; color: var(--text);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.wf-iconbtn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+.wf-iconbtn--filled { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.wf-iconbtn--filled:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-contrast); }
+.wf-iconbtn--ghost { border-color: transparent; }
+.wf-iconbtn--sm { width: 2.1rem; height: 2.1rem; }
+.wf-iconbtn svg { width: 1.15rem; height: 1.15rem; }
+
+/* ---------------- Field / Input ---------------- */
+.wf-field { display: flex; flex-direction: column; gap: 0.5rem; }
+.wf-field__label {
+  font-family: var(--font-serif); font-size: 0.72rem; font-weight: var(--fw-semibold);
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-gold);
+}
+.wf-field__hint { font-size: var(--fs-xs); color: var(--text-muted); }
+.wf-field__error { font-size: var(--fs-xs); color: var(--wf-red-bright); }
+
+.wf-input, .wf-textarea, .wf-select {
+  width: 100%;
+  font-family: var(--font-body); font-weight: var(--fw-light);
+  font-size: 1rem; color: var(--text-strong);
+  background: transparent;
+  border: none; border-bottom: var(--bw) solid var(--border-strong);
+  border-radius: 0;
+  padding: 0.75rem 0.1rem;
+  transition: border-color var(--dur) var(--ease-out);
+}
+.wf-input::placeholder, .wf-textarea::placeholder { color: var(--text-muted); }
+.wf-input:focus, .wf-textarea:focus, .wf-select:focus {
+  outline: none; border-bottom-color: var(--accent-gold);
+}
+.wf-textarea { resize: vertical; min-height: 6rem; line-height: 1.6; }
+.wf-select {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent-gold) 50%),
+                    linear-gradient(135deg, var(--accent-gold) 50%, transparent 50%);
+  background-position: right 0.4rem top 55%, right 0.05rem top 55%;
+  background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+  padding-right: 1.4rem;
+}
+.wf-select option { background: var(--wf-ink-950); color: var(--wf-bone-100); }
+.wf-input--boxed, .wf-textarea--boxed {
+  border: var(--bw) solid var(--border-strong); border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem; background: var(--bg-elevated);
+}
+.wf-input--boxed:focus { border-color: var(--accent-gold); }
+
+/* ---------------- Checkbox / Radio / Switch ---------------- */
+.wf-check { display: inline-flex; align-items: center; gap: 0.65rem; cursor: pointer; font-size: 0.95rem; color: var(--text); }
+.wf-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.wf-check__box {
+  width: 1.15rem; height: 1.15rem; flex: none;
+  border: var(--bw) solid var(--border-strong); border-radius: var(--radius-xs);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: all var(--dur-fast) var(--ease-out); color: transparent;
+}
+.wf-check__box--radio { border-radius: 999px; }
+.wf-check input:checked + .wf-check__box { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.wf-check input:focus-visible + .wf-check__box { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+.wf-check__box svg { width: 0.8rem; height: 0.8rem; }
+.wf-check__dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: currentColor; }
+
+.wf-switch { display: inline-flex; align-items: center; gap: 0.65rem; cursor: pointer; }
+.wf-switch input { position: absolute; opacity: 0; }
+.wf-switch__track {
+  width: 2.6rem; height: 1.35rem; border-radius: 999px;
+  background: var(--border-strong); position: relative; transition: background var(--dur) var(--ease-out);
+}
+.wf-switch__thumb {
+  position: absolute; top: 2px; left: 2px; width: calc(1.35rem - 4px); height: calc(1.35rem - 4px);
+  background: var(--wf-bone-100); border-radius: 999px; transition: transform var(--dur) var(--ease-out);
+}
+.wf-switch input:checked + .wf-switch__track { background: var(--accent); }
+.wf-switch input:checked + .wf-switch__track .wf-switch__thumb { transform: translateX(1.25rem); }
+
+/* ---------------- Card ---------------- */
+.wf-card {
+  background: var(--surface-card);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.wf-card--hover:hover { transform: translateY(-4px); border-color: var(--hairline); box-shadow: var(--shadow-card); }
+.wf-card__media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+.wf-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
+.wf-card--hover:hover .wf-card__media img { transform: scale(1.05); }
+.wf-card__body { padding: 1.4rem 1.5rem 1.6rem; }
+.wf-card__title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0; font-size: 1.15rem; color: var(--text-strong); margin: 0 0 0.4rem; }
+.wf-card__index { font-family: var(--font-body); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.18em; color: var(--accent); }
+
+/* ---------------- Badge / Tag ---------------- */
+.wf-badge {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  font-family: var(--font-body); font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 0.4em 0.85em; border-radius: var(--radius-xs);
+}
+.wf-badge--gold { color: var(--accent-gold); border: var(--bw) solid var(--hairline); }
+.wf-badge--red { color: var(--accent-contrast); background: var(--accent); }
+.wf-badge--solid { color: var(--wf-ink-950); background: var(--accent-gold); }
+.wf-badge--muted { color: var(--text-dim); border: var(--bw) solid var(--border); }
+
+.wf-tag {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  font-size: 0.8rem; color: var(--text-dim);
+  padding: 0.45em 1em; border: var(--bw) solid var(--border); border-radius: var(--radius-pill);
+  cursor: pointer; transition: all var(--dur-fast) var(--ease-out); background: transparent;
+}
+.wf-tag:hover { color: var(--text-strong); border-color: var(--hairline); }
+.wf-tag--active { color: var(--accent-contrast); background: var(--accent); border-color: var(--accent); }
+
+/* ---------------- StatBlock ---------------- */
+.wf-stat { display: flex; flex-direction: column; gap: 0.3rem; }
+.wf-stat__value { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: clamp(2.2rem, 1.5rem + 2vw, 3.2rem); line-height: 1; color: var(--text-strong); }
+.wf-stat__value em { font-style: normal; color: var(--accent); }
+.wf-stat__label { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+
+/* ---------------- Divider ---------------- */
+.wf-divider { display: flex; align-items: center; gap: 0.9rem; color: var(--accent-gold); }
+.wf-divider::before, .wf-divider::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--hairline), transparent); }
+.wf-divider__mark { width: 6px; height: 6px; border: 1px solid var(--accent-gold); transform: rotate(45deg); }
+
+/* ---------------- Accordion ---------------- */
+.wf-accordion { border-top: var(--bw) solid var(--border); }
+.wf-accordion__item { border-bottom: var(--bw) solid var(--border); }
+.wf-accordion__head {
+  width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.4rem 0.2rem; color: var(--text-strong);
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0; font-size: 1.05rem;
+}
+.wf-accordion__icon { color: var(--accent-gold); transition: transform var(--dur) var(--ease-out); flex: none; }
+.wf-accordion__item--open .wf-accordion__icon { transform: rotate(45deg); }
+.wf-accordion__panel { overflow: hidden; max-height: 0; transition: max-height var(--dur) var(--ease-out); }
+.wf-accordion__item--open .wf-accordion__panel { max-height: 400px; }
+.wf-accordion__panel-inner { padding: 0 0.2rem 1.5rem; color: var(--text-dim); max-width: 60ch; }
+
+/* ---------------- Tabs ---------------- */
+.wf-tabs { display: flex; gap: 2rem; border-bottom: var(--bw) solid var(--border); }
+.wf-tab {
+  background: none; border: none; cursor: pointer; padding: 0 0 1rem;
+  font-family: var(--font-body); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem;
+  color: var(--text-muted); position: relative; transition: color var(--dur-fast) var(--ease-out);
+}
+.wf-tab:hover { color: var(--text); }
+.wf-tab--active { color: var(--text-strong); }
+.wf-tab--active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+
+/* ---------------- Tooltip ---------------- */
+.wf-tooltip { position: relative; display: inline-flex; }
+.wf-tooltip__bubble {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px);
+  background: var(--wf-ink-950); color: var(--wf-bone-100); border: 1px solid var(--border-strong);
+  padding: 0.5rem 0.8rem; border-radius: var(--radius-sm); font-size: 0.78rem; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: all var(--dur-fast) var(--ease-out); z-index: 50;
+}
+.wf-tooltip:hover .wf-tooltip__bubble { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------------- Dialog ---------------- */
+.wf-dialog__scrim { position: fixed; inset: 0; background: var(--overlay-scrim); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1.5rem; z-index: 100; }
+.wf-dialog {
+  background: var(--bg-elevated); border: var(--bw) solid var(--border-strong); border-radius: var(--radius-md);
+  max-width: 30rem; width: 100%; padding: 2.2rem; box-shadow: var(--shadow-lift); position: relative;
+}
+.wf-dialog__close { position: absolute; top: 1rem; right: 1rem; }
+.wf-dialog__title { margin: 0 0 0.8rem; }
+.wf-dialog__body { color: var(--text-dim); margin: 0 0 1.6rem; }
+.wf-dialog__actions { display: flex; gap: 0.8rem; justify-content: flex-end; }
+
+/* ---------------- Toast ---------------- */
+.wf-toast {
+  display: inline-flex; align-items: center; gap: 0.9rem;
+  background: var(--bg-elevated); border: var(--bw) solid var(--border-strong); border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm); padding: 0.9rem 1.2rem; box-shadow: var(--shadow-card); color: var(--text);
+}
+.wf-toast--gold { border-left-color: var(--accent-gold); }
+.wf-toast__icon { color: var(--accent); flex: none; display: inline-flex; }
+.wf-toast--gold .wf-toast__icon { color: var(--accent-gold); }
+
+/* ---------------- Eyebrow / SectionHeading ---------------- */
+.wf-heading { display: flex; flex-direction: column; gap: 1rem; }
+.wf-heading__eyebrow {
+  font-family: var(--font-body); font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim);
+  display: inline-flex; align-items: center; gap: 0.8rem;
+}
+.wf-heading__eyebrow::before { content: ""; width: 1.4rem; height: 2px; background: var(--accent); }
+.wf-heading--center { align-items: center; text-align: center; }
+.wf-heading--center .wf-heading__eyebrow::after { content: ""; width: 1.4rem; height: 2px; background: var(--accent); }
+.wf-heading__title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.02em; color: var(--text-strong); margin: 0;
+}
+.wf-heading__title em { font-style: normal; color: var(--accent); }
+
+/* ---------------- Logo ---------------- */
+.wf-logo { display: inline-flex; align-items: center; gap: 0.8rem; }
+.wf-logo__mark { width: 2.1rem; height: 2.1rem; flex: none; object-fit: contain; }
+.wf-logo__text { display: flex; flex-direction: column; line-height: 1; gap: 0.28rem; }
+.wf-logo__name { font-family: var(--font-display); font-weight: 800; letter-spacing: 0; font-size: 1rem; color: var(--text-strong); white-space: nowrap; }
+.wf-logo__sub { font-family: var(--font-body); font-weight: 500; letter-spacing: 0.28em; font-size: 0.5rem; text-transform: uppercase; color: var(--text-muted); }
+.wf-logo--stacked { flex-direction: column; text-align: center; gap: 0.5rem; }
+.wf-logo--lg .wf-logo__mark { width: 3rem; height: 3rem; }
+.wf-logo--lg .wf-logo__name { font-size: 1.1rem; letter-spacing: 0.18em; }
+
+/* ============================================================
+   Wall & Floor — Design System
+   Global stylesheet entry point. Consumers link THIS file.
+   ============================================================ */
+
+
+
+
+
+
+
+/* ============================================================
+   MOBILE RESPONSIVE OVERRIDES  (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* 1. HEADER */
+  .header-nav-desktop {
+    display: none !important;
+  }
+  header div[style*="display:grid"] {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+
+  /* 2. CATEGORY SECTIONS
+     Keep height:100vh so the background image fills the screen.
+     But reduce the bottom padding so there is enough room for buttons to wrap.
+     overflow stays hidden — buttons simply wrap within the section. */
+  section[style*="height:100vh"] > div[style*="position:relative"][style*="z-index:2"],
+  section[style*="height:100svh"] > div[style*="position:relative"][style*="z-index:2"] {
+    padding-block: 1.5rem 2rem !important;
+  }
+
+  /* 3. CHIP BUTTONS — don't stretch, wrap naturally
+     Works because flex-wrap:wrap is now in the inline HTML style */
+  .wf-hero-chip,
+  .wf-btn.wf-btn--gold[style*="flex:1"],
+  .wf-btn.wf-btn--primary[style*="flex:1"] {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 0.62rem !important;
+    padding: 0.35rem 0.65rem !important;
+  }
+
+  /* 4. TEXT — allow wrapping on narrow screens */
+  h1[style*="white-space:nowrap"],
+  h2[style*="white-space:nowrap"],
+  p[style*="white-space:nowrap"] {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* 5. GRIDS */
+  div[style*="grid-template-columns:1fr 1fr"],
+  div[style*="grid-template-columns: 1fr 1fr"],
+  div[style*="grid-template-columns:1fr 1.5fr"],
+  div[style*="grid-template-columns: 1fr 1.5fr"],
+  div[style*="grid-template-columns:1.5fr 1fr"],
+  div[style*="grid-template-columns: 1.5fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* 6. FOOTER */
+  footer div[style*="display:flex"] {
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* ============================================================
+   GLOBAL CONTENT VISIBILITY FIX (All categories & mobile)
+   ============================================================ */
+.wf-reveal, .wf-reveal-child {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/* ============================================================
+   MOBILE CATEGORY CONTENT TYPOGRAPHY FIX (Matching Blog Page Size)
+   ============================================================ */
+@media (max-width: 640px) {
+  /* Paragraphs and general content text */
+  section div[style*="font-size:1.05rem"],
+  section div[style*="font-size: 1.05rem"],
+  section div[style*="color:var(--text-dim)"] p,
+  section p {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Section Headings */
+  section h2 {
+    font-size: 1.35rem !important;
+    margin-bottom: 1rem !important;
+    line-height: 1.25 !important;
+  }
+
+  section h3 {
+    font-size: 1.15rem !important;
+    margin: 1.5rem 0 0.8rem !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Specification & Data Tables */
+  section table {
+    font-size: 0.82rem !important;
+  }
+
+  section table td,
+  section table th {
+    padding: 0.45rem 0.6rem !important;
+    font-size: 0.82rem !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Lists */
+  section ul li,
+  section ol li {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* FAQ details */
+  section details summary {
+    font-size: 0.88rem !important;
+    padding: 0.7rem 0.9rem !important;
+  }
+
+  section details div {
+    font-size: 0.85rem !important;
+    padding: 0.6rem 0.9rem !important;
+  }
+}
+
+/* ============================================================
+   SHARP BOX VIBRANT RED BUTTON ("GET QUOTE", "EXPLORE TYPES", ETC.)
+   ============================================================ */
+.wf-btn,
+.wf-btn--primary,
+.wf-btn--gold,
+.wf-btn--outline,
+.wf-get-quote-btn,
+.wf-hero-chip,
+.wf-cat-chip {
+  border-radius: 0px !important;
+}
+
+.wf-btn--primary,
+.wf-get-quote-btn,
+.wf-btn-red {
+  background: #C4141B !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border: 1px solid #C4141B !important;
+  border-radius: 0px !important;
+  box-shadow: 0 4px 14px rgba(196, 20, 27, 0.45) !important;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.wf-btn--primary:hover,
+.wf-get-quote-btn:hover,
+.wf-btn-red:hover {
+  background: #E61C24 !important;
+  border-color: #E61C24 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(230, 28, 36, 0.6) !important;
+}
+
+.wf-btn--primary:active,
+.wf-get-quote-btn:active,
+.wf-btn-red:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 8px rgba(196, 20, 27, 0.4) !important;
+}
+
+/* ============================================================
+   EXACT BRAND LOGO MATCHING REFERENCE IMAGE — 100% RESPONSIVE
+   ============================================================ */
+.wf-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: clamp(0.3rem, 1vw, 0.45rem) !important;
+  text-decoration: none !important;
+  background: transparent !important;
+  max-width: 100% !important;
+}
+
+.wf-logo img {
+  width: clamp(28px, 4vw, 40px) !important;
+  height: clamp(28px, 4vw, 40px) !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 2px 6px rgba(196, 20, 27, 0.4)) !important;
+  transition: transform 0.3s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.wf-logo:hover img {
+  transform: scale(1.08) !important;
+}
+
+.wf-logo-text,
+.wf-logo > span {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  line-height: 1.15 !important;
+  width: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* "W A L L  &  F L O O R" — Forced Single Row Flex Layout */
+.wf-logo-title,
+.wf-logo > span > span:first-child {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  font-family: 'Montserrat', 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 300 !important;
+  font-size: clamp(0.72rem, 2.2vw, 1.05rem) !important;
+  letter-spacing: 0.26em !important;
+  margin-right: -0.26em !important;
+  color: #FFFFFF !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+}
+
+/* Red "&" symbol — Forced Inline Element (Never breaks line) */
+.wf-logo .wf-amp,
+.wf-logo-title .wf-amp,
+.wf-logo-title span.wf-amp {
+  display: inline !important;
+  float: none !important;
+  color: #C4141B !important;
+  font-weight: 500 !important;
+  margin-inline: 0.15em !important;
+}
+
+/* "────── Home Interior ──────" — Fluid End-to-End Line Alignment */
+.wf-logo-sub,
+.wf-logo > span > span:last-child {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  white-space: nowrap !important;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(0.38rem, 1.2vw, 0.52rem) !important;
+  letter-spacing: 0.16em !important;
+  margin-right: -0.16em !important;
+  color: #E2E8F0 !important;
+  text-transform: uppercase !important;
+  margin-top: 0.15rem !important;
+  box-sizing: border-box !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Grouped subtitle text wrapper — Ensures clean gap so lines NEVER overlap Home or Interior */
+.wf-logo-sub-text {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding-inline: 0.45rem !important; /* CLEAN GAP BETWEEN LINES AND HOME INTERIOR TEXT */
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Red "Interior" text */
+.wf-logo .wf-red-text {
+  color: #C4141B !important;
+  font-weight: 600 !important;
+  display: inline !important;
+  margin-left: 0.25em !important;
+}
+
+/* Side accent lines — Fluid End-to-End Solid White Lines */
+.wf-logo-sub::before,
+.wf-logo-sub::after {
+  content: "" !important;
+  flex: 1 !important;
+  min-width: 4px !important;
+  height: 1px !important;
+  background: #FFFFFF !important;
+  opacity: 0.85 !important;
+}
+
+
+/* Mobile fine-tuning fallback */
+@media (max-width: 640px) {
+  .wf-logo .wf-amp,
+  .wf-logo-title .wf-amp {
+    color: #E0231C !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Fix for raw template images showing as broken links during load */
+img[src*='{{'], video[src*='{{'], video[poster*='{{'] { visibility: hidden !important; opacity: 0 !important; }
+
+
+img[src*='%7B%7B'], video[src*='%7B%7B'], video[poster*='%7B%7B'] { visibility: hidden !important; opacity: 0 !important; }
+
+
+/* Shared utility classes extracted from repeated inline styles (perf: reduces HTML payload) */
+.wf-eyebrow-badge { display:inline-flex; align-items:center; gap:0.5rem; padding:0.35rem 1rem; background:rgba(212,163,74,0.1); border:1px solid rgba(212,163,74,0.3); border-radius:20px; font-family:var(--font-serif); font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent-gold); margin-bottom:1.2rem; }
+.wf-faq-item { margin-bottom:0.8rem; border:1px solid rgba(212,163,74,0.15); border-radius:8px; overflow:hidden; }
+.wf-faq-summary { padding:1rem 1.2rem; cursor:pointer; font-weight:500; color:var(--text-strong); font-size:0.95rem; background:rgba(212,163,74,0.04); list-style:none; display:flex; align-items:center; justify-content:space-between; }
+.wf-faq-answer { padding:0.8rem 1.2rem 1rem; color:var(--text-dim); font-size:0.92rem; line-height:1.65; border-top:1px solid rgba(212,163,74,0.1); }
+.wf-faq-plus { color:var(--accent-gold); font-size:1.2rem; transition:transform 0.2s; }
+.wf-gallery-img { width:100%; height:220px; object-fit:cover; border-radius:var(--radius-md); box-shadow:0 8px 24px rgba(0,0,0,0.3); }
+.wf-app-item { display:flex; align-items:center; gap:0.6rem; padding:0.65rem 0.9rem; background:rgba(212,163,74,0.05); border:1px solid rgba(212,163,74,0.12); border-radius:6px; }
+
+/* Shared footer layout (was previously only inline on index.html) */
+.wf-footer-container { width: min(1240px, 100% - 2 * var(--gutter, 1.2rem)); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap; }
+.wf-footer-brand { display: flex; align-items: center; gap: 0.6rem; }
+.wf-footer-nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem 0.9rem; font-size: 0.8rem; }
+.wf-footer-right { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+@media (max-width: 768px) {
+  footer.wf-footer { padding-block: 1.8rem 5.5rem !important; }
+  .wf-footer-container { flex-direction: column !important; text-align: center !important; gap: 1.2rem !important; }
+  .wf-footer-brand { justify-content: center !important; }
+  .wf-footer-nav { justify-content: center !important; gap: 0.6rem 0.8rem !important; padding-inline: 0.5rem; }
+  .wf-footer-right { flex-direction: column !important; justify-content: center !important; gap: 0.8rem !important; }
+  .wf-footer-divider { display: none !important; }
+}
