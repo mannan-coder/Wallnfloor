@@ -14,3 +14,5 @@
 .wf-ad-slot[hidden]{display:none!important}.wf-ad-slot:not([hidden]){margin:2rem auto;max-width:100%;min-height:300px;padding:1rem 0;text-align:center;border-block:1px solid rgba(212,163,74,.18);box-sizing:border-box}
 .wf-ad-slot>p{font-size:.7rem;letter-spacing:.08em;color:var(--text-dim,#b9ad9c);text-transform:uppercase}
 @media(max-width:360px){.wf-cookie-actions{grid-template-columns:1fr}.wf-map-preview{min-height:460px}}
+
+.wf-cookie-footer.wf-cookie-fallback{position:fixed;bottom:1rem;left:1rem;z-index:99980;padding:0;background:transparent}.wf-cookie-fallback .wf-cookie-settings{background:#171310}

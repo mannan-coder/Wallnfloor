@@ -63,7 +63,16 @@ function openBanner(manual){
 function init(){
  if(!document.getElementById('wf-cookie-settings')){
   const wrap=make('div','','wf-cookie-footer');settings=make('button','Cookie settings','wf-cookie-settings');settings.id='wf-cookie-settings';settings.type='button';
-  settings.addEventListener('click',()=>openBanner(true));wrap.append(settings);document.body.append(wrap);
+  settings.addEventListener('click',()=>openBanner(true));wrap.append(settings);
+  // The design runtime mounts its actual footer asynchronously after DOMContentLoaded.
+  const place=()=>{
+   const footer=[...document.querySelectorAll('footer')].find(f=>!f.closest('x-dc'));
+   const parent=footer||document.body;
+   if(wrap.parentElement!==parent)parent.append(wrap);
+   wrap.classList.toggle('wf-cookie-fallback',!footer);
+  };
+  new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
+  place();
  }
  if(!choice)openBanner(false);
 }
