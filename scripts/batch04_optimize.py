@@ -85,20 +85,26 @@ def bundle_css():
     return name
 def optimize_videos():
     report=[]
+    manifest=ASSETS/'performance-media.json'
+    previous=json.loads(read(manifest)) if manifest.exists() else {}
     names=['Hero-2.mp4']+sorted(p.name for p in ASSETS.glob('wf-*-video.mp4'))
     for name in names:
         p=ASSETS/name;before=p.stat().st_size
+        old=previous.get(name)
+        if old and old.get('sha256')==sha(p.read_bytes()):
+            report.append(old);continue
         probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]))
         src=next(x for x in probe['streams'] if x['codec_type']=='video')
         # Decorative backgrounds are silent. Preserve aspect ratio and duration, capped at 1080 pixels wide.
         tmp=p.with_suffix('.tmp.mp4')
         subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(p),'-map','0:v:0','-vf',"scale='min(1080,iw)':-2,fps=24",'-c:v','libx264','-preset','medium','-crf','25','-pix_fmt','yuv420p','-an','-movflags','+faststart',str(tmp)],check=True)
         out=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(tmp)]))
-        duration=float(probe['format']['duration']);actual=float(out['format']['duration'])
+        duration=float(src.get('duration') or probe['format']['duration']);actual=float(out['format']['duration'])
         if abs(duration-actual)>.15:raise ValueError('duration changed '+name)
         if tmp.stat().st_size<before*.92:tmp.replace(p)
         else:tmp.unlink()
-        report.append({'file':name,'before':before,'after':p.stat().st_size,'original_width':src['width'],'duration_seconds':duration})
+        report.append({'file':name,'before':before,'after':p.stat().st_size,'original_width':src['width'],'duration_seconds':duration,'sha256':sha(p.read_bytes())})
+    write(manifest,json.dumps({r['file']:r for r in report},indent=2))
     return report
 def variant(src,w):
     p=ROOT/src

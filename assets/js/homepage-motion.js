@@ -8,7 +8,7 @@ const observed=new Set(),visible=new Set(),attempted=new WeakSet();
 const permitted=()=>override!==null?override:!motion.matches&&!compact.matches&&!navigator.connection?.saveData&&!/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||'');
 function updateButton(){
   const btn=document.querySelector('#wf-motion-toggle');
-  if(btn){btn.textContent=permitted()?'Pause background motion':'Play background motion';btn.setAttribute('aria-pressed',String(permitted()));}
+  if(btn){const text=permitted()?'Pause background motion':'Play background motion';if(btn.textContent!==text)btn.textContent=text;const pressed=String(permitted());if(btn.getAttribute('aria-pressed')!==pressed)btn.setAttribute('aria-pressed',pressed);}
 }
 function sync(){
   updateButton();
@@ -46,6 +46,7 @@ function init(){
   navigator.connection?.addEventListener?.('change',sync);
   const start=()=>{setTimeout(()=>{ready=true;sync();},700);};
   if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
+  setTimeout(()=>{ready=true;sync();},3000);
   scan();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

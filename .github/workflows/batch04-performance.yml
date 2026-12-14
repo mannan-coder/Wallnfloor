@@ -1,0 +1,65 @@
+name: Batch 04 performance acceptance
+on:
+  push:
+    branches: [production-optimization]
+    paths:
+      - 'scripts/batch04_*.py'
+      - 'assets/js/homepage-motion.js'
+      - 'assets/css/homepage-motion.css'
+      - '.github/workflows/batch04-performance.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: batch04-performance-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  optimize:
+    if: github.ref == 'refs/heads/production-optimization'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tooling
+        run: |
+          python -m pip install Pillow==11.3.0 playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Start preview server
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/batch04-http.log 2>&1 &
+      - name: Baseline performance measurement
+        run: python scripts/batch04_measure.py before
+      - name: Optimize local assets and page loading
+        run: python scripts/batch04_optimize.py
+      - name: Static SEO regression
+        run: python scripts/batch03_seo.py
+      - name: Media and navigation acceptance
+        run: python scripts/batch04_media_qa.py
+      - name: Measure optimized performance
+        run: python scripts/batch04_measure.py after
+      - name: Blog and calculator regression
+        run: python scripts/batch02_browser.py
+      - name: Commit verified improvements
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.html' .htaccess assets/responsive assets/performance-media.json assets/*.mp4 assets/js/lucide* _ds/*/fonts _ds/*/tokens/fonts.css _ds/*/styles-batch04-*.css
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply Batch 04 optimized media, local dependencies and page loading"
+            git push origin HEAD:production-optimization
+          fi
+      - name: Upload lab results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch04-performance-evidence
+          path: |
+            batch04-*-report.json
+            batch02-browser-report.json
+            batch03-seo-report.json
+          if-no-files-found: warn
