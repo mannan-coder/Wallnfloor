@@ -60,9 +60,6 @@
       <image:loc>https://www.wallnfloor.com/assets/room-classic.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/dark_moody_interior.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/modern_bedroom.webp</image:loc>
     </image:image>
     <image:image>
@@ -72,16 +69,16 @@
       <image:loc>https://www.wallnfloor.com/assets/blog_pvc_wpc_wall_panels.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/blog_zebra_roller_blinds.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/blog_modern_false_ceiling.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_spc_flooring_comparison.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_smart_motorized_curtains.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/blog_zebra_roller_blinds.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/blog_modern_false_ceiling.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_pu_moulding_wainscoting.webp</image:loc>
