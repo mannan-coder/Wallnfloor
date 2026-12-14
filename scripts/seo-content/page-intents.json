@@ -1,0 +1,606 @@
+{
+  "groups": {
+    "wallpapers": {
+      "calculator": "wallpaper-calculator",
+      "pillar": "blog-wallpapers-buying-guide-islamabad",
+      "pages": [
+        [
+          "wallpapers",
+          "Wallpaper Designs & Installation",
+          "Explore wallpaper patterns, textures, murals and washable finishes. Compare roll quantities and wall preparation for your rooms."
+        ],
+        [
+          "premium-metallic",
+          "Metallic Wallpaper",
+          "Explore metallic and reflective wallpaper accents for feature walls. Check samples under your room lighting and plan installation."
+        ],
+        [
+          "non-woven",
+          "Non-Woven Wallpaper",
+          "Compare non-woven wallcovering patterns and backing types. Check cleaning and adhesive requirements before selecting a roll."
+        ],
+        [
+          "vinyl-paper",
+          "Vinyl Wallpaper",
+          "Explore coated vinyl wallcoverings for everyday rooms. Compare cleaning ratings, texture, roll size and fitting requirements."
+        ],
+        [
+          "suede-paper",
+          "Suede-Effect Wallpaper",
+          "Find soft suede-look wallcoverings for quieter rooms and feature walls. Review texture, care instructions and sample colours."
+        ],
+        [
+          "silk-texture",
+          "Silk-Texture Wallpaper",
+          "Explore subtle sheen and silk-look wallcoverings for drawing rooms and bedrooms. Compare physical samples and seam finishes."
+        ],
+        [
+          "grass-cloth-jute",
+          "Grasscloth & Jute Wallpaper",
+          "Explore natural-look textured wallcoverings, pattern variation and care requirements for low-contact decorative walls."
+        ],
+        [
+          "customized-pictures",
+          "Custom Picture Wallpaper",
+          "Plan personalized printed artwork for feature walls. Discuss image dimensions, print proof, crop and installation."
+        ],
+        [
+          "wall-murals",
+          "Custom Wall Murals & 3D Wallpaper",
+          "Plan a full-wall artwork for a lounge or bedroom. Compare print scale, substrate, panel seams and furniture placement."
+        ],
+        [
+          "fabric-wallpaper",
+          "Fabric & Textile Wallpaper",
+          "Explore textile-look wall finishes for bedrooms and formal interiors. Compare touch, seam detail and cleaning instructions."
+        ],
+        [
+          "kids-wallpapers",
+          "Kids’ Room Wallpaper",
+          "Explore playful nursery and children's bedroom wall designs. Check washability, pattern scale, samples and installation options."
+        ],
+        [
+          "floral-wallpapers",
+          "Floral Wallpaper Designs",
+          "Find botanical and floral patterns for living rooms and bedrooms. Compare motif scale, colour and full-height roll quantities."
+        ],
+        [
+          "geometric-wallpapers",
+          "Geometric Wallpaper Designs",
+          "Explore structured patterns for modern feature walls and offices. Consider pattern repeat, alignment and furniture placement."
+        ],
+        [
+          "brick-stone-look",
+          "Brick & Stone-Effect Wallpaper",
+          "Explore brick and stone-look printed wallcoverings for accent walls. Check realistic scale, seams and surface preparation."
+        ],
+        [
+          "office-wallpapers",
+          "Office Wallpaper Designs",
+          "Plan restrained wall patterns for receptions, meeting rooms and workspaces. Consider glare, cleaning and brand colours."
+        ]
+      ]
+    },
+    "wall-panels": {
+      "calculator": "wall-panel-calculator",
+      "pillar": "blog-pvc-wpc-ps-fluted-wall-panel-cost-guide",
+      "pages": [
+        [
+          "wall-panels",
+          "Decorative Wall Panels",
+          "Compare PVC, WPC, PS, PU, fluted and wood-look wall panel finishes. Plan quantities, fixings, trims and feature walls."
+        ],
+        [
+          "pvc-panel",
+          "PVC Wall Panels",
+          "Explore PVC wall panel finishes and formats. Check the actual product's moisture limits, fixing method and preparation."
+        ],
+        [
+          "wpc-panel",
+          "WPC Wall Panels",
+          "Compare wood-polymer composite panel profiles for interior features. Review join details, substrate and product application."
+        ],
+        [
+          "ps-solid-panel",
+          "PS Solid Wall Panels",
+          "Explore PS decorative panel and profile options. Compare finish, fixing, edge details and measured wall coverage."
+        ],
+        [
+          "3d-wall-panel",
+          "3D Decorative Wall Panels",
+          "Create depth with sculpted wall panel patterns. Consider lighting, profile dimensions, transitions and cleaning."
+        ],
+        [
+          "pu-panel",
+          "PU Decorative Wall Panels",
+          "Explore polyurethane decorative panel and stone-effect finishes. Check panel support, edge details and installation requirements."
+        ],
+        [
+          "marble-sheet",
+          "Marble-Look Decorative Sheets",
+          "Explore marble-effect sheet designs for feature walls. Compare dimensions, joins, substrate and application limits."
+        ],
+        [
+          "bamboo-charcoal-sheets",
+          "Bamboo Charcoal Decorative Sheets",
+          "Explore decorative charcoal-style sheet finishes and colours. Ask about the actual composition, application and fitting."
+        ],
+        [
+          "composite-cladding",
+          "Composite Wall Cladding",
+          "Compare composite cladding finishes and installation details. Confirm whether the selected product suits the intended exposure."
+        ],
+        [
+          "fluted-wall-panels",
+          "Fluted Wall Panels",
+          "Explore ribbed and slatted wall designs for TV walls and lounges. Compare spacing, shade, trim and installation."
+        ],
+        [
+          "wooden-wall-panels",
+          "Wood-Look & Wooden Wall Panels",
+          "Explore timber and wood-effect wall finishes for warm interiors. Compare construction, finish, care and installation."
+        ],
+        [
+          "charcoal-panels",
+          "Charcoal Wall Panels",
+          "Explore dark textured decorative panels for feature walls. Review lighting, joint appearance and cleaning requirements."
+        ],
+        [
+          "tv-wall-panels",
+          "TV Wall Panels & Media Wall Designs",
+          "Plan fluted, stone-look or wood-effect media walls. Coordinate screen support, cable access, ventilation and decorative finishes."
+        ],
+        [
+          "waterproof-panels",
+          "Water-Resistant Wall Panel Options",
+          "Compare panel finishes for moisture-prone areas. Confirm documented application limits and resolve dampness before cladding."
+        ]
+      ]
+    },
+    "flooring": {
+      "calculator": "flooring-calculator",
+      "pillar": "blog-spc-vs-laminate-vs-vinyl-flooring",
+      "pages": [
+        [
+          "flooring",
+          "SPC, Laminate, Vinyl & Wood Flooring",
+          "Compare flooring for homes, offices and other spaces. Explore materials, pack quantities, subfloor preparation and fitting."
+        ],
+        [
+          "spc-flooring",
+          "SPC Rigid-Core Flooring",
+          "Explore SPC plank designs for homes and offices. Compare wear information, moisture limits, pack coverage and installation."
+        ],
+        [
+          "laminate-flooring",
+          "Laminate Flooring",
+          "Explore wood-look laminate floors for dry interiors. Check traffic ratings, expansion requirements and underlay."
+        ],
+        [
+          "vinyl-flooring",
+          "Vinyl Flooring",
+          "Compare vinyl flooring finishes and formats for home and commercial interiors. Consider substrate, cleaning and fitting."
+        ],
+        [
+          "wooden-flooring",
+          "Wood & Wood-Look Flooring",
+          "Explore timber and wood-effect flooring options. Compare construction, finish care, moisture requirements and installation."
+        ],
+        [
+          "pvc-flooring",
+          "PVC Flooring",
+          "Explore PVC floor finishes and sheet or tile options. Review suitable applications, preparation and installation costs."
+        ],
+        [
+          "herringbone-flooring",
+          "Herringbone Flooring",
+          "Plan a herringbone floor with a balanced layout. Compare plank format, directional pattern, cuts and pack quantities."
+        ],
+        [
+          "carpet-flooring",
+          "Carpet Flooring",
+          "Explore carpet finishes for bedrooms and offices. Consider texture, traffic, cleaning and fitting requirements."
+        ],
+        [
+          "gym-rubber-flooring",
+          "Gym Rubber Flooring",
+          "Plan rubber floor zones for exercise spaces. Check product impact suitability, equipment loads, cleaning and substrate."
+        ],
+        [
+          "outdoor-flooring",
+          "Outdoor Flooring & Decking",
+          "Explore exterior surface options for terraces and balconies. Consider drainage, weather exposure and installation details."
+        ],
+        [
+          "artificial-grass",
+          "Artificial Grass for Balconies & Gardens",
+          "Explore artificial turf for terraces, gardens and balconies. Compare backing, drainage, edge fitting and maintenance."
+        ],
+        [
+          "office-flooring",
+          "Commercial & Office Flooring",
+          "Compare floor surfaces for reception areas, workstations and meeting rooms. Check traffic, castors, repair access and preparation."
+        ],
+        [
+          "waterproof-flooring",
+          "Water-Resistant Flooring Options",
+          "Compare flooring products for moisture exposure. Review documented installation limits, joints and substrate conditions."
+        ]
+      ]
+    },
+    "wall-blinds": {
+      "calculator": "blinds-calculator",
+      "pillar": "blog-motorized-vertical-zebra",
+      "pages": [
+        [
+          "wall-blinds",
+          "Window Blinds & Light Control",
+          "Explore zebra, roller, vertical, wooden and motorized blinds. Compare privacy, window measurements and mounting options."
+        ],
+        [
+          "roller-blinds",
+          "Roller Blinds",
+          "Choose roller shade fabrics and fitting options for homes and offices. Check opacity, window depth and measurements."
+        ],
+        [
+          "zebra-blinds",
+          "Zebra Blinds",
+          "Explore alternating-band zebra blinds for adjustable daylight. Compare fabric, overlap, night privacy and fitting."
+        ],
+        [
+          "wooden-blinds",
+          "Wooden & Wood-Look Blinds",
+          "Explore slatted blinds for textured window treatments. Compare finish, stacking space, cleaning and controls."
+        ],
+        [
+          "vertical-blinds",
+          "Vertical Blinds",
+          "Explore vertical slat coverings for wider windows and glazed doors. Check stacking space, fabric and mounting."
+        ],
+        [
+          "roman",
+          "Roman Blinds",
+          "Explore soft fabric Roman shades for compact windows. Review folds, lining, available mounting depth and measurements."
+        ],
+        [
+          "blackout-blinds",
+          "Blackout Blinds",
+          "Compare opaque blind fabrics for privacy and room darkening. Consider edge gaps, fitting and window dimensions."
+        ],
+        [
+          "office-blinds",
+          "Office Blinds for Glare Control",
+          "Plan office window coverings around screens, daylight and privacy. Compare fabric and individual control by workstation."
+        ],
+        [
+          "printed-blinds",
+          "Printed & Patterned Blinds",
+          "Explore patterned window shades for bedrooms and feature windows. Check print scale, colour and fabric opacity."
+        ],
+        [
+          "motorized-blinds",
+          "Motorized Window Blinds",
+          "Plan powered blind controls for tall or hard-to-reach windows. Confirm motor, span, power and compatible controls."
+        ],
+        [
+          "outdoor-blinds",
+          "Outdoor Blinds & Exterior Shades",
+          "Explore exterior shading options for balconies and terraces. Check documented wind and weather limits, mounting and care."
+        ]
+      ]
+    },
+    "motorized-curtains": {
+      "calculator": "curtains-calculator",
+      "pillar": "blog-smart-motorized-curtains-home-automation",
+      "pages": [
+        [
+          "motorized-curtains",
+          "Motorized & Smart Curtains",
+          "Explore manual, remote-operated and smart curtain systems. Plan compatible motors, tracks, fabric, power and fitting."
+        ],
+        [
+          "remote-control-curtains",
+          "Remote-Control Curtains",
+          "Plan remote curtain operation for wide or difficult-to-reach windows. Compare track length, fabric load and controls."
+        ],
+        [
+          "app-controlled-curtains",
+          "App-Controlled Curtains",
+          "Explore curtain automation with mobile controls and schedules. Confirm the actual motor's network compatibility and local operation."
+        ],
+        [
+          "voice-controlled-curtains",
+          "Voice-Controlled Smart Curtains",
+          "Compare curtain voice-control options for your smart home. Confirm platform support, motor model and setup before purchasing."
+        ],
+        [
+          "smart-tracks",
+          "Smart Curtain Tracks & Motors",
+          "Plan motorized track length, fabric weight, power, brackets and service access. Check compatibility with your preferred controls."
+        ],
+        [
+          "sheer",
+          "Sheer Curtains",
+          "Explore light-filtering fabrics for living rooms and bedrooms. Compare transparency, drape, fullness and layering."
+        ],
+        [
+          "blackout",
+          "Blackout Curtains",
+          "Explore lined and room-darkening curtain fabrics. Consider track overlap, edge gaps, fullness and privacy."
+        ],
+        [
+          "pleated",
+          "Pleated Curtains",
+          "Explore structured curtain headings for classic and modern rooms. Compare fabric, fullness, pleat spacing and track options."
+        ],
+        [
+          "ripple-fold",
+          "Ripple-Fold Curtains",
+          "Explore smooth wave-fold curtains for a continuous window treatment. Check fabric, track compatibility and stacking space."
+        ],
+        [
+          "bedroom-curtains",
+          "Bedroom Curtain Designs",
+          "Plan bedroom curtains for calm interiors, privacy and daylight control. Compare sheer and lined layers, colours and track fitting."
+        ],
+        [
+          "living-room-curtains",
+          "Living Room Curtain Designs",
+          "Explore drapery for lounges and wide windows. Plan fabric layers, track placement, furniture clearance and control."
+        ],
+        [
+          "hotel-curtains",
+          "Hotel-Style Curtains",
+          "Explore layered drapery and window treatments for hospitality-inspired bedrooms. Consider light gaps, fabric and maintenance."
+        ]
+      ]
+    },
+    "ceiling": {
+      "calculator": "ceiling-calculator",
+      "pillar": "blog-modern-false-ceiling-led-cove-lighting",
+      "pages": [
+        [
+          "ceiling",
+          "False Ceiling Designs & Lighting",
+          "Explore gypsum, PVC, wood-look and decorative ceiling ideas. Plan lighting, height, service access and installation."
+        ],
+        [
+          "pvc-ceiling-panels",
+          "PVC Ceiling Panels",
+          "Explore PVC ceiling panel finishes and formats. Check supporting system, environmental limits, cleaning and access."
+        ],
+        [
+          "false-ceiling",
+          "False Ceiling Installation & Designs",
+          "Plan suspended and decorative ceiling layouts around height, lighting, services and the selected support system."
+        ],
+        [
+          "wooden-ceiling",
+          "Wood-Look Ceiling Designs",
+          "Explore timber-look ceiling finishes for warm interiors. Consider lighting, mounting, weight and access to services."
+        ],
+        [
+          "gypsum-ceiling",
+          "Gypsum False Ceilings",
+          "Explore smooth and shaped gypsum ceilings for dry interior spaces. Plan support, finishing, access and lighting."
+        ],
+        [
+          "3d-ceiling-designs",
+          "3D Ceiling Designs",
+          "Explore sculpted ceiling geometry for lounges and drawing rooms. Consider height, scale, framing and lighting."
+        ],
+        [
+          "led-ceiling-designs",
+          "LED Ceiling Lighting Designs",
+          "Explore layered ceiling lighting and accent designs. Coordinate task lighting, driver access and the ceiling layout."
+        ],
+        [
+          "ceiling-borders",
+          "Decorative Ceiling Borders",
+          "Explore perimeter ceiling details that frame a room. Compare profile dimensions, corners, lighting and finish."
+        ],
+        [
+          "ceiling-panels",
+          "Decorative Ceiling Panels",
+          "Compare ceiling panel styles and formats. Review mounting, access, finish, preparation and application requirements."
+        ],
+        [
+          "cove-lighting",
+          "LED Cove Lighting",
+          "Plan indirect perimeter lighting for ceilings and feature areas. Consider shadow lines, light colour, driver access and fitting."
+        ],
+        [
+          "modern-concepts",
+          "Modern Ceiling Design Concepts",
+          "Explore restrained ceiling forms, simple recesses and contemporary lighting. Plan the design around room proportions."
+        ]
+      ]
+    },
+    "moulding": {
+      "calculator": "moulding-calculator",
+      "pillar": "blog-pu-moulding-classic-wall-frames-wainscoting",
+      "pages": [
+        [
+          "moulding",
+          "Wall Moulding, Trims & Skirting",
+          "Explore decorative wall frames, ceiling borders, trims and skirting. Compare profiles, lengths, corners and finishing."
+        ],
+        [
+          "wall-moulding",
+          "Decorative Wall Moulding",
+          "Plan wall frame layouts and decorative profiles. Compare proportions, finish, junctions and measured lengths."
+        ],
+        [
+          "ceiling-moulding",
+          "Ceiling Moulding & Cornice Profiles",
+          "Explore profiles for ceiling-to-wall junctions. Compare scale, corners, surface preparation and finish."
+        ],
+        [
+          "decorative-trims",
+          "Decorative Interior Trims",
+          "Explore accent trim profiles for walls, panels and decorative transitions. Review stock length, mitres and finishing."
+        ],
+        [
+          "panel-moulding",
+          "Panel Moulding & Wall Frames",
+          "Plan framed panel compositions and profile spacing. Check layout, cut lengths, corners and painting."
+        ],
+        [
+          "classic-wall-frames",
+          "Classic Wall Frame Moulding",
+          "Explore symmetrical decorative wall frames for formal interiors. Consider furniture alignment, profile depth and spacing."
+        ],
+        [
+          "modern-wall-frames",
+          "Modern Wall Frame Moulding",
+          "Explore simple rectangular wall-frame compositions for modern rooms. Plan lines around furniture, doors and switches."
+        ],
+        [
+          "corner-moulding",
+          "Corner Moulding Profiles",
+          "Explore decorative corner details for wall and ceiling finishes. Compare joints, profile match and cutting requirements."
+        ],
+        [
+          "skirting",
+          "Skirting Boards & Floor Borders",
+          "Compare skirting profiles by room proportions, floor junction, door casing and cleaning. Estimate length and fitting."
+        ],
+        [
+          "border-strips",
+          "Decorative Wall Border Strips",
+          "Explore slim borders and accent strips for walls and panels. Plan alignment, transitions and cut lengths."
+        ],
+        [
+          "gold-accent-trims",
+          "Gold Accent Trims",
+          "Explore metallic-look accent strips for decorative interiors. Compare shade, finish, profile and installation details."
+        ]
+      ]
+    },
+    "turnkey-interior-works": {
+      "calculator": "interior-cost-calculator",
+      "pillar": "blog-office-complete-commercial",
+      "pages": [
+        [
+          "turnkey-interior-works",
+          "Turnkey Interior Design & Renovation",
+          "Plan coordinated home and office interiors from material selection through fitting. Discuss project scope, quantities and sequencing."
+        ],
+        [
+          "complete-home-interior",
+          "Complete Home Interior Finishing",
+          "Plan room-by-room home finishes, wall treatments, flooring and window coverings. Coordinate the scope and installation."
+        ],
+        [
+          "commercial-interior",
+          "Commercial Interior Fit-Outs",
+          "Plan business interiors around traffic, finishes, lighting and work areas. Discuss scope, sequencing and installation."
+        ],
+        [
+          "office-interior",
+          "Office Interior Design",
+          "Plan workspaces, receptions and meeting rooms around function, circulation, light and surface finishes."
+        ],
+        [
+          "apartment-interior",
+          "Apartment Interior Renovation",
+          "Plan compact room layouts, coordinated materials, storage and window treatments. Prepare a measured renovation brief."
+        ],
+        [
+          "bedroom-interior",
+          "Bedroom Interior Design",
+          "Plan a restful bedroom with coordinated feature walls, lighting, floor finishes and privacy treatments."
+        ],
+        [
+          "living-room-interior",
+          "Living Room Interior Design",
+          "Plan a family lounge with coordinated seating, feature walls, curtains, floor finishes and lighting."
+        ],
+        [
+          "tv-lounge-interior",
+          "TV Lounge Interior Design",
+          "Plan a comfortable media lounge with a balanced TV feature wall, wiring access, seating and lighting."
+        ],
+        [
+          "kitchen-finishing",
+          "Kitchen Interior Finishing",
+          "Explore kitchen finishing choices around cleaning, moisture, storage and coordination with existing services."
+        ],
+        [
+          "villa-interior",
+          "Villa Interior Design & Finishing",
+          "Plan cohesive finishes, lighting and window treatments across villa rooms. Coordinate material selection and project scope."
+        ],
+        [
+          "full-renovation",
+          "Complete Interior Renovation",
+          "Plan a renovation in phases, including preparation, surface finishes, installation and the scope of each trade."
+        ],
+        [
+          "installation-services",
+          "Interior Material Installation Services",
+          "Discuss measured installation requirements for wallpaper, flooring, panels, curtains, blinds and decorative finishes."
+        ],
+        [
+          "interior-consultation",
+          "Interior Design Consultation",
+          "Prepare a room brief with dimensions, preferred materials, budget and practical needs before discussing an interior project."
+        ]
+      ]
+    }
+  },
+  "special": {
+    "index": [
+      "Interior Design & Home Finishes in Islamabad & Rawalpindi",
+      "Explore wallpaper, wall panels, flooring, curtains, blinds, false ceilings and interior finishing. Plan your project with Wall & Floor."
+    ],
+    "about-us": [
+      "About Wall & Floor | Interior Finishing in Islamabad & Rawalpindi",
+      "Learn about Wall & Floor Home Interior, its design and finishing services, material categories and project approach."
+    ],
+    "contact-us": [
+      "Contact Wall & Floor | Adyala Road, Rawalpindi",
+      "Visit the Wall & Floor showroom on Adyala Road, Rawalpindi, or call 0300-2444460 to discuss interior samples, measurements and quotations."
+    ],
+    "privacy-policy": [
+      "Privacy Policy | Wall & Floor",
+      "Read how Wall & Floor handles website information, customer enquiries, cookies and privacy."
+    ],
+    "terms-conditions": [
+      "Terms & Conditions | Wall & Floor",
+      "Review the terms for Wall & Floor enquiries, quotations, orders, installation and use of the website."
+    ],
+    "wallpaper-calculator": [
+      "Wallpaper Roll & Cost Calculator Pakistan | Wall & Floor",
+      "Estimate wallpaper rolls from wall dimensions, roll width, length and pattern repeat. Compare indicative material and installation costs in PKR."
+    ],
+    "wall-panel-calculator": [
+      "Wall Panel Quantity & Cost Calculator Pakistan | Wall & Floor",
+      "Estimate panel area, quantities, cutting allowance and indicative installation cost for a wall feature in PKR."
+    ],
+    "flooring-calculator": [
+      "Flooring Quantity & Cost Calculator Pakistan | Wall & Floor",
+      "Calculate floor area, cutting allowance, pack coverage and indicative costs for flooring materials and installation in PKR."
+    ],
+    "ceiling-calculator": [
+      "False Ceiling Cost Calculator Pakistan | Wall & Floor",
+      "Estimate ceiling area and indicative material and fitting cost for PVC, gypsum or decorative ceiling options in PKR."
+    ],
+    "curtains-calculator": [
+      "Curtain Fabric & Cost Calculator Pakistan | Wall & Floor",
+      "Estimate curtain fabric from window dimensions and fullness. Compare indicative material and fitting costs in PKR."
+    ],
+    "blinds-calculator": [
+      "Window Blinds Cost Calculator Pakistan | Wall & Floor",
+      "Estimate blind area, quantity and indicative fitting costs using window dimensions and selected blind options in PKR."
+    ],
+    "moulding-calculator": [
+      "Wall Moulding Length & Cost Calculator Pakistan | Wall & Floor",
+      "Estimate perimeter trim length, cutting allowance, stock quantities and indicative installation costs in PKR."
+    ],
+    "interior-cost-calculator": [
+      "Room Renovation & Interior Cost Calculator Pakistan | Wall & Floor",
+      "Estimate wallpaper, flooring, false ceiling and moulding for a room in PKR. Explore dedicated tools for panels, curtains and blinds."
+    ]
+  }
+}
