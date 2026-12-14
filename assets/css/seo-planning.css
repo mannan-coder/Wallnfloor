@@ -1,0 +1,9 @@
+/* Material guidance: compact, responsive and consistent with the existing dark/gold theme. */
+.wf-seo-planning{box-sizing:border-box;width:min(1080px,calc(100% - 2.5rem));margin:2.2rem auto;padding:clamp(1.15rem,3vw,2rem);border:1px solid rgba(212,163,74,.25);border-radius:12px;background:rgba(212,163,74,.035);text-align:left;color:var(--text-strong,#f5eee4)}
+.wf-seo-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .55rem;font-size:.75rem;color:var(--text-dim,#c2b9ac);margin-bottom:.8rem}
+.wf-seo-planning h2{font:500 clamp(1.35rem,2.7vw,1.9rem)/1.2 var(--font-display,Georgia,serif);margin:.5rem 0 .7rem;color:var(--text-strong,#fff)}
+.wf-seo-planning p{font-size:.97rem;line-height:1.75;color:var(--text-dim,#d6ccc0);margin:.45rem 0;max-width:78ch}
+.wf-seo-planning a{color:var(--accent-gold,#d4a34a);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.wf-seo-planning .wf-seo-contact{display:inline-block;font-size:.86rem;line-height:1.5;font-weight:600;margin-top:.7rem}
+.wf-seo-planning a:focus-visible{outline:2px solid var(--accent-gold,#d4a34a);outline-offset:3px}
+@media(max-width:540px){.wf-seo-planning{width:calc(100% - 2rem);margin:1.4rem auto}}

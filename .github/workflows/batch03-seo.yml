@@ -1,0 +1,51 @@
+name: Batch 03 SEO acceptance
+on:
+  push:
+    branches: [production-optimization]
+    paths:
+      - 'scripts/batch03_*.py'
+      - 'scripts/seo-content/**'
+      - 'assets/css/seo-planning.css'
+      - '.github/workflows/batch03-seo.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: batch03-seo-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  seo:
+    if: github.ref == 'refs/heads/production-optimization'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply reviewed metadata and crawlable planning links
+        run: python scripts/batch03_seo.py --apply
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Verify rendered SEO and responsive layout
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/batch03-http.log 2>&1 &
+          python scripts/batch03_browser.py
+      - name: Commit verified source improvements
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.html' sitemap.xml image-sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply Batch 03 page-specific SEO, entity consistency, internal links and sitemaps"
+            git push origin HEAD:production-optimization
+          fi
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch03-seo-evidence
+          path: batch03-*-report.json
+          if-no-files-found: warn
