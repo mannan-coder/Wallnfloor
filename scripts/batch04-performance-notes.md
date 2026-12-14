@@ -1,0 +1,6 @@
+# Batch 04 performance verification
+The original design mounts each category's video on first viewport intersection. Counting all nine videos at the first hero paint is an invalid expectation. Test each category by scrolling to it, checking its source and confirming no video download while motion is disabled; then verify active desktop playback source and offscreen pause. Retain the existing lazy mount architecture.
+
+Performance scope: optimized video files, responsive image candidates, local fonts/icons, stylesheet consolidation, hero priority, caching and compression. Existing React template runtime is deliberately retained. A full native/static rendering migration requires component-by-component visual and interactive parity and is not part of this conservative pass; revisit in final architecture/QA if measured bottlenecks justify it.
+
+Lab results are Chromium cold-cache samples, not field INP or real Hostinger/CDN timings. Lighthouse reports cover three representative pages on mobile and desktop; scores are not guarantees. Live cache headers and compression need validation on deployed hosting. Ads are excluded from lab requests; production consent and ad scripts must be audited in Batch 05.

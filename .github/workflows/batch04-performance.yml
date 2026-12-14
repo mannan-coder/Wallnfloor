@@ -44,6 +44,18 @@ jobs:
         run: python scripts/batch04_measure.py after
       - name: Blog and calculator regression
         run: python scripts/batch02_browser.py
+      - name: Lighthouse mobile and desktop lab reports
+        continue-on-error: true
+        run: |
+          mkdir -p batch04-lighthouse
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          for page in index.html blog.html flooring-calculator.html; do
+            for mode in mobile desktop; do
+              args=()
+              if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+              npx --yes lighthouse@12.8.2 "http://127.0.0.1:8765/$page" "${args[@]}" --output=json --output-path="./batch04-lighthouse/$page-$mode.json" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --blocked-url-patterns="*googlesyndication.com*,*googletagmanager.com*,*google-analytics.com*,*doubleclick.net*" --quiet
+            done
+          done
       - name: Commit verified improvements
         run: |
           git config user.name 'github-actions[bot]'
@@ -62,4 +74,5 @@ jobs:
             batch04-*-report.json
             batch02-browser-report.json
             batch03-seo-report.json
+            batch04-lighthouse/*.json
           if-no-files-found: warn
