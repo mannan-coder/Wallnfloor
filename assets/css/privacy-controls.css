@@ -1,0 +1,18 @@
+/* Neutral, equal-weight consent controls; no ad placeholders visible before activation. */
+.wf-cookie-banner{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:min(650px,calc(100% - 2rem));z-index:99990;background:#171310;color:#f3eee4;border:1px solid #a88b57;border-radius:12px;padding:clamp(1rem,3vw,1.4rem);box-sizing:border-box;box-shadow:0 8px 30px #0008;font-family:var(--font-body,Arial,sans-serif)}
+.wf-cookie-banner h2{font-size:1.15rem!important;line-height:1.3;margin:0 0 .5rem!important;color:#f3eee4}
+.wf-cookie-banner p{font-size:.9rem!important;line-height:1.6;margin:0 0 .6rem;color:#eee5d7}
+.wf-cookie-banner a{color:#e4ba72;text-decoration:underline;text-underline-offset:3px;font-size:.85rem}
+.wf-cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.wf-cookie-choice,.wf-cookie-settings,.wf-map-preview button{border:1px solid #a88b57;background:#30271d;color:#fff;border-radius:6px;padding:.7rem .85rem;min-height:44px;cursor:pointer;font:500 .85rem/1.35 var(--font-body,Arial,sans-serif)}
+.wf-cookie-choice:focus-visible,.wf-cookie-settings:focus-visible,.wf-map-preview button:focus-visible{outline:2px solid #e4ba72;outline-offset:3px}
+.wf-cookie-footer{background:var(--bg,#100d0b);text-align:center;padding:.7rem 0 1rem}.wf-cookie-settings{background:transparent;color:#e8e2d5}
+.wf-map-preview{min-height:400px;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box;padding:1.4rem;background:radial-gradient(ellipse at 70% 0%,#372b1d,#171310 65%);text-align:center;color:#e8e2d5}
+.wf-map-preview>div{max-width:360px}.wf-map-preview p{font-size:.86rem;line-height:1.6;margin:.7rem 0}
+.wf-map-preview:has(.wf-map-frame){padding:0}
+.wf-map-frame{width:100%;min-height:400px;aspect-ratio:21/9;display:block;border:0}
+.wf-ad-slot[hidden]{display:none!important}.wf-ad-slot:not([hidden]){margin:2rem auto;max-width:100%;min-height:300px;padding:1rem 0;text-align:center;border-block:1px solid rgba(212,163,74,.18);box-sizing:border-box}
+.wf-ad-slot>p{font-size:.7rem;letter-spacing:.08em;color:var(--text-dim,#b9ad9c);text-transform:uppercase}
+@media(max-width:360px){.wf-cookie-actions{grid-template-columns:1fr}.wf-map-preview{min-height:460px}}
+
+.wf-cookie-footer.wf-cookie-fallback{position:fixed;bottom:1rem;left:1rem;z-index:99980;padding:0;background:transparent}.wf-cookie-fallback .wf-cookie-settings{background:#171310}

@@ -1,78 +1,106 @@
-/* Consent-controlled analytics. Advertising stays disabled until certified CMP setup is verified. */
+/* Wall & Floor: basic analytics consent; advertising deliberately disabled. */
 (function(){
-"use strict";
-const production=location.protocol==="https:"&&location.hostname==="www.wallnfloor.com";
-const key="wf_consent_v2";
-const GTM_ID="GTM-MC8M8FPG";
+'use strict';
+const production=location.protocol==='https:'&&location.hostname==='www.wallnfloor.com';
+const key='wf_consent_v3', lifetime=180*86400000, GTM_ID='GTM-MC8M8FPG';
+const denied={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'};
+const allowedEvents=new Set(['whatsapp_click','phone_click','email_click','consultation_whatsapp_open','calculator_estimate_generated','calculator_quote_click','maps_open']);
+const cleanPath=location.pathname==='/'?'/':location.pathname.replace(/[^a-zA-Z0-9/_.-]/g,'').slice(0,160);
+const pageType=cleanPath.endsWith('-calculator.html')?'calculator':cleanPath.startsWith('/blog-')?'article':cleanPath==='/blog.html'?'journal':cleanPath==='/contact-us.html'?'contact':cleanPath==='/'||cleanPath==='/index.html'?'home':'other';
+let choice=null,loaded=false;
 window.dataLayer=window.dataLayer||[];
 window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
-const denied={ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"};
-window.gtag("consent","default",denied);
-let preference=null,loaded=false;
-try{preference=localStorage.getItem(key);}catch(e){}
-function apply(choice){
- window.gtag("consent","update",{...denied,analytics_storage:choice==="analytics"&&production?"granted":"denied"});
- if(choice==="analytics"&&production&&!loaded){
- loaded=true;window.GTM_ID=GTM_ID;
- window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});
- const script=document.createElement("script");script.async=true;script.src="https://www.googletagmanager.com/gtm.js?id="+GTM_ID;document.head.appendChild(script);
+window.gtag('consent','default',denied);
+function readChoice(){
+ try{const x=JSON.parse(localStorage.getItem(key)||'null');return x&&['essential','analytics'].includes(x.choice)&&Number.isFinite(x.at)&&x.at<=Date.now()&&Date.now()-x.at<lifetime?x.choice:null;}catch{return null;}
+}
+function save(value){try{localStorage.setItem(key,JSON.stringify({choice:value,at:Date.now()}));localStorage.removeItem('wf_consent_v2');}catch{}}
+function apply(value){
+ choice=value;
+ const granted=production&&value==='analytics';
+ window.gtag('consent','update',{...denied,analytics_storage:granted?'granted':'denied'});
+ if(granted&&!loaded){
+  loaded=true;
+  window.gtag('set',{page_location:location.origin+cleanPath,page_referrer:''});
+  window.dataLayer.push({wf_page_path:cleanPath,wf_page_type:pageType,'gtm.start':Date.now(),event:'gtm.js'});
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.appendChild(s);
  }
 }
-if(preference==="analytics"||preference==="essential")apply(preference);
+function clearAnalytics(){
+ try{for(const part of document.cookie.split(';')){
+  const name=part.split('=')[0].trim();
+  if(!/^(_ga(?:_|$)|_gid$|_gat(?:_|$)|_gac_|_gcl_)/.test(name))continue;
+  for(const domain of ['',location.hostname,'.wallnfloor.com'])document.cookie=name+'=; Max-Age=0; path=/; SameSite=Lax'+(domain?'; domain='+domain:'');
+ }}catch{}
+}
+window.WFTrack=function(event){
+ if(!production||choice!=='analytics'||!allowedEvents.has(event))return false;
+ window.dataLayer.push({event:'wf_'+event,wf_page_path:cleanPath,wf_page_type:pageType});
+ return true;
+};
+choice=readChoice();if(choice)apply(choice);
+window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(next===choice)return;const reload=loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else if(!next)openBanner(false);});
+let settings=null;
+function make(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
+function openBanner(manual){
+ if(document.getElementById('wf-cookie-banner'))return;
+ const box=make('section','','wf-cookie-banner');box.id='wf-cookie-banner';box.setAttribute('aria-labelledby','wf-cookie-title');box.setAttribute('role','region');
+ const title=make('h2','Your privacy choices');title.id='wf-cookie-title';box.append(title);
+ box.append(make('p','Essential features work without analytics. Optional analytics help us understand which articles and tools are useful. Advertising is not active. Choose either option; you can change your choice at any time.'));
+ const a=make('a','Privacy policy');a.href='privacy-policy.html';box.append(a);
+ const actions=make('div','','wf-cookie-actions');
+ for(const [label,value] of [['Essential only','essential'],['Allow analytics','analytics']]){
+  const btn=make('button',label,'wf-cookie-choice');btn.type='button';
+  btn.addEventListener('click',()=>{
+   const reload=loaded&&value==='essential';
+   save(value);if(value==='essential')clearAnalytics();apply(value);box.remove();if(manual&&settings?.isConnected)settings.focus();if(reload)location.reload();
+  });
+  actions.append(btn);
+ }
+ box.append(actions);document.body.append(box);
+ if(manual)actions.querySelector('button')?.focus();
+}
 function init(){
- if(document.getElementById("wf-cookie-settings"))return;
- const settings=document.createElement("button");settings.id="wf-cookie-settings";settings.type="button";settings.textContent="Cookie settings";
- settings.style.cssText="display:block;margin:12px auto;padding:8px 12px;background:#201b16;color:#e8e2d5;border:1px solid #9b8055;border-radius:5px;cursor:pointer";
- const footer=document.querySelector("footer");(footer||document.body).appendChild(settings);
- function open(){
- if(document.getElementById("wf-cookie-banner"))return;
- const box=document.createElement("section");box.id="wf-cookie-banner";box.setAttribute("aria-label","Privacy preferences");box.style.cssText="position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 2rem));z-index:99990;background:#171310;color:#f3eee4;border:1px solid #a88b57;border-radius:10px;padding:1rem;box-sizing:border-box;box-shadow:0 8px 30px #0008;font:inherit";
- const text=document.createElement("p");text.textContent="Essential functionality works without optional analytics. You can allow analytics or keep essential functionality only. Advertising is disabled pending consent configuration. Change your choice at any time using Cookie settings.";box.appendChild(text);
- const link=document.createElement("a");link.href="privacy-policy.html";link.textContent="Privacy policy";link.style.color="#e4ba72";box.appendChild(link);
- const actions=document.createElement("div");actions.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px";
- for(const [label,value] of [["Essential only","essential"],["Allow analytics","analytics"]]){
- const btn=document.createElement("button");btn.type="button";btn.textContent=label;btn.style.cssText="padding:10px 14px;border:1px solid #a88b57;color:#fff;background:#30271d;border-radius:5px;cursor:pointer";
- btn.addEventListener("click",()=>{const reload=loaded&&value==="essential";preference=value;try{localStorage.setItem(key,value);}catch(e){}apply(value);box.remove();settings.focus();if(reload)location.reload();});actions.appendChild(btn);
- }box.appendChild(actions);document.body.appendChild(box);
+ if(!document.getElementById('wf-cookie-settings')){
+  const wrap=make('div','','wf-cookie-footer');settings=make('button','Cookie settings','wf-cookie-settings');settings.id='wf-cookie-settings';settings.type='button';
+  settings.addEventListener('click',()=>openBanner(true));wrap.append(settings);
+  // The design runtime mounts its actual footer asynchronously after DOMContentLoaded.
+  const place=()=>{
+   const footer=[...document.querySelectorAll('footer')].find(f=>!f.closest('x-dc'));
+   const parent=footer||document.body;
+   if(wrap.parentElement!==parent)parent.append(wrap);
+   wrap.classList.toggle('wf-cookie-fallback',!footer);
+  };
+  new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
+  place();
  }
- settings.addEventListener("click",open);
- if(!preference)open();
+ if(!choice)openBanner(false);
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-    // --- Add Category name to WhatsApp Links ---
-    document.addEventListener('click', function(e) {
-        var link = e.target instanceof Element && e.target.closest('a[href*="wa.me"]');
-        if (!link || !link.href.startsWith('https://wa.me/923002444460')) return;
-        
-        var h1 = document.querySelector('h1');
-        var categoryName = "";
-        
-        if (h1 && h1.innerText) {
-            categoryName = h1.innerText.replace(/\n/g, ' ').trim();
-        } else {
-            categoryName = document.title.split('|')[0].split(' in ')[0].trim();
-        }
-
-        if (categoryName && categoryName.toLowerCase() !== "home" && categoryName !== "Wall & Floor Home Interior") {
-            var href = link.getAttribute('href');
-            if (href && href.includes('text=') && !link.dataset.waUpdated) {
-                try {
-                    var url = new URL(href);
-                    var textParam = url.searchParams.get('text');
-                    if (textParam && !textParam.includes('for ' + categoryName)) {
-                        var newText = textParam;
-                        if (newText.endsWith('.')) {
-                            newText = newText.slice(0, -1);
-                        }
-                        newText += ' for ' + categoryName + '.';
-                        url.searchParams.set('text', newText);
-                        link.setAttribute('href', url.toString());
-                        link.dataset.waUpdated = 'true';
-                    }
-                } catch(err) {}
-            }
-        }
-    }, true);
-
-
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+document.addEventListener('click',e=>{
+ const el=e.target instanceof Element?e.target:null;if(!el)return;
+ const map=el.closest('[data-wf-load-map]');
+ if(map){
+  const host=map.closest('.wf-map-preview');if(!host)return;
+  const frame=document.createElement('iframe');frame.src='https://maps.google.com/maps?q=Wallnfloor%20Interiors,%20Rawalpindi&t=&z=17&ie=UTF8&iwloc=&output=embed';frame.title='Wall & Floor showroom map';frame.loading='lazy';frame.referrerPolicy='no-referrer';frame.allowFullscreen=true;frame.className='wf-map-frame';
+  host.replaceChildren(frame);window.WFTrack('maps_open');return;
+ }
+ const link=el.closest('a[href]');if(!link)return;
+ const raw=link.getAttribute('href')||'';
+ if(raw.startsWith('tel:')){window.WFTrack('phone_click');return;}
+ if(raw.startsWith('mailto:')){window.WFTrack('email_click');return;}
+ let url;try{url=new URL(raw,location.href);}catch{return;}
+ if(url.protocol!=='https:')return;
+ if(url.hostname==='wa.me'&&url.pathname==='/923002444460'){
+  window.WFTrack(pageType==='calculator'&&link.classList.contains('calc-wa-btn')?'calculator_quote_click':'whatsapp_click');
+  if(pageType!=='calculator'&&url.searchParams.has('text')&&!link.dataset.waUpdated){
+   const h=[...document.querySelectorAll('h1')].find(n=>n.getClientRects().length&&!n.closest('x-dc'));
+   const topic=(h?.textContent||'').replace(/\s+/g,' ').trim().slice(0,120);
+   const text=url.searchParams.get('text')||'';
+   if(topic&&text&&!text.includes('for '+topic)){
+    url.searchParams.set('text',text.replace(/\.$/,'')+' for '+topic+'.');link.href=url.toString();link.dataset.waUpdated='true';
+   }
+  }
+ }else if(['maps.google.com','www.google.com','maps.app.goo.gl'].includes(url.hostname)&&/map/.test(url.pathname))window.WFTrack('maps_open');
+},true);
 })();

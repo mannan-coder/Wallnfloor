@@ -1,0 +1,78 @@
+name: Batch 05 integrated production-preview acceptance
+on:
+  push:
+    branches: [production-optimization]
+    paths:
+      - 'scripts/batch05_*'
+      - 'gtm-config.js'
+      - 'assets/css/privacy-controls.css'
+      - '.github/workflows/batch05-integrated.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: batch05-integrated-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    if: github.ref == 'refs/heads/production-optimization'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reapply tested security changes on optimized source
+        run: python scripts/batch05_security.py
+      - name: Static SEO regression
+        run: python scripts/batch03_seo.py
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Simulated production consent, contact and calculator events
+        run: python scripts/batch05_browser.py
+      - name: Start preview
+        run: python -m http.server 8765 --bind 127.0.0.1 >/tmp/batch05-http.log 2>&1 &
+      - name: Blog and calculator regression
+        run: python scripts/batch02_browser.py
+      - name: Media and responsive image regression
+        run: python scripts/batch04_media_qa.py
+      - name: Commit verified combined source
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.html' .htaccess sitemap.xml assets/js/calculator-report.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Integrate verified Batch 05 security and consent on optimized website"
+            git push origin HEAD:production-optimization
+          fi
+      - name: Integrated lab measurements with corrected observer
+        continue-on-error: true
+        run: python scripts/batch05_measure.py integrated
+      - name: Lighthouse after removing uncontrolled ad requests
+        continue-on-error: true
+        run: |
+          mkdir -p batch05-lighthouse
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          for page in index.html blog.html flooring-calculator.html; do
+            for mode in mobile desktop; do
+              args=()
+              if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+              npx --yes lighthouse@12.8.2 "http://127.0.0.1:8765/$page" "${args[@]}" --output=json --output-path="./batch05-lighthouse/$page-$mode.json" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+            done
+          done
+      - name: Upload integrated evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch05-integrated-evidence
+          path: |
+            batch05-*-report.json
+            batch04-integrated-report.json
+            batch04-media-qa-report.json
+            batch02-browser-report.json
+            batch03-seo-report.json
+            batch05-lighthouse/*.json
+          if-no-files-found: warn
