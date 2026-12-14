@@ -16,7 +16,11 @@ with sync_playwright() as p:
         page=context.new_page()
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         def read():
-            page.wait_for_function("document.querySelector('.wf-journal-lead .wf-journal-eyebrow')?.textContent.startsWith('Today')")
+            try:
+                page.wait_for_function("document.querySelector('.wf-journal-lead .wf-journal-eyebrow')?.textContent.startsWith('Today')",timeout=12000)
+            except Exception:
+                print(page.evaluate("""() => ({feature:document.querySelector('.wf-journal-feature')?.outerHTML.slice(0,1500),cards:document.querySelectorAll('.blog-post-card[data-category]').length,first:document.querySelector('.blog-post-card')?.outerHTML.slice(0,1500),errors:document.querySelector('.sc-logic-error')?.textContent})"""),errors,flush=True)
+                raise
             return page.evaluate("""() => {
                 const cards=new Map([...document.querySelectorAll('.blog-post-card')].map(a=>[a.getAttribute('href'),a]));
                 return [...document.querySelectorAll('.wf-journal-feature a')].map(a=>{

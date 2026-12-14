@@ -68,18 +68,24 @@ function applyDaily(doc,day){
 }
 
 function startDaily(doc,win){
-  let current=null,timer=null;
+  let current=null,timer=null,renderedFeature=null,queued=false;
   function refresh(){
     const now=Date.now(), day=dayNumber(now);
     const feature=doc.querySelector('.wf-journal-feature');
     if(!feature)return;
-    if(day!==current && !feature.contains(doc.activeElement)){
-      if(applyDaily(doc,day))current=day;
+    if((day!==current || feature!==renderedFeature || !feature.querySelector('.wf-journal-lead .wf-journal-eyebrow')?.textContent.startsWith('Today')) && !feature.closest('x-dc') && !feature.contains(doc.activeElement)){
+      if(applyDaily(doc,day)){current=day;renderedFeature=feature;}
     }
     if(timer!==null)win.clearTimeout(timer);
     const next=(day+1)*86400000-5*3600000;
     timer=win.setTimeout(refresh,Math.max(1000,next-now+100));
   }
+  const observer=new MutationObserver(()=>{
+    if(queued)return;
+    queued=true;
+    win.setTimeout(()=>{queued=false;refresh();},0);
+  });
+  observer.observe(doc.body,{childList:true,subtree:true});
   doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)refresh();});
   doc.addEventListener('focusout',()=>{if(current!==dayNumber())win.setTimeout(refresh,0);});
   win.addEventListener('pageshow',refresh);
