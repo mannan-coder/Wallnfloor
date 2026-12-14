@@ -1,0 +1,82 @@
+name: Batch 06 mobile and production-preview QA
+on:
+  push:
+    branches: [production-optimization]
+    paths:
+      - 'scripts/batch06_*'
+      - '.github/workflows/batch06-readiness.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: batch06-readiness-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  mobile:
+    if: github.ref == 'refs/heads/production-optimization'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python -m pip install Pillow==11.3.0 playwright==1.56.0
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Generate responsive assets and smaller icon runtime
+        run: |
+          node scripts/batch06_icons.cjs
+          python scripts/batch06_mobile.py
+      - name: Static SEO regression
+        run: python scripts/batch03_seo.py
+      - run: python -m http.server 8765 --bind 127.0.0.1 >/tmp/batch06-http.log 2>&1 &
+      - name: Verify responsive images and featured rotation
+        run: python scripts/batch06_responsive.py
+      - name: Previous blog and calculator regression
+        run: python scripts/batch02_browser.py
+      - name: Verify media and consent
+        run: |
+          python scripts/batch04_media_qa.py
+          python scripts/batch05_browser.py
+      - name: Commit verified mobile improvements
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.html' assets/responsive assets/js/lucide-site.min.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply verified responsive heroes and lightweight icon runtime"
+            git push origin HEAD:production-optimization
+          fi
+      - name: Full website and cross-browser render QA
+        run: python scripts/batch06_render.py
+      - name: Lighthouse mobile and desktop
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p batch06-lighthouse
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          for page in index.html blog.html flooring-calculator.html; do
+            for mode in mobile desktop; do
+              args=()
+              if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+              npx --yes lighthouse@12.8.2 "http://127.0.0.1:8765/$page" "${args[@]}" --output=json --output-path="./batch06-lighthouse/$page-$mode.json" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+            done
+          done
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch06-readiness-evidence
+          path: |
+            batch06-*-report.json
+            batch06-screenshots/
+            batch06-lighthouse/
+            batch02-browser-report.json
+            batch04-media-qa-report.json
+            batch05-browser-report.json
+            batch03-seo-report.json
+          if-no-files-found: warn

@@ -402,6 +402,10 @@
       } else {
         if (key === "class") key = "className";
         else if (key === "for") key = "htmlFor";
+        else if (key === "srcset") key = "srcSet";
+        else if (key === "fetchpriority") key = "fetchPriority";
+        else if (key === "referrerpolicy") key = "referrerPolicy";
+        else if (key === "allowfullscreen") key = "allowFullScreen";
         else if (key.startsWith("on"))
           key = EVENT_MAP[key] || "on" + key[2].toUpperCase() + key.slice(3);
       }
