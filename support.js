@@ -409,7 +409,7 @@
         else if (key.startsWith("on"))
           key = EVENT_MAP[key] || "on" + key[2].toUpperCase() + key.slice(3);
       }
-      propGetters.push([key, compileAttr(value)]);
+      propGetters.push([key, kind === "dom" && key === "hidden" && (value === "" || value === "hidden") ? () => true : compileAttr(value)]);
     }
     return { propGetters, pseudoClasses, hintSize };
   }

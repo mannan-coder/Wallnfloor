@@ -16,3 +16,6 @@
 @media(max-width:360px){.wf-cookie-actions{grid-template-columns:1fr}.wf-map-preview{min-height:460px}}
 
 .wf-cookie-footer.wf-cookie-fallback{position:fixed;bottom:1rem;left:1rem;z-index:99980;padding:0;background:transparent}.wf-cookie-fallback .wf-cookie-settings{background:#171310}
+
+/* Inactive inventory is never displayed, including legacy React boolean-attribute loss. */
+.wf-ad-slot[data-wf-ad-position]{display:none!important}
