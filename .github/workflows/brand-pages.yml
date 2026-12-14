@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: production-optimization
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -48,6 +50,7 @@ jobs:
             git push origin HEAD:production-optimization
           fi
       - name: About and Contact Lighthouse lab reports
+        if: always()
         continue-on-error: true
         run: |
           mkdir -p brand-lighthouse
