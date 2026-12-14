@@ -67,7 +67,7 @@ function init(){
   // The design runtime mounts its actual footer asynchronously after DOMContentLoaded.
   const place=()=>{
    const footer=[...document.querySelectorAll('footer')].find(f=>!f.closest('x-dc'));
-   const parent=footer||document.body;
+   const parent=footer?.querySelector('.wf-footer-nav, .footer-links, .wf-footer-container')||footer||document.body;
    if(wrap.parentElement!==parent)parent.append(wrap);
    wrap.classList.toggle('wf-cookie-fallback',!footer);
   };

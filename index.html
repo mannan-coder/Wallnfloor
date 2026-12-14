@@ -189,6 +189,8 @@
 <meta property="og:image:type" content="image/webp" />
 <script src="assets/js/homepage-motion.js?v=1" defer></script>
 <link rel="stylesheet" href="assets/css/homepage-motion.css?v=1">
+<link rel="stylesheet" href="assets/css/home-interactive-2026.css?v=1">
+<script src="assets/js/home-interactive-2026.js?v=1" defer></script>
 <link rel="preload" as="image" href="assets/Hero-2-poster.webp" fetchpriority="high" data-wf-lcp="true">
 <link rel="stylesheet" href="assets/css/privacy-controls.css?v=2">
 <script src="gtm-config.js?v=3" defer></script>
@@ -683,34 +685,43 @@
   </div>
 
 
-  <!-- 02 HERO -->
-  <section id="top" style="position:relative; height:100svh; min-height:640px; overflow:hidden; display:flex; align-items:flex-end;">
-    <video ref="{{ setVideoRef }}" muted loop playsinline poster="assets/Hero-2-poster.webp" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;" preload="none" data-wf-motion="true">
-      <source data-wf-src="assets/Hero-2.mp4" type="video/mp4" />
-    </video><button type="button" id="wf-motion-toggle" aria-pressed="false">Play background motion</button>
-    
-    <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.28) 0%, rgba(16,13,11,0) 22%); z-index:1;"></div>
-    <div style="position:relative; z-index:2; width:min(1240px, 100% - 2 * var(--gutter)); margin-inline:auto; padding-bottom:2rem;">
-      <div style="margin-bottom:clamp(8rem, 28vh, 18rem); display:flex; flex-direction:column; align-items:center; text-align:center;">
-        <h1 style="font-family:var(--font-display); font-weight:600; line-height:1.08; font-size:clamp(1.1rem, 0.5rem + 3.5vw, 3rem); color:var(--text-strong); margin:0; text-transform:uppercase;">Home <span style="color:var(--accent-gold);">Interiors</span></h1>
-        <div style="width:64px; height:4px; background:var(--wf-red, #C4141B); margin:0.5rem auto 0.6rem;"></div>
-        <p style="color:var(--text-dim); font-weight:500; font-size:clamp(0.65rem, 0.55rem + 0.6vw, 0.78rem); line-height:1.5; width:100%; max-width:800px; margin:0 auto;">Where every surface speaks luxury. We provide the best wallpapers, SPC flooring, wall panels, and turnkey interior solutions in Rawalpindi & Islamabad.</p>
-      </div>
-      <div class="wf-hero-grid">
-        <a href="#wallpapers" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.00s;">Wallpapers</a>
-        <a href="#wall-panels" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.08s;">Wall Panels</a>
-        <a href="#wall-blinds" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.16s;">Wall Blinds</a>
-        <a href="#ceiling" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.24s;">Ceiling</a>
-        <a href="#moulding" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.32s;">Moulding</a>
-        <a href="#flooring" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.40s;">Flooring</a>
-        <a href="#curtains" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.48s;">Curtains</a>
-        <a href="#turnkey" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.56s;">Turnkey</a>
-      </div>
+  <!-- 02 HERO — native navigation and existing motion runtime -->
+  <section id="top" class="wf26-hero" aria-labelledby="wf26-title">
+    <div class="wf26-hero-film">
+      <img class="wf26-hero-poster" src="assets/Hero-2-poster.webp" alt="Wall &amp; Floor interior finish inspiration" width="1280" height="720" fetchpriority="high" decoding="async">
+      <video ref="{{ setVideoRef }}" muted loop playsinline poster="assets/Hero-2-poster.webp" preload="none" data-wf-motion="true" aria-hidden="true"><source data-wf-src="assets/Hero-2.mp4" type="video/mp4" /></video>
+      <div class="wf26-hero-film-shade"></div>
+      <div class="wf26-film-top"><span>W / F STUDIO &nbsp; — &nbsp; INTERIORS IN MOTION</span><button type="button" id="wf-motion-toggle" aria-pressed="false">Play background motion</button></div>
+      <div class="wf26-film-bottom"><span>DESIGN INSPIRATION</span><span>01 / 09 &nbsp; ───</span></div>
     </div>
+    <div class="wf26-hero-copy">
+      <div class="wf26-kicker"><span></span> ISLAMABAD &amp; RAWALPINDI</div>
+      <h1 id="wf26-title">Interiors<br>that feel<br><em>like you.</em></h1>
+      <p>Explore wallpapers, flooring, wall panels, curtains and architectural finishes — thoughtfully brought together for your home.</p>
+      <div class="wf26-hero-actions"><a class="wf26-main-action" href="#wf26-explore">Discover your finish <span aria-hidden="true">↘</span></a><a class="wf26-text-action" href="interior-cost-calculator.html">Estimate your project <span aria-hidden="true">↗</span></a></div>
+      <div class="wf26-hero-index"><span>01 — 08</span><span>Eight material collections<br>One coordinated interior</span></div>
+    </div>
+  </section>
+  <section id="wf26-explore" class="wf26-explore" aria-labelledby="wf26-explore-title">
+    <div class="wf26-explore-head"><div><div class="wf26-kicker"><span></span> FIND YOUR FINISH</div><h2 id="wf26-explore-title">One space.<br><em>Endless possibilities.</em></h2></div><p>Explore a material, preview the finish and discover its collection. Each collection opens into its original cinematic film.</p></div>
+    <div class="wf26-explore-grid">
+      <div class="wf26-selector">
+        <a class="wf26-option" href="#wallpapers" data-wf26-material="wallpapers" data-wf26-poster="assets/wf-wallpapers-poster.webp" data-wf26-label="Wallpapers" data-wf26-url="wallpapers.html" aria-current="true"><span>01</span><strong>Wallpapers</strong><i aria-hidden="true">↗</i></a>
+        <a class="wf26-option" href="#wall-panels" data-wf26-material="wall-panels" data-wf26-poster="assets/wf-wallpanels-poster.webp" data-wf26-label="Wall panels" data-wf26-url="wall-panels.html"><span>02</span><strong>Wall panels</strong><i aria-hidden="true">↗</i></a>
+        <a class="wf26-option" href="#wall-blinds" data-wf26-material="wall-blinds" data-wf26-poster="assets/wf-blinds-poster.webp" data-wf26-label="Blinds" data-wf26-url="wall-blinds.html"><span>03</span><strong>Blinds</strong><i aria-hidden="true">↗</i></a>
+        <a class="wf26-option" href="#ceiling" data-wf26-material="ceiling" data-wf26-poster="assets/wf-ceiling-poster.webp" data-wf26-label="Ceilings" data-wf26-url="ceiling.html"><span>04</span><strong>Ceilings</strong><i aria-hidden="true">↗</i></a>
+        <a class="wf26-option" href="#moulding" data-wf26-material="moulding" data-wf26-poster="assets/wf-moulding-poster.webp" data-wf26-label="Moulding" data-wf26-url="moulding.html"><span>05</span><strong>Moulding</strong><i aria-hidden="true">↗</i></a>
+        <a class="wf26-option" href="#flooring" data-wf26-material="flooring" data-wf26-poster="assets/wf-flooring-poster.webp" data-wf26-label="Flooring" data-wf26-url="flooring.html"><span>06</span><strong>Flooring</strong><i aria-hidden="true">↗</i></a>
+        <a class="wf26-option" href="#curtains" data-wf26-material="curtains" data-wf26-poster="assets/wf-curtains-poster.webp" data-wf26-label="Curtains" data-wf26-url="motorized-curtains.html"><span>07</span><strong>Curtains</strong><i aria-hidden="true">↗</i></a>
+        <a class="wf26-option" href="#turnkey" data-wf26-material="turnkey" data-wf26-poster="assets/wf-turnkey-poster.webp" data-wf26-label="Complete interiors" data-wf26-url="turnkey-interior-works.html"><span>08</span><strong>Complete interiors</strong><i aria-hidden="true">↗</i></a>
+      </div>
+      <div class="wf26-preview"><img id="wf26-material-image" src="assets/wf-wallpapers-poster.webp" alt="Wallpaper collection inspiration" width="1280" height="720" loading="lazy" decoding="async"><div class="wf26-preview-shade"></div><div class="wf26-preview-top"><span>THE MATERIAL EDIT</span><span id="wf26-material-count">01 / 08</span></div><div class="wf26-preview-bottom"><div><span>SELECTED COLLECTION</span><h3 id="wf26-material-label">Wallpapers</h3></div><a id="wf26-material-link" href="wallpapers.html" aria-label="Explore selected collection">View collection <span aria-hidden="true">↗</span></a></div></div>
+    </div>
+    <nav class="wf26-chapters" aria-label="Jump to collection films"><span>WATCH THE COLLECTION FILMS</span><a href="#wallpapers">01 <span>Wallpapers</span></a><a href="#wall-panels">02 <span>Wall panels</span></a><a href="#wall-blinds">03 <span>Blinds</span></a><a href="#ceiling">04 <span>Ceilings</span></a><a href="#moulding">05 <span>Moulding</span></a><a href="#flooring">06 <span>Flooring</span></a><a href="#curtains">07 <span>Curtains</span></a><a href="#turnkey">08 <span>Complete interiors</span></a></nav>
   </section>
 
   <!-- 03-10 CATEGORY SECTIONS -->
-    <section id="wallpapers" ref="{{ catById.wallpapers.setRef }}" class="wf-cat-section" style="{{ catById.wallpapers.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
+    <section id="wallpapers" ref="{{ catById.wallpapers.setRef }}" class="wf-cat-section" data-wf26-chapter="01" style="{{ catById.wallpapers.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-wallpapers-poster.webp" alt="Wallpapers" style="{{ catById.wallpapers.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-wallpapers-poster-a961e124-480w.webp 480w, assets/responsive/wf-wallpapers-poster-a961e124-768w.webp 768w, assets/responsive/wf-wallpapers-poster-a961e124-1200w.webp 1200w, assets/wf-wallpapers-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
       <sc-if value="{{ catById.wallpapers.showVideo }}" hint-placeholder-val="{{ false }}">
         <video ref="{{ catById.wallpapers.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-wallpapers-poster.webp" style="{{ catById.wallpapers.imageStyle }}" preload="none" data-wf-motion="true">
@@ -807,7 +818,7 @@
         </div>
       </sc-if>
     </section>
-    <section id="wall-panels" ref="{{ catById.wallPanels.setRef }}" class="wf-cat-section" style="{{ catById.wallPanels.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
+    <section id="wall-panels" ref="{{ catById.wallPanels.setRef }}" class="wf-cat-section" data-wf26-chapter="02" style="{{ catById.wallPanels.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-wallpanels-poster.webp" alt="Wall Panels" style="{{ catById.wallPanels.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-wallpanels-poster-d4dea022-480w.webp 480w, assets/responsive/wf-wallpanels-poster-d4dea022-768w.webp 768w, assets/responsive/wf-wallpanels-poster-d4dea022-1200w.webp 1200w, assets/wf-wallpanels-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
       <sc-if value="{{ catById.wallPanels.showVideo }}" hint-placeholder-val="{{ false }}">
         <video ref="{{ catById.wallPanels.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-wallpanels-poster.webp" style="{{ catById.wallPanels.imageStyle }}" preload="none" data-wf-motion="true">
@@ -900,7 +911,7 @@
         </div>
       </sc-if>
     </section>
-    <section id="wall-blinds" ref="{{ catById.wallBlinds.setRef }}" class="wf-cat-section" style="{{ catById.wallBlinds.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
+    <section id="wall-blinds" ref="{{ catById.wallBlinds.setRef }}" class="wf-cat-section" data-wf26-chapter="03" style="{{ catById.wallBlinds.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-blinds-poster.webp" alt="Wall Blinds" style="{{ catById.wallBlinds.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-blinds-poster-4ce6bc72-480w.webp 480w, assets/responsive/wf-blinds-poster-4ce6bc72-768w.webp 768w, assets/responsive/wf-blinds-poster-4ce6bc72-1200w.webp 1200w, assets/wf-blinds-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
       <sc-if value="{{ catById.wallBlinds.showVideo }}" hint-placeholder-val="{{ false }}">
         <video ref="{{ catById.wallBlinds.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-blinds-poster.webp" style="{{ catById.wallBlinds.imageStyle }}" preload="none" data-wf-motion="true">
@@ -981,7 +992,7 @@
         </div>
       </sc-if>
     </section>
-    <section id="ceiling" ref="{{ catById.ceiling.setRef }}" class="wf-cat-section" style="{{ catById.ceiling.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
+    <section id="ceiling" ref="{{ catById.ceiling.setRef }}" class="wf-cat-section" data-wf26-chapter="04" style="{{ catById.ceiling.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-ceiling-poster.webp" alt="Ceiling" style="{{ catById.ceiling.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-ceiling-poster-03238f84-480w.webp 480w, assets/responsive/wf-ceiling-poster-03238f84-768w.webp 768w, assets/responsive/wf-ceiling-poster-03238f84-1200w.webp 1200w, assets/wf-ceiling-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
       <sc-if value="{{ catById.ceiling.showVideo }}" hint-placeholder-val="{{ false }}">
         <video ref="{{ catById.ceiling.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-ceiling-poster.webp" style="{{ catById.ceiling.imageStyle }}" preload="none" data-wf-motion="true">
@@ -1062,7 +1073,7 @@
         </div>
       </sc-if>
     </section>
-    <section id="moulding" ref="{{ catById.moulding.setRef }}" class="wf-cat-section" style="{{ catById.moulding.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
+    <section id="moulding" ref="{{ catById.moulding.setRef }}" class="wf-cat-section" data-wf26-chapter="05" style="{{ catById.moulding.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-moulding-poster.webp" alt="Moulding" style="{{ catById.moulding.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-moulding-poster-335fa01b-480w.webp 480w, assets/responsive/wf-moulding-poster-335fa01b-768w.webp 768w, assets/responsive/wf-moulding-poster-335fa01b-1200w.webp 1200w, assets/wf-moulding-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
       <sc-if value="{{ catById.moulding.showVideo }}" hint-placeholder-val="{{ false }}">
         <video ref="{{ catById.moulding.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-moulding-poster.webp" style="{{ catById.moulding.imageStyle }}" preload="none" data-wf-motion="true">
@@ -1143,7 +1154,7 @@
         </div>
       </sc-if>
     </section>
-    <section id="flooring" ref="{{ catById.flooring.setRef }}" class="wf-cat-section" style="{{ catById.flooring.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
+    <section id="flooring" ref="{{ catById.flooring.setRef }}" class="wf-cat-section" data-wf26-chapter="06" style="{{ catById.flooring.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-flooring-poster.webp" alt="Flooring" style="{{ catById.flooring.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-flooring-poster-d0c2eb76-480w.webp 480w, assets/responsive/wf-flooring-poster-d0c2eb76-768w.webp 768w, assets/responsive/wf-flooring-poster-d0c2eb76-1200w.webp 1200w, assets/wf-flooring-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
       <sc-if value="{{ catById.flooring.showVideo }}" hint-placeholder-val="{{ false }}">
         <video ref="{{ catById.flooring.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-flooring-poster.webp" style="{{ catById.flooring.imageStyle }}" preload="none" data-wf-motion="true">
@@ -1232,7 +1243,7 @@
         </div>
       </sc-if>
     </section>
-    <section id="curtains" ref="{{ catById.curtains.setRef }}" class="wf-cat-section" style="{{ catById.curtains.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
+    <section id="curtains" ref="{{ catById.curtains.setRef }}" class="wf-cat-section" data-wf26-chapter="07" style="{{ catById.curtains.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-curtains-poster.webp" alt="Motorized Curtains" style="{{ catById.curtains.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-curtains-poster-a36b7ddc-480w.webp 480w, assets/responsive/wf-curtains-poster-a36b7ddc-768w.webp 768w, assets/responsive/wf-curtains-poster-a36b7ddc-1200w.webp 1200w, assets/wf-curtains-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
       <sc-if value="{{ catById.curtains.showVideo }}" hint-placeholder-val="{{ false }}">
         <video ref="{{ catById.curtains.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-curtains-poster.webp" style="{{ catById.curtains.imageStyle }}" preload="none" data-wf-motion="true">
@@ -1317,7 +1328,7 @@
         </div>
       </sc-if>
     </section>
-    <section id="turnkey" ref="{{ catById.turnkey.setRef }}" class="wf-cat-section" style="{{ catById.turnkey.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
+    <section id="turnkey" ref="{{ catById.turnkey.setRef }}" class="wf-cat-section" data-wf26-chapter="08" style="{{ catById.turnkey.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-turnkey-poster.webp" alt="Turnkey Interior Works" style="{{ catById.turnkey.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-turnkey-poster-bca18420-480w.webp 480w, assets/responsive/wf-turnkey-poster-bca18420-768w.webp 768w, assets/responsive/wf-turnkey-poster-bca18420-1200w.webp 1200w, assets/wf-turnkey-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
       <sc-if value="{{ catById.turnkey.showVideo }}" hint-placeholder-val="{{ false }}">
         <video ref="{{ catById.turnkey.setVideoRef }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="assets/wf-turnkey-poster.webp" style="{{ catById.turnkey.imageStyle }}" preload="none" data-wf-motion="true">
@@ -1407,7 +1418,14 @@
       </sc-if>
     </section>
 
-      <!-- FOOTER -->
+      <section class="wf26-plan" aria-labelledby="wf26-plan-title">
+  <div><div class="wf26-kicker"><span></span> PLAN BEFORE YOU PURCHASE</div><h2 id="wf26-plan-title">Make it<br><em>measurable.</em></h2><p>Estimate the materials and quantities for your project with our dedicated calculators.</p><a class="wf26-main-action" href="interior-cost-calculator.html">Plan a complete interior <span aria-hidden="true">↗</span></a></div>
+  <div class="wf26-tool-list"><a href="wallpaper-calculator.html"><span>01</span>Wallpaper<i aria-hidden="true">↗</i></a><a href="wall-panel-calculator.html"><span>02</span>Wall panels<i aria-hidden="true">↗</i></a><a href="flooring-calculator.html"><span>03</span>Flooring<i aria-hidden="true">↗</i></a><a href="curtains-calculator.html"><span>04</span>Curtains<i aria-hidden="true">↗</i></a><a href="blinds-calculator.html"><span>05</span>Blinds<i aria-hidden="true">↗</i></a><a href="ceiling-calculator.html"><span>06</span>Ceilings<i aria-hidden="true">↗</i></a><a href="moulding-calculator.html"><span>07</span>Moulding<i aria-hidden="true">↗</i></a><a href="interior-cost-calculator.html"><span>08</span>Complete interiors<i aria-hidden="true">↗</i></a></div>
+</section>
+<section class="wf26-journal" aria-labelledby="wf26-journal-title"><div class="wf26-explore-head"><div><div class="wf26-kicker"><span></span> THE DESIGN JOURNAL</div><h2 id="wf26-journal-title">Ideas for <em>real homes.</em></h2></div><a class="wf26-text-action" href="blog.html">Explore all articles ↗</a></div>
+<div class="wf26-stories"><a href="blog-interior-trends.html"><img src="assets/interior_trends.webp" loading="lazy" decoding="async" alt="Contemporary living space inspiration" width="1280" height="720"><span>INSPIRATION</span><h3>Interior trends and design ideas</h3></a><a href="blog-spc-vs-laminate-vs-vinyl-flooring.html"><img src="assets/wf-flooring-poster.webp" loading="lazy" decoding="async" alt="Flooring design inspiration" width="1280" height="720"><span>MATERIAL GUIDE</span><h3>SPC vs laminate vs vinyl flooring</h3></a><a href="blog-smart-motorized-curtains-home-automation.html"><img src="assets/smart-curtains-living-room.webp" loading="lazy" decoding="async" alt="Contemporary curtains in a living room" width="1280" height="720"><span>SMART LIVING</span><h3>Motorized curtains and home automation</h3></a></div></section>
+<section class="wf26-contact-cta"><div><div class="wf26-kicker"><span></span> YOUR NEXT PROJECT</div><h2>Let's create<br><em>something beautiful.</em></h2></div><a class="wf26-main-action" href="contact-us.html">Talk to our team <span aria-hidden="true">↗</span></a></section>
+<!-- FOOTER -->
   <style>
   .wf-footer-container {
     width: min(1240px, 100% - 2 * var(--gutter, 1.2rem));

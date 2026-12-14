@@ -19,3 +19,6 @@
 
 /* Inactive inventory is never displayed, including legacy React boolean-attribute loss. */
 .wf-ad-slot[data-wf-ad-position]{display:none!important}
+
+/* Inline footer privacy settings, retaining the same consent handler. */
+footer .wf-cookie-footer{display:inline-flex;align-items:center;justify-content:center;background:transparent;padding:0!important;margin:0!important;vertical-align:middle}footer .wf-cookie-settings{border:0;background:transparent!important;color:var(--text-dim,#c8bcb0);padding:.35rem .5rem;min-height:36px;font-size:.75rem;text-decoration:underline;text-underline-offset:3px}
