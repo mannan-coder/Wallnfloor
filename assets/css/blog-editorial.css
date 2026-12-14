@@ -1,0 +1,14 @@
+/* Editorial article presentation; existing navigation and design tokens preserved. */
+.wf-editorial-body{color:var(--text-dim);font-size:1rem;line-height:1.78;max-width:100%;overflow-wrap:anywhere}
+.wf-editorial-body h2{font-family:var(--font-display,Georgia,serif);font-size:clamp(1.35rem,2.3vw,1.85rem);font-weight:500;line-height:1.35;color:var(--text-strong);margin:2rem 0 .8rem;padding:0 0 .6rem;border-bottom:1px solid rgba(212,163,74,.24);scroll-margin-top:110px;text-align:left}
+.wf-editorial-body p{margin:0 0 1rem;text-align:left;max-width:none;line-height:1.78}
+.wf-editorial-body a{color:var(--accent-gold,#d4a34a);text-decoration:underline;text-underline-offset:3px}
+.wf-editorial-body .wf-editorial-toc{padding:1rem 1.25rem;border:1px solid rgba(212,163,74,.24);border-radius:10px;margin:1.5rem 0;background:rgba(212,163,74,.04)}
+.wf-editorial-toc strong{color:var(--text-strong);font-size:.95rem}.wf-editorial-toc ul{margin:.5rem 0;padding-left:1.25rem}
+.wf-editorial-body .wf-faq-item{margin:.65rem 0;border:1px solid rgba(212,163,74,.25);border-radius:9px;background:rgba(212,163,74,.035)}
+.wf-editorial-body .wf-faq-item summary{padding:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--text-strong);font-weight:600;text-align:left}
+.wf-editorial-body .wf-faq-item summary::-webkit-details-marker{display:none}.wf-editorial-body .wf-faq-item summary::after{content:'+';color:var(--accent-gold,#d4a34a);font-size:1.2rem;flex:none}.wf-editorial-body .wf-faq-item[open] summary::after{content:'−'}
+.wf-editorial-body .wf-faq-answer{padding:0 14px 14px;text-align:left}.wf-editorial-body summary:focus-visible{outline:2px solid var(--accent-gold,#d4a34a);outline-offset:3px}
+.wf-editorial-hero,.blog-main-img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:none!important;object-fit:cover}
+.wf-editorial-figure{margin:1.5rem 0;max-width:100%}.wf-editorial-figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.wf-editorial-figure figcaption{font-size:.82rem;line-height:1.55;margin:.6rem 0;color:var(--text-dim);text-align:left}
+@media(max-width:640px){.wf-editorial-body{font-size:.96rem}.wf-editorial-body h2{margin-top:1.6rem}.wf-editorial-hero,.blog-main-img{aspect-ratio:4/3}}
