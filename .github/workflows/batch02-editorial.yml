@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/batch02-editorial.yml'
       - 'scripts/batch02_*.py'
+      - 'scripts/editorial-content/*.json'
+      - 'assets/css/blog-journal.css'
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,24 +29,28 @@ jobs:
         run: |
           python scripts/batch02_import_photos.py
           python scripts/batch02_unique_heroes.py
+      - name: Apply authored editorial journal content
+        run: python scripts/batch02_journal.py
       - name: Static editorial acceptance
-        run: python scripts/batch02_audit.py | tee batch02-static-report.json
-        shell: bash
-      - name: Save verified local image and metadata changes on development branch
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- assets/batch02-*.webp assets/batch02-photo-credits.md blog-*.html blog.html image-sitemap.xml
-          if ! git diff --cached --quiet; then
-            git commit -m "Integrate licensed local editorial WebP photos"
-            git push origin HEAD:production-optimization
-          fi
+          set -o pipefail
+          python scripts/batch02_audit.py | tee batch02-static-report.json
+        shell: bash
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
       - name: Browser acceptance
         run: |
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/wallnfloor-http.log 2>&1 &
           python scripts/batch02_browser.py
+      - name: Commit validated journal, image and link changes on development branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/batch02-*.webp assets/batch02-photo-credits.md '*.html' image-sitemap.xml sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Complete Batch 02 journal content, design and contextual linking"
+            git push origin HEAD:production-optimization
+          fi
       - name: Upload acceptance reports
         if: always()
         uses: actions/upload-artifact@v4
