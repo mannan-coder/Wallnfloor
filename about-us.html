@@ -663,7 +663,7 @@
  <section class="wf-brand-hero wf-brand-wrap">
   <div class="wf-brand-hero-copy">
    <nav class="wf-brand-breadcrumb" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">About us</span></nav>
-   <p class="wf-brand-kicker">Wall &amp; Floor · Home Interior</p>
+   <p class="wf-brand-kicker">About Wall &amp; Floor · Home Interior</p>
    <h1>Thoughtful interiors.<br><em>Beautifully finished.</em></h1>
    <p class="wf-brand-lead">We are Wall &amp; Floor, a Rawalpindi-based interior finishing company helping homeowners, designers and businesses in Islamabad and Rawalpindi bring their spaces together — from the first material choice to the finishing detail.</p>
    <div class="wf-brand-actions"><a class="wf-brand-btn wf-brand-primary" href="contact-us.html">Discuss your project <span aria-hidden="true">→</span></a><a class="wf-brand-btn wf-brand-secondary" href="#materials">Explore our finishes</a></div>
@@ -1035,7 +1035,6 @@ class Component extends DCLogic {
     this._onScroll = () => {
       const y = window.scrollY || 0;
       if ((y > 30) !== this.state.scrolled) this.setState({ scrolled: y > 30 });
-      this.setState({ scrollY: y });
     };
     window.addEventListener('scroll', this._onScroll, { passive: true });
     this._onScroll();
