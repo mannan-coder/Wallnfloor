@@ -79,3 +79,21 @@ ErrorDocument 404 /404.html
 <FilesMatch "(^\.|\.(py|cjs|md|log)$|^business-listing-info\.txt$)">
     Require all denied
 </FilesMatch>
+
+# Batch 05 security baseline. Validate on actual Apache/LiteSpeed hosting before release.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:scripts|\.git|\.github)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:batch0[0-9]-.*|package-lock|package|composer(?:\.lock)?)\.json$ - [F,L,NC]
+</IfModule>
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=86400"
+    Header always set Content-Security-Policy "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me"
+    # Report-only for script/style until the legacy inline/eval design runtime is replaced.
+    Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://unpkg.com; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'"
+</IfModule>
