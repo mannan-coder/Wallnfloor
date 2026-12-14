@@ -45,8 +45,9 @@ def contact(s):
         s=s.replace("nextState.formNameError = 'Please Enter Your Name';","nextState.formNameError = 'Enter a name (maximum 100 characters).';",1)
         s=s.replace("if (!formPhone || formPhone.trim() === '') {","if (!formPhone || !/^\\+?[\\d\\s().-]+$/.test(formPhone.trim()) || !/^\\d{7,15}$/.test(formPhone.replace(/\\D/g,''))) {",1)
         s=s.replace("nextState.formPhoneError = 'Please Enter Your Phone Number';","nextState.formPhoneError = 'Enter a valid phone number (7–15 digits).';",1)
-        s=s.replace("formMessage ? \`Details: \${formMessage.trim()}\` : null","formMessage ? \`Details: \${formMessage.trim().slice(0, 1200)}\` : null",1)
-        s=s.replace("    window.open(\`https://wa.me/\${waNumber}?text=\${encodeURIComponent(lines)}\`, '_blank', 'noopener');","    window.WFTrack?.('consultation_whatsapp_open');\n    window.open(\`https://wa.me/\${waNumber}?text=\${encodeURIComponent(lines)}\`, '_blank', 'noopener,noreferrer');",1)
+        s=s.replace("formMessage ? `Details: ${formMessage.trim()}` : null","formMessage ? `Details: ${formMessage.trim().slice(0, 1200)}` : null",1)
+        s=s.replace("    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');","    window.WFTrack?.('consultation_whatsapp_open');\n    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener,noreferrer');",1)
+    assert 'consultation_whatsapp_open' in s and 'formMessage.trim().slice(0, 1200)' in s, 'contact tracking/validation migration incomplete'
     return s
 def update(p,s):
     s,n=re.subn(AD_RE,'<!-- Ad serving disabled pending verified publisher consent configuration. -->',s,flags=re.I)
@@ -124,6 +125,14 @@ def main():
         assert 'box.hidden=false;' in s
         write(f,s.replace('box.hidden=false;','box.hidden=false;window.WFTrack?.(\'calculator_estimate_generated\');',1))
     headers()
+    # Update the dates only for materially changed policy and contact content.
+    sm=ROOT/'sitemap.xml';raw=read(sm)
+    def lastmod(m):
+        block=m[0]
+        if any('/'+p+'</loc>' in block for p in ['privacy-policy.html','terms-conditions.html','contact-us.html']):
+            block=re.sub(r'<lastmod>[^<]+</lastmod>','<lastmod>2026-12-14</lastmod>',block)
+        return block
+    write(sm,re.sub(r'<url>[\s\S]*?</url>',lastmod,raw))
     if read(ROOT/'ads.txt').strip()!='google.com, pub-8770030989673919, DIRECT, f08c47fec0942fa0':report['errors'].append('ads.txt publisher mismatch')
     report['publisher_id']=PUB;report['advertising_active']=False
     report['account_checks_required']=['AdSense site approval and certified CMP','GTM container tag/consent review','GA4 property and event mapping','Hosting headers and server logs retention','Owner approval of commercial terms and retention']
