@@ -25,3 +25,5 @@
 @media(min-width:641px) and (max-width:900px){.wf-editorial-compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.wf-editorial-body .wf-editorial-toc{padding:1rem}.wf-editorial-body .wf-faq-item summary{min-height:44px}.wf-editorial-compare section{padding:.9rem}.wf-editorial-body .wf-editorial-figure{margin:1.3rem 0}}
 @media(prefers-reduced-motion:reduce){.wf-editorial-body *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.wf-hero-credit{margin:.4rem 0 1.4rem;font-size:.8rem!important;line-height:1.5!important;color:var(--text-dim);text-align:left}.wf-hero-credit a{color:var(--accent-gold,#d4a34a)}

@@ -24,7 +24,9 @@ jobs:
       - name: Install image and browser tooling
         run: python -m pip install 'Pillow==11.3.0' 'playwright==1.56.0'
       - name: Import local editorial photos
-        run: python scripts/batch02_import_photos.py
+        run: |
+          python scripts/batch02_import_photos.py
+          python scripts/batch02_unique_heroes.py
       - name: Static editorial acceptance
         run: python scripts/batch02_audit.py | tee batch02-static-report.json
         shell: bash
@@ -32,7 +34,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- assets/batch02-*.webp assets/batch02-photo-credits.md blog-*.html image-sitemap.xml
+          git add -- assets/batch02-*.webp assets/batch02-photo-credits.md blog-*.html blog.html image-sitemap.xml
           if ! git diff --cached --quiet; then
             git commit -m "Integrate licensed local editorial WebP photos"
             git push origin HEAD:production-optimization
