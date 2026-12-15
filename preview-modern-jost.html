@@ -1978,15 +1978,17 @@ html body .wf-mobile-drawer a:focus-visible{
   }
 }
 
-/* Sharp collection corners — identical on desktop and touch devices. */
-html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
-html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
-html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
-  border-radius:2px!important;
+/* Fully square collection corners — identical on desktop and mobile. */
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid,
+html body #top .wf-editorial-overlay .wf-hero-grid > .wf-btn,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn{
+  --wf-luxury-radius:0px!important;
+  border-radius:0!important;
 }
-html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-media,
-html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-media{
-  border-radius:inherit!important;
+html body #top .wf-editorial-overlay .wf-hero-grid > .wf-btn :is(.wf-card-media,.wf-card-label),
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn :is(.wf-card-media,.wf-card-label){
+  border-radius:0!important;
 }
 
 /* Centered split luxury header — symmetric columns keep the brand at the exact midpoint. */
