@@ -255,7 +255,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- Typography-only preview: original layout, content, media, colors and scripts retained. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap">
 <style id="wf-typography-2026">
-html body {--wf-2026-display:"Outfit","Segoe UI",Arial,sans-serif;--wf-2026-body:"Manrope","Segoe UI",Arial,sans-serif;font-family:var(--wf-2026-body)!important}
+html body {--wf-2026-display:var(--wf-modern-font);--wf-2026-body:var(--wf-modern-font);font-family:var(--wf-2026-body)!important}
 html body :is(p,nav a,button,.wf-btn,.wf-cat-desc,.wf-footer-nav,.wf-footer-right,.wf-mobile-drawer) {font-family:var(--wf-2026-body)!important}
 html body :is(h1,h2,h3,h4,.wf-logo-title,.wf-footer-brand span) {font-family:var(--wf-2026-display)!important}
 html body .wf-logo-title {font-weight:500!important;letter-spacing:.09em!important}
@@ -281,7 +281,7 @@ html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!imp
 
 /* Refined editorial type on original moving backgrounds. No card/layout overrides. */
 html body #top h1,html body .wf-cat-title,html body .wf-cat-title a {
-  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-family:var(--wf-modern-font)!important;
   font-weight:600!important;letter-spacing:-.025em!important;
   text-shadow:0 2px 5px rgba(0,0,0,.65),0 5px 25px rgba(0,0,0,.48);
   background:transparent!important;
@@ -300,7 +300,7 @@ html body .wf-cat-desc {font-family:var(--wf-2026-body)!important;font-size:clam
 
 /* Hero description: premium typography only, original copy and video retained. */
 html body #top h1 + div + p {
-  font-family:"Manrope","Segoe UI",Arial,sans-serif!important;
+  font-family:var(--wf-modern-font)!important;
   font-size:clamp(.95rem,1.3vw,1.2rem)!important;
   font-weight:500!important;
   line-height:1.65!important;
@@ -321,7 +321,7 @@ html body #top h1 + div + p {
 /* Premium 2026 description typography: consistent, readable, no new cards. */
 html body #top h1 + div + p,
 html body .wf-cat-content > .wf-cat-desc {
-  font-family:"DM Sans",Manrope,"Segoe UI",Arial,sans-serif!important;
+  font-family:var(--wf-modern-font)!important;
   font-size:clamp(1rem,1.24vw,1.19rem)!important;
   font-weight:400!important;
   letter-spacing:.012em!important;
@@ -366,7 +366,7 @@ html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn{
  margin:0!important;padding:clamp(62px,6.6vw,97px) 11px 17px!important;
  border:1px solid #c4a1718c!important;border-radius:0!important;
  background:#201914!important;color:#fff6e9!important;
- font-family:"DM Sans",Manrope,"Segoe UI",Arial,sans-serif!important;
+ font-family:var(--wf-modern-font)!important;
  font-size:clamp(.77rem,1.05vw,.98rem)!important;font-weight:500!important;
  line-height:1.24!important;letter-spacing:.005em!important;text-transform:none!important;
  white-space:normal!important;overflow-wrap:anywhere;overflow:hidden!important;
@@ -564,7 +564,7 @@ html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label {
   gap:8px;min-width:0;min-height:42px;box-sizing:border-box;
   padding:10px 11px;background:#251d17;border-top:1px solid #b89b7240;
   border-radius:0;color:#fff6e9;
-  font:500 clamp(.77rem,1.05vw,.98rem)/1.25 "DM Sans",Manrope,"Segoe UI",Arial,sans-serif;
+  font:500 clamp(.77rem,1.05vw,.98rem)/1.25 var(--wf-modern-font);
   letter-spacing:.005em;white-space:normal;overflow-wrap:anywhere;
   transition:background .28s ease,box-shadow .28s ease;
 }
@@ -639,7 +639,7 @@ html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-media{
 html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label{
   min-height:34px!important;padding:6px 9px!important;
   gap:5px!important;
-  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-family:var(--wf-modern-font)!important;
   font-size:clamp(1rem,1.3vw,1.19rem)!important;
   font-weight:600!important;line-height:1.12!important;letter-spacing:.005em!important;
   color:#fff5e8!important;
@@ -656,7 +656,7 @@ html body .wf-cat-btn-grid .wf-btn--primary{
   min-height:calc(clamp(64px,6.6vw,93px) + 38px)!important;
   padding:14px 11px!important;
   align-items:flex-end!important;
-  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-family:var(--wf-modern-font)!important;
   font-size:clamp(1.05rem,1.45vw,1.3rem)!important;
   font-weight:600!important;letter-spacing:.005em!important;
 }
@@ -743,17 +743,17 @@ html body .wf-cat-btn-grid .wf-card-label{
 }
 html body #top .wf-editorial-overlay .wf-editorial-caption{display:flex;flex-direction:column;gap:3px;min-width:0}
 html body #top .wf-editorial-overlay .wf-editorial-kicker{
- font:600 .57rem/1.25 "DM Sans",Arial,sans-serif;color:#d0ae80;letter-spacing:.09em;text-transform:uppercase;
+ font:600 .57rem/1.25 var(--wf-modern-font);color:#d0ae80;letter-spacing:.09em;text-transform:uppercase;
 }
 html body #top .wf-editorial-overlay .wf-editorial-title{
- font:600 clamp(1.05rem,1.5vw,1.4rem)/1.05 "Cormorant Garamond",Georgia,serif;color:#f5eee4;
+ font:600 clamp(1.05rem,1.5vw,1.4rem)/1.05 var(--wf-modern-font);color:#f5eee4;
 }
 html body #top .wf-editorial-overlay .wf-editorial-detail{
- font:400 .67rem/1.25 "DM Sans",Arial,sans-serif;color:#c9bcae;
+ font:400 .67rem/1.25 var(--wf-modern-font);color:#c9bcae;
 }
 html body .wf-cat-btn-grid a.wf-btn--gold{--wf-editorial-card-height:78px;grid-template-columns:42% minmax(0,1fr)!important}
 html body .wf-cat-btn-grid .wf-card-label{
- font:600 clamp(.92rem,1.28vw,1.18rem)/1.1 "Cormorant Garamond",Georgia,serif!important;
+ font:600 clamp(.92rem,1.28vw,1.18rem)/1.1 var(--wf-modern-font)!important;
  padding:7px!important;overflow-wrap:normal;
 }
 html body .wf-cat-btn-grid .wf-btn--primary{min-height:78px!important;align-items:center!important;padding:10px!important}
@@ -921,16 +921,16 @@ html body #top .wf-editorial-overlay .wf-editorial-caption{
   display:flex;flex-direction:column;gap:3px;min-width:0;
 }
 html body #top .wf-editorial-overlay .wf-editorial-kicker{
-  font:600 .52rem/1.2 "DM Sans",Arial,sans-serif;
+  font:600 .52rem/1.2 var(--wf-modern-font);
   color:#d0ae80;letter-spacing:.07em;text-transform:uppercase;
 }
 html body #top .wf-editorial-overlay .wf-editorial-title{
-  font:600 clamp(1.03rem,1.35vw,1.25rem)/1.08 "Cormorant Garamond",Georgia,serif;
+  font:600 clamp(1.03rem,1.35vw,1.25rem)/1.08 var(--wf-modern-font);
   letter-spacing:.005em;color:#fff5e8;
 }
 html body #top .wf-editorial-overlay .wf-editorial-detail{display:none}
 html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
-  font:600 clamp(1rem,1.35vw,1.24rem)/1.14 "Cormorant Garamond",Georgia,serif!important;
+  font:600 clamp(1rem,1.35vw,1.24rem)/1.14 var(--wf-modern-font)!important;
 }
 html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
   min-height:calc(clamp(76px,7vw,100px) + 41px)!important;
@@ -1034,7 +1034,7 @@ html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
   padding:7px 10px!important;
 }
 html body #top .wf-editorial-overlay .wf-editorial-title{
-  font:600 clamp(1rem,1.4vw,1.25rem)/1.12 "Cormorant Garamond",Georgia,serif;
+  font:600 clamp(1rem,1.4vw,1.25rem)/1.12 var(--wf-modern-font);
   letter-spacing:.005em;
 }
 @media(max-width:767px){
@@ -1077,7 +1077,7 @@ html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
   background:#211B16!important;
   border-top:1px solid rgba(217,178,127,.25)!important;
   color:#fffaf3!important;box-shadow:none!important;
-  font:500 clamp(1.03rem,1.45vw,1.27rem)/1.19 "Cormorant Garamond",Georgia,serif!important;
+  font:500 clamp(1.03rem,1.45vw,1.27rem)/1.19 var(--wf-modern-font)!important;
   letter-spacing:.018em!important;
   transition:background-color .28s ease,color .28s ease!important;
 }
@@ -1092,7 +1092,7 @@ html body .wf-cat-content .wf-cat-btn-grid .wf-card-label::after{
 html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
   background:#C4141B!important;
   color:#fffaf3!important;
-  font:500 clamp(1.05rem,1.45vw,1.28rem)/1.19 "Cormorant Garamond",Georgia,serif!important;
+  font:500 clamp(1.05rem,1.45vw,1.28rem)/1.19 var(--wf-modern-font)!important;
   letter-spacing:.018em!important;
   justify-content:space-between!important;
   padding:14px!important;
@@ -1201,7 +1201,7 @@ html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:focus-visible{
 /* Matching luxury description typography — use the same editorial serif as collection cards. */
 html body #top .wf-editorial-hero-copy h1 + div + p,
 html body .wf-cat-content > .wf-cat-desc {
-  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-family:var(--wf-modern-font)!important;
   font-weight:500!important;
   font-size:clamp(1.12rem,1.55vw,1.36rem)!important;
   line-height:1.4!important;
@@ -1584,6 +1584,80 @@ html body .wf-cat-section .wf-cat-content{z-index:3!important}
     min-height:22px!important;
   }
   html body #top::after,html body .wf-cat-section::after{height:clamp(100px,20vh,145px)}
+}
+
+/* Unified modern luxury type system — typography only; existing geometry and color unchanged. */
+html body{
+  --wf-modern-font:"Outfit","Segoe UI",Arial,sans-serif;
+  --font-body:var(--wf-modern-font)!important;
+  --font-display:var(--wf-modern-font)!important;
+  --font-serif:var(--wf-modern-font)!important;
+  --wf-2026-display:var(--wf-modern-font)!important;
+  --wf-2026-body:var(--wf-modern-font)!important;
+  font-family:var(--wf-modern-font)!important;
+}
+html body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,input,select,textarea,small,figcaption,strong,b,em,span):not([class*="icon"]){
+  font-family:var(--wf-modern-font)!important;
+}
+html body header .wf-logo-title,
+html body .wf-footer .wf-footer-brand span{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:500!important;letter-spacing:.105em!important;
+}
+html body header .wf-logo-sub,
+html body header .wf-logo-sub-text,
+html body header .wf-logo-sub-text span{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:500!important;letter-spacing:.12em!important;
+}
+html body .header-nav-desktop a,
+html body .wf-footer .wf-footer-nav a,
+html body .wf-footer .wf-footer-right a,
+html body .wf-mobile-drawer a{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;letter-spacing:.025em!important;
+}
+html body .wf-mobile-drawer a{text-transform:none!important}
+html body #top h1,
+html body #top h1 span{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:300!important;letter-spacing:-.045em!important;
+}
+html body .wf-cat-title,
+html body .wf-cat-title a{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:300!important;letter-spacing:-.035em!important;
+}
+html body #top .wf-editorial-hero-copy h1 + div + p,
+html body .wf-cat-content > .wf-cat-desc{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;letter-spacing:.005em!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-editorial-title,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;letter-spacing:.012em!important;
+}
+html body .wf-get-quote-btn,
+html body #wf-motion-toggle{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:500!important;letter-spacing:.02em!important;
+}
+html body .wf-footer,
+html body .wf-footer :is(span,p,a),
+html body .wf-mobile-drawer,
+html body .wf-mobile-drawer :is(span,p,button){
+  font-family:var(--wf-modern-font)!important;
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-editorial-title,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+    letter-spacing:0!important;
+  }
 }
 </style>
 </head>
