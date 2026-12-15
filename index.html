@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!-- EARLY-CSS-INJECT: loads design system CSS immediately to prevent flash of unstyled content -->
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles-batch04-85b249dabe27.css">
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles-batch04-85b249dabe27.css?v=unified-2">
 
 
 
@@ -246,8 +246,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <link rel="stylesheet" href="assets/css/homepage-motion.css?v=1">
 <link rel="preload" as="image" href="assets/Hero-2-poster.webp" fetchpriority="high" data-wf-lcp="true">
-<link rel="stylesheet" href="assets/css/privacy-controls.css?v=2">
-<script src="gtm-config.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/css/privacy-controls.css?v=3">
+<script src="gtm-config.js?v=5" defer></script>
 
 <meta property="og:image:width" content="1280" />
 
@@ -1751,121 +1751,6 @@ html body .wf-footer .wf-consent-footer-link:hover{color:#e2c39a!important;text-
 }
 @media(max-width:320px){html body .wf-cookie-banner .wf-cookie-actions{grid-template-columns:1fr}}
 
-/* Compact single-line footer: preserve all links and consent access. */
-html body footer.wf-footer{
-  padding-block:14px!important;
-  box-sizing:border-box!important;
-}
-html body footer.wf-footer .wf-footer-container{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:calc(100% - 32px)!important;max-width:1800px!important;
-  margin-inline:auto!important;box-sizing:border-box!important;
-  gap:12px!important;
-}
-html body footer.wf-footer .wf-footer-brand{
-  flex:0 0 auto;gap:6px!important;white-space:nowrap;
-}
-html body footer.wf-footer .wf-footer-brand span{
-  font-size:.78rem!important;letter-spacing:.075em!important;
-}
-html body footer.wf-footer .wf-footer-brand img{
-  width:18px!important;height:18px!important;
-}
-html body footer.wf-footer .wf-footer-nav{
-  align-items:center!important;justify-content:center!important;gap:5px 8px!important;
-  font-size:.73rem!important;line-height:1.35!important;
-}
-html body footer.wf-footer .wf-footer-nav > :is(a,button){
-  white-space:nowrap;letter-spacing:.01em!important;
-}
-html body footer.wf-footer .wf-footer-nav > span{
-  font-size:.5rem!important;
-}
-html body footer.wf-footer .wf-footer-right{
-  align-items:center!important;justify-content:center!important;gap:9px!important;
-}
-html body footer.wf-footer .wf-footer-right > div{gap:9px!important}
-html body footer.wf-footer .wf-footer-right a{
-  font-size:.73rem!important;letter-spacing:0!important;white-space:nowrap;
-}
-html body footer.wf-footer .wf-footer-right small{
-  font-size:.67rem!important;white-space:nowrap;letter-spacing:0!important;
-}
-@media(min-width:1200px){
-  html body footer.wf-footer .wf-footer-container{
-    width:calc(100% - 168px)!important;
-    flex-direction:row!important;flex-wrap:nowrap!important;
-    justify-content:space-between!important;gap:clamp(8px,1vw,16px)!important;
-  }
-  html body footer.wf-footer .wf-footer-nav{
-    flex:0 0 auto;flex-wrap:nowrap!important;
-  }
-  html body footer.wf-footer .wf-footer-right{
-    flex:0 0 auto;flex-direction:row!important;flex-wrap:nowrap!important;
-  }
-}
-@media(min-width:768px) and (max-width:1199px){
-  html body footer.wf-footer .wf-footer-container{
-    width:calc(100% - 152px)!important;flex-wrap:wrap!important;
-  }
-  html body footer.wf-footer .wf-footer-nav,
-  html body footer.wf-footer .wf-footer-right{flex-wrap:wrap!important}
-}
-@media(max-width:767px){
-  html body footer.wf-footer{padding-block:16px calc(76px + env(safe-area-inset-bottom,0px))!important}
-  html body footer.wf-footer .wf-footer-container{
-    flex-direction:column!important;gap:12px!important;text-align:center;
-  }
-  html body footer.wf-footer .wf-footer-nav{flex-wrap:wrap!important;gap:8px 10px!important;padding-inline:0!important;font-size:.78rem!important}
-  html body footer.wf-footer .wf-footer-right{flex-direction:column!important;flex-wrap:wrap!important}
-  html body footer.wf-footer .wf-footer-right small{white-space:normal}
-}
-
-/* Bright unified navigation typography — desktop header and mobile drawer. */
-html body header .header-nav-desktop a,
-html body .wf-mobile-drawer a{
-  font-family:var(--wf-modern-font)!important;
-  font-weight:400!important;
-  color:#FFFAF3!important;
-  letter-spacing:.012em!important;
-  text-transform:none!important;
-  opacity:1!important;
-}
-html body header .header-nav-desktop a{
-  font-size:clamp(.82rem,1.04vw,.98rem)!important;
-}
-html body .wf-mobile-drawer button > span{
-  font-family:var(--wf-modern-font)!important;
-  font-weight:400!important;
-  color:#FFFAF3!important;
-  letter-spacing:.012em!important;
-  text-transform:none!important;
-}
-html body header .wf-get-quote-btn,
-html body .wf-mobile-drawer a.wf-btn--primary{
-  font-family:var(--wf-modern-font)!important;
-  font-weight:400!important;color:#FFFFFF!important;
-  letter-spacing:.012em!important;
-}
-html body header .header-nav-desktop a:focus-visible,
-html body .wf-mobile-drawer a:focus-visible{
-  outline:2px solid #D9B27F!important;outline-offset:3px;
-}
-@media(hover:hover) and (pointer:fine){
-  html body header .header-nav-desktop a:hover{
-    color:#FFFFFF!important;
-  }
-  html body header .header-nav-desktop a:hover::after{
-    transform:scaleX(1);transform-origin:left;
-  }
-}
-@media(max-width:767px){
-  html body .wf-mobile-drawer a{
-    font-size:clamp(.75rem,3.4vw,.92rem)!important;
-    letter-spacing:.005em!important;
-  }
-}
-
 /* Fully square collection corners — exact selectors match panoramic card rules. */
 html body #top .wf-editorial-overlay .wf-hero-grid,
 html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid,
@@ -1893,46 +1778,6 @@ html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold::aft
 html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary::before,
 html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary::after{
   border-radius:0!important;
-}
-
-/* Centered split luxury header — symmetric columns keep the brand at the exact midpoint. */
-html body header > .wf-split-header{
-  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
-  align-items:center!important;column-gap:clamp(14px,2.1vw,32px)!important;
-}
-html body header .wf-split-header > .wf-logo{
-  grid-column:2;grid-row:1;justify-self:center!important;
-  width:max-content!important;max-width:100%;flex:none;
-}
-html body header .wf-split-header .wf-nav-left{
-  grid-column:1;grid-row:1;justify-self:stretch!important;
-  justify-content:center!important;align-items:center;
-  gap:clamp(16px,2.1vw,34px)!important;
-}
-html body header .wf-split-header > .wf-header-right{
-  grid-column:3;grid-row:1;justify-self:stretch!important;
-  display:flex!important;align-items:center!important;justify-content:space-between!important;
-  min-width:0;gap:clamp(12px,1.4vw,22px)!important;
-}
-html body header .wf-split-header .wf-nav-right{
-  display:flex;align-items:center;justify-content:center!important;flex:1;
-  gap:clamp(16px,1.8vw,28px)!important;min-width:0;
-}
-html body header .wf-split-header .header-nav-desktop{
-  flex-wrap:nowrap!important;white-space:nowrap;
-}
-html body header .wf-split-header .wf-header-actions{
-  display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:none;
-}
-@media(max-width:1023px){
-  html body header > .wf-split-header{
-    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
-    column-gap:8px!important;
-  }
-  html body header .wf-split-header .header-nav-desktop,
-  html body header .wf-split-header .wf-get-quote-btn{display:none!important}
-  html body header .wf-split-header > .wf-header-right{justify-content:flex-end!important}
-  html body header .wf-split-header .wf-header-actions{gap:0}
 }
 
 /* Reference-inspired text-only hero menu — compact framed navigation, modern Jost. */

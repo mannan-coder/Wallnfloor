@@ -1676,3 +1676,14 @@ html body footer.wf-footer .wf-consent-footer-link:hover{color:#e2c39a!important
 @media(min-width:1200px) and (max-width:1399px){
   html body footer.wf-footer .wf-footer-container{width:calc(100% - 96px)!important;gap:8px!important}
 }
+
+/* Unified shell: identical readable footer links and logo proportions on every template. */
+html body header .wf-split-header .wf-logo{display:flex!important;align-items:center!important;gap:.7rem!important;text-decoration:none!important;white-space:nowrap}
+html body header .wf-split-header .wf-logo img{width:34px!important;height:34px!important;object-fit:contain!important}
+html body header .wf-split-header .wf-logo-title{font-size:1.05rem!important;line-height:1.1!important}
+html body header .wf-split-header .wf-logo-text{display:flex!important;flex-direction:column!important;line-height:1.1!important}
+html body footer.wf-footer{background:var(--bg-deep,#100D0B)!important;border-top:1px solid var(--border)!important;width:100%!important}
+html body footer.wf-footer .wf-footer-nav > a,html body footer.wf-footer .wf-footer-nav > button,html body footer.wf-footer .wf-footer-right a{font-family:var(--wf-modern-font)!important;font-size:.73rem!important;font-weight:400!important;line-height:1.35!important;text-transform:none!important;color:var(--text-dim)!important}
+html body footer.wf-footer .wf-footer-nav > a:hover,html body footer.wf-footer .wf-footer-nav > button:hover,html body footer.wf-footer .wf-footer-right a:hover{color:#E2C39A!important}
+html body footer.wf-footer .wf-footer-right small{font-family:var(--wf-modern-font)!important;font-weight:400!important}
+@media(max-width:480px){html body header .wf-split-header .wf-logo-title{font-size:.9rem!important;letter-spacing:.08em!important}html body header .wf-split-header .wf-logo img{width:28px!important;height:28px!important}html body header .wf-split-header .wf-logo{gap:.4rem!important}html body footer.wf-footer .wf-footer-nav > :is(a,button){font-size:.78rem!important}}

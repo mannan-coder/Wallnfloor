@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!-- EARLY-CSS-INJECT: loads design system CSS immediately to prevent flash of unstyled content -->
-<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles-batch04-85b249dabe27.css">
+<link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles-batch04-85b249dabe27.css?v=unified-2">
 
 
 
@@ -961,8 +961,8 @@ html { scroll-behavior: smooth; }
 
 <meta property="og:image:type" content="image/webp" />
 <link rel="preload" as="image" href="assets/tv_panel_showcase.webp" fetchpriority="high" data-wf-lcp="true" imagesrcset="assets/responsive/tv_panel_showcase-3bc807e3-480w.webp 480w, assets/responsive/tv_panel_showcase-3bc807e3-768w.webp 768w, assets/tv_panel_showcase.webp 1024w" imagesizes="(max-width: 900px) calc(100vw - 32px), 900px">
-<link rel="stylesheet" href="assets/css/privacy-controls.css?v=2">
-<script src="gtm-config.js?v=3" defer></script>
+<link rel="stylesheet" href="assets/css/privacy-controls.css?v=3">
+<script src="gtm-config.js?v=5" defer></script>
 </head>
 
 <body class="wf-journal-article">
@@ -1084,7 +1084,10 @@ html { scroll-behavior: smooth; }
 
     <!-- 01 HEADER -->
   <header style="position:fixed; inset:0 0 auto; z-index:40; background:rgba(16,13,11,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:background 0.3s ease, border-color 0.3s ease;">
-    <div style="width:min(1320px, 100% - 2 * var(--gutter)); margin-inline:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.2rem; padding-block:1rem;">
+    <div class="wf-split-header" style="width:min(1320px, 100% - 2 * var(--gutter)); margin-inline:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.2rem; padding-block:1rem;">
+      <nav class="header-nav-desktop wf-nav-left" aria-label="Main navigation"><a href="index.html">Home</a>
+        <a href="about-us.html">About</a>
+        <a href="contact-us.html">Contact Us</a></nav>
       <a href="index.html" class="wf-logo" aria-label="Wall & Floor home">
         <img loading="eager" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" width="150" height="151" decoding="async" />
         <span class="wf-logo-text">
@@ -1092,18 +1095,15 @@ html { scroll-behavior: smooth; }
           <span class="wf-logo-sub"><span class="wf-logo-sub-text">Home <span class="wf-red-text">Interior</span></span></span>
         </span>
       </a>
-      <nav style="display:flex; align-items:center; gap:1.6rem; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; justify-self:center;" class="header-nav-desktop">
-        <a href="index.html">Home</a>
-        <a href="about-us.html">About</a>
-        <a href="contact-us.html">Contact Us</a>
-        <a href="blog.html">Blog</a>
-      <a href="interior-cost-calculator.html">Quick Estimate</a>
-      </nav>
-      <div style="display:flex; align-items:center; gap:1rem; flex:none; justify-self:end;">
+      <div class="wf-header-right" style="display:flex; align-items:center; gap:1rem; flex:none; justify-self:end;">
+        <nav class="header-nav-desktop wf-nav-right" aria-label="Journal and estimates"><a href="blog.html">Blog</a>
+        <a href="interior-cost-calculator.html">Quick Estimate</a></nav>
+        <div class="wf-header-actions">
         <a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20am%20interested%20in%20your%20interior%20services." target="_blank" rel="noopener noreferrer" class="wf-btn wf-btn--primary wf-get-quote-btn" style="white-space:nowrap; padding:0.5rem 0.9rem; font-size:0.68rem;">Get Quote</a>
         <button onClick="{{ toggleMenu }}" aria-label="Open menu" onclick="wfToggleMenu(event)" style="display:inline-flex; align-items:center; justify-content:center; width:2.4rem; height:2.4rem; border-radius:var(--radius-xs); border:1px solid var(--border-strong); background:rgba(255,255,255,0.04); color:var(--text-strong); cursor:pointer;" class="header-menu-btn">
           <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
         </button>
+      </div>
       </div>
     </div>
   </header>
@@ -1268,6 +1268,15 @@ html { scroll-behavior: smooth; }
             <!-- Compact Interactive CTA Banner -->
             <div class="blog-cta-box"><h3>Discuss your project with Wall &amp; Floor</h3><p>Send your measurements and preferred finish for an itemized quotation.</p><a class="blog-cta-btn" href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20read%20TV%20Wall%2C%20Fluted%20%26%20PU%20Panel%20Design%20Guide%20and%20would%20like%20a%20quotation." target="_blank" rel="noopener noreferrer">Discuss on WhatsApp</a></div>
 
+      </div>
+</section>
+<footer class="wf-footer" style="background:var(--bg-deep); border-top:1px solid var(--border); padding-block:1.2rem 1.2rem;">
+    <div class="wf-footer-container">
+      <div class="wf-footer-brand">
+        <img loading="lazy" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" style="width:22px; height:22px; object-fit:contain;"  width="150" height="151" decoding="async" />
+        <span style="font-family:var(--font-display); font-weight:700; letter-spacing:0.06em; color:var(--text-strong); font-size:0.88rem; text-transform:uppercase;">WALL &amp; FLOOR</span>
+      </div>
+
       <div class="wf-footer-nav">
         <a href="index.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Home</a>
         <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
@@ -1282,6 +1291,8 @@ html { scroll-behavior: smooth; }
         <a href="privacy-policy.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Privacy Policy</a>
         <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
         <a href="terms-conditions.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Terms &amp; Conditions</a>
+        <span aria-hidden="true" style="color:rgba(212,163,74,0.35);font-size:0.6rem;">•</span>
+        <button type="button" class="wf-cookie-settings wf-consent-footer-link" data-wf-cookie-settings>Cookie settings</button>
       </div>
 
       <div class="wf-footer-right">
