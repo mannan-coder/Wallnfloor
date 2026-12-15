@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap");
 /* tokens/fonts.css */
 /* Locally hosted original Google Fonts; SIL OFL notices in ../fonts. */
 /* latin-ext */
@@ -1427,4 +1428,251 @@ img[src*='%7B%7B'], video[src*='%7B%7B'], video[poster*='%7B%7B'] { visibility: 
   .wf-footer-nav { justify-content: center !important; gap: 0.6rem 0.8rem !important; padding-inline: 0.5rem; }
   .wf-footer-right { flex-direction: column !important; justify-content: center !important; gap: 0.8rem !important; }
   .wf-footer-divider { display: none !important; }
+}
+
+
+/* =============================================================
+   Wall & Floor — unified Jost typography / approved 2026 shell
+   Keep page-specific grids, media, forms, article content and JS intact.
+   ============================================================= */
+:root,html body {
+  --wf-modern-font:"Jost","Outfit","Segoe UI",Arial,sans-serif;
+  --font-body:var(--wf-modern-font)!important;
+  --font-display:var(--wf-modern-font)!important;
+  --font-serif:var(--wf-modern-font)!important;
+  --wf-2026-display:var(--wf-modern-font)!important;
+  --wf-2026-body:var(--wf-modern-font)!important;
+  font-family:var(--wf-modern-font)!important;
+}
+html body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,input,select,textarea,small,figcaption,strong,b,em,span,li,td,th,summary,blockquote,legend,dd,dt):not([class*="icon"]){
+  font-family:var(--wf-modern-font)!important;
+}
+html body h1,html body .wf-journal-article h1:not([class*="wf-logo"]),html body .wf-journal-index .blog-header-box h1{
+  font-weight:300!important;letter-spacing:-.025em!important;text-transform:none!important;
+}
+html body h1 span{font-weight:inherit!important}
+html body :is(h2,h3,h4,h5,h6,.wf-section-title,.calc-h2),
+html body .wf-journal-article .wf-editorial-body h2,
+html body .wf-journal-index .blog-card-content h3,
+html body .wf-journal-index .blog-category-section>h2,
+html body .calc-page .calc-wrap .calc-h2,
+html body .calc-page .wf-section-title{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;letter-spacing:-.012em!important;text-transform:none!important;
+}
+html body :is(p,li,dd,figcaption),html body .wf-editorial-body p{
+  font-weight:400!important;
+}
+html body :is(strong,b){font-weight:600!important}
+html body :is(.wf-btn,button,input,select,textarea):not([class*="icon"]){
+  font-family:var(--wf-modern-font)!important;
+}
+html body .wf-btn{font-weight:400!important;letter-spacing:.012em!important;text-transform:none!important}
+html body .wf-journal-index .blog-card-content h3,html body .wf-journal-feature h2{
+  font-weight:400!important;
+}
+html body header .wf-logo-title,html body footer.wf-footer .wf-footer-brand span{
+  font-family:var(--wf-modern-font)!important;font-weight:500!important;letter-spacing:.125em!important;
+}
+html body header .wf-logo-sub,html body header .wf-logo-sub-text,html body header .wf-logo-sub-text span{
+  font-family:var(--wf-modern-font)!important;font-weight:500!important;letter-spacing:.12em!important;
+}
+html body footer.wf-footer .wf-footer-nav a,html body footer.wf-footer .wf-footer-right a{
+  font-family:var(--wf-modern-font)!important;font-weight:400!important;
+}
+/* Existing legacy page headers share identical five-link markup. Reflow without changing links, active route, quote text or JS bindings. */
+html body header>div:has(>nav.header-nav-desktop):not(.wf-split-header){
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;column-gap:clamp(12px,2vw,28px)!important;
+}
+html body header>div:has(>nav.header-nav-desktop):not(.wf-split-header)>.wf-logo{
+  grid-column:2;grid-row:1;justify-self:center!important;position:relative;z-index:2;
+  width:max-content!important;max-width:100%;
+}
+html body header>div:has(>nav.header-nav-desktop):not(.wf-split-header)>div:last-child{
+  grid-column:3;grid-row:1;justify-self:end!important;position:relative;z-index:2;
+}
+@media(min-width:1024px){
+  html body header>div:has(>nav.header-nav-desktop):not(.wf-split-header)>nav.header-nav-desktop{
+    position:absolute!important;inset:0!important;display:flex!important;
+    align-items:center!important;justify-content:flex-start!important;
+    width:100%!important;box-sizing:border-box!important;
+    padding-inline:clamp(24px,9vw,150px) clamp(150px,17vw,230px)!important;
+    gap:clamp(16px,2.1vw,34px)!important;overflow:visible!important;pointer-events:none;
+  }
+  html body header>div:has(>nav.header-nav-desktop):not(.wf-split-header)>nav.header-nav-desktop>a{pointer-events:auto}
+  html body header>div:has(>nav.header-nav-desktop):not(.wf-split-header)>nav.header-nav-desktop>a:nth-child(3){margin-right:auto}
+}
+@media(max-width:1023px){
+  html body header>div:has(>nav.header-nav-desktop):not(.wf-split-header)>nav.header-nav-desktop,
+  html body header .wf-get-quote-btn{display:none!important}
+  html body header>div:has(>nav.header-nav-desktop):not(.wf-split-header){column-gap:8px!important}
+}
+/* Bright unified navigation typography — desktop header and mobile drawer. */
+html body header .header-nav-desktop a,
+html body .wf-mobile-drawer a{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;
+  color:#FFFAF3!important;
+  letter-spacing:.012em!important;
+  text-transform:none!important;
+  opacity:1!important;
+}
+html body header .header-nav-desktop a{
+  font-size:clamp(.82rem,1.04vw,.98rem)!important;
+}
+html body .wf-mobile-drawer button > span{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;
+  color:#FFFAF3!important;
+  letter-spacing:.012em!important;
+  text-transform:none!important;
+}
+html body header .wf-get-quote-btn,
+html body .wf-mobile-drawer a.wf-btn--primary{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;color:#FFFFFF!important;
+  letter-spacing:.012em!important;
+}
+html body header .header-nav-desktop a:focus-visible,
+html body .wf-mobile-drawer a:focus-visible{
+  outline:2px solid #D9B27F!important;outline-offset:3px;
+}
+@media(hover:hover) and (pointer:fine){
+  html body header .header-nav-desktop a:hover{
+    color:#FFFFFF!important;
+  }
+  html body header .header-nav-desktop a:hover::after{
+    transform:scaleX(1);transform-origin:left;
+  }
+}
+@media(max-width:767px){
+  html body .wf-mobile-drawer a{
+    font-size:clamp(.75rem,3.4vw,.92rem)!important;
+    letter-spacing:.005em!important;
+  }
+}
+
+/* Centered split luxury header — symmetric columns keep the brand at the exact midpoint. */
+html body header > .wf-split-header{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;column-gap:clamp(14px,2.1vw,32px)!important;
+}
+html body header .wf-split-header > .wf-logo{
+  grid-column:2;grid-row:1;justify-self:center!important;
+  width:max-content!important;max-width:100%;flex:none;
+}
+html body header .wf-split-header .wf-nav-left{
+  grid-column:1;grid-row:1;justify-self:stretch!important;
+  justify-content:center!important;align-items:center;
+  gap:clamp(16px,2.1vw,34px)!important;
+}
+html body header .wf-split-header > .wf-header-right{
+  grid-column:3;grid-row:1;justify-self:stretch!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  min-width:0;gap:clamp(12px,1.4vw,22px)!important;
+}
+html body header .wf-split-header .wf-nav-right{
+  display:flex;align-items:center;justify-content:center!important;flex:1;
+  gap:clamp(16px,1.8vw,28px)!important;min-width:0;
+}
+html body header .wf-split-header .header-nav-desktop{
+  flex-wrap:nowrap!important;white-space:nowrap;
+}
+html body header .wf-split-header .wf-header-actions{
+  display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:none;
+}
+@media(max-width:1023px){
+  html body header > .wf-split-header{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+    column-gap:8px!important;
+  }
+  html body header .wf-split-header .header-nav-desktop,
+  html body header .wf-split-header .wf-get-quote-btn{display:none!important}
+  html body header .wf-split-header > .wf-header-right{justify-content:flex-end!important}
+  html body header .wf-split-header .wf-header-actions{gap:0}
+}
+
+/* Compact single-line footer: preserve all links and consent access. */
+html body footer.wf-footer{
+  padding-block:14px!important;
+  box-sizing:border-box!important;
+}
+html body footer.wf-footer .wf-footer-container{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:calc(100% - 32px)!important;max-width:1800px!important;
+  margin-inline:auto!important;box-sizing:border-box!important;
+  gap:12px!important;
+}
+html body footer.wf-footer .wf-footer-brand{
+  flex:0 0 auto;gap:6px!important;white-space:nowrap;
+}
+html body footer.wf-footer .wf-footer-brand span{
+  font-size:.78rem!important;letter-spacing:.075em!important;
+}
+html body footer.wf-footer .wf-footer-brand img{
+  width:18px!important;height:18px!important;
+}
+html body footer.wf-footer .wf-footer-nav{
+  align-items:center!important;justify-content:center!important;gap:5px 8px!important;
+  font-size:.73rem!important;line-height:1.35!important;
+}
+html body footer.wf-footer .wf-footer-nav > :is(a,button){
+  white-space:nowrap;letter-spacing:.01em!important;
+}
+html body footer.wf-footer .wf-footer-nav > span{
+  font-size:.5rem!important;
+}
+html body footer.wf-footer .wf-footer-right{
+  align-items:center!important;justify-content:center!important;gap:9px!important;
+}
+html body footer.wf-footer .wf-footer-right > div{gap:9px!important}
+html body footer.wf-footer .wf-footer-right a{
+  font-size:.73rem!important;letter-spacing:0!important;white-space:nowrap;
+}
+html body footer.wf-footer .wf-footer-right small{
+  font-size:.67rem!important;white-space:nowrap;letter-spacing:0!important;
+}
+@media(min-width:1200px){
+  html body footer.wf-footer .wf-footer-container{
+    width:calc(100% - 168px)!important;
+    flex-direction:row!important;flex-wrap:nowrap!important;
+    justify-content:space-between!important;gap:clamp(8px,1vw,16px)!important;
+  }
+  html body footer.wf-footer .wf-footer-nav{
+    flex:0 0 auto;flex-wrap:nowrap!important;
+  }
+  html body footer.wf-footer .wf-footer-right{
+    flex:0 0 auto;flex-direction:row!important;flex-wrap:nowrap!important;
+  }
+}
+@media(min-width:768px) and (max-width:1199px){
+  html body footer.wf-footer .wf-footer-container{
+    width:calc(100% - 152px)!important;flex-wrap:wrap!important;
+  }
+  html body footer.wf-footer .wf-footer-nav,
+  html body footer.wf-footer .wf-footer-right{flex-wrap:wrap!important}
+}
+@media(max-width:767px){
+  html body footer.wf-footer{padding-block:16px calc(76px + env(safe-area-inset-bottom,0px))!important}
+  html body footer.wf-footer .wf-footer-container{
+    flex-direction:column!important;gap:12px!important;text-align:center;
+  }
+  html body footer.wf-footer .wf-footer-nav{flex-wrap:wrap!important;gap:8px 10px!important;padding-inline:0!important;font-size:.78rem!important}
+  html body footer.wf-footer .wf-footer-right{flex-direction:column!important;flex-wrap:wrap!important}
+  html body footer.wf-footer .wf-footer-right small{white-space:normal}
+}
+
+
+/* Footer privacy link is placed inside existing navigation by the shared consent script. */
+html body footer.wf-footer .wf-consent-footer-link{
+  display:inline!important;min-height:0!important;min-width:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  padding:0!important;margin:0!important;font:inherit!important;color:var(--text-dim,#e5dacf)!important;
+  cursor:pointer;text-transform:none!important;white-space:nowrap;
+}
+html body footer.wf-footer .wf-consent-footer-link:hover{color:#e2c39a!important;text-decoration:underline}
+@media(min-width:1200px) and (max-width:1399px){
+  html body footer.wf-footer .wf-footer-container{width:calc(100% - 96px)!important;gap:8px!important}
 }
