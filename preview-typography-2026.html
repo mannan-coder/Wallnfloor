@@ -551,6 +551,104 @@ html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible .wf-c
   html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label,
   html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label::after {transition:none!important}
 }
+
+/* Compact luxury cards — separate photograph, serif caption and signature red hover. */
+html body :is(.wf-hero-grid,.wf-cat-btn-grid){
+  gap:clamp(5px,.55vw,8px)!important;
+  padding:clamp(5px,.55vw,8px)!important;
+  border-color:#c9a87c57!important;
+  border-radius:0!important;
+  background:linear-gradient(115deg,rgba(17,14,12,.92),rgba(30,23,18,.88))!important;
+  box-shadow:0 10px 26px #0006,inset 0 1px 0 #d7ba9024!important;
+}
+html body #top > div:has(> .wf-hero-grid){padding-bottom:clamp(8px,1.2vh,14px)!important}
+html body #top > div > div:has(> h1){margin-bottom:clamp(1.5rem,8vh,4.5rem)!important}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold{
+  --wf-card-photo-height:clamp(57px,5.8vw,84px);
+  grid-template-rows:var(--wf-card-photo-height) minmax(34px,1fr)!important;
+  min-height:calc(var(--wf-card-photo-height) + 36px)!important;
+  padding:0!important;
+  border-radius:0!important;
+  border-color:#c4a17183!important;
+  background:#211a15!important;
+}
+html body .wf-cat-btn-grid a.wf-btn--gold{
+  --wf-card-photo-height:clamp(64px,6.6vw,93px);
+  grid-template-rows:var(--wf-card-photo-height) minmax(36px,1fr)!important;
+  min-height:calc(var(--wf-card-photo-height) + 38px)!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-media{
+  min-height:0!important;height:100%!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label{
+  min-height:34px!important;padding:6px 9px!important;
+  gap:5px!important;
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-size:clamp(1rem,1.3vw,1.19rem)!important;
+  font-weight:600!important;line-height:1.12!important;letter-spacing:.005em!important;
+  color:#fff5e8!important;
+  background:#241c17!important;
+  border-top:1px solid #b89b7240;
+  box-shadow:none;
+  transition:background-color .28s ease,color .28s ease,box-shadow .28s ease;
+}
+html body .wf-cat-btn-grid .wf-card-label{
+  min-height:36px!important;
+  font-size:clamp(1.05rem,1.45vw,1.3rem)!important;
+}
+html body .wf-cat-btn-grid .wf-btn--primary{
+  min-height:calc(clamp(64px,6.6vw,93px) + 38px)!important;
+  padding:14px 11px!important;
+  align-items:flex-end!important;
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-size:clamp(1.05rem,1.45vw,1.3rem)!important;
+  font-weight:600!important;letter-spacing:.005em!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label::after{
+  width:6px;height:6px;margin-right:2px;
+  border-color:#dfbd8d;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible .wf-card-label{
+  background:#a9151d!important;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff20;
+}
+@media(hover:hover) and (pointer:fine){
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover .wf-card-label{
+    background:#b01820!important;color:#fff!important;
+    box-shadow:inset 0 1px 0 #ffffff20;
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover .wf-card-label::after,
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible .wf-card-label::after{
+    border-color:#fff4e6;
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover{
+    transform:translateY(-3px)!important;
+    box-shadow:0 8px 20px #0009!important;
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover .wf-card-media::before{
+    transform:scale(1.08);filter:brightness(1.08) saturate(1.04);
+  }
+}
+@media(max-width:1050px){
+  html body .wf-hero-grid a.wf-btn--gold{--wf-card-photo-height:57px}
+  html body .wf-cat-btn-grid a.wf-btn--gold{--wf-card-photo-height:65px}
+  html body .wf-cat-btn-grid .wf-btn--primary{min-height:103px!important}
+}
+@media(max-width:767px){
+  html body #top > div > div:has(> h1){margin-bottom:1.2rem!important}
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid){gap:4px!important;padding:4px!important}
+  html body .wf-hero-grid a.wf-btn--gold{--wf-card-photo-height:44px;grid-template-rows:44px minmax(30px,1fr)!important;min-height:76px!important}
+  html body .wf-cat-btn-grid a.wf-btn--gold{--wf-card-photo-height:55px;grid-template-rows:55px minmax(34px,1fr)!important;min-height:91px!important}
+  html body .wf-hero-grid .wf-card-label{font-size:clamp(.77rem,3.2vw,.95rem)!important;padding:5px 4px!important;gap:3px!important;min-height:30px!important}
+  html body .wf-cat-btn-grid .wf-card-label,html body .wf-cat-btn-grid .wf-btn--primary{font-size:1rem!important}
+  html body .wf-cat-btn-grid .wf-card-label{padding:6px 7px!important;min-height:34px!important}
+  html body .wf-cat-btn-grid .wf-btn--primary{min-height:91px!important}
+  html body .wf-hero-grid .wf-card-label::after{width:4px;height:4px;margin-right:1px}
+}
+@media(prefers-reduced-motion:reduce){
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label{transition:none!important}
+}
 </style>
 </head>
 <body>
