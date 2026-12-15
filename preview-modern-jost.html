@@ -1932,6 +1932,51 @@ html body footer.wf-footer .wf-footer-right small{
   html body footer.wf-footer .wf-footer-right{flex-direction:column!important;flex-wrap:wrap!important}
   html body footer.wf-footer .wf-footer-right small{white-space:normal}
 }
+
+/* Bright unified navigation typography — desktop header and mobile drawer. */
+html body header .header-nav-desktop a,
+html body .wf-mobile-drawer a{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;
+  color:#FFFAF3!important;
+  letter-spacing:.012em!important;
+  text-transform:none!important;
+  opacity:1!important;
+}
+html body header .header-nav-desktop a{
+  font-size:clamp(.82rem,1.04vw,.98rem)!important;
+}
+html body .wf-mobile-drawer button > span{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;
+  color:#FFFAF3!important;
+  letter-spacing:.012em!important;
+  text-transform:none!important;
+}
+html body header .wf-get-quote-btn,
+html body .wf-mobile-drawer a.wf-btn--primary{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;color:#FFFFFF!important;
+  letter-spacing:.012em!important;
+}
+html body header .header-nav-desktop a:focus-visible,
+html body .wf-mobile-drawer a:focus-visible{
+  outline:2px solid #D9B27F!important;outline-offset:3px;
+}
+@media(hover:hover) and (pointer:fine){
+  html body header .header-nav-desktop a:hover{
+    color:#FFFFFF!important;
+  }
+  html body header .header-nav-desktop a:hover::after{
+    transform:scaleX(1);transform-origin:left;
+  }
+}
+@media(max-width:767px){
+  html body .wf-mobile-drawer a{
+    font-size:clamp(.75rem,3.4vw,.92rem)!important;
+    letter-spacing:.005em!important;
+  }
+}
 </style>
 </head>
 <body>
