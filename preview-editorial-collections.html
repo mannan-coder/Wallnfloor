@@ -1034,7 +1034,7 @@ html body .wf-cat-content .wf-cat-btn-grid .wf-card-label::after{
   transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .25s ease;
 }
 html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
-  background:#a91c25!important;
+  background:#e31b23!important;
   color:#fffaf3!important;
   font:600 clamp(1.05rem,1.45vw,1.28rem)/1.13 "Cormorant Garamond",Georgia,serif!important;
   letter-spacing:.005em!important;
@@ -1053,7 +1053,7 @@ html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:focus-visible{
 }
 html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:focus-visible .wf-card-label,
 html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card-label{
-  background:#b51e28!important;color:#fff!important;
+  background:#e31b23!important;color:#fff!important;
 }
 @media(hover:hover) and (pointer:fine){
   html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover,
@@ -1064,10 +1064,10 @@ html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card
   }
   html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-label,
   html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label{
-    background:#b51e28!important;color:#fff!important;
+    background:#e31b23!important;color:#fff!important;
   }
   html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:hover{
-    background:#c9242e!important;
+    background:#ce101b!important;
   }
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
@@ -1102,6 +1102,44 @@ html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card
   html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary,
   html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
   html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{transition:none!important}
+}
+
+/* Centered luxury captions and bright signature red across every collection. */
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+  position:relative;
+  justify-content:center!important;align-items:center!important;
+  text-align:center!important;
+  padding-inline:18px!important;
+}
+html body #top .wf-editorial-overlay .wf-editorial-caption{
+  width:100%;min-width:0;align-items:center;text-align:center;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label::after,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label::after,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary::after{
+  position:absolute;top:50%;right:8px;margin:0!important;
+  transform:translateY(-50%) rotate(45deg)!important;
+  pointer-events:none;
+}
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:focus-visible{
+  background:#ce101b!important;color:#fff!important;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-label::after,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label::after,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:hover::after{
+    transform:translate(2px,-50%) rotate(45deg)!important;border-color:#fff;
+  }
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label{padding-inline:9px!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label::after{right:4px}
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{padding-inline:13px!important}
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label::after,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary::after{right:5px;width:5px;height:5px}
 }
 </style>
 </head>
