@@ -989,6 +989,84 @@ html body #top .wf-editorial-overlay .wf-editorial-title{
   html body #top .wf-editorial-overlay .wf-editorial-title{font-size:clamp(.84rem,3.3vw,1.04rem)}
   html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{padding:6px 8px!important}
 }
+
+/* Floating gallery frames — clear separation from moving footage without a shared panel. */
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-content .wf-cat-btn-grid{
+  gap:clamp(9px,.85vw,13px)!important;
+  padding:0!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  overflow:visible!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+  border:1px solid #d0b38a!important;
+  box-shadow:0 0 0 2px #17120fee,0 5px 9px #0009,0 12px 24px -5px #000b!important;
+  background:#1b1612!important;
+  isolation:isolate;
+  transition:transform .36s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .36s ease!important;
+}
+html body #top .wf-editorial-overlay .wf-card-media,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-media{
+  position:relative;isolation:isolate;
+}
+html body #top .wf-editorial-overlay .wf-card-media::after,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-media::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 2px #201913e0,inset 0 0 0 3px #e1c59a44;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  background:linear-gradient(180deg,#2c231c 0%,#1d1713 100%)!important;
+  border-top:1px solid #c7a77999!important;
+  color:#fff5e8!important;
+  box-shadow:inset 0 1px 0 #ffffff0b;
+}
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+  background:linear-gradient(145deg,#b31821,#780f16)!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:focus-visible,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:focus-visible{
+  outline:2px solid #fff0cf!important;outline-offset:3px!important;
+  border-color:#f2d3a4!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:focus-visible .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card-label{
+  background:linear-gradient(135deg,#ba1923,#8f1119)!important;
+}
+@media(hover:hover) and (pointer:fine){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:hover{
+    border-color:#f0d2a5!important;
+    box-shadow:0 0 0 2px #201711,0 0 0 3px #d6b58644,0 14px 30px -5px #000c!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label{
+    background:linear-gradient(135deg,#ba1923,#8f1119)!important;
+    color:#fff!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:hover{
+    background:linear-gradient(145deg,#d42129,#92131b)!important;
+  }
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay .wf-hero-grid,
+  html body .wf-cat-content .wf-cat-btn-grid{gap:7px!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+    box-shadow:0 0 0 1px #17120fee,0 5px 12px #000a!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{transition:none!important}
+}
 </style>
 </head>
 <body>
