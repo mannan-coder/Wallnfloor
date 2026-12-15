@@ -2046,71 +2046,6 @@ html body header .wf-split-header .wf-header-actions{
   html body header .wf-split-header > .wf-header-right{justify-content:flex-end!important}
   html body header .wf-split-header .wf-header-actions{gap:0}
 }
-
-/* Manual collection carousels — native horizontal scroll, no autoplay or duplicated cards. */
-html body #top .wf-collection-slider,
-html body .wf-cat-section .wf-collection-slider{
-  display:grid;grid-template-columns:34px minmax(0,1fr) 34px;
-  align-items:center;gap:8px;width:100%;min-width:0;box-sizing:border-box;
-}
-html body #top .wf-editorial-overlay .wf-hero-grid,
-html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid{
-  flex-flow:row nowrap!important;justify-content:flex-start!important;
-  overflow-x:auto!important;overflow-y:hidden!important;
-  scroll-snap-type:x mandatory;scrollbar-width:none;
-  overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;
-  min-width:0!important;max-width:100%!important;
-  padding:2px 0!important;scroll-padding-inline:0;
-}
-html body #top .wf-editorial-overlay .wf-hero-grid{
-  --wf-unified-width:calc((100% - 5 * var(--wf-unified-gap)) / 6);
-}
-html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid{
-  --wf-unified-width:calc((100% - 3 * var(--wf-unified-gap)) / 4);
-}
-html body #top .wf-editorial-overlay .wf-hero-grid::-webkit-scrollbar,
-html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid::-webkit-scrollbar{display:none}
-html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
-html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
-html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
-  scroll-snap-align:start;border-radius:0!important;
-}
-html body .wf-collection-slider .wf-slider-arrow{
-  display:inline-flex;align-items:center;justify-content:center;
-  box-sizing:border-box;width:34px;height:34px;padding:0;
-  background:rgba(33,27,22,.88);color:#fffaf3;
-  border:1px solid rgba(217,178,127,.5);border-radius:0;
-  cursor:pointer;transition:background .2s,color .2s,opacity .2s;
-  touch-action:manipulation;
-}
-html body .wf-collection-slider .wf-slider-arrow:disabled{
-  opacity:.4;cursor:default;
-}
-html body .wf-collection-slider .wf-slider-arrow:focus-visible{
-  outline:2px solid #fffaf3;outline-offset:2px;
-}
-@media(hover:hover){
-  html body .wf-collection-slider .wf-slider-arrow:hover:not(:disabled){
-    background:#C4141B;border-color:#C4141B;
-  }
-}
-@media(max-width:1100px){
-  html body #top .wf-editorial-overlay .wf-hero-grid,
-  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid{
-    --wf-unified-width:calc((100% - 2 * var(--wf-unified-gap)) / 3);
-  }
-}
-@media(max-width:767px){
-  html body #top .wf-collection-slider,
-  html body .wf-cat-section .wf-collection-slider{
-    grid-template-columns:28px minmax(0,1fr) 28px;gap:5px;
-  }
-  html body .wf-collection-slider .wf-slider-arrow{width:28px;height:36px}
-  html body #top .wf-editorial-overlay .wf-hero-grid,
-  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid{
-    --wf-unified-width:calc((100% - 2 * var(--wf-unified-gap)) / 2.5);
-  }
-}
 </style>
 </head>
 <body>
@@ -2614,7 +2549,7 @@ html body .wf-collection-slider .wf-slider-arrow:focus-visible{
       </div>
       
     </div>
-  <div class="wf-editorial-overlay" aria-label="Explore our interior collections"><div class="wf-collection-slider"><button type="button" class="wf-slider-arrow wf-slider-prev" aria-label="Previous collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wf-hero-grid">
+  <div class="wf-editorial-overlay" aria-label="Explore our interior collections"><div class="wf-hero-grid">
         <a href="#wallpapers" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.00s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Wallpapers</span></span></span></a>
         <a href="#wall-panels" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.08s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Wall Panels</span></span></span></a>
         <a href="#wall-blinds" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.16s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Wall Blinds</span></span></span></a>
@@ -2623,7 +2558,7 @@ html body .wf-collection-slider .wf-slider-arrow:focus-visible{
         <a href="#flooring" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.40s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Flooring</span></span></span></a>
         <a href="#curtains" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.48s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Curtains</span></span></span></a>
         <a href="#turnkey" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.56s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Turnkey</span></span></span></a>
-      </div><button type="button" class="wf-slider-arrow wf-slider-next" aria-label="Next collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      </div></div>
   </section>
 
   
@@ -2643,14 +2578,14 @@ html body .wf-collection-slider .wf-slider-arrow:focus-visible{
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
         <p class="wf-cat-desc">From textured vinyl to metallic wallpapers, discover finishes that give every room its own character.</p>
         <sc-if value="{{ catById.wallpapers.showTypesPopup }}" hint-placeholder-val="{{ false }}">
-          <div class="wf-collection-slider"><button type="button" class="wf-slider-arrow wf-slider-prev" aria-label="Previous collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wf-cat-btn-grid">
+          <div class="wf-cat-btn-grid">
                           <a href="premium-metallic.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Premium Metallic</span></a>
               <a href="non-woven.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Non Woven</span></a>
               <a href="vinyl-paper.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Vinyl Paper</span></a>
               <a href="suede-paper.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Suede Paper</span></a>
               <a href="silk-texture.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Silk / Texture</span></a>
             <button onClick="{{ catById.wallpapers.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
-          </div><button type="button" class="wf-slider-arrow wf-slider-next" aria-label="Next collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
         </sc-if>
       </div>
 
@@ -2740,14 +2675,14 @@ html body .wf-collection-slider .wf-slider-arrow:focus-visible{
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
         <p class="wf-cat-desc">Bring depth to feature walls with refined WPC, PVC and 3D wall panels.</p>
         <sc-if value="{{ catById.wallPanels.showTypesPopup }}" hint-placeholder-val="{{ false }}">
-          <div class="wf-collection-slider"><button type="button" class="wf-slider-arrow wf-slider-prev" aria-label="Previous collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wf-cat-btn-grid">
+          <div class="wf-cat-btn-grid">
                           <a href="pvc-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">PVC Panel</span></a>
               <a href="wpc-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">WPC Panel</span></a>
               <a href="ps-solid-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">PS Solid Panel</span></a>
               <a href="3d-wall-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">3D Wall Panel</span></a>
               <a href="pu-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">PU Panel</span></a>
             <button onClick="{{ catById.wallPanels.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
-          </div><button type="button" class="wf-slider-arrow wf-slider-next" aria-label="Next collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
         </sc-if>
       </div>
 
@@ -2833,14 +2768,14 @@ html body .wf-collection-slider .wf-slider-arrow:focus-visible{
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
         <p class="wf-cat-desc">Control light beautifully with roller, zebra and wooden blinds tailored to your space.</p>
         <sc-if value="{{ catById.wallBlinds.showTypesPopup }}" hint-placeholder-val="{{ false }}">
-          <div class="wf-collection-slider"><button type="button" class="wf-slider-arrow wf-slider-prev" aria-label="Previous collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wf-cat-btn-grid">
+          <div class="wf-cat-btn-grid">
                           <a href="roller-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Roller Blinds</span></a>
               <a href="zebra-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Zebra Blinds</span></a>
               <a href="wooden-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Wooden Blinds</span></a>
               <a href="vertical-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Vertical Blinds</span></a>
               <a href="roman.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Roman Blinds</span></a>
             <button onClick="{{ catById.wallBlinds.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
-          </div><button type="button" class="wf-slider-arrow wf-slider-next" aria-label="Next collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
         </sc-if>
       </div>
 
@@ -2914,14 +2849,14 @@ html body .wf-collection-slider .wf-slider-arrow:focus-visible{
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
         <p class="wf-cat-desc">Create a striking fifth wall with gypsum false ceilings, 3D designs and refined lighting.</p>
         <sc-if value="{{ catById.ceiling.showTypesPopup }}" hint-placeholder-val="{{ false }}">
-          <div class="wf-collection-slider"><button type="button" class="wf-slider-arrow wf-slider-prev" aria-label="Previous collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wf-cat-btn-grid">
+          <div class="wf-cat-btn-grid">
                           <a href="pvc-ceiling-panels.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">PVC Ceiling Panels</span></a>
               <a href="false-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">False Ceiling</span></a>
               <a href="wooden-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Wooden Ceiling</span></a>
               <a href="gypsum-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Gypsum Ceiling</span></a>
               <a href="3d-ceiling-designs.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">3D Ceiling Designs</span></a>
             <button onClick="{{ catById.ceiling.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
-          </div><button type="button" class="wf-slider-arrow wf-slider-next" aria-label="Next collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
         </sc-if>
       </div>
 
@@ -2995,14 +2930,14 @@ html body .wf-collection-slider .wf-slider-arrow:focus-visible{
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
         <p class="wf-cat-desc">Add architectural character with decorative wall moulding, classic frames and elegant trims.</p>
         <sc-if value="{{ catById.moulding.showTypesPopup }}" hint-placeholder-val="{{ false }}">
-          <div class="wf-collection-slider"><button type="button" class="wf-slider-arrow wf-slider-prev" aria-label="Previous collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wf-cat-btn-grid">
+          <div class="wf-cat-btn-grid">
                           <a href="wall-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Wall Moulding</span></a>
               <a href="ceiling-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Ceiling Moulding</span></a>
               <a href="decorative-trims.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Decorative Trims</span></a>
               <a href="panel-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Panel Moulding</span></a>
               <a href="classic-wall-frames.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Classic Wall Frames</span></a>
             <button onClick="{{ catById.moulding.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
-          </div><button type="button" class="wf-slider-arrow wf-slider-next" aria-label="Next collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
         </sc-if>
       </div>
 
@@ -3076,14 +3011,14 @@ html body .wf-collection-slider .wf-slider-arrow:focus-visible{
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
         <p class="wf-cat-desc">Ground your interiors in timeless style with wooden, SPC, vinyl and laminate flooring.</p>
         <sc-if value="{{ catById.flooring.showTypesPopup }}" hint-placeholder-val="{{ false }}">
-          <div class="wf-collection-slider"><button type="button" class="wf-slider-arrow wf-slider-prev" aria-label="Previous collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wf-cat-btn-grid">
+          <div class="wf-cat-btn-grid">
                           <a href="wooden-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Wooden Flooring</span></a>
               <a href="vinyl-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Vinyl Flooring</span></a>
               <a href="spc-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">SPC Flooring</span></a>
               <a href="laminate-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Laminate Flooring</span></a>
               <a href="pvc-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">PVC Flooring</span></a>
             <button onClick="{{ catById.flooring.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
-          </div><button type="button" class="wf-slider-arrow wf-slider-next" aria-label="Next collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
         </sc-if>
       </div>
 
@@ -3165,14 +3100,14 @@ html body .wf-collection-slider .wf-slider-arrow:focus-visible{
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
         <p class="wf-cat-desc">Enjoy effortless light control with motorized curtains, sheer fabrics and blackout options.</p>
         <sc-if value="{{ catById.curtains.showTypesPopup }}" hint-placeholder-val="{{ false }}">
-          <div class="wf-collection-slider"><button type="button" class="wf-slider-arrow wf-slider-prev" aria-label="Previous collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wf-cat-btn-grid">
+          <div class="wf-cat-btn-grid">
                           <a href="sheer.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Sheer</span></a>
               <a href="blackout.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Blackout</span></a>
               <a href="ripple-fold.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Ripple Fold</span></a>
               <a href="pleated.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Pleated</span></a>
               <a href="smart-tracks.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Smart Tracks</span></a>
             <button onClick="{{ catById.curtains.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
-          </div><button type="button" class="wf-slider-arrow wf-slider-next" aria-label="Next collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
         </sc-if>
       </div>
 
@@ -3250,14 +3185,14 @@ html body .wf-collection-slider .wf-slider-arrow:focus-visible{
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
         <p class="wf-cat-desc">From design to finishing, bring homes, apartments and commercial interiors together with turnkey solutions.</p>
         <sc-if value="{{ catById.turnkey.showTypesPopup }}" hint-placeholder-val="{{ false }}">
-          <div class="wf-collection-slider"><button type="button" class="wf-slider-arrow wf-slider-prev" aria-label="Previous collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wf-cat-btn-grid">
+          <div class="wf-cat-btn-grid">
                           <a href="complete-home-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Home Interior</span></a>
               <a href="apartment-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Apartment</span></a>
               <a href="villa-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Villa</span></a>
               <a href="office-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Office</span></a>
               <a href="commercial-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label">Commercial</span></a>
             <button onClick="{{ catById.turnkey.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
-          </div><button type="button" class="wf-slider-arrow wf-slider-next" aria-label="Next collection cards"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </div>
         </sc-if>
       </div>
 
@@ -4108,59 +4043,6 @@ class Component extends DCLogic {
   window.addEventListener("pagehide",clear);
   window.addEventListener("pageshow",clear);
   document.addEventListener("visibilitychange",function(){if(document.hidden)clear();});
-})();
-</script>
-
-<script id="wf-collection-slider-controls">
-(function(){
-  "use strict";
-  const selector=".wf-collection-slider";
-  const trackSelector=".wf-hero-grid,.wf-cat-btn-grid";
-  function update(shell){
-    const track=shell.querySelector(trackSelector);
-    const prev=shell.querySelector(".wf-slider-prev");
-    const next=shell.querySelector(".wf-slider-next");
-    if(!track||!prev||!next)return;
-    prev.disabled=track.scrollLeft<=2;
-    next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
-  }
-  function move(shell,direction){
-    const track=shell.querySelector(trackSelector);
-    if(!track||!track.firstElementChild)return;
-    const gap=parseFloat(getComputedStyle(track).columnGap)||0;
-    const distance=track.firstElementChild.getBoundingClientRect().width+gap;
-    track.scrollBy({left:direction*distance,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
-  }
-  document.addEventListener("click",function(e){
-    const button=e.target instanceof Element?e.target.closest(".wf-slider-arrow"):null;
-    if(!button||button.disabled)return;
-    const shell=button.closest(selector);
-    if(shell){e.preventDefault();move(shell,button.classList.contains("wf-slider-prev")?-1:1);}
-  });
-  document.addEventListener("scroll",function(e){
-    if(e.target instanceof Element&&e.target.matches(trackSelector)){
-      const shell=e.target.closest(selector);if(shell)update(shell);
-    }
-  },{capture:true,passive:true});
-  let queued=false;
-  const observed=new WeakSet();
-  const resize=typeof ResizeObserver==="function"?new ResizeObserver(function(entries){
-    entries.forEach(function(entry){const shell=entry.target.closest(selector);if(shell)update(shell);});
-  }):null;
-  function refresh(){
-    queued=false;
-    document.querySelectorAll(selector).forEach(function(shell){
-      const track=shell.querySelector(trackSelector);
-      if(track&&resize&&!observed.has(track)){observed.add(track);resize.observe(track);}
-      update(shell);
-    });
-  }
-  function schedule(){if(!queued){queued=true;requestAnimationFrame(refresh);}}
-  const observer=new MutationObserver(schedule);
-  observer.observe(document.body,{childList:true,subtree:true});
-  window.addEventListener("resize",schedule,{passive:true});
-  window.addEventListener("pageshow",schedule);
-  schedule();
 })();
 </script>
 </body>
