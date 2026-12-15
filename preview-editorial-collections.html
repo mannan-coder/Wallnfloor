@@ -1485,51 +1485,87 @@ html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
   }
 }
 
-/* Landscape collection tiles — one consistent rectangular module, centered on every video. */
+/* Compact panoramic collection tiles — full-width centered rows, explicit compact heights. */
 html body #top .wf-editorial-overlay,
 html body .wf-cat-section .wf-cat-content{
-  --wf-landscape-ratio:1.55;
+  --wf-unified-gap:clamp(8px,.8vw,12px);
+  --wf-unified-height:clamp(70px,7vw,94px);
+  width:calc(100% - 2 * var(--gutter))!important;
+  max-width:1800px!important;
+  box-sizing:border-box!important;
+}
+html body #top .wf-editorial-overlay{
+  --wf-unified-width:calc((100% - 7 * var(--wf-unified-gap)) / 8);
+  margin-bottom:clamp(10px,1.7vh,16px)!important;
+}
+html body .wf-cat-section .wf-cat-content{
+  --wf-unified-width:calc((100% - 5 * var(--wf-unified-gap)) / 6);
+  padding-bottom:clamp(10px,1.7vh,16px)!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid{
+  display:flex!important;flex-flow:row wrap!important;justify-content:center!important;
+  align-items:stretch!important;gap:var(--wf-unified-gap)!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0!important;margin-inline:0!important;width:100%!important;
 }
 html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
 html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
 html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
-  aspect-ratio:var(--wf-landscape-ratio)!important;
-  height:auto!important;min-height:0!important;max-height:none!important;
   flex:0 0 var(--wf-unified-width)!important;
   width:var(--wf-unified-width)!important;
-  align-self:stretch!important;
-  border-radius:5px!important;
+  max-width:var(--wf-unified-width)!important;min-width:0!important;
+  aspect-ratio:auto!important;
+  height:var(--wf-unified-height)!important;
+  min-height:var(--wf-unified-height)!important;
+  max-height:var(--wf-unified-height)!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  border-radius:5px!important;margin:0!important;
 }
 html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
 html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label{
-  min-height:34px!important;padding:5px 13px!important;
-  line-height:1.08!important;
-  font-size:clamp(.95rem,1.28vw,1.18rem)!important;
+  min-height:30px!important;padding:4px 12px!important;
+  line-height:1.08!important;font-size:clamp(.9rem,1.25vw,1.15rem)!important;
 }
 html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
-  font-size:clamp(.95rem,1.28vw,1.18rem)!important;
-  padding:5px 13px!important;
+  font-size:clamp(.9rem,1.25vw,1.15rem)!important;
+  padding:4px 12px!important;
 }
-html body #top .wf-editorial-overlay{
-  margin-bottom:clamp(12px,2vh,20px)!important;
-}
-html body .wf-cat-section .wf-cat-content{
-  padding-bottom:clamp(12px,2vh,20px)!important;
-}
-/* Fade the lower video edge into the card row, without a shared card container. */
+/* Restrained cinematic fade at section edge; cards remain separate. */
 html body #top::after,
 html body .wf-cat-section::after{
   content:"";position:absolute;z-index:1;inset:auto 0 0;
-  height:clamp(115px,24vh,185px);pointer-events:none;
-  background:linear-gradient(to top,rgba(16,13,11,.82) 0%,rgba(16,13,11,.58) 30%,rgba(16,13,11,.24) 64%,transparent 100%);
+  height:clamp(95px,18vh,140px);pointer-events:none;
+  background:linear-gradient(to top,rgba(16,13,11,.65) 0%,rgba(16,13,11,.24) 55%,transparent 100%);
 }
 html body #top .wf-editorial-overlay,
 html body .wf-cat-section .wf-cat-content{z-index:3!important}
+@media(max-width:1100px){
+  html body #top .wf-editorial-overlay,
+  html body .wf-cat-section .wf-cat-content{
+    --wf-unified-height:clamp(68px,8vw,86px);
+  }
+  html body #top .wf-editorial-overlay{
+    --wf-unified-width:calc((100% - 3 * var(--wf-unified-gap)) / 4);
+  }
+  html body .wf-cat-section .wf-cat-content{
+    --wf-unified-width:calc((100% - 2 * var(--wf-unified-gap)) / 3);
+  }
+}
 @media(max-width:767px){
   html body #top .wf-editorial-overlay,
   html body .wf-cat-section .wf-cat-content{
-    --wf-landscape-ratio:1.72;
-    --wf-unified-width:calc((100% - var(--wf-unified-gap)) / 2);
+    --wf-unified-gap:6px;
+    --wf-unified-height:clamp(44px,13.5vw,62px);
+    width:calc(100% - 24px)!important;
+  }
+  html body #top .wf-editorial-overlay{
+    --wf-unified-width:calc((100% - 3 * var(--wf-unified-gap)) / 4);
+    margin-bottom:14px!important;
+  }
+  html body .wf-cat-section .wf-cat-content{
+    --wf-unified-width:calc((100% - 2 * var(--wf-unified-gap)) / 3);
+    padding-bottom:14px!important;
   }
   html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
   html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
@@ -1539,17 +1575,15 @@ html body .wf-cat-section .wf-cat-content{z-index:3!important}
   html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
   html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label,
   html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
-    font-size:clamp(.92rem,3.7vw,1.12rem)!important;
-    line-height:1.1!important;padding:5px 8px!important;
+    font-size:clamp(.72rem,3.25vw,.98rem)!important;
+    line-height:1.08!important;padding:3px 4px!important;
+    letter-spacing:0!important;white-space:normal!important;
   }
   html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
   html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label{
-    min-height:30px!important;
+    min-height:22px!important;
   }
-  html body #top .wf-editorial-overlay,
-  html body .wf-cat-section .wf-cat-content{padding-bottom:0!important}
-  html body .wf-cat-section .wf-cat-content{padding-bottom:16px!important}
-  html body #top::after,html body .wf-cat-section::after{height:clamp(160px,36vh,290px)}
+  html body #top::after,html body .wf-cat-section::after{height:clamp(100px,20vh,145px)}
 }
 </style>
 </head>
