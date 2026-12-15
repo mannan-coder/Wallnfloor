@@ -1631,7 +1631,7 @@ html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
   min-height:var(--wf-unified-height)!important;
   max-height:var(--wf-unified-height)!important;
   box-sizing:border-box!important;overflow:hidden!important;
-  border-radius:5px!important;margin:0!important;
+  border-radius:0!important;margin:0!important;
 }
 html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
 html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label{
@@ -1681,7 +1681,7 @@ html body .wf-cat-section .wf-cat-content{z-index:3!important}
   html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
   html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
   html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
-    border-radius:4px!important;
+    border-radius:0!important;
   }
   html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
   html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label,
@@ -1978,16 +1978,32 @@ html body .wf-mobile-drawer a:focus-visible{
   }
 }
 
-/* Fully square collection corners — identical on desktop and mobile. */
+/* Fully square collection corners — exact selectors match panoramic card rules. */
 html body #top .wf-editorial-overlay .wf-hero-grid,
 html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid,
-html body #top .wf-editorial-overlay .wf-hero-grid > .wf-btn,
-html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn{
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
   --wf-luxury-radius:0px!important;
   border-radius:0!important;
 }
-html body #top .wf-editorial-overlay .wf-hero-grid > .wf-btn :is(.wf-card-media,.wf-card-label),
-html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn :is(.wf-card-media,.wf-card-label){
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  overflow:hidden!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label,.wf-editorial-caption,.wf-editorial-title,img),
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label,img),
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label)::before,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label)::after,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label)::before,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label)::after,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold::before,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold::after,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold::before,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold::after,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary::before,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary::after{
   border-radius:0!important;
 }
 
