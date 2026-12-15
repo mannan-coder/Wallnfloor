@@ -187,15 +187,1933 @@
 <meta name="twitter:image:alt" content="Wallpapers" />
 
 <meta property="og:image:type" content="image/webp" />
-<script src="assets/js/homepage-motion.js?v=1" defer></script>
+<script>
+/* Editorial preview: viewport-aware motion, including mobile; one visible video at a time on compact screens. */
+(function(){
+'use strict';
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const compact=matchMedia('(max-width: 767px)');
+let override=null,ready=false,scheduled=false;
+const observed=new Set(),visible=new Set(),attempted=new WeakSet(),ratios=new Map();
+const permitted=()=>override!==null?override:!motion.matches&&!navigator.connection?.saveData&&!/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||'');
+function updateButton(){
+  const btn=document.querySelector('#wf-motion-toggle');
+  if(btn){const text=permitted()?'Pause background motion':'Play background motion';if(btn.textContent!==text)btn.textContent=text;const pressed=String(permitted());if(btn.getAttribute('aria-pressed')!==pressed)btn.setAttribute('aria-pressed',pressed);}
+}
+function sync(){
+  updateButton();
+  const active=compact.matches?[...visible].filter(v=>v.isConnected).sort((a,b)=>(ratios.get(b)||0)-(ratios.get(a)||0))[0]:null;
+  for(const video of observed){
+    if(!video.isConnected){observed.delete(video);visible.delete(video);ratios.delete(video);io?.unobserve(video);continue;}
+    const allowed=ready&&permitted()&&!document.hidden&&visible.has(video)&&(!compact.matches||video===active);
+    if(!allowed){if(!video.paused)video.pause();attempted.delete(video);continue;}
+    if(attempted.has(video))continue;
+    attempted.add(video);
+    const src=video.querySelector('source[data-wf-src]');
+    if(!src)continue;
+    if(!src.getAttribute('src')){src.src=src.dataset.wfSrc;video.load();}
+    video.muted=true;video.defaultMuted=true;video.playsInline=true;video.setAttribute('playsinline','');
+    const play=video.play();if(play?.catch)play.catch(()=>{});
+  }
+}
+const io='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const e of entries){ratios.set(e.target,e.intersectionRatio);if(e.isIntersecting&&e.intersectionRatio>=.15)visible.add(e.target);else visible.delete(e.target);}
+  sync();
+},{threshold:[0,.15,.3,.5,.7,.9,1]}):null;
+function scan(){
+  scheduled=false;
+  for(const v of document.querySelectorAll('video[data-wf-motion]')){
+    if(v.closest('x-dc')||observed.has(v))continue;
+    observed.add(v);v.preload='none';if(io)io.observe(v);else visible.add(v);
+  }
+  sync();
+}
+function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(scan);}}
+function init(){
+  new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',e=>{if(!e.target.closest('#wf-motion-toggle'))return;override=!permitted();ready=true;for(const v of observed){attempted.delete(v);if(!io&&override)visible.add(v);}sync();});
+  document.addEventListener('visibilitychange',sync);
+  motion.addEventListener?.('change',sync);compact.addEventListener?.('change',sync);
+  navigator.connection?.addEventListener?.('change',sync);
+  const start=()=>{setTimeout(()=>{ready=true;sync();},700);};
+  if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
+  setTimeout(()=>{ready=true;sync();},3000);
+  scan();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+</script>
 <link rel="stylesheet" href="assets/css/homepage-motion.css?v=1">
 <link rel="preload" as="image" href="assets/Hero-2-poster.webp" fetchpriority="high" data-wf-lcp="true">
 <link rel="stylesheet" href="assets/css/privacy-controls.css?v=2">
-<script src="gtm-config.js?v=3" defer></script>
+<script src="gtm-config.js?v=4" defer></script>
 
 <meta property="og:image:width" content="1280" />
 
 <meta property="og:image:height" content="720" />
+<!-- Typography-only preview: original layout, content, media, colors and scripts retained. -->
+<style id="wf-typography-2026">
+html body {--wf-2026-display:var(--wf-modern-font);--wf-2026-body:var(--wf-modern-font);font-family:var(--wf-2026-body)!important}
+html body :is(p,nav a,button,.wf-btn,.wf-cat-desc,.wf-footer-nav,.wf-footer-right,.wf-mobile-drawer) {font-family:var(--wf-2026-body)!important}
+html body :is(h1,h2,h3,h4,.wf-logo-title,.wf-footer-brand span) {font-family:var(--wf-2026-display)!important}
+html body .wf-logo-title {font-weight:500!important;letter-spacing:.09em!important}
+html body .wf-logo-sub {font-family:var(--wf-2026-body)!important;letter-spacing:.12em!important}
+html body .header-nav-desktop a {font-weight:600!important;font-size:clamp(.73rem,.9vw,.86rem)!important;letter-spacing:.015em!important;text-transform:none!important}
+html body #top h1 {font-size:clamp(2.1rem,5.6vw,5.25rem)!important;font-weight:300!important;letter-spacing:-.045em!important;line-height:1.08!important;text-transform:none!important}
+html body #top h1 span {font-weight:400!important}
+html body #top h1 ~ p {font-weight:500!important;font-size:clamp(.8rem,1.05vw,1rem)!important;line-height:1.65!important;letter-spacing:.005em!important}
+html body .wf-cat-title {font-size:clamp(2rem,4.2vw,4.25rem)!important;font-weight:400!important;letter-spacing:-.035em!important;line-height:1.1!important;text-transform:none!important}
+html body .wf-cat-desc {font-size:clamp(.78rem,1vw,.96rem)!important;font-weight:500!important;line-height:1.6!important;letter-spacing:.005em!important}
+html body h3 {font-weight:500!important;letter-spacing:-.025em!important;text-transform:none!important}
+html body .wf-btn {font-weight:600!important;letter-spacing:.015em!important;text-transform:none!important}
+html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:clamp(.63rem,.78vw,.77rem)!important}
+html body .wf-footer-nav {font-size:.78rem!important;font-weight:500!important;letter-spacing:.01em!important}
+html body .wf-footer-brand span {font-weight:500!important;letter-spacing:.08em!important}
+@media(max-width:767px){
+html body #top h1 {font-size:clamp(1.9rem,7.5vw,3rem)!important}
+html body #top h1 ~ p {font-size:.8rem!important;line-height:1.55!important}
+html body .wf-cat-title {font-size:clamp(1.7rem,6.6vw,2.65rem)!important}
+html body .wf-cat-desc {font-size:.78rem!important}
+html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!important;letter-spacing:0!important}
+}
+
+/* Refined editorial type on original moving backgrounds. No card/layout overrides. */
+html body #top h1,html body .wf-cat-title,html body .wf-cat-title a {
+  font-family:var(--wf-modern-font)!important;
+  font-weight:600!important;letter-spacing:-.025em!important;
+  text-shadow:0 2px 5px rgba(0,0,0,.65),0 5px 25px rgba(0,0,0,.48);
+  background:transparent!important;
+}
+html body #top h1 {font-size:clamp(2.8rem,5.8vw,5.75rem)!important;line-height:1.02!important}
+html body #top h1 span {font-weight:600!important}
+html body .wf-cat-title {font-size:clamp(2.6rem,4.5vw,4.65rem)!important;line-height:1.04!important;color:#fff8ed!important}
+html body .wf-cat-title a {color:inherit!important}
+html body .wf-cat-title a:hover,html body .wf-cat-title a:focus-visible {color:var(--accent-gold)!important}
+html body .wf-cat-desc {font-family:var(--wf-2026-body)!important;font-size:clamp(.9rem,1.15vw,1.08rem)!important;font-weight:500!important;letter-spacing:.012em!important;line-height:1.65!important;color:#fff7ed!important;text-shadow:0 1px 4px #000,0 3px 14px #000c;background:transparent!important;text-wrap:pretty}
+@media(max-width:767px){
+ html body #top h1 {font-size:clamp(2.5rem,9vw,3.6rem)!important}
+ html body .wf-cat-title {font-size:clamp(2.1rem,7.6vw,3.1rem)!important}
+ html body .wf-cat-desc {font-size:.86rem!important;line-height:1.55!important}
+}
+
+/* Hero description: premium typography only, original copy and video retained. */
+html body #top h1 + div + p {
+  font-family:var(--wf-modern-font)!important;
+  font-size:clamp(.95rem,1.3vw,1.2rem)!important;
+  font-weight:500!important;
+  line-height:1.65!important;
+  letter-spacing:.025em!important;
+  color:#fff8ed!important;
+  text-align:center!important;
+  text-shadow:0 1px 4px #000,0 3px 14px rgba(0,0,0,.85)!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border:none!important;
+  padding:0!important;
+  text-wrap:balance;
+}
+@media(max-width:767px){
+  html body #top h1 + div + p {font-size:clamp(.88rem,3.6vw,1rem)!important;line-height:1.55!important;letter-spacing:.01em!important}
+}
+
+/* Premium 2026 description typography: consistent, readable, no new cards. */
+html body #top h1 + div + p,
+html body .wf-cat-content > .wf-cat-desc {
+  font-family:var(--wf-modern-font)!important;
+  font-size:clamp(1rem,1.24vw,1.19rem)!important;
+  font-weight:400!important;
+  letter-spacing:.012em!important;
+  line-height:1.55!important;
+  color:#fff8ee!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-shadow:0 1px 3px #000e,0 3px 16px #000c!important;
+  text-transform:none!important;
+  overflow-wrap:anywhere;
+}
+html body .wf-cat-content > .wf-cat-desc {
+  max-width:64rem;
+  text-wrap:pretty;
+}
+html body #top h1 + div + p {text-wrap:balance}
+@media(max-width:767px){
+  html body #top h1 + div + p,
+  html body .wf-cat-content > .wf-cat-desc {
+    font-size:clamp(.88rem,3.65vw,1rem)!important;
+    line-height:1.5!important;
+    letter-spacing:.005em!important;
+  }
+}
+
+/* Sharp architectural gallery — original category media, no rounded corners. */
+html body :is(.wf-hero-grid,.wf-cat-btn-grid){
+ display:grid!important;align-items:stretch!important;gap:clamp(6px,.65vw,10px)!important;
+ padding:clamp(7px,.75vw,11px)!important;box-sizing:border-box!important;
+ border:1px solid rgba(201,168,124,.40)!important;border-radius:0!important;
+ background:linear-gradient(115deg,rgba(18,15,12,.92),rgba(33,25,19,.88))!important;
+ box-shadow:0 16px 38px #0006,inset 0 1px 0 #d7ba9030!important;
+ backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+ overflow:visible!important;
+}
+html body .wf-hero-grid{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+html body .wf-cat-btn-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid)::before{content:none!important;display:none!important}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn{
+ position:relative;isolation:isolate;box-sizing:border-box!important;
+ min-width:0!important;min-height:clamp(104px,10.3vw,148px)!important;
+ margin:0!important;padding:clamp(62px,6.6vw,97px) 11px 17px!important;
+ border:1px solid #c4a1718c!important;border-radius:0!important;
+ background:#201914!important;color:#fff6e9!important;
+ font-family:var(--wf-modern-font)!important;
+ font-size:clamp(.77rem,1.05vw,.98rem)!important;font-weight:500!important;
+ line-height:1.24!important;letter-spacing:.005em!important;text-transform:none!important;
+ white-space:normal!important;overflow-wrap:anywhere;overflow:hidden!important;
+ text-align:left!important;text-decoration:none!important;display:flex!important;
+ align-items:flex-end!important;justify-content:space-between!important;gap:7px!important;
+ box-shadow:none!important;animation:none!important;opacity:1!important;
+ transition:border-color .25s ease,box-shadow .25s ease!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background-image:linear-gradient(180deg,#15110c00 0%,#1b140f14 38%,#1c1610cf 72%,#1a140ffb 100%),var(--wf-gallery-photo);
+ background-size:cover;background-position:center,center 45%;
+ transition:transform .45s cubic-bezier(.2,.75,.25,1),filter .25s ease;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::after{
+ content:"";width:8px;height:8px;border-top:1px solid #e0be8a;border-right:1px solid #e0be8a;
+ transform:rotate(45deg);flex:none;margin:0 3px 4px 0;transition:transform .25s ease;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover,
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible{
+ border-color:#f3d3a2!important;color:#fff!important;transform:none!important;
+ box-shadow:inset 0 -2px #c4141b,0 5px 14px #0005!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover::before,
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible::before{transform:scale(1.05);filter:brightness(1.12)}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:hover::after{transform:translateX(3px) rotate(45deg)}
+html body .wf-cat-btn-grid .wf-btn {min-height:clamp(102px,10.7vw,155px)!important;font-size:clamp(.84rem,1.12vw,1.08rem)!important}
+html body .wf-cat-btn-grid .wf-btn--primary{
+ background:linear-gradient(135deg,#b31821 0%,#781016 70%,#510d13 100%)!important;
+ color:#fff5e7!important;font-weight:600!important;border-color:#d0a478!important;
+}
+html body .wf-cat-btn-grid .wf-btn--primary::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:repeating-linear-gradient(135deg,transparent 0 17px,#fff1 18px 19px,transparent 20px 34px);
+ mask-image:linear-gradient(135deg,transparent 15%,#000 100%);
+}
+html body .wf-cat-btn-grid .wf-btn--primary:hover,html body .wf-cat-btn-grid .wf-btn--primary:focus-visible{background:linear-gradient(135deg,#d42129,#870e16)!important;transform:none!important}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:focus-visible{outline:2px solid #ffe0aa!important;outline-offset:2px!important;z-index:3}
+html body .wf-hero-grid a[href="#wallpapers"]{--wf-gallery-photo:url("assets/responsive/cat_wallpapers-7cc27722-480w.webp")}
+html body .wf-hero-grid a[href="#wall-panels"]{--wf-gallery-photo:url("assets/responsive/cat_panels-f3934c72-480w.webp")}
+html body .wf-hero-grid a[href="#wall-blinds"]{--wf-gallery-photo:url("assets/responsive/cat_blinds-93832ff6-480w.webp")}
+html body .wf-hero-grid a[href="#ceiling"]{--wf-gallery-photo:url("assets/responsive/cat_ceiling-c5d64bb3-480w.webp")}
+html body .wf-hero-grid a[href="#moulding"]{--wf-gallery-photo:url("assets/responsive/cat_moulding-5c0e4045-480w.webp")}
+html body .wf-hero-grid a[href="#flooring"]{--wf-gallery-photo:url("assets/responsive/cat_flooring-e6640006-480w.webp")}
+html body .wf-hero-grid a[href="#curtains"]{--wf-gallery-photo:url("assets/responsive/cat_curtains-46adb0c3-480w.webp")}
+html body .wf-hero-grid a[href="#turnkey"]{--wf-gallery-photo:url("assets/responsive/lux_living_room-b4625eb2-480w.webp")}
+html body .wf-cat-btn-grid a[href="premium-metallic.html"]{--wf-gallery-photo:url("assets/responsive/wallpaper_showcase_2-4e9bc968-480w.webp")}
+html body .wf-cat-btn-grid a[href="non-woven.html"]{--wf-gallery-photo:url("assets/responsive/wallpaper_showcase-e10c5a93-480w.webp")}
+html body .wf-cat-btn-grid a[href="vinyl-paper.html"]{--wf-gallery-photo:url("assets/responsive/wallpaper_showcase_5-d6cebb82-480w.webp")}
+html body .wf-cat-btn-grid a[href="suede-paper.html"]{--wf-gallery-photo:url("assets/wallpaper-design-bronze-accent.webp")}
+html body .wf-cat-btn-grid a[href="silk-texture.html"]{--wf-gallery-photo:url("assets/responsive/wallpaper_showcase_3-37bb09e1-480w.webp")}
+html body .wf-cat-btn-grid a[href="pvc-panel.html"]{--wf-gallery-photo:url("assets/responsive/tv_panel_showcase-3bc807e3-480w.webp")}
+html body .wf-cat-btn-grid a[href="wpc-panel.html"]{--wf-gallery-photo:url("assets/responsive/tv_panel_showcase_2-8aa98075-480w.webp")}
+html body .wf-cat-btn-grid a[href="ps-solid-panel.html"]{--wf-gallery-photo:url("assets/responsive/blog_pvc_wpc_wall_panels-482101cd-480w.webp")}
+html body .wf-cat-btn-grid a[href="3d-wall-panel.html"]{--wf-gallery-photo:url("assets/responsive/wf-panels-crop-1de38e96-480w.webp")}
+html body .wf-cat-btn-grid a[href="pu-panel.html"]{--wf-gallery-photo:url("assets/responsive/modern-wall-frame-design-b403db01-480w.webp")}
+html body .wf-cat-btn-grid a[href="roller-blinds.html"]{--wf-gallery-photo:url("assets/responsive/blinds_showcase-f96b28a6-480w.webp")}
+html body .wf-cat-btn-grid a[href="zebra-blinds.html"]{--wf-gallery-photo:url("assets/responsive/blog_zebra_roller_blinds-1b959427-480w.webp")}
+html body .wf-cat-btn-grid a[href="wooden-blinds.html"]{--wf-gallery-photo:url("assets/responsive/blinds_showcase_2-040e9ced-480w.webp")}
+html body .wf-cat-btn-grid a[href="vertical-blinds.html"]{--wf-gallery-photo:url("assets/responsive/cat_blinds-93832ff6-480w.webp")}
+html body .wf-cat-btn-grid a[href="roman.html"]{--wf-gallery-photo:url("assets/responsive/wf-blinds-81cef0c1-480w.webp")}
+html body .wf-cat-btn-grid a[href="pvc-ceiling-panels.html"]{--wf-gallery-photo:url("assets/responsive/ceiling_showcase-c4a8dd35-480w.webp")}
+html body .wf-cat-btn-grid a[href="false-ceiling.html"]{--wf-gallery-photo:url("assets/responsive/blog_modern_false_ceiling-5fd5d324-480w.webp")}
+html body .wf-cat-btn-grid a[href="wooden-ceiling.html"]{--wf-gallery-photo:url("assets/responsive/ceiling_showcase_2-07df5fd1-480w.webp")}
+html body .wf-cat-btn-grid a[href="gypsum-ceiling.html"]{--wf-gallery-photo:url("assets/responsive/cat_ceiling-c5d64bb3-480w.webp")}
+html body .wf-cat-btn-grid a[href="3d-ceiling-designs.html"]{--wf-gallery-photo:url("assets/responsive/wf-ceiling-db91658b-480w.webp")}
+html body .wf-cat-btn-grid a[href="wall-moulding.html"]{--wf-gallery-photo:url("assets/responsive/wall-moulding-classic-living-room-f870923c-480w.webp")}
+html body .wf-cat-btn-grid a[href="ceiling-moulding.html"]{--wf-gallery-photo:url("assets/responsive/pu-moulding-corner-detail-d5bed63b-480w.webp")}
+html body .wf-cat-btn-grid a[href="decorative-trims.html"]{--wf-gallery-photo:url("assets/responsive/gold-accent-wall-trim-3825fed3-480w.webp")}
+html body .wf-cat-btn-grid a[href="panel-moulding.html"]{--wf-gallery-photo:url("assets/responsive/pu-wainscoting-dining-room-8e751d47-480w.webp")}
+html body .wf-cat-btn-grid a[href="classic-wall-frames.html"]{--wf-gallery-photo:url("assets/responsive/classic-wall-frame-design-f0dbab9f-480w.webp")}
+html body .wf-cat-btn-grid a[href="wooden-flooring.html"]{--wf-gallery-photo:url("assets/responsive/cat_flooring-e6640006-480w.webp")}
+html body .wf-cat-btn-grid a[href="vinyl-flooring.html"]{--wf-gallery-photo:url("assets/responsive/flooring_showcase-cba91467-480w.webp")}
+html body .wf-cat-btn-grid a[href="spc-flooring.html"]{--wf-gallery-photo:url("assets/responsive/blog_spc_flooring_comparison-2925cfbc-480w.webp")}
+html body .wf-cat-btn-grid a[href="laminate-flooring.html"]{--wf-gallery-photo:url("assets/responsive/flooring_blog-4e82ff06-480w.webp")}
+html body .wf-cat-btn-grid a[href="pvc-flooring.html"]{--wf-gallery-photo:url("assets/responsive/wf-flooring-e16f42fd-480w.webp")}
+html body .wf-cat-btn-grid a[href="sheer.html"]{--wf-gallery-photo:url("assets/remote-curtain-sheer-lined-fabric.webp")}
+html body .wf-cat-btn-grid a[href="blackout.html"]{--wf-gallery-photo:url("assets/smart-curtains-bedroom.webp")}
+html body .wf-cat-btn-grid a[href="ripple-fold.html"]{--wf-gallery-photo:url("assets/curtain-styles-modern-drapery.webp")}
+html body .wf-cat-btn-grid a[href="pleated.html"]{--wf-gallery-photo:url("assets/hotel-curtains-layered-drapery.webp")}
+html body .wf-cat-btn-grid a[href="smart-tracks.html"]{--wf-gallery-photo:url("assets/responsive/remote-curtain-track-operation-f25aaa36-480w.webp")}
+html body .wf-cat-btn-grid a[href="complete-home-interior.html"]{--wf-gallery-photo:url("assets/responsive/lux_living_room-b4625eb2-480w.webp")}
+html body .wf-cat-btn-grid a[href="apartment-interior.html"]{--wf-gallery-photo:url("assets/responsive/blog_apartment_renovation_dha-9b51a568-480w.webp")}
+html body .wf-cat-btn-grid a[href="villa-interior.html"]{--wf-gallery-photo:url("assets/responsive/dark_moody_interior-72a8ac03-480w.webp")}
+html body .wf-cat-btn-grid a[href="office-interior.html"]{--wf-gallery-photo:url("assets/responsive/blog_commercial_office_fitout-3c38f2db-480w.webp")}
+html body .wf-cat-btn-grid a[href="commercial-interior.html"]{--wf-gallery-photo:url("assets/responsive/blog_best_interior_designer_islamabad-50b420b8-480w.webp")}
+html body .wf-hero-grid a[href="#wallpapers"]::before{background-position:center,68% 40%}
+html body .wf-hero-grid a[href="#ceiling"]::before{background-position:center,50% 17%}
+html body .wf-hero-grid a[href="#flooring"]::before{background-position:center,50% 85%}
+html body #top > div > div:has(> h1){margin-bottom:clamp(2rem,8vh,5rem)!important}
+@media(max-width:1050px){
+ html body .wf-hero-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html body .wf-cat-btn-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn{min-height:92px!important;padding:49px 9px 10px!important}
+}
+@media(max-width:767px){
+ html body :is(.wf-hero-grid,.wf-cat-btn-grid){gap:5px!important;padding:5px!important}
+ html body .wf-hero-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html body .wf-cat-btn-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .wf-hero-grid .wf-btn{min-height:76px!important;padding:36px 5px 8px!important;gap:3px!important;font-size:.70rem!important}
+ html body .wf-cat-btn-grid .wf-btn{min-height:84px!important;padding:40px 8px 9px!important;font-size:.8rem!important}
+ html body .wf-hero-grid .wf-btn::after{width:5px;height:5px;margin-right:1px}
+ html body #top > div > div:has(> h1){margin-bottom:clamp(1.2rem,5vh,2.5rem)!important}
+}
+@media(prefers-reduced-motion:reduce){html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn,html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::before,html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::after{transition:none!important}}
+
+/* V4 premium collection interaction — keep sharp geometry and existing imagery. */
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn {
+  transition:transform .36s cubic-bezier(.22,1,.36,1),
+    border-color .28s ease,box-shadow .36s ease,color .28s ease!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold::before {
+  transition:transform .72s cubic-bezier(.2,.75,.25,1),filter .38s ease;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::after {
+  transition:transform .36s cubic-bezier(.22,1,.36,1),border-color .25s ease;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover,
+  html body .wf-cat-btn-grid .wf-btn--primary:hover {
+    transform:translateY(-4px)!important;
+    z-index:2;
+    border-color:#e1bf8c!important;
+    box-shadow:inset 0 -2px #c4141b,0 12px 24px -7px #000b,0 0 0 1px #d1ac7330!important;
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover::before {
+    transform:scale(1.09);
+    filter:brightness(1.16) saturate(1.04);
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:hover::after {
+    transform:translateX(4px) rotate(45deg);
+    border-color:#fff0d5;
+  }
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:focus-visible {
+  outline:2px solid #ffe0aa!important;outline-offset:2px!important;
+  border-color:#e1bf8c!important;
+  box-shadow:inset 0 -2px #c4141b!important;
+}
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover,
+  html body .wf-cat-btn-grid .wf-btn--primary:hover {
+    transform:none!important;box-shadow:none!important;
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover::before,
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible::before {
+    transform:none;filter:none;
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:hover::after {
+    transform:rotate(45deg);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn,
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::before,
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::after {
+    transition:none!important;
+  }
+}
+
+/* Match approved card illustration: separate photograph and solid caption below. */
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold {
+  --wf-card-photo-height:clamp(72px,8vw,112px);
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(var(--wf-card-photo-height),1fr) auto!important;
+  align-items:stretch!important;justify-content:stretch!important;
+  gap:0!important;padding:0!important;
+  min-height:calc(var(--wf-card-photo-height) + 42px)!important;
+  background:#251d17!important;border-radius:0!important;
+}
+html body .wf-cat-btn-grid a.wf-btn--gold {
+  --wf-card-photo-height:clamp(78px,8.7vw,120px);
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold::before,
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold::after {
+  content:none!important;display:none!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-media {
+  display:block;position:relative;isolation:isolate;overflow:hidden;
+  min-height:var(--wf-card-photo-height);width:100%;
+  background:#32271f;border-radius:0;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-media::before {
+  content:"";position:absolute;inset:0;
+  background-image:var(--wf-gallery-photo);
+  background-size:cover;background-position:var(--wf-photo-position,50% 45%);
+  transform:scale(1);transition:transform .72s cubic-bezier(.2,.75,.25,1),filter .38s ease;
+}
+html body .wf-hero-grid a[href="#wallpapers"] {--wf-photo-position:68% 40%}
+html body .wf-hero-grid a[href="#ceiling"] {--wf-photo-position:50% 17%}
+html body .wf-hero-grid a[href="#flooring"] {--wf-photo-position:50% 85%}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label {
+  display:flex;position:relative;align-items:center;justify-content:space-between;
+  gap:8px;min-width:0;min-height:42px;box-sizing:border-box;
+  padding:10px 11px;background:#251d17;border-top:1px solid #b89b7240;
+  border-radius:0;color:#fff6e9;
+  font:500 clamp(.77rem,1.05vw,.98rem)/1.25 var(--wf-modern-font);
+  letter-spacing:.005em;white-space:normal;overflow-wrap:anywhere;
+  transition:background .28s ease,box-shadow .28s ease;
+}
+html body .wf-cat-btn-grid .wf-card-label {
+  font-size:clamp(.84rem,1.12vw,1.08rem);
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label::after {
+  content:"";display:block;flex:none;width:7px;height:7px;
+  margin-right:3px;border-top:1px solid #e0be8a;border-right:1px solid #e0be8a;
+  transform:rotate(45deg);transition:transform .36s cubic-bezier(.22,1,.36,1),border-color .25s ease;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible .wf-card-label {
+  box-shadow:inset 0 -2px #c4141b;background:#32271f;
+}
+@media (hover:hover) and (pointer:fine) {
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover .wf-card-label {
+    background:#32271f;box-shadow:inset 0 -2px #c4141b;
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover .wf-card-media::before {
+    transform:scale(1.09);filter:brightness(1.12) saturate(1.04);
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover .wf-card-label::after {
+    transform:translateX(3px) rotate(45deg);border-color:#fff0d5;
+  }
+}
+@media(max-width:1050px) {
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold {--wf-card-photo-height:70px}
+}
+@media(max-width:767px) {
+  html body .wf-hero-grid a.wf-btn--gold {--wf-card-photo-height:48px}
+  html body .wf-cat-btn-grid a.wf-btn--gold {--wf-card-photo-height:65px}
+  html body .wf-hero-grid .wf-card-label {padding:6px 5px;gap:3px;font-size:.70rem;min-height:34px}
+  html body .wf-cat-btn-grid .wf-card-label {padding:8px;gap:5px;font-size:.8rem;min-height:38px}
+  html body .wf-hero-grid .wf-card-label::after {width:4px;height:4px;margin-right:1px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-media::before,
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label,
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label::after {transition:none!important}
+}
+
+/* Compact luxury cards — separate photograph, serif caption and signature red hover. */
+html body :is(.wf-hero-grid,.wf-cat-btn-grid){
+  gap:clamp(5px,.55vw,8px)!important;
+  padding:clamp(5px,.55vw,8px)!important;
+  border-color:#c9a87c57!important;
+  border-radius:0!important;
+  background:linear-gradient(115deg,rgba(17,14,12,.92),rgba(30,23,18,.88))!important;
+  box-shadow:0 10px 26px #0006,inset 0 1px 0 #d7ba9024!important;
+}
+html body #top > div:has(> .wf-hero-grid){padding-bottom:clamp(8px,1.2vh,14px)!important}
+html body #top > div > div:has(> h1){margin-bottom:clamp(1.5rem,8vh,4.5rem)!important}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold{
+  --wf-card-photo-height:clamp(57px,5.8vw,84px);
+  grid-template-rows:var(--wf-card-photo-height) minmax(34px,1fr)!important;
+  min-height:calc(var(--wf-card-photo-height) + 36px)!important;
+  padding:0!important;
+  border-radius:0!important;
+  border-color:#c4a17183!important;
+  background:#211a15!important;
+}
+html body .wf-cat-btn-grid a.wf-btn--gold{
+  --wf-card-photo-height:clamp(64px,6.6vw,93px);
+  grid-template-rows:var(--wf-card-photo-height) minmax(36px,1fr)!important;
+  min-height:calc(var(--wf-card-photo-height) + 38px)!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-media{
+  min-height:0!important;height:100%!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label{
+  min-height:34px!important;padding:6px 9px!important;
+  gap:5px!important;
+  font-family:var(--wf-modern-font)!important;
+  font-size:clamp(1rem,1.3vw,1.19rem)!important;
+  font-weight:600!important;line-height:1.12!important;letter-spacing:.005em!important;
+  color:#fff5e8!important;
+  background:#241c17!important;
+  border-top:1px solid #b89b7240;
+  box-shadow:none;
+  transition:background-color .28s ease,color .28s ease,box-shadow .28s ease;
+}
+html body .wf-cat-btn-grid .wf-card-label{
+  min-height:36px!important;
+  font-size:clamp(1.05rem,1.45vw,1.3rem)!important;
+}
+html body .wf-cat-btn-grid .wf-btn--primary{
+  min-height:calc(clamp(64px,6.6vw,93px) + 38px)!important;
+  padding:14px 11px!important;
+  align-items:flex-end!important;
+  font-family:var(--wf-modern-font)!important;
+  font-size:clamp(1.05rem,1.45vw,1.3rem)!important;
+  font-weight:600!important;letter-spacing:.005em!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label::after{
+  width:6px;height:6px;margin-right:2px;
+  border-color:#dfbd8d;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible .wf-card-label{
+  background:#a9151d!important;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff20;
+}
+@media(hover:hover) and (pointer:fine){
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover .wf-card-label{
+    background:#b01820!important;color:#fff!important;
+    box-shadow:inset 0 1px 0 #ffffff20;
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover .wf-card-label::after,
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible .wf-card-label::after{
+    border-color:#fff4e6;
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover{
+    transform:translateY(-3px)!important;
+    box-shadow:0 8px 20px #0009!important;
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover .wf-card-media::before{
+    transform:scale(1.08);filter:brightness(1.08) saturate(1.04);
+  }
+}
+@media(max-width:1050px){
+  html body .wf-hero-grid a.wf-btn--gold{--wf-card-photo-height:57px}
+  html body .wf-cat-btn-grid a.wf-btn--gold{--wf-card-photo-height:65px}
+  html body .wf-cat-btn-grid .wf-btn--primary{min-height:103px!important}
+}
+@media(max-width:767px){
+  html body #top > div > div:has(> h1){margin-bottom:1.2rem!important}
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid){gap:4px!important;padding:4px!important}
+  html body .wf-hero-grid a.wf-btn--gold{--wf-card-photo-height:44px;grid-template-rows:44px minmax(30px,1fr)!important;min-height:76px!important}
+  html body .wf-cat-btn-grid a.wf-btn--gold{--wf-card-photo-height:55px;grid-template-rows:55px minmax(34px,1fr)!important;min-height:91px!important}
+  html body .wf-hero-grid .wf-card-label{font-size:clamp(.77rem,3.2vw,.95rem)!important;padding:5px 4px!important;gap:3px!important;min-height:30px!important}
+  html body .wf-cat-btn-grid .wf-card-label,html body .wf-cat-btn-grid .wf-btn--primary{font-size:1rem!important}
+  html body .wf-cat-btn-grid .wf-card-label{padding:6px 7px!important;min-height:34px!important}
+  html body .wf-cat-btn-grid .wf-btn--primary{min-height:91px!important}
+  html body .wf-hero-grid .wf-card-label::after{width:4px;height:4px;margin-right:1px}
+}
+@media(prefers-reduced-motion:reduce){
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-card-label{transition:none!important}
+}
+
+/* Editorial video overlay — compact horizontal magazine cards, no standalone section. */
+html body #top .wf-editorial-hero-copy{
+ align-self:flex-start;padding-top:clamp(105px,21vh,205px)!important;padding-bottom:0!important;
+}
+html body #top .wf-editorial-hero-copy > div:has(> h1){margin-bottom:0!important}
+html body #top .wf-editorial-overlay{
+ position:absolute;z-index:3;bottom:clamp(10px,2vh,20px);left:50%;transform:translateX(-50%);
+ width:min(1180px,calc(100% - 2 * var(--gutter)));box-sizing:border-box;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:7px!important;padding:7px!important;
+ background:linear-gradient(115deg,#171310e8,#251c16e6)!important;
+ border:1px solid #b89b7266!important;border-radius:0!important;
+ box-shadow:0 12px 30px #0006!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+html body .wf-cat-btn-grid a.wf-btn--gold{
+ --wf-editorial-card-height:76px;
+ display:grid!important;grid-template-columns:39% minmax(0,1fr)!important;
+ grid-template-rows:minmax(var(--wf-editorial-card-height),1fr)!important;
+ min-height:var(--wf-editorial-card-height)!important;
+ padding:0!important;gap:0!important;align-items:stretch!important;justify-content:stretch!important;
+ background:#211b16!important;border:1px solid #b89b7266!important;border-radius:0!important;
+ overflow:hidden!important;
+}
+html body #top .wf-editorial-overlay .wf-card-media,
+html body .wf-cat-btn-grid .wf-card-media{height:100%!important;min-height:0!important;width:100%;border-radius:0!important}
+html body #top .wf-editorial-overlay .wf-card-label,
+html body .wf-cat-btn-grid .wf-card-label{
+ display:flex;align-items:center;justify-content:space-between;min-width:0;
+ padding:8px 10px!important;gap:5px!important;min-height:0!important;
+ border:0;border-left:1px solid #b89b7233;border-radius:0!important;
+ background:#211b16!important;color:#f5eee4!important;
+}
+html body #top .wf-editorial-overlay .wf-editorial-caption{display:flex;flex-direction:column;gap:3px;min-width:0}
+html body #top .wf-editorial-overlay .wf-editorial-kicker{
+ font:600 .57rem/1.25 var(--wf-modern-font);color:#d0ae80;letter-spacing:.09em;text-transform:uppercase;
+}
+html body #top .wf-editorial-overlay .wf-editorial-title{
+ font:600 clamp(1.05rem,1.5vw,1.4rem)/1.05 var(--wf-modern-font);color:#f5eee4;
+}
+html body #top .wf-editorial-overlay .wf-editorial-detail{
+ font:400 .67rem/1.25 var(--wf-modern-font);color:#c9bcae;
+}
+html body .wf-cat-btn-grid a.wf-btn--gold{--wf-editorial-card-height:78px;grid-template-columns:42% minmax(0,1fr)!important}
+html body .wf-cat-btn-grid .wf-card-label{
+ font:600 clamp(.92rem,1.28vw,1.18rem)/1.1 var(--wf-modern-font)!important;
+ padding:7px!important;overflow-wrap:normal;
+}
+html body .wf-cat-btn-grid .wf-btn--primary{min-height:78px!important;align-items:center!important;padding:10px!important}
+html body #top .wf-editorial-overlay a.wf-btn--gold:focus-visible .wf-card-label,
+html body .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card-label{background:#a9151d!important;color:#fff!important}
+html body #top .wf-editorial-overlay a.wf-btn--gold:focus-visible :is(.wf-editorial-kicker,.wf-editorial-detail){color:#fff1df}
+@media(hover:hover) and (pointer:fine){
+ html body #top .wf-editorial-overlay a.wf-btn--gold:hover .wf-card-label,
+ html body .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label{background:#a9151d!important;color:#fff!important}
+ html body #top .wf-editorial-overlay a.wf-btn--gold:hover :is(.wf-editorial-kicker,.wf-editorial-detail){color:#fff1df}
+}
+@media(min-width:1051px) and (max-height:760px){
+ html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{--wf-editorial-card-height:66px}
+ html body #top .wf-editorial-hero-copy{padding-top:clamp(100px,18vh,160px)!important}
+ html body #top .wf-editorial-overlay .wf-editorial-detail{display:none}
+}
+@media(max-width:1050px){
+ html body #top .wf-editorial-overlay .wf-hero-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{--wf-editorial-card-height:70px;grid-template-columns:35% minmax(0,1fr)!important}
+ html body #top .wf-editorial-overlay .wf-editorial-kicker{font-size:.52rem}
+ html body #top .wf-editorial-overlay .wf-editorial-title{font-size:1.05rem}
+ html body #top .wf-editorial-overlay .wf-editorial-detail{display:none}
+ html body .wf-cat-btn-grid a.wf-btn--gold{--wf-editorial-card-height:70px}
+ html body .wf-cat-btn-grid .wf-btn--primary{min-height:70px!important}
+}
+@media(max-width:767px){
+ html body #top{min-height:max(660px,100svh)!important}
+ html body #top .wf-editorial-hero-copy{padding-top:clamp(110px,19vh,150px)!important}
+ html body #top .wf-editorial-overlay{bottom:12px;width:calc(100% - 24px)}
+ html body #top .wf-editorial-overlay .wf-hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:5px!important}
+ html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{--wf-editorial-card-height:56px;grid-template-columns:35% minmax(0,1fr)!important}
+ html body #top .wf-editorial-overlay .wf-card-label{padding:5px 6px!important}
+ html body #top .wf-editorial-overlay .wf-editorial-title{font-size:clamp(.94rem,3.8vw,1.13rem)}
+ html body #top .wf-editorial-overlay .wf-editorial-kicker{font-size:.49rem;letter-spacing:.045em}
+ html body .wf-cat-btn-grid a.wf-btn--gold{--wf-editorial-card-height:60px}
+ html body .wf-cat-btn-grid .wf-card-label{font-size:.92rem!important;padding:5px!important}
+ html body .wf-cat-btn-grid .wf-btn--primary{min-height:60px!important}
+}
+
+/* Independent editorial tiles — transparent layout grid, no shared outer panel. */
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-content .wf-cat-btn-grid {
+  display:grid!important;
+  align-items:stretch!important;
+  grid-auto-rows:1fr;
+  gap:clamp(8px,.9vw,14px)!important;
+  padding:0!important;margin-inline:0!important;
+  background:transparent!important;
+  border:0!important;border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  overflow:visible!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body .wf-cat-content .wf-cat-btn-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body #top .wf-editorial-overlay .wf-hero-grid::before,
+html body #top .wf-editorial-overlay .wf-hero-grid::after,
+html body .wf-cat-content .wf-cat-btn-grid::before,
+html body .wf-cat-content .wf-cat-btn-grid::after{
+  content:none!important;display:none!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold{
+  grid-template-rows:minmax(var(--wf-editorial-card-height),1fr)!important;
+  height:100%!important;min-width:0!important;box-sizing:border-box!important;
+  border:1px solid #b89b7280!important;border-radius:0!important;
+  box-shadow:0 6px 16px #0005!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  height:100%;box-sizing:border-box;
+  background:#211b16!important;
+}
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+  height:100%!important;min-width:0!important;border-radius:0!important;
+  box-shadow:0 6px 16px #0005!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:focus-visible .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card-label{
+  background:#a9151d!important;color:#fff!important;
+}
+@media(hover:hover) and (pointer:fine){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label{
+    background:#a9151d!important;color:#fff!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover{
+    border-color:#e2bf8b!important;
+    box-shadow:0 10px 22px #0008!important;
+  }
+}
+@media(max-width:1050px){
+  html body .wf-cat-content .wf-cat-btn-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:900px){
+  html body #top .wf-editorial-overlay .wf-hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{--wf-editorial-card-height:60px}
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay .wf-hero-grid,
+  html body .wf-cat-content .wf-cat-btn-grid{gap:6px!important}
+  html body .wf-cat-content .wf-cat-btn-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{--wf-editorial-card-height:56px}
+}
+
+/* Independent vertical editorial cards: full-width photography above aligned captions. */
+html body #top {
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  height:auto!important;min-height:max(640px,100svh)!important;
+  box-sizing:border-box!important;
+}
+html body #top .wf-editorial-hero-copy{
+  flex:1 0 auto;align-self:center!important;
+  padding-top:clamp(126px,25vh,235px)!important;
+  padding-bottom:clamp(28px,9vh,80px)!important;
+}
+html body #top .wf-editorial-overlay{
+  position:relative!important;inset:auto!important;transform:none!important;
+  width:min(1240px,calc(100% - 2 * var(--gutter)))!important;
+  margin:0 auto clamp(12px,2.2vh,24px)!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-content .wf-cat-btn-grid{
+  gap:clamp(8px,.75vw,12px)!important;grid-auto-rows:1fr!important;
+  padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid{
+  grid-template-columns:repeat(8,minmax(0,1fr))!important;
+}
+html body .wf-cat-content .wf-cat-btn-grid{
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold{
+  --wf-editorial-photo:clamp(70px,6.5vw,94px);
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:var(--wf-editorial-photo) minmax(53px,1fr)!important;
+  min-height:calc(var(--wf-editorial-photo) + 55px)!important;
+  height:100%!important;padding:0!important;gap:0!important;
+  border:1px solid #b89b7280!important;border-radius:0!important;
+  align-items:stretch!important;justify-content:stretch!important;
+  overflow:hidden!important;background:#211b16!important;
+}
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold{
+  --wf-editorial-photo:clamp(76px,7vw,100px);
+  grid-template-rows:var(--wf-editorial-photo) minmax(39px,1fr)!important;
+  min-height:calc(var(--wf-editorial-photo) + 41px)!important;
+}
+html body #top .wf-editorial-overlay .wf-card-media,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-media{
+  width:100%!important;height:100%!important;min-height:0!important;
+  display:block!important;border-radius:0!important;overflow:hidden!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  height:100%;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:space-between;
+  min-width:0;min-height:0!important;padding:7px 10px!important;gap:5px!important;
+  border:0;border-top:1px solid #b89b7240;border-radius:0!important;
+  background:#211b16!important;color:#fff5e8!important;
+  text-align:left!important;
+}
+html body #top .wf-editorial-overlay .wf-editorial-caption{
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+html body #top .wf-editorial-overlay .wf-editorial-kicker{
+  font:600 .52rem/1.2 var(--wf-modern-font);
+  color:#d0ae80;letter-spacing:.07em;text-transform:uppercase;
+}
+html body #top .wf-editorial-overlay .wf-editorial-title{
+  font:600 clamp(1.03rem,1.35vw,1.25rem)/1.08 var(--wf-modern-font);
+  letter-spacing:.005em;color:#fff5e8;
+}
+html body #top .wf-editorial-overlay .wf-editorial-detail{display:none}
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  font:600 clamp(1rem,1.35vw,1.24rem)/1.14 var(--wf-modern-font)!important;
+}
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+  min-height:calc(clamp(76px,7vw,100px) + 41px)!important;
+  height:100%!important;align-items:center!important;
+  padding:12px!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:focus-visible .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card-label{
+  background:#a9151d!important;color:#fff!important;
+}
+html body #top .wf-editorial-overlay a.wf-btn--gold:focus-visible :is(.wf-editorial-kicker,.wf-editorial-title){color:#fff5e8}
+@media(hover:hover) and (pointer:fine){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label{
+    background:#a9151d!important;color:#fff!important;
+  }
+  html body #top .wf-editorial-overlay a.wf-btn--gold:hover :is(.wf-editorial-kicker,.wf-editorial-title){color:#fff5e8}
+}
+@media(min-width:1101px) and (max-height:760px){
+  html body #top .wf-editorial-hero-copy{padding-top:clamp(115px,23vh,175px)!important;padding-bottom:28px!important}
+}
+@media(max-width:1100px){
+  html body #top .wf-editorial-overlay .wf-hero-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{--wf-editorial-photo:62px}
+  html body .wf-cat-content .wf-cat-btn-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold{--wf-editorial-photo:70px}
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{min-height:111px!important}
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-hero-copy{padding-top:clamp(105px,19vh,145px)!important;padding-bottom:26px!important}
+  html body #top .wf-editorial-overlay{width:calc(100% - 24px)!important;margin-bottom:12px!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid,
+  html body .wf-cat-content .wf-cat-btn-grid{gap:6px!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{
+    --wf-editorial-photo:50px;grid-template-rows:50px minmax(34px,1fr)!important;min-height:86px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label{padding:5px 5px!important;gap:3px!important}
+  html body #top .wf-editorial-overlay .wf-editorial-kicker{display:none}
+  html body #top .wf-editorial-overlay .wf-editorial-title{font-size:clamp(.84rem,3.3vw,1.04rem)}
+  html body .wf-cat-content .wf-cat-btn-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold{
+    --wf-editorial-photo:56px;grid-template-rows:56px minmax(36px,1fr)!important;min-height:94px!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{padding:6px 8px!important;font-size:1rem!important}
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{min-height:94px!important}
+}
+@media(max-width:340px){
+  html body #top .wf-editorial-overlay .wf-hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* Soft architectural corners — restrained premium radius, independent cards only. */
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary {
+  --wf-luxury-radius:5px;
+  border-radius:var(--wf-luxury-radius)!important;
+  overflow:hidden!important;
+  border-color:#b89b7273!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.32),0 1px 2px rgba(0,0,0,.15)!important;
+}
+html body #top .wf-editorial-overlay .wf-card-media,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-media {
+  border-radius:calc(var(--wf-luxury-radius) - 1px) calc(var(--wf-luxury-radius) - 1px) 0 0!important;
+  overflow:hidden!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label {
+  border-radius:0 0 calc(var(--wf-luxury-radius) - 1px) calc(var(--wf-luxury-radius) - 1px)!important;
+  overflow:hidden;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-content .wf-cat-btn-grid {
+  border-radius:0!important;
+  background:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:hover {
+    border-color:#e0c194!important;
+    box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 0 1px rgba(213,178,126,.10)!important;
+  }
+}
+@media (max-width:767px) {
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary {
+    --wf-luxury-radius:4px;
+  }
+}
+
+/* Minimal title-only collection captions: no eyebrow or supporting copy. */
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{
+  grid-template-rows:var(--wf-editorial-photo) minmax(39px,1fr)!important;
+  min-height:calc(var(--wf-editorial-photo) + 41px)!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  align-items:center!important;
+  padding:7px 10px!important;
+}
+html body #top .wf-editorial-overlay .wf-editorial-title{
+  font:600 clamp(1rem,1.4vw,1.25rem)/1.12 var(--wf-modern-font);
+  letter-spacing:.005em;
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{
+    grid-template-rows:50px minmax(34px,1fr)!important;min-height:86px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label{padding:5px!important}
+  html body #top .wf-editorial-overlay .wf-editorial-title{font-size:clamp(.84rem,3.3vw,1.04rem)}
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{padding:6px 8px!important}
+}
+
+/* Contemporary architectural collection — clean, edge-to-edge photographic cards. */
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-content .wf-cat-btn-grid{
+  gap:clamp(9px,.85vw,13px)!important;
+  padding:0!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  overflow:visible!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+  border:1px solid rgba(217,178,127,.25)!important;
+  border-radius:var(--wf-luxury-radius,5px)!important;
+  box-shadow:0 5px 14px -3px #0006,0 15px 30px -18px #000b!important;
+  background:#201e1b!important;
+  isolation:isolate;
+  transition:transform .38s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .38s ease!important;
+}
+html body #top .wf-editorial-overlay .wf-card-media,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-media{
+  position:relative;isolation:isolate;
+}
+html body #top .wf-editorial-overlay .wf-card-media::after,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-media::after{
+  content:none!important;display:none!important;box-shadow:none!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  background:#211B16!important;
+  border-top:1px solid rgba(217,178,127,.25)!important;
+  color:#fffaf3!important;box-shadow:none!important;
+  font:500 clamp(1.03rem,1.45vw,1.27rem)/1.19 var(--wf-modern-font)!important;
+  letter-spacing:.018em!important;
+  transition:background-color .28s ease,color .28s ease!important;
+}
+html body #top .wf-editorial-overlay .wf-editorial-title{
+  font:inherit!important;letter-spacing:inherit!important;color:inherit!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label::after,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label::after{
+  width:6px;height:6px;border-color:#d8d1c7;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .25s ease;
+}
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+  background:#C4141B!important;
+  color:#fffaf3!important;
+  font:500 clamp(1.05rem,1.45vw,1.28rem)/1.19 var(--wf-modern-font)!important;
+  letter-spacing:.018em!important;
+  justify-content:space-between!important;
+  padding:14px!important;
+}
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary::before{
+  content:none!important;display:none!important;
+}
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary::after{border-color:#fffaf3}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:focus-visible,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:focus-visible{
+  outline:2px solid #fff0cf!important;outline-offset:3px!important;
+  border-color:#fff4e2!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:focus-visible .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card-label{
+  background:#C4141B!important;color:#fff!important;
+}
+@media(hover:hover) and (pointer:fine){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:hover{
+    border-color:#fff0d6a6!important;
+    box-shadow:0 8px 22px -5px #0008,0 22px 40px -20px #000b!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label{
+    background:#C4141B!important;color:#fff!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:hover{
+    background:#C4141B!important;
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:hover{
+    transform:translateY(-4px)!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-media::before,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-media::before{
+    transform:scale(1.065);filter:brightness(1.035);
+  }
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay .wf-hero-grid,
+  html body .wf-cat-content .wf-cat-btn-grid{gap:7px!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label{
+    font-size:clamp(.83rem,3.4vw,1.03rem)!important;letter-spacing:.005em!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{font-size:1rem!important}
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{font-size:1rem!important;padding:9px!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label::after{width:4px;height:4px}
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+    box-shadow:0 5px 12px -3px #0007!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary,
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{transition:none!important}
+}
+
+/* Centered luxury captions and bright signature red across every collection. */
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+  position:relative;
+  justify-content:center!important;align-items:center!important;
+  text-align:center!important;
+  padding-inline:18px!important;
+}
+html body #top .wf-editorial-overlay .wf-editorial-caption{
+  width:100%;min-width:0;align-items:center;text-align:center;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label::after,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label::after,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary::after{
+  position:absolute;top:50%;right:8px;margin:0!important;
+  transform:translateY(-50%) rotate(45deg)!important;
+  pointer-events:none;
+}
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:focus-visible{
+  background:#C4141B!important;color:#fff!important;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-label::after,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label::after,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:hover::after{
+    transform:translate(2px,-50%) rotate(45deg)!important;border-color:#fff;
+  }
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label{padding-inline:9px!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label::after{right:4px}
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{padding-inline:13px!important}
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label::after,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary::after{right:5px;width:5px;height:5px}
+}
+
+/* Matching luxury description typography — use the same editorial serif as collection cards. */
+html body #top .wf-editorial-hero-copy h1 + div + p,
+html body .wf-cat-content > .wf-cat-desc {
+  font-family:var(--wf-modern-font)!important;
+  font-weight:500!important;
+  font-size:clamp(1.12rem,1.55vw,1.36rem)!important;
+  line-height:1.4!important;
+  letter-spacing:.018em!important;
+  color:#fffaf3!important;
+  background:transparent!important;
+  text-transform:none!important;
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-hero-copy h1 + div + p,
+  html body .wf-cat-content > .wf-cat-desc {
+    font-size:clamp(1rem,4.1vw,1.15rem)!important;
+    line-height:1.42!important;
+    letter-spacing:.005em!important;
+  }
+}
+
+/* Full-image luxury cards — continuous photo behind the transparent title strip. */
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+  min-height:clamp(116px,10vw,138px)!important;
+  height:100%!important;
+  padding:0!important;gap:0!important;
+  overflow:hidden!important;
+}
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+  min-height:clamp(126px,10.5vw,150px)!important;
+}
+html body #top .wf-editorial-overlay .wf-card-media,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-media{
+  grid-column:1;grid-row:1 / 3;
+  position:relative!important;z-index:0;
+  align-self:stretch!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  border-radius:inherit!important;overflow:hidden!important;
+}
+html body #top .wf-editorial-overlay .wf-card-media::after,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-media::after{
+  content:""!important;display:block!important;
+  position:absolute;inset:0;z-index:1;
+  pointer-events:none;box-shadow:none!important;
+  background:linear-gradient(180deg,transparent 32%,rgba(16,12,10,.12) 48%,rgba(16,12,10,.46) 72%,rgba(16,12,10,.82) 100%);
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  grid-column:1;grid-row:2;z-index:2;
+  position:relative!important;align-self:end!important;
+  width:100%;height:auto!important;min-height:40px!important;
+  padding-block:8px!important;
+  background:transparent!important;
+  border-top:0!important;
+  text-shadow:0 1px 4px #000,0 2px 10px #0009!important;
+  box-shadow:none!important;
+  color:#fffaf3!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:focus-visible .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card-label{
+  background:#C4141B!important;color:#fff!important;text-shadow:none!important;
+}
+@media(hover:hover) and (pointer:fine){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label{
+    background:#C4141B!important;color:#fff!important;text-shadow:none!important;
+  }
+}
+@media(max-width:1100px){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{min-height:112px!important}
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{min-height:120px!important}
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{min-height:91px!important}
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{min-height:105px!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+    min-height:34px!important;padding-block:6px!important;
+  }
+}
+
+/* Compact mobile photographic cards: clean edges, safe header clearance and visible motion control. */
+@media(max-width:767px){
+  html body #top{
+    min-height:max(600px,100svh)!important;
+    height:auto!important;
+  }
+  html body #top .wf-editorial-hero-copy{
+    padding-top:clamp(122px,17vh,154px)!important;
+    padding-bottom:24px!important;
+    width:calc(100% - 32px)!important;
+  }
+  html body #top .wf-editorial-hero-copy h1{
+    font-size:clamp(2.15rem,8.8vw,3.4rem)!important;
+    line-height:1.05!important;
+    margin:0!important;
+  }
+  html body #top #wf-motion-toggle{
+    display:inline-flex!important;align-items:center;
+    top:82px!important;right:12px!important;
+    padding:6px 9px!important;font-size:.67rem!important;
+    border:1px solid #ffffff40!important;
+    border-radius:5px!important;background:#211b16d9!important;
+  }
+  html body #top .wf-editorial-overlay{
+    width:calc(100% - 24px)!important;
+    margin:0 auto 18px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:6px!important;
+  }
+  html body .wf-cat-section{
+    height:auto!important;
+    min-height:clamp(480px,82svh,700px)!important;
+  }
+  html body .wf-cat-section .wf-cat-content{
+    width:calc(100% - 28px)!important;
+    padding-block:24px 18px!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+    min-height:0!important;
+    height:auto!important;
+    aspect-ratio:auto!important;
+    border:1px solid rgba(245,229,208,.18)!important;
+    box-shadow:none!important;
+    background:transparent!important;
+    border-radius:4px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{
+    grid-template-rows:minmax(0,1fr) auto!important;
+    height:clamp(64px,18vw,82px)!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+    height:clamp(73px,21vw,94px)!important;
+  }
+  html body #top .wf-editorial-overlay .wf-card-media,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-media{
+    border-radius:inherit!important;
+    border:0!important;box-shadow:none!important;
+  }
+  html body #top .wf-editorial-overlay .wf-card-media::after,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-media::after{
+    background:linear-gradient(180deg,transparent 38%,rgba(20,14,11,.12) 58%,rgba(20,14,11,.65) 100%);
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+    min-height:26px!important;
+    padding:4px 5px!important;
+    font-size:clamp(.79rem,3.3vw,.95rem)!important;
+    line-height:1.08!important;
+    letter-spacing:0!important;
+    background:transparent!important;
+    text-shadow:0 1px 3px #000,0 1px 5px #000!important;
+    border:0!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label::after,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label::after{
+    display:none!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+    background:#C4141B!important;
+    font-size:clamp(.82rem,3.5vw,1rem)!important;
+    padding:5px!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary::after{display:none!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:focus-visible .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card-label{
+    background:#C4141B!important;color:#fff!important;text-shadow:none!important;
+  }
+}
+@media(max-width:767px) and (hover:hover) and (pointer:fine){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label{
+    background:#C4141B!important;color:#fff!important;text-shadow:none!important;
+  }
+}
+
+/* Unified centered collection layout — fixed card module, each row centered independently. */
+html body #top .wf-editorial-overlay,
+html body .wf-cat-section .wf-cat-content{
+  --wf-unified-gap:clamp(8px,.85vw,13px);
+  --wf-unified-height:clamp(116px,10vw,136px);
+  --wf-unified-width:calc((100% - 7 * var(--wf-unified-gap)) / 8);
+  width:min(1240px,calc(100% - 2 * var(--gutter)))!important;
+  box-sizing:border-box!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid{
+  display:flex!important;
+  flex-flow:row wrap!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  align-content:start!important;
+  gap:var(--wf-unified-gap)!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin-inline:0!important;padding:0!important;
+  box-sizing:border-box!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  grid-column:auto!important;
+  grid-row:auto!important;
+  flex:0 0 var(--wf-unified-width)!important;
+  width:var(--wf-unified-width)!important;
+  max-width:none!important;min-width:0!important;
+  height:var(--wf-unified-height)!important;
+  min-height:var(--wf-unified-height)!important;
+  max-height:var(--wf-unified-height)!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  align-self:stretch!important;justify-self:stretch!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+  padding:0!important;overflow:hidden!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:8px 16px!important;white-space:normal!important;text-align:center!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  min-width:0!important;
+  min-height:40px!important;
+  padding-block:7px!important;
+  font-size:clamp(1.03rem,1.45vw,1.27rem)!important;
+  line-height:1.13!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+  font-size:clamp(1.03rem,1.45vw,1.27rem)!important;line-height:1.13!important;
+}
+@media(max-width:1100px){
+  html body #top .wf-editorial-overlay,
+  html body .wf-cat-section .wf-cat-content{
+    --wf-unified-height:clamp(96px,12vw,124px);
+    --wf-unified-width:calc((100% - 3 * var(--wf-unified-gap)) / 4);
+  }
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay,
+  html body .wf-cat-section .wf-cat-content{
+    --wf-unified-gap:6px;
+    --wf-unified-height:clamp(72px,20vw,96px);
+    width:calc(100% - 24px)!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+    min-height:29px!important;
+    padding:4px 4px!important;
+    font-size:clamp(.77rem,3.3vw,.96rem)!important;
+    line-height:1.08!important;letter-spacing:0!important;
+  }
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+    font-size:clamp(.77rem,3.3vw,.96rem)!important;
+    padding:4px!important;letter-spacing:0!important;
+  }
+}
+@media(max-width:340px){
+  html body #top .wf-editorial-overlay,
+  html body .wf-cat-section .wf-cat-content{
+    --wf-unified-width:calc((100% - var(--wf-unified-gap)) / 2);
+  }
+}
+
+/* Compact panoramic collection tiles — full-width centered rows, explicit compact heights. */
+html body #top .wf-editorial-overlay,
+html body .wf-cat-section .wf-cat-content{
+  --wf-unified-gap:clamp(8px,.8vw,12px);
+  --wf-unified-height:clamp(70px,7vw,94px);
+  width:calc(100% - 2 * var(--gutter))!important;
+  max-width:1800px!important;
+  box-sizing:border-box!important;
+}
+html body #top .wf-editorial-overlay{
+  --wf-unified-width:calc((100% - 7 * var(--wf-unified-gap)) / 8);
+  margin-bottom:clamp(10px,1.7vh,16px)!important;
+}
+html body .wf-cat-section .wf-cat-content{
+  --wf-unified-width:calc((100% - 5 * var(--wf-unified-gap)) / 6);
+  padding-bottom:clamp(10px,1.7vh,16px)!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid{
+  display:flex!important;flex-flow:row wrap!important;justify-content:center!important;
+  align-items:stretch!important;gap:var(--wf-unified-gap)!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0!important;margin-inline:0!important;width:100%!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  flex:0 0 var(--wf-unified-width)!important;
+  width:var(--wf-unified-width)!important;
+  max-width:var(--wf-unified-width)!important;min-width:0!important;
+  aspect-ratio:auto!important;
+  height:var(--wf-unified-height)!important;
+  min-height:var(--wf-unified-height)!important;
+  max-height:var(--wf-unified-height)!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  border-radius:0!important;margin:0!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  min-height:30px!important;padding:4px 12px!important;
+  line-height:1.08!important;font-size:clamp(.9rem,1.25vw,1.15rem)!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  font-size:clamp(.9rem,1.25vw,1.15rem)!important;
+  padding:4px 12px!important;
+}
+/* Restrained cinematic fade at section edge; cards remain separate. */
+html body #top::after,
+html body .wf-cat-section::after{
+  content:"";position:absolute;z-index:1;inset:auto 0 0;
+  height:clamp(95px,18vh,140px);pointer-events:none;
+  background:linear-gradient(to top,rgba(16,13,11,.65) 0%,rgba(16,13,11,.24) 55%,transparent 100%);
+}
+html body #top .wf-editorial-overlay,
+html body .wf-cat-section .wf-cat-content{z-index:3!important}
+@media(max-width:1100px){
+  html body #top .wf-editorial-overlay,
+  html body .wf-cat-section .wf-cat-content{
+    --wf-unified-height:clamp(68px,8vw,86px);
+  }
+  html body #top .wf-editorial-overlay{
+    --wf-unified-width:calc((100% - 3 * var(--wf-unified-gap)) / 4);
+  }
+  html body .wf-cat-section .wf-cat-content{
+    --wf-unified-width:calc((100% - 2 * var(--wf-unified-gap)) / 3);
+  }
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay,
+  html body .wf-cat-section .wf-cat-content{
+    --wf-unified-gap:6px;
+    --wf-unified-height:clamp(44px,13.5vw,62px);
+    width:calc(100% - 24px)!important;
+  }
+  html body #top .wf-editorial-overlay{
+    --wf-unified-width:calc((100% - 3 * var(--wf-unified-gap)) / 4);
+    margin-bottom:14px!important;
+  }
+  html body .wf-cat-section .wf-cat-content{
+    --wf-unified-width:calc((100% - 2 * var(--wf-unified-gap)) / 3);
+    padding-bottom:14px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+    border-radius:0!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+    font-size:clamp(.72rem,3.25vw,.98rem)!important;
+    line-height:1.08!important;padding:3px 4px!important;
+    letter-spacing:0!important;white-space:normal!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+    min-height:22px!important;
+  }
+  html body #top::after,html body .wf-cat-section::after{height:clamp(100px,20vh,145px)}
+}
+
+/* Jost architectural editorial typography — alternate preview, geometry and color unchanged. */
+html body{
+  --wf-modern-font:"Jost","Outfit","Segoe UI",Arial,sans-serif;
+  --font-body:var(--wf-modern-font)!important;
+  --font-display:var(--wf-modern-font)!important;
+  --font-serif:var(--wf-modern-font)!important;
+  --wf-2026-display:var(--wf-modern-font)!important;
+  --wf-2026-body:var(--wf-modern-font)!important;
+  font-family:var(--wf-modern-font)!important;
+}
+html body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,input,select,textarea,small,figcaption,strong,b,em,span):not([class*="icon"]){
+  font-family:var(--wf-modern-font)!important;
+}
+html body header .wf-logo-title,
+html body .wf-footer .wf-footer-brand span{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:500!important;letter-spacing:.125em!important;
+}
+html body header .wf-logo-sub,
+html body header .wf-logo-sub-text,
+html body header .wf-logo-sub-text span{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:500!important;letter-spacing:.12em!important;
+}
+html body .header-nav-desktop a,
+html body .wf-footer .wf-footer-nav a,
+html body .wf-footer .wf-footer-right a,
+html body .wf-mobile-drawer a{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:500!important;letter-spacing:.025em!important;
+}
+html body .wf-mobile-drawer a{text-transform:none!important}
+html body #top h1,
+html body #top h1 span{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:300!important;letter-spacing:-.025em!important;
+}
+html body .wf-cat-title,
+html body .wf-cat-title a{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;letter-spacing:-.025em!important;
+}
+html body #top .wf-editorial-hero-copy h1 + div + p,
+html body .wf-cat-content > .wf-cat-desc{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;letter-spacing:.012em!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-editorial-title,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;letter-spacing:.012em!important;
+}
+html body .wf-get-quote-btn,
+html body #wf-motion-toggle{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:500!important;letter-spacing:.02em!important;
+}
+html body .wf-footer,
+html body .wf-footer :is(span,p,a),
+html body .wf-mobile-drawer,
+html body .wf-mobile-drawer :is(span,p,button){
+  font-family:var(--wf-modern-font)!important;
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-editorial-title,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+    letter-spacing:0!important;
+  }
+}
+
+/* Mobile touch interaction — immediate visual feedback without sticky hover or double-tap navigation. */
+@media (hover:none), (pointer:coarse){
+  html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold:is(:active,.wf-touch-pressed) .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold:is(:active,.wf-touch-pressed) .wf-card-label{
+    background:#C4141B!important;
+    color:#fff!important;
+    text-shadow:none!important;
+    transition:background-color .10s ease!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold:is(:active,.wf-touch-pressed),
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold:is(:active,.wf-touch-pressed),
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary:is(:active,.wf-touch-pressed){
+    border-color:rgba(217,178,127,.8)!important;
+  }
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary:is(:active,.wf-touch-pressed){
+    background:#C4141B!important;
+    filter:brightness(1.13);
+  }
+}
+@media (prefers-reduced-motion:no-preference) and (pointer:coarse), (prefers-reduced-motion:no-preference) and (hover:none){
+  html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold:is(:active,.wf-touch-pressed),
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold:is(:active,.wf-touch-pressed),
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary:is(:active,.wf-touch-pressed){
+    transform:scale(.975)!important;
+    transition:transform .12s ease,border-color .12s ease!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold:is(:active,.wf-touch-pressed) .wf-card-media::before,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold:is(:active,.wf-touch-pressed) .wf-card-media::before{
+    transform:scale(1.045);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold:is(:active,.wf-touch-pressed) .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold:is(:active,.wf-touch-pressed) .wf-card-label{
+    transition:none!important;
+  }
+}
+
+/* Arrow-free collection cards — retain centered titles and all interaction states. */
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold::after,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold::after,
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label::after,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label::after,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary::after{
+  content:none!important;display:none!important;
+}
+
+/* Full-width premium consent bar, independent of footer layout. */
+html body .wf-cookie-banner{
+ position:fixed!important;inset:auto 0 0!important;transform:none!important;width:100%!important;max-width:none!important;
+ box-sizing:border-box;padding:18px max(24px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-right))!important;
+ background:#211B16!important;color:#fffaf3!important;border:0!important;border-top:1px solid rgba(217,178,127,.36)!important;
+ border-radius:0!important;box-shadow:0 -8px 32px #0005!important;font-family:var(--wf-modern-font,"Jost",Arial,sans-serif)!important;
+ z-index:99990;max-height:90vh;max-height:90dvh;overflow:auto;
+}
+html body .wf-consent-inner{width:min(1240px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 36px}
+html body .wf-cookie-banner h2{font:500 1.3rem/1.25 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;color:#fffaf3!important;letter-spacing:0!important;text-transform:none!important;margin:0 0 5px!important}
+html body .wf-cookie-banner h2::after{content:none!important}
+html body .wf-cookie-banner p{font:400 .9rem/1.55 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;color:#e5dacf!important;margin:0 0 6px!important;max-width:720px}
+html body .wf-consent-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+html body .wf-cookie-banner a,html body .wf-cookie-banner .wf-consent-text{color:#e2c39a!important;font:400 .82rem/1.4 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;text-decoration:underline;text-underline-offset:3px;background:none!important;border:0!important;padding:4px 0!important;cursor:pointer}
+html body .wf-cookie-banner .wf-cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0!important}
+html body .wf-cookie-banner .wf-cookie-choice{font:500 .9rem/1.25 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;min-width:140px;min-height:44px;padding:10px 16px!important;background:#302820!important;color:#fffaf3!important;border:1px solid rgba(217,178,127,.55)!important;border-radius:5px!important;cursor:pointer;text-transform:none!important;letter-spacing:.015em!important}
+html body .wf-cookie-banner .wf-cookie-choice:is(:hover,:active){background:#C4141B!important;border-color:#C4141B!important}
+html body .wf-cookie-banner :is(button,a,input):focus-visible,html body .wf-footer .wf-consent-footer-link:focus-visible{outline:2px solid #e4ba72!important;outline-offset:3px}
+html body .wf-consent-preferences[hidden]{display:none!important}
+html body .wf-consent-preferences{grid-column:1/-1;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #d9b27f40}
+html body .wf-consent-option{display:flex;gap:12px;align-items:center;font-size:.86rem;color:#fffaf3}
+html body .wf-consent-option strong{font-weight:500}
+html body .wf-consent-option span{color:#e5dacf}
+html body .wf-consent-option input{width:18px;height:18px;accent-color:#C4141B}
+html body .wf-cookie-banner .wf-consent-save{margin-left:auto}
+html body .wf-footer .wf-consent-footer-link{display:inline!important;min-height:0!important;min-width:0!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:inherit!important;color:var(--text-dim,#e5dacf)!important;cursor:pointer;text-transform:none!important;white-space:nowrap}
+html body .wf-footer .wf-consent-footer-link:hover{color:#e2c39a!important;text-decoration:underline}
+@media(max-width:767px){
+ html body .wf-cookie-banner{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))!important}
+ html body .wf-consent-inner{grid-template-columns:minmax(0,1fr);gap:12px}
+ html body .wf-cookie-banner h2{font-size:1.15rem!important}
+ html body .wf-cookie-banner p{font-size:.85rem!important;line-height:1.45!important}
+ html body .wf-cookie-banner .wf-cookie-choice{min-width:0;font-size:.85rem!important;padding:8px!important}
+ html body .wf-consent-preferences{flex-direction:column;align-items:stretch;gap:10px}
+ html body .wf-consent-option{justify-content:space-between}
+ html body .wf-cookie-banner .wf-consent-save{margin:0;width:100%}
+}
+@media(max-width:320px){html body .wf-cookie-banner .wf-cookie-actions{grid-template-columns:1fr}}
+
+/* Compact single-line footer: preserve all links and consent access. */
+html body footer.wf-footer{
+  padding-block:14px!important;
+  box-sizing:border-box!important;
+}
+html body footer.wf-footer .wf-footer-container{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:calc(100% - 32px)!important;max-width:1800px!important;
+  margin-inline:auto!important;box-sizing:border-box!important;
+  gap:12px!important;
+}
+html body footer.wf-footer .wf-footer-brand{
+  flex:0 0 auto;gap:6px!important;white-space:nowrap;
+}
+html body footer.wf-footer .wf-footer-brand span{
+  font-size:.78rem!important;letter-spacing:.075em!important;
+}
+html body footer.wf-footer .wf-footer-brand img{
+  width:18px!important;height:18px!important;
+}
+html body footer.wf-footer .wf-footer-nav{
+  align-items:center!important;justify-content:center!important;gap:5px 8px!important;
+  font-size:.73rem!important;line-height:1.35!important;
+}
+html body footer.wf-footer .wf-footer-nav > :is(a,button){
+  white-space:nowrap;letter-spacing:.01em!important;
+}
+html body footer.wf-footer .wf-footer-nav > span{
+  font-size:.5rem!important;
+}
+html body footer.wf-footer .wf-footer-right{
+  align-items:center!important;justify-content:center!important;gap:9px!important;
+}
+html body footer.wf-footer .wf-footer-right > div{gap:9px!important}
+html body footer.wf-footer .wf-footer-right a{
+  font-size:.73rem!important;letter-spacing:0!important;white-space:nowrap;
+}
+html body footer.wf-footer .wf-footer-right small{
+  font-size:.67rem!important;white-space:nowrap;letter-spacing:0!important;
+}
+@media(min-width:1200px){
+  html body footer.wf-footer .wf-footer-container{
+    width:calc(100% - 168px)!important;
+    flex-direction:row!important;flex-wrap:nowrap!important;
+    justify-content:space-between!important;gap:clamp(8px,1vw,16px)!important;
+  }
+  html body footer.wf-footer .wf-footer-nav{
+    flex:0 0 auto;flex-wrap:nowrap!important;
+  }
+  html body footer.wf-footer .wf-footer-right{
+    flex:0 0 auto;flex-direction:row!important;flex-wrap:nowrap!important;
+  }
+}
+@media(min-width:768px) and (max-width:1199px){
+  html body footer.wf-footer .wf-footer-container{
+    width:calc(100% - 152px)!important;flex-wrap:wrap!important;
+  }
+  html body footer.wf-footer .wf-footer-nav,
+  html body footer.wf-footer .wf-footer-right{flex-wrap:wrap!important}
+}
+@media(max-width:767px){
+  html body footer.wf-footer{padding-block:16px calc(76px + env(safe-area-inset-bottom,0px))!important}
+  html body footer.wf-footer .wf-footer-container{
+    flex-direction:column!important;gap:12px!important;text-align:center;
+  }
+  html body footer.wf-footer .wf-footer-nav{flex-wrap:wrap!important;gap:8px 10px!important;padding-inline:0!important;font-size:.78rem!important}
+  html body footer.wf-footer .wf-footer-right{flex-direction:column!important;flex-wrap:wrap!important}
+  html body footer.wf-footer .wf-footer-right small{white-space:normal}
+}
+
+/* Bright unified navigation typography — desktop header and mobile drawer. */
+html body header .header-nav-desktop a,
+html body .wf-mobile-drawer a{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;
+  color:#FFFAF3!important;
+  letter-spacing:.012em!important;
+  text-transform:none!important;
+  opacity:1!important;
+}
+html body header .header-nav-desktop a{
+  font-size:clamp(.82rem,1.04vw,.98rem)!important;
+}
+html body .wf-mobile-drawer button > span{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;
+  color:#FFFAF3!important;
+  letter-spacing:.012em!important;
+  text-transform:none!important;
+}
+html body header .wf-get-quote-btn,
+html body .wf-mobile-drawer a.wf-btn--primary{
+  font-family:var(--wf-modern-font)!important;
+  font-weight:400!important;color:#FFFFFF!important;
+  letter-spacing:.012em!important;
+}
+html body header .header-nav-desktop a:focus-visible,
+html body .wf-mobile-drawer a:focus-visible{
+  outline:2px solid #D9B27F!important;outline-offset:3px;
+}
+@media(hover:hover) and (pointer:fine){
+  html body header .header-nav-desktop a:hover{
+    color:#FFFFFF!important;
+  }
+  html body header .header-nav-desktop a:hover::after{
+    transform:scaleX(1);transform-origin:left;
+  }
+}
+@media(max-width:767px){
+  html body .wf-mobile-drawer a{
+    font-size:clamp(.75rem,3.4vw,.92rem)!important;
+    letter-spacing:.005em!important;
+  }
+}
+
+/* Fully square collection corners — exact selectors match panoramic card rules. */
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  --wf-luxury-radius:0px!important;
+  border-radius:0!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  overflow:hidden!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label,.wf-editorial-caption,.wf-editorial-title,img),
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label,img),
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label)::before,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label)::after,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label)::before,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold :is(.wf-card-media,.wf-card-label)::after,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold::before,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold::after,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold::before,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold::after,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary::before,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary::after{
+  border-radius:0!important;
+}
+
+/* Centered split luxury header — symmetric columns keep the brand at the exact midpoint. */
+html body header > .wf-split-header{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;column-gap:clamp(14px,2.1vw,32px)!important;
+}
+html body header .wf-split-header > .wf-logo{
+  grid-column:2;grid-row:1;justify-self:center!important;
+  width:max-content!important;max-width:100%;flex:none;
+}
+html body header .wf-split-header .wf-nav-left{
+  grid-column:1;grid-row:1;justify-self:stretch!important;
+  justify-content:center!important;align-items:center;
+  gap:clamp(16px,2.1vw,34px)!important;
+}
+html body header .wf-split-header > .wf-header-right{
+  grid-column:3;grid-row:1;justify-self:stretch!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  min-width:0;gap:clamp(12px,1.4vw,22px)!important;
+}
+html body header .wf-split-header .wf-nav-right{
+  display:flex;align-items:center;justify-content:center!important;flex:1;
+  gap:clamp(16px,1.8vw,28px)!important;min-width:0;
+}
+html body header .wf-split-header .header-nav-desktop{
+  flex-wrap:nowrap!important;white-space:nowrap;
+}
+html body header .wf-split-header .wf-header-actions{
+  display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:none;
+}
+@media(max-width:1023px){
+  html body header > .wf-split-header{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+    column-gap:8px!important;
+  }
+  html body header .wf-split-header .header-nav-desktop,
+  html body header .wf-split-header .wf-get-quote-btn{display:none!important}
+  html body header .wf-split-header > .wf-header-right{justify-content:flex-end!important}
+  html body header .wf-split-header .wf-header-actions{gap:0}
+}
+
+/* Reference-inspired text-only hero menu — compact framed navigation, modern Jost. */
+html body #top .wf-editorial-overlay{
+  --wf-hero-menu-gap:8px;
+  width:min(1240px,calc(100% - 2 * var(--gutter,24px)))!important;
+  margin:0 auto clamp(22px,4vh,28px)!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid{
+  display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  gap:var(--wf-hero-menu-gap)!important;
+  padding:11px!important;box-sizing:border-box!important;
+  background:rgba(22,18,15,.77)!important;
+  border:1px solid rgba(217,178,127,.48)!important;
+  border-radius:0!important;box-shadow:none!important;
+  backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+  overflow:visible!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  height:28px!important;min-height:28px!important;max-height:28px!important;
+  padding:0 5px!important;margin:0!important;aspect-ratio:auto!important;
+  background:rgba(255,255,255,.025)!important;
+  border:1px solid rgba(217,178,127,.52)!important;border-radius:0!important;
+  box-shadow:none!important;color:#E8C8A1!important;
+  transform:none!important;filter:none!important;
+  text-decoration:none!important;text-transform:none!important;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold .wf-card-media,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold::before,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold::after{
+  display:none!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold .wf-card-label,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold .wf-editorial-caption,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold .wf-editorial-title{
+  position:static!important;inset:auto!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  align-self:center!important;justify-self:center!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  padding:0!important;margin:0!important;gap:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;
+  color:inherit!important;font-family:var(--wf-modern-font)!important;
+  font-size:clamp(.78rem,1vw,.9rem)!important;font-weight:400!important;
+  letter-spacing:.012em!important;line-height:1.15!important;
+  text-align:center!important;text-transform:none!important;text-shadow:none!important;
+  white-space:normal!important;overflow-wrap:normal!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold .wf-card-label::before,
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold .wf-card-label::after{
+  display:none!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold:is(:hover,:active,:focus-visible,.wf-touch-pressed){
+  background:#C4141B!important;border-color:#C4141B!important;color:#FFFFFF!important;
+  transform:none!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold:is(:hover,:active,:focus-visible,.wf-touch-pressed) .wf-card-label{
+  background:transparent!important;color:#FFFFFF!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold:focus-visible{
+  outline:2px solid #FFFAF3!important;outline-offset:2px;
+}
+@media(max-width:1100px){
+  html body #top .wf-editorial-overlay .wf-hero-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay{
+    width:calc(100% - 24px)!important;margin-bottom:18px!important;
+    --wf-hero-menu-gap:6px;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid{padding:7px!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold{
+    height:44px!important;min-height:44px!important;padding:3px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold :is(.wf-card-label,.wf-editorial-caption,.wf-editorial-title){
+    font-size:clamp(.73rem,3.2vw,.9rem)!important;letter-spacing:0!important;
+  }
+}
+
+/* Matching text-only subcategory menus — consistent with the slim hero category navigation. */
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid{
+  display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:8px!important;
+  width:100%!important;padding:11px!important;box-sizing:border-box!important;
+  background:rgba(22,18,15,.77)!important;
+  border:1px solid rgba(217,178,127,.48)!important;
+  border-radius:0!important;box-shadow:none!important;
+  backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+  overflow:visible!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  height:28px!important;min-height:28px!important;max-height:28px!important;
+  padding:0 5px!important;margin:0!important;aspect-ratio:auto!important;
+  background:rgba(255,255,255,.025)!important;
+  border:1px solid rgba(217,178,127,.52)!important;border-radius:0!important;
+  box-shadow:none!important;color:#E8C8A1!important;
+  transform:none!important;filter:none!important;
+  font-family:var(--wf-modern-font)!important;font-weight:400!important;
+  font-size:clamp(.78rem,1vw,.9rem)!important;letter-spacing:.012em!important;
+  line-height:1.15!important;text-align:center!important;
+  text-decoration:none!important;text-transform:none!important;white-space:normal!important;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  background:#C4141B!important;border-color:#C4141B!important;color:#FFFFFF!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary:is(:hover,:active,:focus-visible,.wf-touch-pressed){
+  background:#A80F16!important;border-color:#D94A50!important;color:#FFFFFF!important;filter:none!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold .wf-card-media,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn::before,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn::after,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold .wf-card-label::before,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold .wf-card-label::after{
+  display:none!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold .wf-card-label{
+  position:static!important;inset:auto!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  align-self:center!important;justify-self:center!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  padding:0!important;margin:0!important;gap:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;
+  color:inherit!important;font-family:var(--wf-modern-font)!important;
+  font-size:clamp(.78rem,1vw,.9rem)!important;font-weight:400!important;
+  letter-spacing:.012em!important;line-height:1.15!important;
+  text-align:center!important;text-transform:none!important;text-shadow:none!important;
+  white-space:normal!important;overflow-wrap:normal!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold:is(:hover,:active,:focus-visible,.wf-touch-pressed){
+  background:#C4141B!important;border-color:#C4141B!important;color:#FFFFFF!important;
+  transform:none!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold:is(:hover,:active,:focus-visible,.wf-touch-pressed) .wf-card-label{
+  background:transparent!important;color:#FFFFFF!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn:focus-visible{
+  outline:2px solid #FFFAF3!important;outline-offset:2px;
+}
+@media(max-width:1100px){
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+    height:36px!important;min-height:36px!important;max-height:36px!important;
+  }
+}
+@media(max-width:767px){
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid{
+    padding:7px!important;gap:6px!important;
+  }
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+    height:44px!important;min-height:44px!important;max-height:44px!important;
+    padding:3px!important;font-size:clamp(.73rem,3.2vw,.9rem)!important;letter-spacing:0!important;
+  }
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold .wf-card-label{
+    font-size:clamp(.73rem,3.2vw,.9rem)!important;letter-spacing:0!important;
+  }
+}
+
+/* Raised category navigation — consistent breathing room above each section's bottom edge. */
+html body #top .wf-editorial-overlay{
+  margin-bottom:calc(clamp(22px,4vh,28px) + 20px)!important;
+}
+html body .wf-cat-section .wf-cat-content{
+  padding-bottom:calc(clamp(10px,1.7vh,16px) + 20px)!important;
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay{margin-bottom:30px!important}
+  html body .wf-cat-section .wf-cat-content{padding-bottom:26px!important}
+}
+</style>
 </head>
 <body>
 <noscript>
@@ -204,14 +2122,14 @@
     <p>Premium home interior finishing company with 10+ years experience and 500+ completed residential &amp; commercial projects.</p>
     <h2>Our Categories</h2>
     <ul>
-      <li><strong>Wallpapers</strong> — Elegant textures, patterns, and custom designs for every room.</li>
-      <li><strong>Wall Panels</strong> — Premium wall panel solutions for TV walls, bedrooms, offices, and feature walls.</li>
-      <li><strong>Wall Blinds</strong> — Stylish privacy, light control, and modern window solutions.</li>
+      <li><strong>Wallpapers</strong> — From textured vinyl to metallic wallpapers, discover finishes that give every room its own character.</li>
+      <li><strong>Wall Panels</strong> — Bring depth to feature walls with refined WPC, PVC and 3D wall panels.</li>
+      <li><strong>Wall Blinds</strong> — Control light beautifully with roller, zebra and wooden blinds tailored to your space.</li>
       <li><strong>Ceiling</strong> — False ceiling designs with gypsum, PVC panels, and LED cove lighting.</li>
-      <li><strong>Moulding</strong> — Decorative wall moulding and trims for elegant interior finishing.</li>
-      <li><strong>Flooring</strong> — Durable, stylish, and premium flooring for homes, offices, and commercial spaces.</li>
-      <li><strong>Motorized Curtains</strong> — Smart curtains for effortless comfort, privacy, and luxury living.</li>
-      <li><strong>Turnkey Interior Works</strong> — From concept to completion, we design and deliver complete interior solutions.</li>
+      <li><strong>Moulding</strong> — Add architectural character with decorative wall moulding, classic frames and elegant trims.</li>
+      <li><strong>Flooring</strong> — Ground your interiors in timeless style with wooden, SPC, vinyl and laminate flooring.</li>
+      <li><strong>Motorized Curtains</strong> — Enjoy effortless light control with motorized curtains, sheer fabrics and blackout options.</li>
+      <li><strong>Turnkey Interior Works</strong> — From design to finishing, bring homes, apartments and commercial interiors together with turnkey solutions.</li>
     </ul>
     <p>Showroom: Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road, Rawalpindi. Phone: 0300-2444460. Email: info@wallnfloor.com.</p>
     <p>Serving Rawalpindi &amp; Islamabad including DHA, Bahria Town, F-6 to G-11, and surrounding areas.</p>
@@ -616,7 +2534,10 @@
 
     <!-- 01 HEADER -->
   <header style="position:fixed; inset:0 0 auto; z-index:40; background:rgba(16,13,11,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:background 0.3s ease, border-color 0.3s ease;">
-    <div style="width:min(1320px, 100% - 2 * var(--gutter)); margin-inline:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.2rem; padding-block:1rem;">
+    <div class="wf-split-header" style="width:min(1320px, 100% - 2 * var(--gutter)); margin-inline:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.2rem; padding-block:1rem;">
+      <nav class="header-nav-desktop wf-nav-left" aria-label="Main navigation"><a href="index.html">Home</a>
+        <a href="about-us.html">About</a>
+        <a href="contact-us.html">Contact Us</a></nav>
       <a href="index.html" class="wf-logo" aria-label="Wall & Floor home">
         <img loading="eager" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" width="150" height="151" decoding="async" />
         <span class="wf-logo-text">
@@ -624,18 +2545,15 @@
           <span class="wf-logo-sub"><span class="wf-logo-sub-text">Home <span class="wf-red-text">Interior</span></span></span>
         </span>
       </a>
-      <nav style="display:flex; align-items:center; gap:1.6rem; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; justify-self:center;" class="header-nav-desktop">
-        <a href="index.html">Home</a>
-        <a href="about-us.html">About</a>
-        <a href="contact-us.html">Contact Us</a>
-        <a href="blog.html">Blog</a>
-        <a href="interior-cost-calculator.html">Quick Estimate</a>
-      </nav>
-      <div style="display:flex; align-items:center; gap:1rem; flex:none; justify-self:end;">
+      <div class="wf-header-right" style="display:flex; align-items:center; gap:1rem; flex:none; justify-self:end;">
+        <nav class="header-nav-desktop wf-nav-right" aria-label="Journal and estimates"><a href="blog.html">Blog</a>
+        <a href="interior-cost-calculator.html">Quick Estimate</a></nav>
+        <div class="wf-header-actions">
         <a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20am%20interested%20in%20your%20interior%20services." target="_blank" rel="noopener noreferrer" class="wf-btn wf-btn--primary wf-get-quote-btn" style="white-space:nowrap; padding:0.5rem 0.9rem; font-size:0.68rem;">Get Quote</a>
         <button onClick="{{ toggleMenu }}" aria-label="Open menu" onclick="wfToggleMenu(event)" style="display:inline-flex; align-items:center; justify-content:center; width:2.4rem; height:2.4rem; border-radius:var(--radius-xs); border:1px solid var(--border-strong); background:rgba(255,255,255,0.04); color:var(--text-strong); cursor:pointer;" class="header-menu-btn">
           <svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
         </button>
+      </div>
       </div>
     </div>
   </header>
@@ -690,25 +2608,27 @@
     </video><button type="button" id="wf-motion-toggle" aria-pressed="false">Play background motion</button>
     
     <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(16,13,11,0.28) 0%, rgba(16,13,11,0) 22%); z-index:1;"></div>
-    <div style="position:relative; z-index:2; width:min(1240px, 100% - 2 * var(--gutter)); margin-inline:auto; padding-bottom:2rem;">
+    <div class="wf-editorial-hero-copy" style="position:relative; z-index:2; width:min(1240px, 100% - 2 * var(--gutter)); margin-inline:auto; padding-bottom:2rem;">
       <div style="margin-bottom:clamp(8rem, 28vh, 18rem); display:flex; flex-direction:column; align-items:center; text-align:center;">
         <h1 style="font-family:var(--font-display); font-weight:600; line-height:1.08; font-size:clamp(1.1rem, 0.5rem + 3.5vw, 3rem); color:var(--text-strong); margin:0; text-transform:uppercase;">Home <span style="color:var(--accent-gold);">Interiors</span></h1>
         <div style="width:64px; height:4px; background:var(--wf-red, #C4141B); margin:0.5rem auto 0.6rem;"></div>
-        <p style="color:var(--text-dim); font-weight:500; font-size:clamp(0.65rem, 0.55rem + 0.6vw, 0.78rem); line-height:1.5; width:100%; max-width:800px; margin:0 auto;">Where every surface speaks luxury. We provide the best wallpapers, SPC flooring, wall panels, and turnkey interior solutions in Rawalpindi & Islamabad.</p>
+        <p style="color:var(--text-dim); font-weight:500; font-size:clamp(0.65rem, 0.55rem + 0.6vw, 0.78rem); line-height:1.5; width:100%; max-width:800px; margin:0 auto;">Discover wallpapers, wall panels, flooring and tailored interior design solutions in Islamabad and Rawalpindi.</p>
       </div>
-      <div class="wf-hero-grid">
-        <a href="#wallpapers" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.00s;">Wallpapers</a>
-        <a href="#wall-panels" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.08s;">Wall Panels</a>
-        <a href="#wall-blinds" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.16s;">Wall Blinds</a>
-        <a href="#ceiling" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.24s;">Ceiling</a>
-        <a href="#moulding" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.32s;">Moulding</a>
-        <a href="#flooring" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.40s;">Flooring</a>
-        <a href="#curtains" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.48s;">Curtains</a>
-        <a href="#turnkey" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.56s;">Turnkey</a>
-      </div>
+      
     </div>
+  <div class="wf-editorial-overlay" aria-label="Explore our interior collections"><div class="wf-hero-grid">
+        <a href="#wallpapers" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.00s;"><span class="wf-card-label">Wallpapers</span></a>
+        <a href="#wall-panels" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.08s;"><span class="wf-card-label">Wall Panels</span></a>
+        <a href="#wall-blinds" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.16s;"><span class="wf-card-label">Wall Blinds</span></a>
+        <a href="#ceiling" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.24s;"><span class="wf-card-label">Ceiling</span></a>
+        <a href="#moulding" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.32s;"><span class="wf-card-label">Moulding</span></a>
+        <a href="#flooring" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.40s;"><span class="wf-card-label">Flooring</span></a>
+        <a href="#curtains" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.48s;"><span class="wf-card-label">Curtains</span></a>
+        <a href="#turnkey" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.56s;"><span class="wf-card-label">Turnkey</span></a>
+      </div></div>
   </section>
 
+  
   <!-- 03-10 CATEGORY SECTIONS -->
     <section id="wallpapers" ref="{{ catById.wallpapers.setRef }}" class="wf-cat-section" style="{{ catById.wallpapers.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-wallpapers-poster.webp" alt="Wallpapers" style="{{ catById.wallpapers.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-wallpapers-poster-a961e124-480w.webp 480w, assets/responsive/wf-wallpapers-poster-a961e124-768w.webp 768w, assets/responsive/wf-wallpapers-poster-a961e124-1200w.webp 1200w, assets/wf-wallpapers-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
@@ -723,14 +2643,14 @@
           <a href="wallpapers.html" style="color:inherit; text-decoration:none;">Wallpapers</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Elegant textures, patterns, and custom designs for every room</p>
+        <p class="wf-cat-desc">From textured vinyl to metallic wallpapers, discover finishes that give every room its own character.</p>
         <sc-if value="{{ catById.wallpapers.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
-                          <a href="premium-metallic.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Premium Metallic</a>
-              <a href="non-woven.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Non Woven</a>
-              <a href="vinyl-paper.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Vinyl Paper</a>
-              <a href="suede-paper.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Suede Paper</a>
-              <a href="silk-texture.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Silk / Texture</a>
+                          <a href="premium-metallic.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Premium Metallic</span></a>
+              <a href="non-woven.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Non Woven</span></a>
+              <a href="vinyl-paper.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Vinyl Paper</span></a>
+              <a href="suede-paper.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Suede Paper</span></a>
+              <a href="silk-texture.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Silk / Texture</span></a>
             <button onClick="{{ catById.wallpapers.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
           </div>
         </sc-if>
@@ -820,14 +2740,14 @@
           <a href="wall-panels.html" style="color:inherit; text-decoration:none;">Wall Panels</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Premium wall panel solutions for TV walls, bedrooms, offices, and feature walls.</p>
+        <p class="wf-cat-desc">Bring depth to feature walls with refined WPC, PVC and 3D wall panels.</p>
         <sc-if value="{{ catById.wallPanels.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
-                          <a href="pvc-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">PVC Panel</a>
-              <a href="wpc-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">WPC Panel</a>
-              <a href="ps-solid-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">PS Solid Panel</a>
-              <a href="3d-wall-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">3D Wall Panel</a>
-              <a href="pu-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">PU Panel</a>
+                          <a href="pvc-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">PVC Panel</span></a>
+              <a href="wpc-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">WPC Panel</span></a>
+              <a href="ps-solid-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">PS Solid Panel</span></a>
+              <a href="3d-wall-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">3D Wall Panel</span></a>
+              <a href="pu-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">PU Panel</span></a>
             <button onClick="{{ catById.wallPanels.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
           </div>
         </sc-if>
@@ -913,14 +2833,14 @@
           <a href="wall-blinds.html" style="color:inherit; text-decoration:none;">Wall Blinds</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Stylish privacy, light control, and modern window solutions.</p>
+        <p class="wf-cat-desc">Control light beautifully with roller, zebra and wooden blinds tailored to your space.</p>
         <sc-if value="{{ catById.wallBlinds.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
-                          <a href="roller-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Roller Blinds</a>
-              <a href="zebra-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Zebra Blinds</a>
-              <a href="wooden-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Wooden Blinds</a>
-              <a href="vertical-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Vertical Blinds</a>
-              <a href="roman.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Roman Blinds</a>
+                          <a href="roller-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Roller Blinds</span></a>
+              <a href="zebra-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Zebra Blinds</span></a>
+              <a href="wooden-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Wooden Blinds</span></a>
+              <a href="vertical-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Vertical Blinds</span></a>
+              <a href="roman.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Roman Blinds</span></a>
             <button onClick="{{ catById.wallBlinds.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
           </div>
         </sc-if>
@@ -994,14 +2914,14 @@
           <a href="ceiling.html" style="color:inherit; text-decoration:none;">Ceiling</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Luxury ceiling designs with modern lighting and elegant finishing.</p>
+        <p class="wf-cat-desc">Create a striking fifth wall with gypsum false ceilings, 3D designs and refined lighting.</p>
         <sc-if value="{{ catById.ceiling.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
-                          <a href="pvc-ceiling-panels.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">PVC Ceiling Panels</a>
-              <a href="false-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">False Ceiling</a>
-              <a href="wooden-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Wooden Ceiling</a>
-              <a href="gypsum-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Gypsum Ceiling</a>
-              <a href="3d-ceiling-designs.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">3D Ceiling Designs</a>
+                          <a href="pvc-ceiling-panels.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">PVC Ceiling Panels</span></a>
+              <a href="false-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">False Ceiling</span></a>
+              <a href="wooden-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Wooden Ceiling</span></a>
+              <a href="gypsum-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Gypsum Ceiling</span></a>
+              <a href="3d-ceiling-designs.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">3D Ceiling Designs</span></a>
             <button onClick="{{ catById.ceiling.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
           </div>
         </sc-if>
@@ -1075,14 +2995,14 @@
           <a href="moulding.html" style="color:inherit; text-decoration:none;">Moulding</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Decorative wall moulding and trims for elegant interior finishing.</p>
+        <p class="wf-cat-desc">Add architectural character with decorative wall moulding, classic frames and elegant trims.</p>
         <sc-if value="{{ catById.moulding.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
-                          <a href="wall-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Wall Moulding</a>
-              <a href="ceiling-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Ceiling Moulding</a>
-              <a href="decorative-trims.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Decorative Trims</a>
-              <a href="panel-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Panel Moulding</a>
-              <a href="classic-wall-frames.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Classic Wall Frames</a>
+                          <a href="wall-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Wall Moulding</span></a>
+              <a href="ceiling-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Ceiling Moulding</span></a>
+              <a href="decorative-trims.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Decorative Trims</span></a>
+              <a href="panel-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Panel Moulding</span></a>
+              <a href="classic-wall-frames.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Classic Wall Frames</span></a>
             <button onClick="{{ catById.moulding.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
           </div>
         </sc-if>
@@ -1156,14 +3076,14 @@
           <a href="flooring.html" style="color:inherit; text-decoration:none;">Flooring</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Durable, stylish, and premium flooring for homes, offices, and commercial spaces.</p>
+        <p class="wf-cat-desc">Ground your interiors in timeless style with wooden, SPC, vinyl and laminate flooring.</p>
         <sc-if value="{{ catById.flooring.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
-                          <a href="wooden-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Wooden Flooring</a>
-              <a href="vinyl-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Vinyl Flooring</a>
-              <a href="spc-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">SPC Flooring</a>
-              <a href="laminate-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Laminate Flooring</a>
-              <a href="pvc-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">PVC Flooring</a>
+                          <a href="wooden-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Wooden Flooring</span></a>
+              <a href="vinyl-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Vinyl Flooring</span></a>
+              <a href="spc-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">SPC Flooring</span></a>
+              <a href="laminate-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Laminate Flooring</span></a>
+              <a href="pvc-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">PVC Flooring</span></a>
             <button onClick="{{ catById.flooring.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
           </div>
         </sc-if>
@@ -1245,14 +3165,14 @@
           <a href="motorized-curtains.html" style="color:inherit; text-decoration:none;">Motorized Curtains</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Smart curtains for effortless comfort, privacy, and luxury living.</p>
+        <p class="wf-cat-desc">Enjoy effortless light control with motorized curtains, sheer fabrics and blackout options.</p>
         <sc-if value="{{ catById.curtains.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
-                          <a href="sheer.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Sheer</a>
-              <a href="blackout.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Blackout</a>
-              <a href="ripple-fold.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Ripple Fold</a>
-              <a href="pleated.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Pleated</a>
-              <a href="smart-tracks.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Smart Tracks</a>
+                          <a href="sheer.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Sheer</span></a>
+              <a href="blackout.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Blackout</span></a>
+              <a href="ripple-fold.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Ripple Fold</span></a>
+              <a href="pleated.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Pleated</span></a>
+              <a href="smart-tracks.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Smart Tracks</span></a>
             <button onClick="{{ catById.curtains.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
           </div>
         </sc-if>
@@ -1330,14 +3250,14 @@
           <a href="turnkey-interior-works.html" style="color:inherit; text-decoration:none;">Turnkey Interior Works</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">From concept to completion, we design and deliver complete interior solutions.</p>
+        <p class="wf-cat-desc">From design to finishing, bring homes, apartments and commercial interiors together with turnkey solutions.</p>
         <sc-if value="{{ catById.turnkey.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
-                          <a href="complete-home-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Home Interior</a>
-              <a href="apartment-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Apartment</a>
-              <a href="villa-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Villa</a>
-              <a href="office-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Office</a>
-              <a href="commercial-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Commercial</a>
+                          <a href="complete-home-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Home Interior</span></a>
+              <a href="apartment-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Apartment</span></a>
+              <a href="villa-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Villa</span></a>
+              <a href="office-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Office</span></a>
+              <a href="commercial-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Commercial</span></a>
             <button onClick="{{ catById.turnkey.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
           </div>
         </sc-if>
@@ -1602,6 +3522,8 @@
         <a href="privacy-policy.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Privacy Policy</a>
         <span style="color:rgba(212,163,74,0.35); font-size:0.6rem;">•</span>
         <a href="terms-conditions.html" style="color:var(--text-dim); text-decoration:none; transition:color 0.25s;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">Terms &amp; Conditions</a>
+        <span aria-hidden="true" style="color:rgba(212,163,74,0.35);font-size:0.6rem;">•</span>
+        <button type="button" class="wf-cookie-settings wf-consent-footer-link" data-wf-cookie-settings>Cookie settings</button>
       </div>
 
       <div class="wf-footer-right">
@@ -1633,7 +3555,7 @@ const WA_TEXT = (label) => `Hi Wall & Floor, I'm interested in ${label}. Could y
 const CATEGORY_DEFS = [
   {
     id: 'wallpapers', num: '03', anchor: '#wallpapers', eyebrow: 'Walls', title: 'Wallpapers', navIcon: 'image',
-    desc: 'Elegant textures, patterns, and custom designs for every room',
+    desc: 'From textured vinyl to metallic wallpapers, discover finishes that give every room its own character.',
     buttonLabel: 'Explore Wallpaper Collection', popupTitle: 'Explore Wallpaper Collection',
     image: 'assets/wf-wallpapers-poster.webp',
     video: 'assets/wf-wallpapers-video.mp4',
@@ -1641,7 +3563,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'wall-panels', num: '04', anchor: '#wall-panels', eyebrow: 'Walls', title: 'Wall Panels', navIcon: 'layout-panel-left',
-    desc: 'Premium wall panel solutions for TV walls, bedrooms, offices, and feature walls.',
+    desc: 'Bring depth to feature walls with refined WPC, PVC and 3D wall panels.',
     buttonLabel: 'Explore Wall Panel Collection', popupTitle: 'Explore Wall Panel Collection',
     image: 'assets/wf-wallpanels-poster.webp',
     video: 'assets/wf-wallpanels-video.mp4',
@@ -1649,7 +3571,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'wall-blinds', num: '05', anchor: '#wall-blinds', eyebrow: 'Windows', title: 'Wall Blinds', navIcon: 'blinds',
-    desc: 'Stylish privacy, light control, and modern window solutions.',
+    desc: 'Control light beautifully with roller, zebra and wooden blinds tailored to your space.',
     buttonLabel: 'Explore Wall Blinds', popupTitle: 'Explore Wall Blinds Collection',
     image: 'assets/wf-blinds-poster.webp',
     video: 'assets/wf-blinds-video.mp4',
@@ -1657,7 +3579,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'ceiling', num: '06', anchor: '#ceiling', eyebrow: 'Ceilings', title: 'Ceiling', navIcon: 'lamp-ceiling',
-    desc: 'Luxury ceiling designs with modern lighting and elegant finishing.',
+    desc: 'Create a striking fifth wall with gypsum false ceilings, 3D designs and refined lighting.',
     buttonLabel: 'Explore Ceiling Designs', popupTitle: 'Explore Ceiling Collection',
     image: 'assets/wf-ceiling-poster.webp',
     video: 'assets/wf-ceiling-video.mp4',
@@ -1665,7 +3587,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'moulding', num: '07', anchor: '#moulding', eyebrow: 'Trims', title: 'Moulding', navIcon: 'frame',
-    desc: 'Decorative wall moulding and trims for elegant interior finishing.',
+    desc: 'Add architectural character with decorative wall moulding, classic frames and elegant trims.',
     buttonLabel: 'Explore Moulding Designs', popupTitle: 'Explore Moulding Collection',
     image: 'assets/wf-moulding-poster.webp',
     video: 'assets/wf-moulding-video.mp4',
@@ -1673,7 +3595,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'flooring', num: '08', anchor: '#flooring', eyebrow: 'Floors', title: 'Flooring', navIcon: 'grid-3x3',
-    desc: 'Durable, stylish, and premium flooring for homes, offices, and commercial spaces.',
+    desc: 'Ground your interiors in timeless style with wooden, SPC, vinyl and laminate flooring.',
     buttonLabel: 'Explore Flooring Collection', popupTitle: 'Explore Flooring Collection',
     image: 'assets/wf-flooring-poster.webp',
     video: 'assets/wf-flooring-video.mp4',
@@ -1681,7 +3603,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'curtains', num: '09', anchor: '#curtains', eyebrow: 'Windows', title: 'Motorized Curtains', navIcon: 'sparkle',
-    desc: 'Smart curtains for effortless comfort, privacy, and luxury living.',
+    desc: 'Enjoy effortless light control with motorized curtains, sheer fabrics and blackout options.',
     buttonLabel: 'Explore Motorized Curtains', popupTitle: 'Explore Motorized Curtains Collection',
     image: 'assets/wf-curtains-poster.webp',
     video: 'assets/wf-curtains-video.mp4',
@@ -1690,7 +3612,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'turnkey', num: '10', anchor: '#turnkey', eyebrow: 'Execution', title: 'Turnkey Interior Works', navIcon: 'key-round',
-    desc: 'From concept to completion, we design and deliver complete interior solutions.',
+    desc: 'From design to finishing, bring homes, apartments and commercial interiors together with turnkey solutions.',
     buttonLabel: 'Explore Turnkey Services', popupTitle: 'Turnkey Interior Services',
     image: 'assets/wf-turnkey-poster.webp',
     video: 'assets/wf-turnkey-video.mp4',
@@ -2153,6 +4075,42 @@ class Component extends DCLogic {
       }
     });
   });
+</script>
+
+<script id="wf-mobile-card-feedback">
+(function(){
+  "use strict";
+  const selector="#top .wf-hero-grid > a.wf-btn--gold, .wf-cat-section .wf-cat-btn-grid > a.wf-btn--gold, .wf-cat-section .wf-cat-btn-grid > .wf-btn--primary";
+  let pressed=null,pointerId=null,startX=0,startY=0,releaseTimer=0;
+  function clear(){
+    if(releaseTimer){window.clearTimeout(releaseTimer);releaseTimer=0;}
+    if(pressed)pressed.classList.remove("wf-touch-pressed");
+    pressed=null;pointerId=null;
+  }
+  document.addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="touch" && e.pointerType!=="pen")return;
+    if(!e.isPrimary)return;
+    clear();
+    const card=e.target instanceof Element?e.target.closest(selector):null;
+    if(!card)return;
+    pressed=card;pointerId=e.pointerId;startX=e.clientX;startY=e.clientY;
+    card.classList.add("wf-touch-pressed");
+  },{capture:true,passive:true});
+  document.addEventListener("pointermove",function(e){
+    if(pressed && pointerId===e.pointerId && Math.hypot(e.clientX-startX,e.clientY-startY)>10)clear();
+  },{capture:true,passive:true});
+  document.addEventListener("pointerup",function(e){
+    if(pressed && pointerId===e.pointerId){
+      pointerId=null;
+      releaseTimer=window.setTimeout(clear,160);
+    }
+  },{capture:true,passive:true});
+  document.addEventListener("pointercancel",function(e){if(pointerId===e.pointerId)clear();},{capture:true,passive:true});
+  window.addEventListener("scroll",clear,{passive:true});
+  window.addEventListener("pagehide",clear);
+  window.addEventListener("pageshow",clear);
+  document.addEventListener("visibilitychange",function(){if(document.hidden)clear();});
+})();
 </script>
 </body>
 </html>
