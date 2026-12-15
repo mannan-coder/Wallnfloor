@@ -197,7 +197,7 @@
 
 <meta property="og:image:height" content="720" />
 <!-- Typography-only preview: original layout, content, media, colors and scripts retained. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap">
 <style id="wf-typography-2026">
 html body {--wf-2026-display:"Outfit","Segoe UI",Arial,sans-serif;--wf-2026-body:"Manrope","Segoe UI",Arial,sans-serif;font-family:var(--wf-2026-body)!important}
 html body :is(p,nav a,button,.wf-btn,.wf-cat-desc,.wf-footer-nav,.wf-footer-right,.wf-mobile-drawer) {font-family:var(--wf-2026-body)!important}
@@ -222,6 +222,25 @@ html body .wf-cat-title {font-size:clamp(1.7rem,6.6vw,2.65rem)!important}
 html body .wf-cat-desc {font-size:.78rem!important}
 html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!important;letter-spacing:0!important}
 }
+
+/* Refined editorial type on original moving backgrounds. No card/layout overrides. */
+html body #top h1,html body .wf-cat-title,html body .wf-cat-title a {
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-weight:600!important;letter-spacing:-.025em!important;
+  text-shadow:0 2px 5px rgba(0,0,0,.65),0 5px 25px rgba(0,0,0,.48);
+  background:transparent!important;
+}
+html body #top h1 {font-size:clamp(2.8rem,5.8vw,5.75rem)!important;line-height:1.02!important}
+html body #top h1 span {font-weight:600!important}
+html body .wf-cat-title {font-size:clamp(2.6rem,4.5vw,4.65rem)!important;line-height:1.04!important;color:#fff8ed!important}
+html body .wf-cat-title a {color:inherit!important}
+html body .wf-cat-title a:hover,html body .wf-cat-title a:focus-visible {color:var(--accent-gold)!important}
+html body .wf-cat-desc {font-family:var(--wf-2026-body)!important;font-size:clamp(.9rem,1.15vw,1.08rem)!important;font-weight:500!important;letter-spacing:.012em!important;line-height:1.65!important;color:#fff7ed!important;text-shadow:0 1px 4px #000,0 3px 14px #000c;background:transparent!important;text-wrap:pretty}
+@media(max-width:767px){
+ html body #top h1 {font-size:clamp(2.5rem,9vw,3.6rem)!important}
+ html body .wf-cat-title {font-size:clamp(2.1rem,7.6vw,3.1rem)!important}
+ html body .wf-cat-desc {font-size:.86rem!important;line-height:1.55!important}
+}
 </style>
 </head>
 <body>
@@ -231,14 +250,14 @@ html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!imp
     <p>Premium home interior finishing company with 10+ years experience and 500+ completed residential &amp; commercial projects.</p>
     <h2>Our Categories</h2>
     <ul>
-      <li><strong>Wallpapers</strong> — Elegant textures, patterns, and custom designs for every room.</li>
-      <li><strong>Wall Panels</strong> — Premium wall panel solutions for TV walls, bedrooms, offices, and feature walls.</li>
-      <li><strong>Wall Blinds</strong> — Stylish privacy, light control, and modern window solutions.</li>
+      <li><strong>Wallpapers</strong> — Distinctive patterns and rich textures that give walls a character of their own.</li>
+      <li><strong>Wall Panels</strong> — Architectural depth and refined finishes for walls that make a statement.</li>
+      <li><strong>Wall Blinds</strong> — Beautifully balanced light and privacy, tailored to your windows.</li>
       <li><strong>Ceiling</strong> — False ceiling designs with gypsum, PVC panels, and LED cove lighting.</li>
-      <li><strong>Moulding</strong> — Decorative wall moulding and trims for elegant interior finishing.</li>
-      <li><strong>Flooring</strong> — Durable, stylish, and premium flooring for homes, offices, and commercial spaces.</li>
-      <li><strong>Motorized Curtains</strong> — Smart curtains for effortless comfort, privacy, and luxury living.</li>
-      <li><strong>Turnkey Interior Works</strong> — From concept to completion, we design and deliver complete interior solutions.</li>
+      <li><strong>Moulding</strong> — Elegant profiles and intricate detailing that bring character to every wall.</li>
+      <li><strong>Flooring</strong> — Beautiful surfaces underfoot, chosen for everyday living and lasting style.</li>
+      <li><strong>Motorized Curtains</strong> — Soft fabrics and effortless motion for a more considered way to live.</li>
+      <li><strong>Turnkey Interior Works</strong> — Thoughtfully designed interiors, brought together from concept to completion.</li>
     </ul>
     <p>Showroom: Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road, Rawalpindi. Phone: 0300-2444460. Email: info@wallnfloor.com.</p>
     <p>Serving Rawalpindi &amp; Islamabad including DHA, Bahria Town, F-6 to G-11, and surrounding areas.</p>
@@ -750,7 +769,7 @@ html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!imp
           <a href="wallpapers.html" style="color:inherit; text-decoration:none;">Wallpapers</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Elegant textures, patterns, and custom designs for every room</p>
+        <p class="wf-cat-desc">Distinctive patterns and rich textures that give walls a character of their own.</p>
         <sc-if value="{{ catById.wallpapers.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
                           <a href="premium-metallic.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Premium Metallic</a>
@@ -847,7 +866,7 @@ html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!imp
           <a href="wall-panels.html" style="color:inherit; text-decoration:none;">Wall Panels</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Premium wall panel solutions for TV walls, bedrooms, offices, and feature walls.</p>
+        <p class="wf-cat-desc">Architectural depth and refined finishes for walls that make a statement.</p>
         <sc-if value="{{ catById.wallPanels.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
                           <a href="pvc-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">PVC Panel</a>
@@ -940,7 +959,7 @@ html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!imp
           <a href="wall-blinds.html" style="color:inherit; text-decoration:none;">Wall Blinds</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Stylish privacy, light control, and modern window solutions.</p>
+        <p class="wf-cat-desc">Beautifully balanced light and privacy, tailored to your windows.</p>
         <sc-if value="{{ catById.wallBlinds.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
                           <a href="roller-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Roller Blinds</a>
@@ -1021,7 +1040,7 @@ html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!imp
           <a href="ceiling.html" style="color:inherit; text-decoration:none;">Ceiling</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Luxury ceiling designs with modern lighting and elegant finishing.</p>
+        <p class="wf-cat-desc">Sculptural ceilings and ambient lighting that elevate the entire room.</p>
         <sc-if value="{{ catById.ceiling.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
                           <a href="pvc-ceiling-panels.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">PVC Ceiling Panels</a>
@@ -1102,7 +1121,7 @@ html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!imp
           <a href="moulding.html" style="color:inherit; text-decoration:none;">Moulding</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Decorative wall moulding and trims for elegant interior finishing.</p>
+        <p class="wf-cat-desc">Elegant profiles and intricate detailing that bring character to every wall.</p>
         <sc-if value="{{ catById.moulding.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
                           <a href="wall-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Wall Moulding</a>
@@ -1183,7 +1202,7 @@ html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!imp
           <a href="flooring.html" style="color:inherit; text-decoration:none;">Flooring</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Durable, stylish, and premium flooring for homes, offices, and commercial spaces.</p>
+        <p class="wf-cat-desc">Beautiful surfaces underfoot, chosen for everyday living and lasting style.</p>
         <sc-if value="{{ catById.flooring.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
                           <a href="wooden-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Wooden Flooring</a>
@@ -1272,7 +1291,7 @@ html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!imp
           <a href="motorized-curtains.html" style="color:inherit; text-decoration:none;">Motorized Curtains</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">Smart curtains for effortless comfort, privacy, and luxury living.</p>
+        <p class="wf-cat-desc">Soft fabrics and effortless motion for a more considered way to live.</p>
         <sc-if value="{{ catById.curtains.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
                           <a href="sheer.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Sheer</a>
@@ -1357,7 +1376,7 @@ html body .wf-hero-chip,html body .wf-cat-btn-grid .wf-btn {font-size:.63rem!imp
           <a href="turnkey-interior-works.html" style="color:inherit; text-decoration:none;">Turnkey Interior Works</a>
         </h2>
         <div class="wf-cat-red-line" style="width:48px; height:3px; background:var(--wf-red, #C4141B); margin:0.4rem 0 0.5rem; transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;"></div>
-        <p class="wf-cat-desc">From concept to completion, we design and deliver complete interior solutions.</p>
+        <p class="wf-cat-desc">Thoughtfully designed interiors, brought together from concept to completion.</p>
         <sc-if value="{{ catById.turnkey.showTypesPopup }}" hint-placeholder-val="{{ false }}">
           <div class="wf-cat-btn-grid">
                           <a href="complete-home-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;">Home Interior</a>
@@ -1660,7 +1679,7 @@ const WA_TEXT = (label) => `Hi Wall & Floor, I'm interested in ${label}. Could y
 const CATEGORY_DEFS = [
   {
     id: 'wallpapers', num: '03', anchor: '#wallpapers', eyebrow: 'Walls', title: 'Wallpapers', navIcon: 'image',
-    desc: 'Elegant textures, patterns, and custom designs for every room',
+    desc: 'Distinctive patterns and rich textures that give walls a character of their own.',
     buttonLabel: 'Explore Wallpaper Collection', popupTitle: 'Explore Wallpaper Collection',
     image: 'assets/wf-wallpapers-poster.webp',
     video: 'assets/wf-wallpapers-video.mp4',
@@ -1668,7 +1687,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'wall-panels', num: '04', anchor: '#wall-panels', eyebrow: 'Walls', title: 'Wall Panels', navIcon: 'layout-panel-left',
-    desc: 'Premium wall panel solutions for TV walls, bedrooms, offices, and feature walls.',
+    desc: 'Architectural depth and refined finishes for walls that make a statement.',
     buttonLabel: 'Explore Wall Panel Collection', popupTitle: 'Explore Wall Panel Collection',
     image: 'assets/wf-wallpanels-poster.webp',
     video: 'assets/wf-wallpanels-video.mp4',
@@ -1676,7 +1695,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'wall-blinds', num: '05', anchor: '#wall-blinds', eyebrow: 'Windows', title: 'Wall Blinds', navIcon: 'blinds',
-    desc: 'Stylish privacy, light control, and modern window solutions.',
+    desc: 'Beautifully balanced light and privacy, tailored to your windows.',
     buttonLabel: 'Explore Wall Blinds', popupTitle: 'Explore Wall Blinds Collection',
     image: 'assets/wf-blinds-poster.webp',
     video: 'assets/wf-blinds-video.mp4',
@@ -1684,7 +1703,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'ceiling', num: '06', anchor: '#ceiling', eyebrow: 'Ceilings', title: 'Ceiling', navIcon: 'lamp-ceiling',
-    desc: 'Luxury ceiling designs with modern lighting and elegant finishing.',
+    desc: 'Sculptural ceilings and ambient lighting that elevate the entire room.',
     buttonLabel: 'Explore Ceiling Designs', popupTitle: 'Explore Ceiling Collection',
     image: 'assets/wf-ceiling-poster.webp',
     video: 'assets/wf-ceiling-video.mp4',
@@ -1692,7 +1711,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'moulding', num: '07', anchor: '#moulding', eyebrow: 'Trims', title: 'Moulding', navIcon: 'frame',
-    desc: 'Decorative wall moulding and trims for elegant interior finishing.',
+    desc: 'Elegant profiles and intricate detailing that bring character to every wall.',
     buttonLabel: 'Explore Moulding Designs', popupTitle: 'Explore Moulding Collection',
     image: 'assets/wf-moulding-poster.webp',
     video: 'assets/wf-moulding-video.mp4',
@@ -1700,7 +1719,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'flooring', num: '08', anchor: '#flooring', eyebrow: 'Floors', title: 'Flooring', navIcon: 'grid-3x3',
-    desc: 'Durable, stylish, and premium flooring for homes, offices, and commercial spaces.',
+    desc: 'Beautiful surfaces underfoot, chosen for everyday living and lasting style.',
     buttonLabel: 'Explore Flooring Collection', popupTitle: 'Explore Flooring Collection',
     image: 'assets/wf-flooring-poster.webp',
     video: 'assets/wf-flooring-video.mp4',
@@ -1708,7 +1727,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'curtains', num: '09', anchor: '#curtains', eyebrow: 'Windows', title: 'Motorized Curtains', navIcon: 'sparkle',
-    desc: 'Smart curtains for effortless comfort, privacy, and luxury living.',
+    desc: 'Soft fabrics and effortless motion for a more considered way to live.',
     buttonLabel: 'Explore Motorized Curtains', popupTitle: 'Explore Motorized Curtains Collection',
     image: 'assets/wf-curtains-poster.webp',
     video: 'assets/wf-curtains-video.mp4',
@@ -1717,7 +1736,7 @@ const CATEGORY_DEFS = [
   },
   {
     id: 'turnkey', num: '10', anchor: '#turnkey', eyebrow: 'Execution', title: 'Turnkey Interior Works', navIcon: 'key-round',
-    desc: 'From concept to completion, we design and deliver complete interior solutions.',
+    desc: 'Thoughtfully designed interiors, brought together from concept to completion.',
     buttonLabel: 'Explore Turnkey Services', popupTitle: 'Turnkey Interior Services',
     image: 'assets/wf-turnkey-poster.webp',
     video: 'assets/wf-turnkey-video.mp4',
