@@ -929,7 +929,7 @@ html body #top .wf-editorial-overlay a.wf-btn--gold:focus-visible :is(.wf-editor
 html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
 html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
 html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary {
-  --wf-luxury-radius:9px;
+  --wf-luxury-radius:5px;
   border-radius:var(--wf-luxury-radius)!important;
   overflow:hidden!important;
   border-color:#b89b7273!important;
@@ -963,8 +963,31 @@ html body .wf-cat-content .wf-cat-btn-grid {
   html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
   html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
   html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary {
-    --wf-luxury-radius:7px;
+    --wf-luxury-radius:4px;
   }
+}
+
+/* Minimal title-only collection captions: no eyebrow or supporting copy. */
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{
+  grid-template-rows:var(--wf-editorial-photo) minmax(39px,1fr)!important;
+  min-height:calc(var(--wf-editorial-photo) + 41px)!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  align-items:center!important;
+  padding:7px 10px!important;
+}
+html body #top .wf-editorial-overlay .wf-editorial-title{
+  font:600 clamp(1rem,1.4vw,1.25rem)/1.12 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:.005em;
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{
+    grid-template-rows:50px minmax(34px,1fr)!important;min-height:86px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label{padding:5px!important}
+  html body #top .wf-editorial-overlay .wf-editorial-title{font-size:clamp(.84rem,3.3vw,1.04rem)}
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{padding:6px 8px!important}
 }
 </style>
 </head>
@@ -1470,14 +1493,14 @@ html body .wf-cat-content .wf-cat-btn-grid {
       
     </div>
   <div class="wf-editorial-overlay" aria-label="Explore our interior collections"><div class="wf-hero-grid">
-        <a href="#wallpapers" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.00s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-kicker">Surface stories</span><span class="wf-editorial-title">Wallpapers</span><span class="wf-editorial-detail">Patterns, textures &amp; finishes</span></span></span></a>
-        <a href="#wall-panels" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.08s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-kicker">Architectural surfaces</span><span class="wf-editorial-title">Wall Panels</span><span class="wf-editorial-detail">PVC, WPC &amp; dimensional panels</span></span></span></a>
-        <a href="#wall-blinds" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.16s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-kicker">Light &amp; privacy</span><span class="wf-editorial-title">Wall Blinds</span><span class="wf-editorial-detail">Tailored window coverings</span></span></span></a>
-        <a href="#ceiling" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.24s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-kicker">Overhead design</span><span class="wf-editorial-title">Ceiling</span><span class="wf-editorial-detail">Ceilings &amp; lighting</span></span></span></a>
-        <a href="#moulding" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.32s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-kicker">Architectural detail</span><span class="wf-editorial-title">Moulding</span><span class="wf-editorial-detail">Profiles, trims &amp; frames</span></span></span></a>
-        <a href="#flooring" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.40s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-kicker">Everyday surfaces</span><span class="wf-editorial-title">Flooring</span><span class="wf-editorial-detail">Wood, SPC &amp; vinyl</span></span></span></a>
-        <a href="#curtains" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.48s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-kicker">Soft furnishings</span><span class="wf-editorial-title">Curtains</span><span class="wf-editorial-detail">Fabrics &amp; smart tracks</span></span></span></a>
-        <a href="#turnkey" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.56s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-kicker">Complete interiors</span><span class="wf-editorial-title">Turnkey</span><span class="wf-editorial-detail">Design to finishing</span></span></span></a>
+        <a href="#wallpapers" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.00s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Wallpapers</span></span></span></a>
+        <a href="#wall-panels" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.08s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Wall Panels</span></span></span></a>
+        <a href="#wall-blinds" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.16s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Wall Blinds</span></span></span></a>
+        <a href="#ceiling" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.24s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Ceiling</span></span></span></a>
+        <a href="#moulding" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.32s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Moulding</span></span></span></a>
+        <a href="#flooring" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.40s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Flooring</span></span></span></a>
+        <a href="#curtains" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.48s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Curtains</span></span></span></a>
+        <a href="#turnkey" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.56s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Turnkey</span></span></span></a>
       </div></div>
   </section>
 
