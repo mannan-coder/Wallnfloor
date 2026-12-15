@@ -2051,7 +2051,7 @@ html body header .wf-split-header .wf-header-actions{
 html body #top .wf-editorial-overlay{
   --wf-hero-menu-gap:8px;
   width:min(1240px,calc(100% - 2 * var(--gutter,24px)))!important;
-  margin:0 auto clamp(24px,4.5vh,38px)!important;
+  margin:0 auto clamp(22px,4vh,28px)!important;
 }
 html body #top .wf-editorial-overlay .wf-hero-grid{
   display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;
@@ -2066,8 +2066,8 @@ html body #top .wf-editorial-overlay .wf-hero-grid{
 html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold{
   display:flex!important;align-items:center!important;justify-content:center!important;
   width:100%!important;max-width:none!important;min-width:0!important;
-  height:38px!important;min-height:38px!important;max-height:none!important;
-  padding:4px 6px!important;margin:0!important;aspect-ratio:auto!important;
+  height:28px!important;min-height:28px!important;max-height:28px!important;
+  padding:0 5px!important;margin:0!important;aspect-ratio:auto!important;
   background:rgba(255,255,255,.025)!important;
   border:1px solid rgba(217,178,127,.52)!important;border-radius:0!important;
   box-shadow:none!important;color:#E8C8A1!important;
@@ -2085,12 +2085,13 @@ html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold .wf-editoria
 html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold .wf-editorial-title{
   position:static!important;inset:auto!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
+  align-self:center!important;justify-self:center!important;
   width:100%!important;height:auto!important;min-height:0!important;
   padding:0!important;margin:0!important;gap:0!important;
   background:none!important;border:0!important;box-shadow:none!important;
   color:inherit!important;font-family:var(--wf-modern-font)!important;
-  font-size:clamp(.8rem,1.08vw,.96rem)!important;font-weight:400!important;
-  letter-spacing:.018em!important;line-height:1.15!important;
+  font-size:clamp(.78rem,1vw,.9rem)!important;font-weight:400!important;
+  letter-spacing:.012em!important;line-height:1.15!important;
   text-align:center!important;text-transform:none!important;text-shadow:none!important;
   white-space:normal!important;overflow-wrap:normal!important;
 }
@@ -2630,14 +2631,14 @@ html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold:focus-visibl
       
     </div>
   <div class="wf-editorial-overlay" aria-label="Explore our interior collections"><div class="wf-hero-grid">
-        <a href="#wallpapers" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.00s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Wallpapers</span></span></span></a>
-        <a href="#wall-panels" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.08s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Wall Panels</span></span></span></a>
-        <a href="#wall-blinds" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.16s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Wall Blinds</span></span></span></a>
-        <a href="#ceiling" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.24s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Ceiling</span></span></span></a>
-        <a href="#moulding" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.32s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Moulding</span></span></span></a>
-        <a href="#flooring" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.40s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Flooring</span></span></span></a>
-        <a href="#curtains" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.48s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Curtains</span></span></span></a>
-        <a href="#turnkey" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.56s;"><span class="wf-card-media" aria-hidden="true"></span><span class="wf-card-label"><span class="wf-editorial-caption"><span class="wf-editorial-title">Turnkey</span></span></span></a>
+        <a href="#wallpapers" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.00s;"><span class="wf-card-label">Wallpapers</span></a>
+        <a href="#wall-panels" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.08s;"><span class="wf-card-label">Wall Panels</span></a>
+        <a href="#wall-blinds" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.16s;"><span class="wf-card-label">Wall Blinds</span></a>
+        <a href="#ceiling" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.24s;"><span class="wf-card-label">Ceiling</span></a>
+        <a href="#moulding" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.32s;"><span class="wf-card-label">Moulding</span></a>
+        <a href="#flooring" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.40s;"><span class="wf-card-label">Flooring</span></a>
+        <a href="#curtains" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.48s;"><span class="wf-card-label">Curtains</span></a>
+        <a href="#turnkey" class="wf-btn wf-btn--gold wf-hero-chip" style="animation-delay:0.56s;"><span class="wf-card-label">Turnkey</span></a>
       </div></div>
   </section>
 
