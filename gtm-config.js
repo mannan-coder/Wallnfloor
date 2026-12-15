@@ -39,43 +39,67 @@ window.WFTrack=function(event){
  return true;
 };
 choice=readChoice();if(choice)apply(choice);
-window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(next===choice)return;const reload=loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else if(!next)openBanner(false);});
-let settings=null;
+window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(next===choice)return;const reload=loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else if(!next)openBanner(false);else document.getElementById('wf-cookie-banner')?.remove();});
+/* Shared consent UI: approved full-width banner; storage and analytics permissions unchanged. */
+function getSettings(){return [...document.querySelectorAll('[data-wf-cookie-settings],.wf-consent-footer-link')].find(n=>!n.closest('x-dc'));}
 function make(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
 function openBanner(manual){
- if(document.getElementById('wf-cookie-banner'))return;
+ const existing=document.getElementById('wf-cookie-banner');
+ if(existing){if(manual)existing.querySelector('.wf-cookie-choice')?.focus();return;}
  const box=make('section','','wf-cookie-banner');box.id='wf-cookie-banner';box.setAttribute('aria-labelledby','wf-cookie-title');box.setAttribute('role','region');
- const title=make('h2','Your privacy choices');title.id='wf-cookie-title';box.append(title);
- box.append(make('p','Essential features work without analytics. Optional analytics help us understand which articles and tools are useful. Advertising is not active. Choose either option; you can change your choice at any time.'));
- const a=make('a','Privacy policy');a.href='privacy-policy.html';box.append(a);
+ const inner=make('div','','wf-consent-inner'),copy=make('div','','wf-consent-copy');
+ const title=make('h2','Your privacy matters');title.id='wf-cookie-title';copy.append(title);
+ copy.append(make('p','We use essential storage to remember your choices and optional analytics to improve your experience. Advertising is currently inactive.'));
+ const policy=make('a','Privacy policy');policy.href='privacy-policy.html';
+ const customize=make('button','Cookie preferences','wf-consent-text');customize.type='button';customize.setAttribute('aria-expanded','false');customize.setAttribute('aria-controls','wf-consent-preferences');
+ const links=make('div','','wf-consent-links');links.append(policy,customize);copy.append(links);
  const actions=make('div','','wf-cookie-actions');
- for(const [label,value] of [['Essential only','essential'],['Allow analytics','analytics']]){
-  const btn=make('button',label,'wf-cookie-choice');btn.type='button';
-  btn.addEventListener('click',()=>{
+ function finish(value){
    const reload=loaded&&value==='essential';
-   save(value);if(value==='essential')clearAnalytics();apply(value);box.remove();if(manual&&settings?.isConnected)settings.focus();if(reload)location.reload();
-  });
-  actions.append(btn);
+   save(value);if(value==='essential')clearAnalytics();apply(value);box.remove();
+   if(manual)getSettings()?.focus();if(reload)location.reload();
  }
- box.append(actions);document.body.append(box);
+ for(const [label,value] of [['Essential only','essential'],['Accept all','analytics']]){
+  const btn=make('button',label,'wf-cookie-choice');btn.type='button';btn.addEventListener('click',()=>finish(value));actions.append(btn);
+ }
+ const prefs=make('div','','wf-consent-preferences');prefs.id='wf-consent-preferences';prefs.hidden=true;
+ const essential=make('div','','wf-consent-option');essential.append(make('strong','Essential storage'),make('span','Always active'));
+ const optional=make('label','','wf-consent-option');
+ const checkbox=make('input');checkbox.type='checkbox';checkbox.checked=choice==='analytics';
+ optional.append(make('span','Optional analytics'),checkbox);
+ const saveBtn=make('button','Save preferences','wf-cookie-choice wf-consent-save');saveBtn.type='button';
+ saveBtn.addEventListener('click',()=>finish(checkbox.checked?'analytics':'essential'));
+ prefs.append(essential,optional,saveBtn);
+ customize.addEventListener('click',()=>{prefs.hidden=!prefs.hidden;customize.setAttribute('aria-expanded',String(!prefs.hidden));});
+ inner.append(copy,actions,prefs);box.append(inner);document.body.append(box);
  if(manual)actions.querySelector('button')?.focus();
 }
 function init(){
- if(!document.getElementById('wf-cookie-settings')){
-  const wrap=make('div','','wf-cookie-footer');settings=make('button','Cookie settings','wf-cookie-settings');settings.id='wf-cookie-settings';settings.type='button';
-  settings.addEventListener('click',()=>openBanner(true));wrap.append(settings);
-  // The design runtime mounts its actual footer asynchronously after DOMContentLoaded.
-  const place=()=>{
-   const footer=[...document.querySelectorAll('footer')].find(f=>!f.closest('x-dc'));
-   const parent=footer||document.body;
-   if(wrap.parentElement!==parent)parent.append(wrap);
-   wrap.classList.toggle('wf-cookie-fallback',!footer);
-  };
-  new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
-  place();
+ const settings=make('button','Cookie settings','wf-cookie-settings wf-consent-footer-link');
+ settings.type='button';settings.setAttribute('data-wf-cookie-settings','');
+ const separator=make('span','•','wf-consent-separator');separator.setAttribute('aria-hidden','true');separator.style.color='rgba(212,163,74,0.35)';
+ const fallback=make('div','','wf-cookie-footer wf-cookie-fallback');
+ function place(){
+  const nav=[...document.querySelectorAll('footer .wf-footer-nav')].find(n=>!n.closest('x-dc'));
+  const existing=nav?.querySelector('[data-wf-cookie-settings],.wf-consent-footer-link');
+  if(existing&&existing!==settings){settings.remove();separator.remove();fallback.remove();return;}
+  if(nav){
+   if(separator.parentElement!==nav)nav.append(separator);
+   if(settings.parentElement!==nav)nav.append(settings);
+   fallback.remove();
+  }else{
+   separator.remove();
+   if(settings.parentElement!==fallback)fallback.append(settings);
+   if(!fallback.isConnected)document.body.append(fallback);
+  }
  }
- if(!choice)openBanner(false);
+ new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
+ place();if(!choice)openBanner(false);
 }
+document.addEventListener('click',e=>{
+ const target=e.target instanceof Element?e.target.closest('[data-wf-cookie-settings],.wf-consent-footer-link'):null;
+ if(target)openBanner(true);
+});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 document.addEventListener('click',e=>{
  const el=e.target instanceof Element?e.target:null;if(!el)return;
