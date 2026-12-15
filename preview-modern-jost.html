@@ -2213,6 +2213,18 @@ html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn:focus-visib
     font-size:clamp(.73rem,3.2vw,.9rem)!important;letter-spacing:0!important;
   }
 }
+
+/* Raised category navigation — consistent breathing room above each section's bottom edge. */
+html body #top .wf-editorial-overlay{
+  margin-bottom:calc(clamp(22px,4vh,28px) + 20px)!important;
+}
+html body .wf-cat-section .wf-cat-content{
+  padding-bottom:calc(clamp(10px,1.7vh,16px) + 20px)!important;
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay{margin-bottom:30px!important}
+  html body .wf-cat-section .wf-cat-content{padding-bottom:26px!important}
+}
 </style>
 </head>
 <body>
