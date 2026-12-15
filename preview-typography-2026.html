@@ -241,6 +241,26 @@ html body .wf-cat-desc {font-family:var(--wf-2026-body)!important;font-size:clam
  html body .wf-cat-title {font-size:clamp(2.1rem,7.6vw,3.1rem)!important}
  html body .wf-cat-desc {font-size:.86rem!important;line-height:1.55!important}
 }
+
+/* Hero description: premium typography only, original copy and video retained. */
+html body #top h1 + div + p {
+  font-family:"Manrope","Segoe UI",Arial,sans-serif!important;
+  font-size:clamp(.95rem,1.3vw,1.2rem)!important;
+  font-weight:500!important;
+  line-height:1.65!important;
+  letter-spacing:.025em!important;
+  color:#fff8ed!important;
+  text-align:center!important;
+  text-shadow:0 1px 4px #000,0 3px 14px rgba(0,0,0,.85)!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border:none!important;
+  padding:0!important;
+  text-wrap:balance;
+}
+@media(max-width:767px){
+  html body #top h1 + div + p {font-size:clamp(.88rem,3.6vw,1rem)!important;line-height:1.55!important;letter-spacing:.01em!important}
+}
 </style>
 </head>
 <body>
