@@ -187,7 +187,63 @@
 <meta name="twitter:image:alt" content="Wallpapers" />
 
 <meta property="og:image:type" content="image/webp" />
-<script src="assets/js/homepage-motion.js?v=1" defer></script>
+<script>
+/* Editorial preview: viewport-aware motion, including mobile; one visible video at a time on compact screens. */
+(function(){
+'use strict';
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const compact=matchMedia('(max-width: 767px)');
+let override=null,ready=false,scheduled=false;
+const observed=new Set(),visible=new Set(),attempted=new WeakSet(),ratios=new Map();
+const permitted=()=>override!==null?override:!motion.matches&&!navigator.connection?.saveData&&!/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||'');
+function updateButton(){
+  const btn=document.querySelector('#wf-motion-toggle');
+  if(btn){const text=permitted()?'Pause background motion':'Play background motion';if(btn.textContent!==text)btn.textContent=text;const pressed=String(permitted());if(btn.getAttribute('aria-pressed')!==pressed)btn.setAttribute('aria-pressed',pressed);}
+}
+function sync(){
+  updateButton();
+  const active=compact.matches?[...visible].filter(v=>v.isConnected).sort((a,b)=>(ratios.get(b)||0)-(ratios.get(a)||0))[0]:null;
+  for(const video of observed){
+    if(!video.isConnected){observed.delete(video);visible.delete(video);ratios.delete(video);io?.unobserve(video);continue;}
+    const allowed=ready&&permitted()&&!document.hidden&&visible.has(video)&&(!compact.matches||video===active);
+    if(!allowed){if(!video.paused)video.pause();attempted.delete(video);continue;}
+    if(attempted.has(video))continue;
+    attempted.add(video);
+    const src=video.querySelector('source[data-wf-src]');
+    if(!src)continue;
+    if(!src.getAttribute('src')){src.src=src.dataset.wfSrc;video.load();}
+    video.muted=true;video.defaultMuted=true;video.playsInline=true;video.setAttribute('playsinline','');
+    const play=video.play();if(play?.catch)play.catch(()=>{});
+  }
+}
+const io='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const e of entries){ratios.set(e.target,e.intersectionRatio);if(e.isIntersecting&&e.intersectionRatio>=.15)visible.add(e.target);else visible.delete(e.target);}
+  sync();
+},{threshold:[0,.15,.3,.5,.7,.9,1]}):null;
+function scan(){
+  scheduled=false;
+  for(const v of document.querySelectorAll('video[data-wf-motion]')){
+    if(v.closest('x-dc')||observed.has(v))continue;
+    observed.add(v);v.preload='none';if(io)io.observe(v);else visible.add(v);
+  }
+  sync();
+}
+function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(scan);}}
+function init(){
+  new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',e=>{if(!e.target.closest('#wf-motion-toggle'))return;override=!permitted();ready=true;for(const v of observed){attempted.delete(v);if(!io&&override)visible.add(v);}sync();});
+  document.addEventListener('visibilitychange',sync);
+  motion.addEventListener?.('change',sync);compact.addEventListener?.('change',sync);
+  navigator.connection?.addEventListener?.('change',sync);
+  const start=()=>{setTimeout(()=>{ready=true;sync();},700);};
+  if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
+  setTimeout(()=>{ready=true;sync();},3000);
+  scan();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+</script>
 <link rel="stylesheet" href="assets/css/homepage-motion.css?v=1">
 <link rel="preload" as="image" href="assets/Hero-2-poster.webp" fetchpriority="high" data-wf-lcp="true">
 <link rel="stylesheet" href="assets/css/privacy-controls.css?v=2">
@@ -1228,6 +1284,110 @@ html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card
   html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
   html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
     min-height:34px!important;padding-block:6px!important;
+  }
+}
+
+/* Compact mobile photographic cards: clean edges, safe header clearance and visible motion control. */
+@media(max-width:767px){
+  html body #top{
+    min-height:max(600px,100svh)!important;
+    height:auto!important;
+  }
+  html body #top .wf-editorial-hero-copy{
+    padding-top:clamp(122px,17vh,154px)!important;
+    padding-bottom:24px!important;
+    width:calc(100% - 32px)!important;
+  }
+  html body #top .wf-editorial-hero-copy h1{
+    font-size:clamp(2.15rem,8.8vw,3.4rem)!important;
+    line-height:1.05!important;
+    margin:0!important;
+  }
+  html body #top #wf-motion-toggle{
+    display:inline-flex!important;align-items:center;
+    top:82px!important;right:12px!important;
+    padding:6px 9px!important;font-size:.67rem!important;
+    border:1px solid #ffffff40!important;
+    border-radius:5px!important;background:#211b16d9!important;
+  }
+  html body #top .wf-editorial-overlay{
+    width:calc(100% - 24px)!important;
+    margin:0 auto 18px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:6px!important;
+  }
+  html body .wf-cat-section{
+    height:auto!important;
+    min-height:clamp(480px,82svh,700px)!important;
+  }
+  html body .wf-cat-section .wf-cat-content{
+    width:calc(100% - 28px)!important;
+    padding-block:24px 18px!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+    min-height:0!important;
+    height:auto!important;
+    aspect-ratio:auto!important;
+    border:1px solid rgba(245,229,208,.18)!important;
+    box-shadow:none!important;
+    background:transparent!important;
+    border-radius:4px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold{
+    grid-template-rows:minmax(0,1fr) auto!important;
+    height:clamp(64px,18vw,82px)!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+    height:clamp(73px,21vw,94px)!important;
+  }
+  html body #top .wf-editorial-overlay .wf-card-media,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-media{
+    border-radius:inherit!important;
+    border:0!important;box-shadow:none!important;
+  }
+  html body #top .wf-editorial-overlay .wf-card-media::after,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-media::after{
+    background:linear-gradient(180deg,transparent 38%,rgba(20,14,11,.12) 58%,rgba(20,14,11,.65) 100%);
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+    min-height:26px!important;
+    padding:4px 5px!important;
+    font-size:clamp(.79rem,3.3vw,.95rem)!important;
+    line-height:1.08!important;
+    letter-spacing:0!important;
+    background:transparent!important;
+    text-shadow:0 1px 3px #000,0 1px 5px #000!important;
+    border:0!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label::after,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-card-label::after{
+    display:none!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
+    background:#C4141B!important;
+    font-size:clamp(.82rem,3.5vw,1rem)!important;
+    padding:5px!important;
+  }
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary::after{display:none!important}
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:focus-visible .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:focus-visible .wf-card-label{
+    background:#C4141B!important;color:#fff!important;text-shadow:none!important;
+  }
+}
+@media(max-width:767px) and (hover:hover) and (pointer:fine){
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover .wf-card-label,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover .wf-card-label{
+    background:#C4141B!important;color:#fff!important;text-shadow:none!important;
   }
 }
 </style>
