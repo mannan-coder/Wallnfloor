@@ -290,6 +290,75 @@ html body #top h1 + div + p {text-wrap:balance}
     letter-spacing:.005em!important;
   }
 }
+
+/* 2026 collection navigation: refined architectural tiles, original anchors and media. */
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) {
+  gap:clamp(6px,.65vw,10px)!important;
+  padding:clamp(7px,.8vw,12px)!important;
+  background:linear-gradient(115deg,rgba(20,16,13,.85),rgba(36,29,23,.72))!important;
+  border:1px solid rgba(197,160,120,.38)!important;
+  border-radius:10px!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,246,232,.06)!important;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn {
+  box-sizing:border-box!important;
+  position:relative;
+  min-width:0!important;
+  min-height:44px!important;
+  padding:10px 9px!important;
+  border-radius:6px!important;
+  font-family:"DM Sans",Manrope,"Segoe UI",Arial,sans-serif!important;
+  font-size:clamp(.75rem,.93vw,.88rem)!important;
+  font-weight:500!important;
+  line-height:1.2!important;
+  letter-spacing:.015em!important;
+  text-transform:none!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  text-align:center!important;
+  text-decoration:none!important;
+  transition:background .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn--gold {
+  background:linear-gradient(155deg,rgba(255,244,225,.075),rgba(255,244,225,.018))!important;
+  border:1px solid rgba(197,160,120,.38)!important;
+  color:#f5e4cc!important;
+  box-shadow:inset 0 1px 0 rgba(255,246,229,.07)!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn--gold:hover,
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn--gold:focus-visible {
+  background:linear-gradient(135deg,#e5c9a6,#c5a078)!important;
+  color:#21170f!important;
+  border-color:#e5c9a6!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.24)!important;
+  transform:translateY(-2px);
+}
+html body .wf-cat-btn-grid .wf-btn--primary {
+  background:linear-gradient(135deg,#c4141b,#a40f16)!important;
+  border:1px solid #d44749!important;
+  color:#fff!important;
+  font-weight:600!important;
+  box-shadow:0 4px 15px rgba(196,20,27,.2)!important;
+}
+html body .wf-cat-btn-grid .wf-btn--primary:hover,
+html body .wf-cat-btn-grid .wf-btn--primary:focus-visible {
+  background:#e02129!important;
+  border-color:#f16c70!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:focus-visible {
+  outline:2px solid #f7d8b2!important;
+  outline-offset:2px!important;
+}
+@media(max-width:767px){
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid){gap:6px!important;padding:7px!important;border-radius:8px!important}
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn{font-size:.78rem!important;min-height:44px!important;padding:7px 5px!important;letter-spacing:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn{transition:none!important;animation:none!important;opacity:1!important}
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:hover{transform:none!important}
+}
 </style>
 </head>
 <body>
