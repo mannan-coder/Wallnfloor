@@ -1484,6 +1484,73 @@ html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-btn--primary{
     --wf-unified-width:calc((100% - var(--wf-unified-gap)) / 2);
   }
 }
+
+/* Landscape collection tiles — one consistent rectangular module, centered on every video. */
+html body #top .wf-editorial-overlay,
+html body .wf-cat-section .wf-cat-content{
+  --wf-landscape-ratio:1.55;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  aspect-ratio:var(--wf-landscape-ratio)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  flex:0 0 var(--wf-unified-width)!important;
+  width:var(--wf-unified-width)!important;
+  align-self:stretch!important;
+  border-radius:5px!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+  min-height:34px!important;padding:5px 13px!important;
+  line-height:1.08!important;
+  font-size:clamp(.95rem,1.28vw,1.18rem)!important;
+}
+html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+  font-size:clamp(.95rem,1.28vw,1.18rem)!important;
+  padding:5px 13px!important;
+}
+html body #top .wf-editorial-overlay{
+  margin-bottom:clamp(12px,2vh,20px)!important;
+}
+html body .wf-cat-section .wf-cat-content{
+  padding-bottom:clamp(12px,2vh,20px)!important;
+}
+/* Fade the lower video edge into the card row, without a shared card container. */
+html body #top::after,
+html body .wf-cat-section::after{
+  content:"";position:absolute;z-index:1;inset:auto 0 0;
+  height:clamp(115px,24vh,185px);pointer-events:none;
+  background:linear-gradient(to top,rgba(16,13,11,.82) 0%,rgba(16,13,11,.58) 30%,rgba(16,13,11,.24) 64%,transparent 100%);
+}
+html body #top .wf-editorial-overlay,
+html body .wf-cat-section .wf-cat-content{z-index:3!important}
+@media(max-width:767px){
+  html body #top .wf-editorial-overlay,
+  html body .wf-cat-section .wf-cat-content{
+    --wf-landscape-ratio:1.72;
+    --wf-unified-width:calc((100% - var(--wf-unified-gap)) / 2);
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > a.wf-btn--gold,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+    border-radius:4px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary{
+    font-size:clamp(.92rem,3.7vw,1.12rem)!important;
+    line-height:1.1!important;padding:5px 8px!important;
+  }
+  html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+  html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid .wf-card-label{
+    min-height:30px!important;
+  }
+  html body #top .wf-editorial-overlay,
+  html body .wf-cat-section .wf-cat-content{padding-bottom:0!important}
+  html body .wf-cat-section .wf-cat-content{padding-bottom:16px!important}
+  html body #top::after,html body .wf-cat-section::after{height:clamp(160px,36vh,290px)}
+}
 </style>
 </head>
 <body>
