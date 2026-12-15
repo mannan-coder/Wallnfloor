@@ -924,6 +924,48 @@ html body #top .wf-editorial-overlay a.wf-btn--gold:focus-visible :is(.wf-editor
 @media(max-width:340px){
   html body #top .wf-editorial-overlay .wf-hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* Soft architectural corners — restrained premium radius, independent cards only. */
+html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary {
+  --wf-luxury-radius:9px;
+  border-radius:var(--wf-luxury-radius)!important;
+  overflow:hidden!important;
+  border-color:#b89b7273!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.32),0 1px 2px rgba(0,0,0,.15)!important;
+}
+html body #top .wf-editorial-overlay .wf-card-media,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-media {
+  border-radius:calc(var(--wf-luxury-radius) - 1px) calc(var(--wf-luxury-radius) - 1px) 0 0!important;
+  overflow:hidden!important;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid .wf-card-label,
+html body .wf-cat-content .wf-cat-btn-grid .wf-card-label {
+  border-radius:0 0 calc(var(--wf-luxury-radius) - 1px) calc(var(--wf-luxury-radius) - 1px)!important;
+  overflow:hidden;
+}
+html body #top .wf-editorial-overlay .wf-hero-grid,
+html body .wf-cat-content .wf-cat-btn-grid {
+  border-radius:0!important;
+  background:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold:hover,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:hover {
+    border-color:#e0c194!important;
+    box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 0 1px rgba(213,178,126,.10)!important;
+  }
+}
+@media (max-width:767px) {
+  html body #top .wf-editorial-overlay .wf-hero-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid a.wf-btn--gold,
+  html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary {
+    --wf-luxury-radius:7px;
+  }
+}
 </style>
 </head>
 <body>
