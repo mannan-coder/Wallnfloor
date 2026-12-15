@@ -1141,6 +1141,27 @@ html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary:focus-visible{
   html body .wf-cat-content .wf-cat-btn-grid .wf-card-label::after,
   html body .wf-cat-content .wf-cat-btn-grid .wf-btn--primary::after{right:5px;width:5px;height:5px}
 }
+
+/* Matching luxury description typography — use the same editorial serif as collection cards. */
+html body #top .wf-editorial-hero-copy h1 + div + p,
+html body .wf-cat-content > .wf-cat-desc {
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-weight:500!important;
+  font-size:clamp(1.12rem,1.55vw,1.36rem)!important;
+  line-height:1.4!important;
+  letter-spacing:.018em!important;
+  color:#fffaf3!important;
+  background:transparent!important;
+  text-transform:none!important;
+}
+@media(max-width:767px){
+  html body #top .wf-editorial-hero-copy h1 + div + p,
+  html body .wf-cat-content > .wf-cat-desc {
+    font-size:clamp(1rem,4.1vw,1.15rem)!important;
+    line-height:1.42!important;
+    letter-spacing:.005em!important;
+  }
+}
 </style>
 </head>
 <body>
