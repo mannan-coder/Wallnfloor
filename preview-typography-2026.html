@@ -416,6 +416,60 @@ html body #top > div > div:has(> h1){margin-bottom:clamp(2rem,8vh,5rem)!importan
  html body #top > div > div:has(> h1){margin-bottom:clamp(1.2rem,5vh,2.5rem)!important}
 }
 @media(prefers-reduced-motion:reduce){html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn,html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::before,html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::after{transition:none!important}}
+
+/* V4 premium collection interaction — keep sharp geometry and existing imagery. */
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn {
+  transition:transform .36s cubic-bezier(.22,1,.36,1),
+    border-color .28s ease,box-shadow .36s ease,color .28s ease!important;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold::before {
+  transition:transform .72s cubic-bezier(.2,.75,.25,1),filter .38s ease;
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::after {
+  transition:transform .36s cubic-bezier(.22,1,.36,1),border-color .25s ease;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover,
+  html body .wf-cat-btn-grid .wf-btn--primary:hover {
+    transform:translateY(-4px)!important;
+    z-index:2;
+    border-color:#e1bf8c!important;
+    box-shadow:inset 0 -2px #c4141b,0 12px 24px -7px #000b,0 0 0 1px #d1ac7330!important;
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover::before {
+    transform:scale(1.09);
+    filter:brightness(1.16) saturate(1.04);
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:hover::after {
+    transform:translateX(4px) rotate(45deg);
+    border-color:#fff0d5;
+  }
+}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:focus-visible {
+  outline:2px solid #ffe0aa!important;outline-offset:2px!important;
+  border-color:#e1bf8c!important;
+  box-shadow:inset 0 -2px #c4141b!important;
+}
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover,
+  html body .wf-cat-btn-grid .wf-btn--primary:hover {
+    transform:none!important;box-shadow:none!important;
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover::before,
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible::before {
+    transform:none;filter:none;
+  }
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:hover::after {
+    transform:rotate(45deg);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn,
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::before,
+  html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::after {
+    transition:none!important;
+  }
+}
 </style>
 </head>
 <body>
