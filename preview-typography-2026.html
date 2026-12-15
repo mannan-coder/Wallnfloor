@@ -291,101 +291,131 @@ html body #top h1 + div + p {text-wrap:balance}
   }
 }
 
-/* 2026 collection navigation: cinematic material gallery, warm charcoal and brushed bronze. */
-html body :is(.wf-hero-grid,.wf-cat-btn-grid) {
-  display:grid!important;align-items:stretch!important;
-  gap:8px!important;padding:9px!important;
-  background:linear-gradient(115deg,rgba(29,23,19,.94),rgba(18,15,12,.88))!important;
-  border:1px solid rgba(198,163,121,.46)!important;
-  border-radius:12px!important;
-  box-shadow:0 14px 40px #0005,inset 0 1px 0 #ffffff12!important;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  overflow:visible!important;
+/* Sharp architectural gallery — original category media, no rounded corners. */
+html body :is(.wf-hero-grid,.wf-cat-btn-grid){
+ display:grid!important;align-items:stretch!important;gap:clamp(6px,.65vw,10px)!important;
+ padding:clamp(7px,.75vw,11px)!important;box-sizing:border-box!important;
+ border:1px solid rgba(201,168,124,.40)!important;border-radius:0!important;
+ background:linear-gradient(115deg,rgba(18,15,12,.92),rgba(33,25,19,.88))!important;
+ box-shadow:0 16px 38px #0006,inset 0 1px 0 #d7ba9030!important;
+ backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+ overflow:visible!important;
 }
 html body .wf-hero-grid{grid-template-columns:repeat(8,minmax(0,1fr))!important}
 html body .wf-cat-btn-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 html body :is(.wf-hero-grid,.wf-cat-btn-grid)::before{content:none!important;display:none!important}
 html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn{
-  box-sizing:border-box!important;position:relative;isolation:isolate;
-  min-width:0!important;margin:0!important;border:1px solid #b99a7040!important;
-  border-radius:7px!important;background:#2a221c!important;color:#f9efe2!important;
-  font-family:"DM Sans",Manrope,"Segoe UI",Arial,sans-serif!important;
-  font-size:clamp(.76rem,.95vw,.91rem)!important;font-weight:500!important;
-  line-height:1.24!important;letter-spacing:.005em!important;text-transform:none!important;
-  white-space:normal!important;overflow-wrap:anywhere;overflow:hidden!important;
-  text-decoration:none!important;text-align:left!important;display:flex!important;
-  align-items:center!important;justify-content:space-between!important;gap:7px!important;
-  box-shadow:inset 0 1px 0 #ffffff09!important;
-  opacity:1!important;animation:none!important;
-  transition:background .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease!important;
+ position:relative;isolation:isolate;box-sizing:border-box!important;
+ min-width:0!important;min-height:clamp(104px,10.3vw,148px)!important;
+ margin:0!important;padding:clamp(62px,6.6vw,97px) 11px 17px!important;
+ border:1px solid #c4a1718c!important;border-radius:0!important;
+ background:#201914!important;color:#fff6e9!important;
+ font-family:"DM Sans",Manrope,"Segoe UI",Arial,sans-serif!important;
+ font-size:clamp(.77rem,1.05vw,.98rem)!important;font-weight:500!important;
+ line-height:1.24!important;letter-spacing:.005em!important;text-transform:none!important;
+ white-space:normal!important;overflow-wrap:anywhere;overflow:hidden!important;
+ text-align:left!important;text-decoration:none!important;display:flex!important;
+ align-items:flex-end!important;justify-content:space-between!important;gap:7px!important;
+ box-shadow:none!important;animation:none!important;opacity:1!important;
+ transition:border-color .25s ease,box-shadow .25s ease!important;
 }
-html body .wf-hero-grid .wf-hero-chip{
-  min-height:108px!important;padding:64px 10px 12px!important;
-  align-items:flex-end!important;
-  background:#2a221c!important;
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background-image:linear-gradient(180deg,#15110c00 0%,#1b140f14 38%,#1c1610cf 72%,#1a140ffb 100%),var(--wf-gallery-photo);
+ background-size:cover;background-position:center,center 45%;
+ transition:transform .45s cubic-bezier(.2,.75,.25,1),filter .25s ease;
 }
-html body .wf-hero-grid .wf-hero-chip::before{
-  content:"";position:absolute;z-index:-1;inset:0;
-  background-image:linear-gradient(180deg,rgba(18,14,11,.05) 0%,rgba(25,19,15,.16) 25%,rgba(30,23,18,.95) 71%,#211a15 100%),var(--wf-collection-image);
-  background-position:center,center 42%;background-size:cover;
-  transform:scale(1.015);transition:transform .5s cubic-bezier(.2,.75,.25,1),filter .3s ease;
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::after{
+ content:"";width:8px;height:8px;border-top:1px solid #e0be8a;border-right:1px solid #e0be8a;
+ transform:rotate(45deg);flex:none;margin:0 3px 4px 0;transition:transform .25s ease;
 }
-html body .wf-hero-grid .wf-hero-chip::after,
-html body .wf-cat-btn-grid .wf-btn::after{
-  content:"";width:7px;height:7px;border-top:1px solid #d6b485;border-right:1px solid #d6b485;
-  transform:rotate(45deg);flex:none;align-self:center;margin-right:3px;
-  transition:transform .25s ease,border-color .25s ease;
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover,
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible{
+ border-color:#f3d3a2!important;color:#fff!important;transform:none!important;
+ box-shadow:inset 0 -2px #c4141b,0 5px 14px #0005!important;
 }
-html body .wf-hero-grid .wf-hero-chip::after{align-self:flex-end;margin-bottom:4px}
-html body .wf-hero-grid .wf-hero-chip:hover::before,
-html body .wf-hero-grid .wf-hero-chip:focus-visible::before{transform:scale(1.075);filter:brightness(1.13)}
-html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn--gold:hover,
-html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn--gold:focus-visible{
-  border-color:#d9b78a!important;background:#3a2d22!important;
-  color:#fff6e7!important;box-shadow:inset 0 -2px 0 #d0ad7c,0 3px 12px #0004!important;transform:none!important;
-}
-html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:hover::after{transform:translateX(2px) rotate(45deg);border-color:#fff0d5}
-html body .wf-cat-btn-grid .wf-btn{
-  min-height:57px!important;padding:12px 13px!important;
-  background:linear-gradient(125deg,#3b2e24,#241d18)!important;
-}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:hover::before,
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) a.wf-btn--gold:focus-visible::before{transform:scale(1.05);filter:brightness(1.12)}
+html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:hover::after{transform:translateX(3px) rotate(45deg)}
+html body .wf-cat-btn-grid .wf-btn {min-height:clamp(102px,10.7vw,155px)!important;font-size:clamp(.84rem,1.12vw,1.08rem)!important}
 html body .wf-cat-btn-grid .wf-btn--primary{
-  background:linear-gradient(125deg,#a81720,#7b1117)!important;
-  border-color:#cb4446!important;color:#fff4e8!important;font-weight:600!important;
+ background:linear-gradient(135deg,#b31821 0%,#781016 70%,#510d13 100%)!important;
+ color:#fff5e7!important;font-weight:600!important;border-color:#d0a478!important;
 }
-html body .wf-cat-btn-grid .wf-btn--primary::after{border-color:#f7d9c1}
-html body .wf-cat-btn-grid .wf-btn--primary:hover,
-html body .wf-cat-btn-grid .wf-btn--primary:focus-visible{background:#c4141b!important;transform:none!important}
+html body .wf-cat-btn-grid .wf-btn--primary::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:repeating-linear-gradient(135deg,transparent 0 17px,#fff1 18px 19px,transparent 20px 34px);
+ mask-image:linear-gradient(135deg,transparent 15%,#000 100%);
+}
+html body .wf-cat-btn-grid .wf-btn--primary:hover,html body .wf-cat-btn-grid .wf-btn--primary:focus-visible{background:linear-gradient(135deg,#d42129,#870e16)!important;transform:none!important}
 html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn:focus-visible{outline:2px solid #ffe0aa!important;outline-offset:2px!important;z-index:3}
-html body .wf-hero-grid a[href="#wallpapers"] {--wf-collection-image:url("assets/responsive/wf-wallpapers-poster-a961e124-480w.webp")}
-html body .wf-hero-grid a[href="#wall-panels"] {--wf-collection-image:url("assets/responsive/wf-wallpanels-poster-d4dea022-480w.webp")}
-html body .wf-hero-grid a[href="#wall-blinds"] {--wf-collection-image:url("assets/responsive/wf-blinds-poster-4ce6bc72-480w.webp")}
-html body .wf-hero-grid a[href="#ceiling"] {--wf-collection-image:url("assets/responsive/wf-ceiling-poster-03238f84-480w.webp")}
-html body .wf-hero-grid a[href="#moulding"] {--wf-collection-image:url("assets/responsive/wf-moulding-poster-335fa01b-480w.webp")}
-html body .wf-hero-grid a[href="#flooring"] {--wf-collection-image:url("assets/responsive/wf-flooring-poster-d0c2eb76-480w.webp")}
-html body .wf-hero-grid a[href="#curtains"] {--wf-collection-image:url("assets/responsive/wf-curtains-poster-a36b7ddc-480w.webp")}
-html body .wf-hero-grid a[href="#turnkey"] {--wf-collection-image:url("assets/responsive/wf-turnkey-poster-bca18420-480w.webp")}
-/* Keep original centered hero copy clear of the fixed header and taller collection gallery. */
-html body #top > div > div:has(> h1){margin-bottom:clamp(2.5rem,12vh,7.5rem)!important}
+html body .wf-hero-grid a[href="#wallpapers"]{--wf-gallery-photo:url("assets/responsive/cat_wallpapers-7cc27722-480w.webp")}
+html body .wf-hero-grid a[href="#wall-panels"]{--wf-gallery-photo:url("assets/responsive/cat_panels-f3934c72-480w.webp")}
+html body .wf-hero-grid a[href="#wall-blinds"]{--wf-gallery-photo:url("assets/responsive/cat_blinds-93832ff6-480w.webp")}
+html body .wf-hero-grid a[href="#ceiling"]{--wf-gallery-photo:url("assets/responsive/cat_ceiling-c5d64bb3-480w.webp")}
+html body .wf-hero-grid a[href="#moulding"]{--wf-gallery-photo:url("assets/responsive/cat_moulding-5c0e4045-480w.webp")}
+html body .wf-hero-grid a[href="#flooring"]{--wf-gallery-photo:url("assets/responsive/cat_flooring-e6640006-480w.webp")}
+html body .wf-hero-grid a[href="#curtains"]{--wf-gallery-photo:url("assets/responsive/cat_curtains-46adb0c3-480w.webp")}
+html body .wf-hero-grid a[href="#turnkey"]{--wf-gallery-photo:url("assets/responsive/lux_living_room-b4625eb2-480w.webp")}
+html body .wf-cat-btn-grid a[href="premium-metallic.html"]{--wf-gallery-photo:url("assets/responsive/wallpaper_showcase_2-4e9bc968-480w.webp")}
+html body .wf-cat-btn-grid a[href="non-woven.html"]{--wf-gallery-photo:url("assets/responsive/wallpaper_showcase-e10c5a93-480w.webp")}
+html body .wf-cat-btn-grid a[href="vinyl-paper.html"]{--wf-gallery-photo:url("assets/responsive/wallpaper_showcase_5-d6cebb82-480w.webp")}
+html body .wf-cat-btn-grid a[href="suede-paper.html"]{--wf-gallery-photo:url("assets/wallpaper-design-bronze-accent.webp")}
+html body .wf-cat-btn-grid a[href="silk-texture.html"]{--wf-gallery-photo:url("assets/responsive/wallpaper_showcase_3-37bb09e1-480w.webp")}
+html body .wf-cat-btn-grid a[href="pvc-panel.html"]{--wf-gallery-photo:url("assets/responsive/tv_panel_showcase-3bc807e3-480w.webp")}
+html body .wf-cat-btn-grid a[href="wpc-panel.html"]{--wf-gallery-photo:url("assets/responsive/tv_panel_showcase_2-8aa98075-480w.webp")}
+html body .wf-cat-btn-grid a[href="ps-solid-panel.html"]{--wf-gallery-photo:url("assets/responsive/blog_pvc_wpc_wall_panels-482101cd-480w.webp")}
+html body .wf-cat-btn-grid a[href="3d-wall-panel.html"]{--wf-gallery-photo:url("assets/responsive/wf-panels-crop-1de38e96-480w.webp")}
+html body .wf-cat-btn-grid a[href="pu-panel.html"]{--wf-gallery-photo:url("assets/responsive/modern-wall-frame-design-b403db01-480w.webp")}
+html body .wf-cat-btn-grid a[href="roller-blinds.html"]{--wf-gallery-photo:url("assets/responsive/blinds_showcase-f96b28a6-480w.webp")}
+html body .wf-cat-btn-grid a[href="zebra-blinds.html"]{--wf-gallery-photo:url("assets/responsive/blog_zebra_roller_blinds-1b959427-480w.webp")}
+html body .wf-cat-btn-grid a[href="wooden-blinds.html"]{--wf-gallery-photo:url("assets/responsive/blinds_showcase_2-040e9ced-480w.webp")}
+html body .wf-cat-btn-grid a[href="vertical-blinds.html"]{--wf-gallery-photo:url("assets/responsive/cat_blinds-93832ff6-480w.webp")}
+html body .wf-cat-btn-grid a[href="roman.html"]{--wf-gallery-photo:url("assets/responsive/wf-blinds-81cef0c1-480w.webp")}
+html body .wf-cat-btn-grid a[href="pvc-ceiling-panels.html"]{--wf-gallery-photo:url("assets/responsive/ceiling_showcase-c4a8dd35-480w.webp")}
+html body .wf-cat-btn-grid a[href="false-ceiling.html"]{--wf-gallery-photo:url("assets/responsive/blog_modern_false_ceiling-5fd5d324-480w.webp")}
+html body .wf-cat-btn-grid a[href="wooden-ceiling.html"]{--wf-gallery-photo:url("assets/responsive/ceiling_showcase_2-07df5fd1-480w.webp")}
+html body .wf-cat-btn-grid a[href="gypsum-ceiling.html"]{--wf-gallery-photo:url("assets/responsive/cat_ceiling-c5d64bb3-480w.webp")}
+html body .wf-cat-btn-grid a[href="3d-ceiling-designs.html"]{--wf-gallery-photo:url("assets/responsive/wf-ceiling-db91658b-480w.webp")}
+html body .wf-cat-btn-grid a[href="wall-moulding.html"]{--wf-gallery-photo:url("assets/responsive/wall-moulding-classic-living-room-f870923c-480w.webp")}
+html body .wf-cat-btn-grid a[href="ceiling-moulding.html"]{--wf-gallery-photo:url("assets/responsive/pu-moulding-corner-detail-d5bed63b-480w.webp")}
+html body .wf-cat-btn-grid a[href="decorative-trims.html"]{--wf-gallery-photo:url("assets/responsive/gold-accent-wall-trim-3825fed3-480w.webp")}
+html body .wf-cat-btn-grid a[href="panel-moulding.html"]{--wf-gallery-photo:url("assets/responsive/pu-wainscoting-dining-room-8e751d47-480w.webp")}
+html body .wf-cat-btn-grid a[href="classic-wall-frames.html"]{--wf-gallery-photo:url("assets/responsive/classic-wall-frame-design-f0dbab9f-480w.webp")}
+html body .wf-cat-btn-grid a[href="wooden-flooring.html"]{--wf-gallery-photo:url("assets/responsive/cat_flooring-e6640006-480w.webp")}
+html body .wf-cat-btn-grid a[href="vinyl-flooring.html"]{--wf-gallery-photo:url("assets/responsive/flooring_showcase-cba91467-480w.webp")}
+html body .wf-cat-btn-grid a[href="spc-flooring.html"]{--wf-gallery-photo:url("assets/responsive/blog_spc_flooring_comparison-2925cfbc-480w.webp")}
+html body .wf-cat-btn-grid a[href="laminate-flooring.html"]{--wf-gallery-photo:url("assets/responsive/flooring_blog-4e82ff06-480w.webp")}
+html body .wf-cat-btn-grid a[href="pvc-flooring.html"]{--wf-gallery-photo:url("assets/responsive/wf-flooring-e16f42fd-480w.webp")}
+html body .wf-cat-btn-grid a[href="sheer.html"]{--wf-gallery-photo:url("assets/remote-curtain-sheer-lined-fabric.webp")}
+html body .wf-cat-btn-grid a[href="blackout.html"]{--wf-gallery-photo:url("assets/smart-curtains-bedroom.webp")}
+html body .wf-cat-btn-grid a[href="ripple-fold.html"]{--wf-gallery-photo:url("assets/curtain-styles-modern-drapery.webp")}
+html body .wf-cat-btn-grid a[href="pleated.html"]{--wf-gallery-photo:url("assets/hotel-curtains-layered-drapery.webp")}
+html body .wf-cat-btn-grid a[href="smart-tracks.html"]{--wf-gallery-photo:url("assets/responsive/remote-curtain-track-operation-f25aaa36-480w.webp")}
+html body .wf-cat-btn-grid a[href="complete-home-interior.html"]{--wf-gallery-photo:url("assets/responsive/lux_living_room-b4625eb2-480w.webp")}
+html body .wf-cat-btn-grid a[href="apartment-interior.html"]{--wf-gallery-photo:url("assets/responsive/blog_apartment_renovation_dha-9b51a568-480w.webp")}
+html body .wf-cat-btn-grid a[href="villa-interior.html"]{--wf-gallery-photo:url("assets/responsive/dark_moody_interior-72a8ac03-480w.webp")}
+html body .wf-cat-btn-grid a[href="office-interior.html"]{--wf-gallery-photo:url("assets/responsive/blog_commercial_office_fitout-3c38f2db-480w.webp")}
+html body .wf-cat-btn-grid a[href="commercial-interior.html"]{--wf-gallery-photo:url("assets/responsive/blog_best_interior_designer_islamabad-50b420b8-480w.webp")}
+html body .wf-hero-grid a[href="#wallpapers"]::before{background-position:center,68% 40%}
+html body .wf-hero-grid a[href="#ceiling"]::before{background-position:center,50% 17%}
+html body .wf-hero-grid a[href="#flooring"]::before{background-position:center,50% 85%}
+html body #top > div > div:has(> h1){margin-bottom:clamp(2rem,8vh,5rem)!important}
 @media(max-width:1050px){
  html body .wf-hero-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  html body .wf-cat-btn-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- html body .wf-hero-grid .wf-hero-chip{min-height:84px!important;padding:46px 9px 9px!important}
+ html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn{min-height:92px!important;padding:49px 9px 10px!important}
 }
 @media(max-width:767px){
- html body :is(.wf-hero-grid,.wf-cat-btn-grid){gap:5px!important;padding:6px!important;border-radius:9px!important}
+ html body :is(.wf-hero-grid,.wf-cat-btn-grid){gap:5px!important;padding:5px!important}
+ html body .wf-hero-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  html body .wf-cat-btn-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- html body .wf-hero-grid .wf-hero-chip{min-height:76px!important;padding:37px 5px 8px!important;border-radius:5px!important;font-size:.72rem!important;gap:3px!important}
- html body .wf-hero-grid .wf-hero-chip::after{width:5px;height:5px;margin-right:1px}
- html body .wf-cat-btn-grid .wf-btn{min-height:46px!important;padding:8px!important;font-size:.78rem!important}
- html body #top > div > div:has(> h1){margin-bottom:clamp(1.5rem,6vh,3rem)!important}
+ html body .wf-hero-grid .wf-btn{min-height:76px!important;padding:36px 5px 8px!important;gap:3px!important;font-size:.70rem!important}
+ html body .wf-cat-btn-grid .wf-btn{min-height:84px!important;padding:40px 8px 9px!important;font-size:.8rem!important}
+ html body .wf-hero-grid .wf-btn::after{width:5px;height:5px;margin-right:1px}
+ html body #top > div > div:has(> h1){margin-bottom:clamp(1.2rem,5vh,2.5rem)!important}
 }
-@media(max-width:380px){html body .wf-hero-grid .wf-hero-chip{font-size:.65rem!important}}
-@media(prefers-reduced-motion:reduce){
- html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn,
- html body .wf-hero-grid .wf-hero-chip::before,
- html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::after{transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn,html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::before,html body :is(.wf-hero-grid,.wf-cat-btn-grid) .wf-btn::after{transition:none!important}}
 </style>
 </head>
 <body>
