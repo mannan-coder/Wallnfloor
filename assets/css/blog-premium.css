@@ -301,3 +301,9 @@ html body.wf-journal-article .wf-blog-premium .wf-article-quote .wf-info-seconda
 html body.wf-journal-article .wf-blog-premium .wf-article-quote .wf-info-secondary:hover{background:#392b20!important}
 @media(max-width:1000px){html body.wf-journal-article .wf-blog-premium .wf-article-quote{grid-template-columns:1fr!important}html body.wf-journal-article .wf-blog-premium .wf-article-quote .wf-info-cta-actions{flex-direction:row;flex-wrap:wrap;max-width:none;min-width:0}}
 @media(max-width:480px){html body.wf-journal-article .wf-blog-premium .wf-article-quote .wf-info-cta-actions{flex-direction:column}}
+
+/* Journal index: category navigation precedes featured stories. */
+html body.wf-journal-index .wf-blog-premium .wf-blog-category-menu{margin:0 0 clamp(24px,3vw,36px)!important;width:100%}
+html body.wf-journal-index .wf-blog-premium .wf-journal-feature-side p{font-size:clamp(.84rem,1.1vw,.95rem)!important;line-height:1.6!important;color:var(--journal-muted)!important;margin:0!important;text-align:left!important}
+html body.wf-journal-index .wf-blog-premium .wf-journal-feature-side>a>div{min-width:0;gap:12px}
+html body.wf-journal-index .wf-blog-premium .wf-journal-feature-side .wf-journal-read{margin-top:auto}
