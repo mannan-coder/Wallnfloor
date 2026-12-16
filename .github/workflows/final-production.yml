@@ -1,0 +1,100 @@
+name: Final production release QA
+on:
+  push:
+    branches: ['release/final-production-20261216']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Calculator regression
+        run: |
+          node --check assets/js/cost-calculator.js
+          node --check assets/js/calculator-report.js
+          node --check assets/js/brand-contact.js
+          node tests/final-calculators.cjs
+      - name: Full-site SEO source audit
+        run: python scripts/batch03_seo.py
+      - name: Build public-only deployment ZIP
+        run: python scripts/final_release_package.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-qa-report
+          path: |
+            batch03-seo-report.json
+            release-output/package-report.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: WallnFloor-production
+          path: |
+            release-output/WallnFloor-production.zip
+            release-output/SHA256.txt
+  browser:
+    needs: source-and-package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium firefox webkit
+      - run: python -m http.server 8765 --bind 127.0.0.1 >/tmp/final-http.log 2>&1 &
+      - name: Verify all public pages on desktop and mobile
+        run: python scripts/batch06_render.py
+      - name: Verify calculators and journal
+        if: always()
+        run: python scripts/batch02_browser.py
+      - name: Verify analytics and disabled advertising
+        if: always()
+        run: python scripts/batch05_browser.py
+      - name: Verify brand pages and contact form
+        if: always()
+        run: python scripts/brand_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-qa-reports
+          path: |
+            *-report.json
+            batch06-screenshots/
+            brand-page-screenshots/
+  lighthouse:
+    needs: source-and-package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m http.server 8765 --bind 127.0.0.1 >/tmp/final-http.log 2>&1 &
+      - name: Lighthouse desktop and mobile baseline
+        run: |
+          mkdir -p final-lighthouse
+          for page in index.html blog.html wallpaper-calculator.html contact-us.html; do
+            for profile in mobile desktop; do
+              preset=""
+              if [ "$profile" = desktop ]; then preset="--preset=desktop"; fi
+              npx --yes lighthouse@12.8.2 "http://127.0.0.1:8765/$page" $preset --chrome-flags="--headless --no-sandbox" --output=json --output-path="final-lighthouse/${page%.html}-$profile.json" --quiet
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: final-lighthouse/
