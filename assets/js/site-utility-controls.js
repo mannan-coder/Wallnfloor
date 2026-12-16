@@ -78,11 +78,11 @@ function init(){
  function mount(){
   const drawer=[...document.querySelectorAll('.wf-mobile-drawer')].find(n=>!n.closest('x-dc,template,noscript'));
   if(drawer&&fallback&&dock.parentElement!==drawer)drawer.appendChild(dock);
-  // Put the icon directly before the hamburger in the actual rendered header.
+  // Put the icon directly after the hamburger, at the right edge in the actual rendered header.
   // React may replace the header; remount the same node, retaining its audio state.
   if(headerSound){
    const menu=[...document.querySelectorAll('header .wf-header-actions button.header-menu-btn,header .wf-header-actions button[aria-label="Open menu"]')].find(n=>!n.closest('x-dc,template,noscript,.wf-mobile-drawer'));
-   if(menu&&menu.previousElementSibling!==headerSound){menu.before(headerSound);}
+   if(menu&&menu.nextElementSibling!==headerSound){menu.after(headerSound);}
    if(menu&&soundStatus&&!soundStatus.isConnected)document.body.append(soundStatus);
   }
   // A contextual Back shortcut belongs with the existing breadcrumbs, not over the content.
