@@ -256,3 +256,19 @@ html body.wf-journal-article .wf-blog-premium .related-card-content .wf-journal-
 @media(hover:hover){html body.wf-journal-article .wf-blog-premium .related-grid>a:hover{border-color:var(--journal-gold)!important;transform:translateY(-3px)}html body.wf-journal-article .wf-blog-premium .related-grid>a:hover img{transform:scale(1.045)}}
 @media(max-width:599px){html body.wf-journal-article .wf-blog-premium{padding-top:105px!important}html body.wf-journal-article .wf-blog-premium :is(img.blog-main-img,img.wf-editorial-hero){aspect-ratio:4/3!important}html body.wf-journal-article .wf-blog-premium>div{width:calc(100% - 32px)!important}html body.wf-journal-article .wf-blog-premium .related-grid{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){html body.wf-journal-article .wf-blog-premium .related-grid>a,html body.wf-journal-article .wf-blog-premium .related-grid>a img{transition:none!important;transform:none!important}}
+
+
+/* Category hero parity for both article templates. The hero is a real image-backed section. */
+html body.wf-journal-article .wf-blog-premium.wf-article-collection{padding-top:0!important}
+html body.wf-journal-article .wf-blog-premium.wf-article-collection>.wf-collection-hero{width:100%!important;max-width:none!important;margin:0!important;padding:clamp(112px,10vw,148px) 0 clamp(34px,5vw,65px)!important;min-height:clamp(420px,65vh,700px)!important;box-sizing:border-box}
+html body.wf-journal-article .wf-blog-premium .wf-collection-hero-inner{width:min(1240px,calc(100% - 2 * clamp(20px,3.2vw,48px)))!important;margin-inline:auto!important;text-align:left!important}
+html body.wf-journal-article .wf-blog-premium .wf-collection-hero h1{font-size:clamp(2rem,3.65vw,3.65rem)!important;line-height:1.12!important;max-width:28ch!important;margin:12px 0 17px!important;text-align:left!important;color:#fff!important}
+html body.wf-journal-article .wf-blog-premium .wf-collection-hero h1:after{width:clamp(72px,10vw,140px);margin-top:13px}
+html body.wf-journal-article .wf-blog-premium .wf-collection-hero p{color:#f2e9dd!important;text-align:left!important;max-width:66ch!important;margin:0 0 18px!important;font-size:clamp(1rem,1.35vw,1.15rem)!important}
+html body.wf-journal-article .wf-blog-premium .wf-collection-hero nav{margin-bottom:clamp(18px,3vw,36px)!important}
+html body.wf-journal-article .wf-blog-premium .wf-collection-hero .wf-article-meta{display:flex;flex-wrap:wrap;gap:10px;color:#e8ddcf;font-size:.83rem;margin-bottom:20px}
+html body.wf-journal-article .wf-blog-premium .wf-collection-hero .wf-collection-hero-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;aspect-ratio:auto!important;margin:0!important}
+html body.wf-journal-article .wf-blog-premium>.wf-collection-nav{width:100%;max-width:none;margin:0}
+html body.wf-journal-article .wf-blog-premium.wf-article-collection>div:not(.wf-collection-hero){padding-top:clamp(32px,5vw,64px)!important}
+html body.wf-journal-article .wf-blog-premium #article-content{scroll-margin-top:100px}
+@media(max-width:599px){html body.wf-journal-article .wf-blog-premium.wf-article-collection>.wf-collection-hero{min-height:460px!important}html body.wf-journal-article .wf-blog-premium .wf-collection-hero h1{font-size:clamp(1.85rem,6vw,2.65rem)!important}}
