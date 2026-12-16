@@ -1853,3 +1853,20 @@ html body .wf-mobile-drawer>div:first-child>span::after{
  html body .wf-mobile-drawer>div:first-child>span::before{width:28px;height:28px}
  html body .wf-mobile-drawer>div:first-child>span::after{font-size:.46rem!important;letter-spacing:.1em!important;padding-inline:18px!important;background-size:13px 1px,13px 1px!important}
 }
+
+
+/* Drawer accordion: the full row is the hit target; arrow follows actual React state. */
+html body .wf-mobile-drawer[data-open="false"]{visibility:hidden!important;pointer-events:none!important}
+html body .wf-mobile-drawer[data-open="true"]{visibility:visible!important;pointer-events:auto!important;z-index:100000!important}
+html body .wf-mobile-drawer button[data-wf-react-menu="categories"]{
+ display:flex!important;width:100%!important;align-items:center!important;justify-content:space-between!important;
+ min-height:48px!important;cursor:pointer!important;touch-action:manipulation;position:relative;
+}
+html body .wf-mobile-drawer button[data-wf-react-menu="categories"]>*{pointer-events:none}
+html body .wf-mobile-drawer button[data-wf-react-menu="categories"]>svg{
+ display:block!important;visibility:visible!important;opacity:1!important;flex:0 0 18px!important;
+ width:18px!important;height:18px!important;stroke:#d9b982!important;
+ transform:rotate(0deg)!important;transition:transform .2s ease!important;
+}
+html body .wf-mobile-drawer button[data-wf-react-menu="categories"][aria-expanded="true"]>svg{transform:rotate(180deg)!important}
+@media(prefers-reduced-motion:reduce){html body .wf-mobile-drawer button[data-wf-react-menu="categories"]>svg{transition:none!important}}
