@@ -123,20 +123,21 @@ html body .wf-detail-planning .wf-plan-card h3{
   html body .wf-detail-section > .wf-info-heading{margin-bottom:18px}
 }
 
-/* Center the Design & Selection narrative across all product detail pages.
-   Keep the section heading aligned with the other editorial section headings. */
+/* Design & Selection: left-anchored, justified editorial paragraphs. */
 html body .wf-detail-section[class*="wf-detail-design"] > .wf-detail-content {
   width:100%;
-  max-width:90ch;
-  margin-inline:auto;
-  text-align:center;
+  max-width:none;
+  margin:0;
+  text-align:left;
 }
 html body .wf-detail-section[class*="wf-detail-design"] > .wf-detail-content p {
-  max-width:90ch;
-  margin:0 auto 16px;
-  text-align:center!important;
+  width:100%;
+  max-width:none;
+  margin:0 0 16px;
+  text-align:justify!important;
+  text-align-last:left;
   line-height:1.75;
-  text-wrap:pretty;
+  overflow-wrap:break-word;
 }
 html body .wf-detail-section[class*="wf-detail-design"] > .wf-detail-content p:last-child {
   margin-bottom:0;
@@ -144,5 +145,6 @@ html body .wf-detail-section[class*="wf-detail-design"] > .wf-detail-content p:l
 @media(max-width:599px){
   html body .wf-detail-section[class*="wf-detail-design"] > .wf-detail-content p {
     margin-bottom:14px;
+    text-align:left!important;
   }
 }
