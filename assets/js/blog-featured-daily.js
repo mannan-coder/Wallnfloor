@@ -48,9 +48,9 @@ function applyDaily(doc,day){
   const slots=[feature.querySelector('.wf-journal-lead'),...feature.querySelectorAll('.wf-journal-feature-side > a')];
   if(chosen.length!==3 || slots.length!==3 || !slots[0])return false;
   const targets=slots.map((slot,i)=>({
-    slot,img:slot.querySelector('img'),title:slot.querySelector('h2'),eyebrow:slot.querySelector('.wf-journal-eyebrow'),read:slot.querySelector('.wf-journal-read'),description:i===0?slot.querySelector('p'):null
+    slot,img:slot.querySelector('img'),title:slot.querySelector('h2'),eyebrow:slot.querySelector('.wf-journal-eyebrow'),read:slot.querySelector('.wf-journal-read'),description:slot.querySelector('p')
   }));
-  if(targets.some((t,i)=>!t.img||!t.title||!t.eyebrow||!t.read||(i===0&&!t.description)))return false;
+  if(targets.some(t=>!t.img||!t.title||!t.eyebrow||!t.read||!t.description))return false;
   targets.forEach((t,i)=>{
     const a=chosen[i];
     t.slot.setAttribute('href',a.href);
