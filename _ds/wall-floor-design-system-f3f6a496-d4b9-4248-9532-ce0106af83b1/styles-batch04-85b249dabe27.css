@@ -1873,19 +1873,3 @@ html body .wf-mobile-drawer button[data-wf-react-menu="categories"][aria-expande
 
 
 
-/* Hide legacy controls at first paint, before deferred scripts run. */
-html body a.wf-global-back-btn,html body button#bgMusicToggle{display:none!important;visibility:hidden!important;pointer-events:none!important}
-/* Navigation utilities belong inside the menu, never over the page. */
-html body #wf-utility-dock{position:static!important;inset:auto!important;transform:none!important;z-index:auto!important;display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap;flex-shrink:0;padding:18px 0 24px!important;margin-block:0!important;background:transparent!important;border:0!important;border-top:1px solid #554131!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;max-width:none!important}
-html body #wf-utility-dock .wf-utility-label{font:500 .75rem/1.4 var(--wf-modern-font,"Jost",sans-serif)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#d9b982!important;margin-right:auto}
-html body #wf-utility-dock :is(a,button),html body nav[aria-label="Breadcrumb"]>.wf-context-back{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px;min-width:44px;width:auto!important;min-height:40px!important;box-sizing:border-box;padding:9px 14px!important;border:1px solid #69533f!important;border-radius:0!important;background:transparent!important;color:#fff8ef!important;box-shadow:none!important;text-decoration:none!important;font:500 .85rem/1.25 var(--wf-modern-font,"Jost",sans-serif)!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer;white-space:nowrap;touch-action:manipulation;transition:background .2s,border-color .2s}
-html body #wf-utility-dock svg,html body .wf-context-back svg{display:block;flex:0 0 16px;width:16px!important;height:16px!important;color:#d9b982;pointer-events:none}
-html body #wf-utility-dock .wf-utility-sound[aria-pressed="true"]{border-color:#c4141b!important;color:#fff!important;background:#8f1c20!important}
-html body #wf-utility-dock .wf-utility-status{flex:1 0 100%;color:#e5c59f;font:400 .8rem/1.4 var(--wf-modern-font,"Jost",sans-serif)}
-html body #wf-utility-dock .wf-utility-status[hidden]{display:none!important}
-html body nav[aria-label="Breadcrumb"]{flex-wrap:wrap}
-html body nav[aria-label="Breadcrumb"]>.wf-context-back{min-height:32px!important;min-width:0;padding:5px 10px!important;margin-right:8px!important;font-size:.78rem!important}
-html body #wf-utility-dock :is(a,button):focus-visible,html body .wf-context-back:focus-visible{outline:2px solid #d9b982;outline-offset:2px}
-@media(hover:hover){html body #wf-utility-dock :is(a,button):hover,html body nav[aria-label="Breadcrumb"]>.wf-context-back:hover{background:#34291f!important;border-color:#d9b982!important}}
-@media(max-width:700px){html body #wf-utility-dock{padding:14px 0 22px!important;gap:8px}html body #wf-utility-dock .wf-utility-label{flex:1 0 100%;margin:0 0 3px}html body #wf-utility-dock :is(a,button){flex:1;min-height:44px!important;padding:10px!important}html body nav[aria-label="Breadcrumb"]>.wf-context-back{min-height:44px!important;margin-right:4px!important}}
-@media(prefers-reduced-motion:reduce){html body #wf-utility-dock *,html body .wf-context-back{transition:none!important}}
