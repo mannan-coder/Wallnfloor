@@ -128,15 +128,57 @@ html body header .wf-header-actions>button.wf-header-sound:focus-visible{outline
 html body .wf-header-sound-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 html body .wf-header-sound-status[hidden]{display:none!important}
 @media(hover:hover){html body header .wf-header-actions>button.wf-header-sound:hover{border-color:#d9b982!important;background:#34291f!important;color:#fff8ef!important}}
+/* One control height and baseline throughout the mobile header. */
 @media(max-width:1023px){
- html body header .wf-header-actions:has(>.wf-header-sound)>:is(button.wf-header-sound,button.header-menu-btn){
-  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;
+ html body header>.wf-split-header{
+  --wf-mobile-action-size:44px;
+  align-items:center!important;
  }
- html body header .wf-split-header .wf-header-actions:has(>.wf-header-sound){gap:6px!important}
+ html body header .wf-split-header .wf-header-actions{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex-wrap:nowrap!important;gap:6px!important;
+ }
+ html body header .wf-split-header .wf-header-actions>:is(a.wf-get-quote-btn,button.header-menu-btn,button.wf-header-sound){
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;height:var(--wf-mobile-action-size)!important;
+  min-height:var(--wf-mobile-action-size)!important;max-height:var(--wf-mobile-action-size)!important;
+  margin:0!important;align-self:center!important;border-radius:0!important;
+ }
+ html body header .wf-split-header .wf-header-actions>:is(button.header-menu-btn,button.wf-header-sound){
+  width:var(--wf-mobile-action-size)!important;min-width:var(--wf-mobile-action-size)!important;
+  flex:0 0 var(--wf-mobile-action-size)!important;padding:0!important;
+ }
+ html body header .wf-split-header .wf-header-actions>a.wf-get-quote-btn{
+  flex:0 0 auto!important;padding:0 11px!important;line-height:1!important;
+ }
+}
+@media(max-width:480px){
+ html body header>.wf-split-header{
+  --wf-mobile-action-size:40px;
+  width:calc(100% - 32px)!important;column-gap:8px!important;
+ }
+ html body header .wf-split-header>.wf-logo{
+  gap:6px!important;max-width:100%!important;align-self:center!important;
+ }
+ html body header .wf-split-header>.wf-logo img{width:28px!important;height:28px!important}
+ html body header .wf-split-header>.wf-logo .wf-logo-title{
+  font-size:.90rem!important;letter-spacing:.055em!important;line-height:1.1!important;
+ }
+ html body header .wf-split-header>.wf-logo .wf-logo-sub{
+  font-size:.43rem!important;letter-spacing:.10em!important;margin-top:2px!important;
+ }
+ html body header .wf-split-header>.wf-logo .wf-logo-sub-text{padding-inline:4px!important}
+ html body header .wf-split-header .wf-header-actions>a.wf-get-quote-btn{
+  min-width:0!important;padding:0 9px!important;font-size:.74rem!important;
+ }
 }
 @media(max-width:359px){
- /* The quote remains available in the drawer; keep logo and both touch targets intact. */
- html body header .wf-split-header .wf-header-actions:has(>.wf-header-sound)>a.wf-get-quote-btn{display:none!important}
+ html body header>.wf-split-header{width:calc(100% - 20px)!important;column-gap:6px!important}
+ html body header .wf-split-header>.wf-logo{gap:4px!important}
+ html body header .wf-split-header>.wf-logo img{width:26px!important;height:26px!important}
+ html body header .wf-split-header>.wf-logo .wf-logo-title{font-size:.86rem!important;letter-spacing:.035em!important}
+ html body header .wf-split-header .wf-header-actions{gap:4px!important}
+ html body header .wf-split-header .wf-header-actions>a.wf-get-quote-btn{padding:0 7px!important;font-size:.70rem!important}
 }
 @media(prefers-reduced-motion:reduce){html body header .wf-header-sound{transition:none!important}}
 

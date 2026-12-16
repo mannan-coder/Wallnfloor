@@ -68,6 +68,31 @@ with sync_playwright() as p:
         require(not errors,f'{width}: JS errors {errors}')
         checks.append(f'{width}: motion menu, loop, reduced motion, play/pause and legacy controls')
         ctx.close()
+    # Verify the actual shared header geometry on small mobile and tablet widths.
+    for width in (320,375,390,430,768):
+        ctx=browser.new_context(viewport={'width':width,'height':667},reduced_motion='reduce')
+        ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+        ctx.add_init_script("localStorage.setItem('wf_consent_v3',JSON.stringify({choice:'essential',at:Date.now()}));")
+        page=ctx.new_page()
+        for path in ('index.html','silk-texture.html','blog.html','contact-us.html'):
+            page.goto(BASE+path,wait_until='domcontentloaded')
+            page.locator('header .wf-header-sound').wait_for(state='visible')
+            page.evaluate("document.fonts.ready")
+            data=page.locator('header .wf-split-header').evaluate("""el=>{
+                const rect=n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,height:r.height,mid:r.top+r.height/2}};
+                const logo=el.querySelector('.wf-logo'), title=logo.querySelector('.wf-logo-title');
+                const controls=[...el.querySelectorAll('.wf-header-actions>:is(.wf-get-quote-btn,.header-menu-btn,.wf-header-sound)')];
+                return {logo:rect(logo),title:rect(title),controls:controls.map(rect),visible:controls.every(n=>n.getClientRects().length>0),viewport:innerWidth};
+            }""")
+            controls=data['controls']
+            require(len(controls)==3 and data['visible'],f'{width}: {path} three visible actions')
+            if len(controls)==3:
+                require(max(c['height'] for c in controls)-min(c['height'] for c in controls)<=1,f'{width}: {path} action height mismatch {controls}')
+                require(max(c['mid'] for c in controls)-min(c['mid'] for c in controls)<=1,f'{width}: {path} vertical misalignment')
+                require(data['title']['right']<=controls[0]['left'] and data['logo']['right']<=controls[0]['left']+1,f'{width}: {path} logo overlaps actions')
+                require(controls[-1]['right']<=width and data['logo']['left']>=0,f'{width}: {path} header overflow')
+        checks.append(f'{width}: uniform mobile header geometry on four page types')
+        ctx.close()
     ctx=browser.new_context(viewport={'width':375,'height':812},reduced_motion='no-preference')
     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
     page=ctx.new_page();page.goto(BASE);page.locator('#top video[data-wf-motion]').wait_for(state='attached')
