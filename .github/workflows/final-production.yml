@@ -65,6 +65,9 @@ jobs:
       - name: Verify calculators and journal
         if: always()
         run: python scripts/batch02_browser.py
+      - name: Verify media controls and reduced motion
+        if: always()
+        run: python scripts/final_media_controls.py
       - name: Verify analytics and disabled advertising
         if: always()
         run: python scripts/batch05_browser.py
