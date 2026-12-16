@@ -21,7 +21,7 @@ function init(){
    if(/\/blog-[^/]+\.html$/.test(current.pathname))return new URL('blog.html',current);
    if(/\/interior-cost-calculator\.html$/.test(current.pathname))return new URL('index.html',current);
    if(/-calculator\.html$/.test(current.pathname))return new URL('interior-cost-calculator.html',current);
-   const crumbs=[...document.querySelectorAll('nav[aria-label="Breadcrumb"] a[href]')].filter(a=>!a.closest('x-dc')&&a.getClientRects().length);
+   const crumbs=[...document.querySelectorAll('nav[aria-label="Breadcrumb"] a[href]')].filter(a=>!a.matches('.wf-context-back')&&!a.closest('x-dc')&&a.getClientRects().length);
    for(const a of crumbs.reverse()){const url=internal(a.href);if(url)return url;}
    return internal(oldBack.getAttribute('href'))||new URL('index.html',current);
   }
