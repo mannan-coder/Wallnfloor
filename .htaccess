@@ -8,6 +8,9 @@
     RewriteEngine On
     RewriteBase /
 
+    # Development-only previews must never become public landing pages.
+    RewriteRule ^(?:preview(?:/|$)|preview-[^/]+\.html$) - [R=404,L,NC]
+
     # Force HTTPS and WWW Canonical Hostname (redirect non-www or http to https://www.wallnfloor.com)
     RewriteCond %{HTTP_HOST} !^www\.wallnfloor\.com$ [NC,OR]
     RewriteCond %{HTTPS} off
@@ -97,7 +100,7 @@ ErrorDocument 404 /404.html
 Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(?:scripts|\.git|\.github)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:scripts|tests|tools|\.git|\.github)(?:/|$) - [F,L,NC]
     RewriteRule ^(?:batch0[0-9]-.*|package-lock|package|composer(?:\.lock)?)\.json$ - [F,L,NC]
 </IfModule>
 <IfModule mod_headers.c>

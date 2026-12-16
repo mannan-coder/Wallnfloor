@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 from urllib.parse import urlsplit
 import asyncio,json,re,sys
 ROOT=Path(__file__).resolve().parents[1];BASE='http://127.0.0.1:8765/'
-PAGES=sorted(p.name for p in ROOT.glob('*.html') if not p.name.startswith('google') and p.name!='404.html')
+PAGES=sorted(p.name for p in ROOT.glob('*.html') if not p.name.startswith(('google','preview-')) and p.name!='404.html')
 SAMPLE=['index.html','blog.html','blog-kids-suede-vinyl.html','spc-flooring.html','flooring-calculator.html','interior-cost-calculator.html','contact-us.html','privacy-policy.html']
 async def run():
     issues=[];results=[]
@@ -32,7 +32,7 @@ async def run():
                             if await p.locator('x-dc').count():await p.locator('x-dc').first.wait_for(state='detached',timeout=15000)
                             await p.wait_for_function("typeof window.WFTrack==='function'",timeout=10000)
                             # Ensure visible images decode; lazy images beyond viewport are covered by source audit.
-                            data=await p.evaluate("""async()=>{const v=[...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0});await Promise.race([Promise.all(v.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,3000))]);return {h1:[...document.querySelectorAll('h1')].filter(x=>x.getClientRects().length).length,overflow:document.documentElement.scrollWidth>innerWidth+2,broken:v.filter(i=>i.complete&&!i.naturalWidth).map(i=>i.getAttribute('src')),icons:[...document.querySelectorAll('[data-lucide]:not(svg)')].map(x=>x.getAttribute('data-lucide')),title:document.title,settings:!!document.querySelector('#wf-cookie-settings'),activeAds:document.querySelectorAll('.wf-ad-slot:not([hidden])').length}}""")
+                            data=await p.evaluate("""async()=>{const v=[...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0});await Promise.race([Promise.all(v.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,3000))]);return {h1:[...document.querySelectorAll('h1')].filter(x=>x.getClientRects().length).length,overflow:document.documentElement.scrollWidth>innerWidth+2,broken:v.filter(i=>i.complete&&!i.naturalWidth).map(i=>i.getAttribute('src')),icons:[...document.querySelectorAll('[data-lucide]:not(svg)')].map(x=>x.getAttribute('data-lucide')),title:document.title,settings:!!document.querySelector('[data-wf-cookie-settings],#wf-cookie-settings'),activeAds:document.querySelectorAll('.wf-ad-slot:not([hidden])').length}}""")
                             if data['h1']!=1 or not data['title'] or data['broken'] or not data['settings'] or data['activeAds']:issues.append(key+['render',data])
                             if data['overflow']:issues.append(key+['horizontal overflow'])
                             # Icons may be mounted by React shortly after the DOM is ready.
