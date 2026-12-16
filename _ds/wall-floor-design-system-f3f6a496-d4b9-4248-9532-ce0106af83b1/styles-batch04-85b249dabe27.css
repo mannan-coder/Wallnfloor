@@ -1687,3 +1687,23 @@ html body footer.wf-footer .wf-footer-nav > a,html body footer.wf-footer .wf-foo
 html body footer.wf-footer .wf-footer-nav > a:hover,html body footer.wf-footer .wf-footer-nav > button:hover,html body footer.wf-footer .wf-footer-right a:hover{color:#E2C39A!important}
 html body footer.wf-footer .wf-footer-right small{font-family:var(--wf-modern-font)!important;font-weight:400!important}
 @media(max-width:480px){html body header .wf-split-header .wf-logo-title{font-size:.9rem!important;letter-spacing:.08em!important}html body header .wf-split-header .wf-logo img{width:28px!important;height:28px!important}html body header .wf-split-header .wf-logo{gap:.4rem!important}html body footer.wf-footer .wf-footer-nav > :is(a,button){font-size:.78rem!important}}
+
+/* Shared desktop split navigation: explicit flex layout, independent of page-local CSS. */
+@media(min-width:1024px){
+  html body header .wf-split-header .header-nav-desktop{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:center!important;flex-wrap:nowrap!important;white-space:nowrap;
+  }
+  html body header .wf-split-header .wf-nav-left{gap:clamp(16px,2.1vw,34px)!important}
+  html body header .wf-split-header .wf-nav-right{gap:clamp(16px,1.8vw,28px)!important}
+  html body header .wf-split-header .header-nav-desktop>a{display:block!important;flex:0 0 auto!important;margin:0!important}
+}
+@media(min-width:1024px) and (max-width:1199px){
+  html body header .wf-split-header .header-nav-desktop{gap:12px!important}
+  html body header .wf-split-header .header-nav-desktop>a{font-size:.78rem!important}
+  html body header .wf-split-header>.wf-header-right{gap:10px!important}
+  html body header .wf-split-header .wf-header-actions{gap:8px!important}
+}
+@media(max-width:1023px){
+  html body header .wf-split-header .header-nav-desktop{display:none!important}
+}
