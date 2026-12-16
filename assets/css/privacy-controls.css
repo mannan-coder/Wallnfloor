@@ -77,3 +77,10 @@ html body #wf-menu-utilities :is(a,button):focus-visible,html body .wf-context-b
 @media(hover:hover){html body #wf-menu-utilities :is(a,button):hover,html body nav[aria-label="Breadcrumb"]>.wf-context-back:hover{background:#34291f!important;border-color:#d9b982!important}}
 @media(max-width:700px){html body #wf-menu-utilities{padding:14px 0 22px!important;gap:8px}html body #wf-menu-utilities .wf-utility-label{flex:1 0 100%;margin:0 0 3px}html body #wf-menu-utilities :is(a,button){flex:1;min-height:44px!important;padding:10px!important}html body nav[aria-label="Breadcrumb"]>.wf-context-back{min-height:44px!important;margin-right:4px!important}}
 @media(prefers-reduced-motion:reduce){html body #wf-menu-utilities *,html body .wf-context-back{transition:none!important}}
+
+/* Contextual back: a quiet, independent editorial text link. */
+html body a.wf-context-back{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:max-content!important;max-width:100%;min-height:34px!important;padding:4px 0!important;margin:0 0 10px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#e6c6a1!important;font:500 .85rem/1.35 var(--wf-modern-font,"Jost",sans-serif)!important;letter-spacing:.02em!important;text-decoration:none!important;position:static!important;float:none!important}
+html body a.wf-context-back span{background:transparent!important;color:inherit!important;font:inherit!important;padding:0!important}
+html body a.wf-context-back svg{stroke:currentColor!important;color:inherit!important}
+html body a.wf-context-back:hover{color:#fff!important;text-decoration:underline!important;text-underline-offset:4px}
+@media(max-width:700px){html body a.wf-context-back{min-height:44px!important;margin-bottom:5px!important}}
