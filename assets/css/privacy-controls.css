@@ -68,9 +68,6 @@ html body #wf-menu-utilities{position:static!important;inset:auto!important;tran
 html body #wf-menu-utilities .wf-utility-label{font:500 .75rem/1.4 var(--wf-modern-font,"Jost",sans-serif)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#d9b982!important;margin-right:auto}
 html body #wf-menu-utilities :is(a,button){position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px;min-width:44px;width:auto!important;min-height:40px!important;box-sizing:border-box;padding:9px 14px!important;border:1px solid #69533f!important;border-radius:0!important;background:transparent!important;color:#fff8ef!important;box-shadow:none!important;text-decoration:none!important;font:500 .85rem/1.25 var(--wf-modern-font,"Jost",sans-serif)!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer;white-space:nowrap;touch-action:manipulation;transition:background .2s,border-color .2s}
 html body #wf-menu-utilities svg,html body .wf-context-back svg{display:block;flex:0 0 16px;width:16px!important;height:16px!important;color:#d9b982;pointer-events:none}
-html body #wf-menu-utilities .wf-utility-sound[aria-pressed="true"]{border-color:#c4141b!important;color:#fff!important;background:#8f1c20!important}
-html body #wf-menu-utilities .wf-utility-status{flex:1 0 100%;color:#e5c59f;font:400 .8rem/1.4 var(--wf-modern-font,"Jost",sans-serif)}
-html body #wf-menu-utilities .wf-utility-status[hidden]{display:none!important}
 html body nav[aria-label="Breadcrumb"]{flex-wrap:wrap}
 
 html body #wf-menu-utilities :is(a,button):focus-visible,html body .wf-context-back:focus-visible{outline:2px solid #d9b982;outline-offset:2px}
@@ -112,3 +109,33 @@ html body nav[aria-label="Breadcrumb"]:has(>.wf-context-back)>span{min-width:0;o
  html body nav[aria-label="Breadcrumb"]>a.wf-context-back{min-height:44px!important;padding-inline-end:10px!important;font-size:.78rem!important}
 }
 @media(prefers-reduced-motion:reduce){html body nav[aria-label="Breadcrumb"]>a.wf-context-back{transition:none!important}}
+
+/* Premium header audio — inline with the hamburger, never floating or in the drawer. */
+html body header .wf-header-actions>button.wf-header-sound{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box;position:static!important;flex:0 0 34px!important;
+ width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+ padding:0!important;margin:0!important;border:1px solid rgba(201,162,121,.36)!important;
+ border-radius:0!important;background:rgba(23,19,16,.25)!important;color:#e4c49a!important;
+ box-shadow:none!important;cursor:pointer;touch-action:manipulation;
+ transition:background .2s,border-color .2s,color .2s;
+}
+html body header .wf-header-sound svg{width:18px!important;height:18px!important;display:block;pointer-events:none;stroke:currentColor}
+html body header .wf-header-actions>button.wf-header-sound[aria-pressed="true"]{
+ color:#fff8ef!important;background:#8f1c20!important;border-color:#c4141b!important;
+}
+html body header .wf-header-actions>button.wf-header-sound:focus-visible{outline:2px solid #d9b982!important;outline-offset:3px}
+html body .wf-header-sound-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+html body .wf-header-sound-status[hidden]{display:none!important}
+@media(hover:hover){html body header .wf-header-actions>button.wf-header-sound:hover{border-color:#d9b982!important;background:#34291f!important;color:#fff8ef!important}}
+@media(max-width:1023px){
+ html body header .wf-header-actions:has(>.wf-header-sound)>:is(button.wf-header-sound,button.header-menu-btn){
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;
+ }
+ html body header .wf-split-header .wf-header-actions:has(>.wf-header-sound){gap:6px!important}
+}
+@media(max-width:359px){
+ /* The quote remains available in the drawer; keep logo and both touch targets intact. */
+ html body header .wf-split-header .wf-header-actions:has(>.wf-header-sound)>a.wf-get-quote-btn{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){html body header .wf-header-sound{transition:none!important}}

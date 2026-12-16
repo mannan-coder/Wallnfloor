@@ -10,7 +10,7 @@ function init(){
  window.__wfUtilityControlsV3=true;
  const dock=document.createElement('div');dock.id='wf-menu-utilities';dock.setAttribute('role','group');dock.setAttribute('aria-label','Page controls');
  const svg=(body)=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
- let contextBack=null, refreshBack=null;
+ let contextBack=null, refreshBack=null, headerSound=null, soundStatus=null;
  const samePage=(a,b)=>a.origin===b.origin&&a.pathname.replace(/\/index\.html$/,'/')===b.pathname.replace(/\/index\.html$/,'/');
  const current=new URL(location.href);
  function internal(raw){try{if(!raw)return null;const u=new URL(raw,current);return u.origin===current.origin&&/^https?:$/.test(u.protocol)&&!samePage(u,current)?u:null;}catch{return null;}}
@@ -40,8 +40,8 @@ function init(){
   // Replace legacy per-page listeners, leaving the original media source intact.
   oldAudio.pause();const music=oldAudio.cloneNode(true),toggle=document.createElement('button');
   oldAudio.replaceWith(music);oldToggle?.remove();
-  toggle.removeAttribute('style');toggle.removeAttribute('id');toggle.className='wf-utility-sound';toggle.type='button';
-  const status=document.createElement('span');status.className='wf-utility-status';status.setAttribute('role','status');status.hidden=true;
+  toggle.removeAttribute('style');toggle.removeAttribute('id');toggle.className='wf-header-sound wf-utility-sound';toggle.type='button';headerSound=toggle;
+  const status=document.createElement('span');status.className='wf-header-sound-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.hidden=true;soundStatus=status;
   const speaker='<path d="M11 5 6 9H3v6h3l5 4V5z"/>';
   let requested=false,serial=0,lastSaved=0,restorePending=true;
   const read=k=>{try{return sessionStorage.getItem(k);}catch{return null;}};
@@ -52,7 +52,7 @@ function init(){
    const playing=!music.paused&&!music.ended&&!music.error;
    toggle.setAttribute('aria-pressed',String(playing));toggle.setAttribute('aria-label',playing?'Pause background music':'Play background music');
    toggle.title=playing?'Pause background music':'Play background music';
-   toggle.innerHTML=svg(speaker+(playing?'<path d="M15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>':'<path d="m16 9 5 6m0-6-5 6"/>'))+'<span>Sound '+(playing?'on':'off')+'</span>';
+   toggle.innerHTML=svg(speaker+(playing?'<path d="M15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>':'<path d="m16 9 5 6m0-6-5 6"/>'));
    write('bgMusicPlaying',playing);
   }
   music.addEventListener('loadedmetadata',restore,{once:true});if(music.readyState>=1)restore();
@@ -71,13 +71,20 @@ function init(){
   window.addEventListener('pagehide',()=>{save();requested=false;++serial;music.pause();render();});
   window.addEventListener('pageshow',()=>{requested=false;music.pause();render();});
   // Never autoplay; the visitor opts in explicitly on each page.
-  render();dock.append(toggle,status);
+  render();
  }
  // A normal-flow row inside the menu: never a floating overlay.
  const label=document.createElement('span');label.className='wf-utility-label';label.textContent='Page controls';dock.prepend(label);
  function mount(){
   const drawer=[...document.querySelectorAll('.wf-mobile-drawer')].find(n=>!n.closest('x-dc,template,noscript'));
-  if(drawer&&dock.parentElement!==drawer)drawer.appendChild(dock);
+  if(drawer&&fallback&&dock.parentElement!==drawer)drawer.appendChild(dock);
+  // Put the icon directly before the hamburger in the actual rendered header.
+  // React may replace the header; remount the same node, retaining its audio state.
+  if(headerSound){
+   const menu=[...document.querySelectorAll('header .wf-header-actions button.header-menu-btn,header .wf-header-actions button[aria-label="Open menu"]')].find(n=>!n.closest('x-dc,template,noscript,.wf-mobile-drawer'));
+   if(menu&&menu.previousElementSibling!==headerSound){menu.before(headerSound);}
+   if(menu&&soundStatus&&!soundStatus.isConnected)document.body.append(soundStatus);
+  }
   // A contextual Back shortcut belongs with the existing breadcrumbs, not over the content.
   if(contextBack){
    const crumb=[...document.querySelectorAll('nav[aria-label="Breadcrumb"]')].find(n=>!n.closest('x-dc,template,noscript')&&!n.closest('.wf-mobile-drawer'));
