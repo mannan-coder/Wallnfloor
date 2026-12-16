@@ -7,7 +7,7 @@ function init(){
  const oldToggle=document.getElementById('bgMusicToggle'),oldAudio=document.getElementById('bgMusic');
  if(!oldBack&&!(oldToggle&&oldAudio))return;
  window.__wfUtilityControlsV2=true;
- const dock=document.createElement('div');dock.id='wf-utility-dock';dock.setAttribute('role','group');dock.setAttribute('aria-label','Page controls');
+ const dock=document.createElement('div');dock.id='wf-menu-utilities';dock.setAttribute('role','group');dock.setAttribute('aria-label','Page controls');
  const svg=(body)=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
  let contextBack=null, refreshBack=null;
  const samePage=(a,b)=>a.origin===b.origin&&a.pathname.replace(/\/index\.html$/,'/')===b.pathname.replace(/\/index\.html$/,'/');
