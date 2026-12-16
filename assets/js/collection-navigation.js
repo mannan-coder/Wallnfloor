@@ -79,7 +79,8 @@
   const decode = s => new DOMParser().parseFromString(String(s || ''), 'text/html').body.textContent;
   let dialog, stageImage, titleEl, descEl, contextEl, countEl, thumbs, prev, next, relatedLink;
   let items = [], index = 0, opener = null, scrollBefore = 0, bodyOverflow = '';
-  let pointerStart = null;
+  let pointerStart = null, railPrev, railNext, railObserver;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function imageKey(src) {
     try {
       return new URL(src, document.baseURI).pathname.split('/').pop()
@@ -136,12 +137,19 @@
     dialog=document.createElement('dialog');
     dialog.className='wf-lightbox';
     dialog.setAttribute('aria-labelledby','wf-lightbox-title');
-    dialog.innerHTML='<div class="wf-lb-top"><div class="wf-lb-brand"><span class="wf-lb-mark"></span><span>WALL &amp; FLOOR <small>DESIGN SHOWCASE</small></span></div><span class="wf-lb-count" aria-live="polite"></span><button type="button" class="wf-lb-close" aria-label="Close gallery" autofocus><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Close</span></button></div><div class="wf-lb-body"><div class="wf-lb-stage"><img class="wf-lb-image" alt="" draggable="false"><button class="wf-lb-arrow wf-lb-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15 5-7 7 7 7"/></svg></button><button class="wf-lb-arrow wf-lb-next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 5 7 7-7 7"/></svg></button></div><aside class="wf-lb-info"><span class="wf-lb-context"></span><h2 id="wf-lightbox-title"></h2><p class="wf-lb-description"></p><a class="wf-lb-related-link" hidden>Explore this design <span aria-hidden="true">↗</span></a><p class="wf-lb-disclaimer">Illustrative imagery. Confirm the actual finish and material with our team.</p></aside></div><div class="wf-lb-bottom"><div class="wf-lb-bottom-heading"><span>GALLERY &amp; RELATED DESIGNS</span><small>Choose an image to explore</small></div><div class="wf-lb-thumbs" aria-label="Gallery images"></div></div>';
+    dialog.innerHTML='<div class="wf-lb-top"><div class="wf-lb-brand"><span class="wf-lb-mark"></span><span>WALL &amp; FLOOR <small>DESIGN SHOWCASE</small></span></div><span class="wf-lb-count" aria-live="polite"></span><button type="button" class="wf-lb-close" aria-label="Close gallery" autofocus><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Close</span></button></div><div class="wf-lb-body"><div class="wf-lb-stage"><img class="wf-lb-image" alt="" draggable="false"><button class="wf-lb-arrow wf-lb-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15 5-7 7 7 7"/></svg></button><button class="wf-lb-arrow wf-lb-next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 5 7 7-7 7"/></svg></button></div><aside class="wf-lb-info"><span class="wf-lb-context"></span><h2 id="wf-lightbox-title"></h2><p class="wf-lb-description"></p><a class="wf-lb-related-link" hidden>Explore this design <span aria-hidden="true">↗</span></a><p class="wf-lb-disclaimer">Illustrative imagery. Confirm the actual finish and material with our team.</p></aside></div><div class="wf-lb-bottom"><div class="wf-lb-bottom-heading"><span>GALLERY &amp; RELATED DESIGNS</span><small>Choose an image to explore</small></div><div class="wf-lb-rail"><button type="button" class="wf-lb-rail-prev" aria-label="Previous thumbnails"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15 5-7 7 7 7"/></svg></button><div class="wf-lb-thumbs" aria-label="Gallery images"></div><button type="button" class="wf-lb-rail-next" aria-label="Next thumbnails"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 5 7 7-7 7"/></svg></button></div></div>';
     document.body.appendChild(dialog);
     stageImage=dialog.querySelector('.wf-lb-image');titleEl=dialog.querySelector('h2');descEl=dialog.querySelector('.wf-lb-description');
     contextEl=dialog.querySelector('.wf-lb-context');countEl=dialog.querySelector('.wf-lb-count');
     thumbs=dialog.querySelector('.wf-lb-thumbs');prev=dialog.querySelector('.wf-lb-prev');next=dialog.querySelector('.wf-lb-next');
     relatedLink=dialog.querySelector('.wf-lb-related-link');
+    railPrev=dialog.querySelector('.wf-lb-rail-prev');
+    railNext=dialog.querySelector('.wf-lb-rail-next');
+    railPrev.addEventListener('click',()=>moveRail(-1));
+    railNext.addEventListener('click',()=>moveRail(1));
+    thumbs.addEventListener('scroll',updateRail,{passive:true});
+    if(window.ResizeObserver){railObserver=new ResizeObserver(updateRail);railObserver.observe(thumbs);}
+    window.addEventListener('resize',()=>{if(dialog.open)ensureActive(false)});
     dialog.querySelector('.wf-lb-close').addEventListener('click',()=>dialog.close());
     prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
     dialog.addEventListener('keydown',e=>{
@@ -155,13 +163,49 @@
       opener=null;
     });
     const stage=dialog.querySelector('.wf-lb-stage');
-    stage.addEventListener('touchstart',e=>{pointerStart=e.changedTouches[0].clientX},{passive:true});
-    stage.addEventListener('touchend',e=>{if(pointerStart===null)return;const delta=e.changedTouches[0].clientX-pointerStart;pointerStart=null;if(Math.abs(delta)>55)show(index+(delta<0?1:-1))},{passive:true});
+    stage.addEventListener('touchstart',e=>{
+      if(e.target.closest('button'))return;
+      const p=e.changedTouches[0];pointerStart={x:p.clientX,y:p.clientY};
+    },{passive:true});
+    stage.addEventListener('touchend',e=>{
+      if(pointerStart===null)return;const p=e.changedTouches[0];
+      const dx=p.clientX-pointerStart.x,dy=p.clientY-pointerStart.y;
+      pointerStart=null;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)show(index+(dx<0?1:-1));
+    },{passive:true});
     stage.addEventListener('touchcancel',()=>{pointerStart=null});
   }
-  function show(n) {
+  function updateRail() {
+    if(!thumbs||!dialog.open)return;
+    const max=Math.max(0,thumbs.scrollWidth-thumbs.clientWidth);
+    railPrev.disabled=thumbs.scrollLeft<=2;
+    railNext.disabled=thumbs.scrollLeft>=max-2;
+    const noOverflow=max<=2;
+    railPrev.classList.toggle('wf-lb-rail-inactive',noOverflow);
+    railNext.classList.toggle('wf-lb-rail-inactive',noOverflow);
+  }
+  function railStep() {
+    const first=thumbs.children[0],second=thumbs.children[1];
+    return first&&second ? second.offsetLeft-first.offsetLeft : (first?.offsetWidth||120);
+  }
+  function moveRail(direction) {
+    const step=railStep();
+    if(step<=0)return;
+    const count=Math.max(1,Math.floor((thumbs.clientWidth+8)/step)-1);
+    thumbs.scrollBy({left:direction*step*count,behavior:reducedMotion.matches?'instant':'smooth'});
+  }
+  function ensureActive(animate) {
+    const active=thumbs.children[index];if(!active)return;
+    const b=active.getBoundingClientRect(),t=thumbs.getBoundingClientRect();
+    let delta=0;
+    if(b.left<t.left-1)delta=b.left-t.left;
+    else if(b.right>t.right+1)delta=b.right-t.right;
+    if(delta)thumbs.scrollTo({left:thumbs.scrollLeft+delta,behavior:animate&&!reducedMotion.matches?'smooth':'instant'});
+    updateRail();
+  }
+  function show(n,animate=true) {
     if (!items.length) return;
-    index=(n+items.length)%items.length;
+    index=((n%items.length)+items.length)%items.length;
     const item=items[index];
     stageImage.src=item.src;stageImage.alt=item.title;
     titleEl.textContent=item.title;descEl.textContent=item.desc;
@@ -171,8 +215,7 @@
     if(item.href)relatedLink.href=item.href;else relatedLink.removeAttribute('href');
     prev.hidden=next.hidden=items.length<2;
     Array.from(thumbs.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-    const active=thumbs.children[index];
-    if(active){const b=active.getBoundingClientRect(),t=thumbs.getBoundingClientRect();if(b.left<t.left||b.right>t.right)thumbs.scrollLeft+=b.left-t.left-(t.width-b.width)/2}
+    ensureActive(animate);
   }
   function open(figure,button) {
     if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal)return;
@@ -189,7 +232,10 @@
       button.append(img,label);button.addEventListener('click',()=>show(i));thumbs.appendChild(button);
     });
     document.body.style.overflow='hidden';
-    dialog.showModal();show(Math.max(0,selected));
+    dialog.showModal();
+    dialog.scrollTop=0;thumbs.scrollLeft=0;
+    show(Math.max(0,selected),false);
+    requestAnimationFrame(()=>{if(dialog.open)ensureActive(false)});
   }
   document.addEventListener('click',e=>{
     const button=e.target instanceof Element&&e.target.closest('.wf-gallery-open');
