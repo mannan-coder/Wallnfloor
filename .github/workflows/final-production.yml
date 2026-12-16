@@ -25,6 +25,8 @@ jobs:
           node tests/final-calculators.cjs
       - name: Full-site SEO source audit
         run: python scripts/batch03_seo.py
+      - name: Full editorial duplication audit
+        run: python scripts/final_editorial_audit.py
       - name: Build public-only deployment ZIP
         run: python scripts/final_release_package.py
       - uses: actions/upload-artifact@v4
@@ -33,11 +35,12 @@ jobs:
           name: source-qa-report
           path: |
             batch03-seo-report.json
+            final-editorial-report.json
             release-output/package-report.json
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: WallnFloor-production
+          name: candidate-package
           path: |
             release-output/WallnFloor-production.zip
             release-output/SHA256.txt
@@ -93,8 +96,28 @@ jobs:
               npx --yes lighthouse@12.8.2 "http://127.0.0.1:8765/$page" $preset --chrome-flags="--headless --no-sandbox" --output=json --output-path="final-lighthouse/${page%.html}-$profile.json" --quiet
             done
           done
+      - name: Print Lighthouse metrics
+        if: always()
+        run: |
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync("final-lighthouse").filter(x=>x.endsWith(".json"))){const j=JSON.parse(fs.readFileSync("final-lighthouse/"+f));console.log(JSON.stringify({file:f,performance:j.categories.performance.score,accessibility:j.categories.accessibility.score,seo:j.categories.seo.score,bestPractices:j.categories["best-practices"].score,LCP:j.audits["largest-contentful-paint"].numericValue,CLS:j.audits["cumulative-layout-shift"].numericValue}));}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lighthouse-reports
           path: final-lighthouse/
+
+  release:
+    needs: [source-and-package, browser, lighthouse]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-package
+          path: candidate
+      - name: Verify ZIP checksum
+        working-directory: candidate
+        run: sha256sum -c SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WallnFloor-production
+          path: candidate/

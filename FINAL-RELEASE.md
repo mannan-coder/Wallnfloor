@@ -12,3 +12,6 @@ Base: preview/unified-jost-site commit 120b9485546ead18e45aad041c2a1daf68a1a93c.
 
 ## Release gate
 Full-site source and browser regression, mobile and desktop Lighthouse, accessibility, real production HTTP headers, GA4/GTM and Search Console still require verified results. Business must verify all rates, remaining claims, image/video rights, authorship and dates. Ads remain disabled intentionally until Google approval, live ads.txt, applicable CMP/consent and publisher setup are verified. Do not upload the complete development repository to the public document root.
+
+## QA follow-up
+First release workflow: source SEO (148 unique titles/descriptions, no reported broken references), 328 render checks, 24 calculator browser checks and 14 brand checks passed; Lighthouse report generation passed. Consent browser test failed because it targeted a retired ID and button label; updated to exercise the actual granular preferences flow. New article-body duplicate audit added and final ZIP promotion requires every workflow job to succeed. Lighthouse metrics are reported, not silently equated with a performance pass. Live hosting, Search Console and Google AdSense account acceptance remain external gates.

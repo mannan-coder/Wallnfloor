@@ -30,7 +30,7 @@ def gtm_count(req):return sum(urlsplit(x).hostname=='www.googletagmanager.com' f
 def ad_count(req):return sum(any(y in (urlsplit(x).hostname or '') for y in ('googlesyndication.com','doubleclick.net')) for x in req)
 def events(page):
     return page.evaluate("window.dataLayer.filter(x=>x&&typeof x.event==='string'&&x.event.startsWith('wf_'))")
-def accept(page,label='Allow analytics'):
+def accept(page,label='Accept all'):
     page.get_by_role('button',name=label,exact=True).click()
     page.locator('#wf-cookie-banner').wait_for(state='detached')
 def ready(page,base,path):
@@ -49,14 +49,17 @@ with sync_playwright() as p:
         page.reload();page.locator('h1:visible').first.wait_for()
         check(page.locator('#wf-cookie-banner').count()==0,f'{w}: essential choice did not persist')
         check(gtm_count(req)==0 and ad_count(req)==0,f'{w}: essential mode requests')
-        page.locator('#wf-cookie-settings').click();accept(page)
+        page.get_by_role('button',name='Cookie settings',exact=True).click()
+        page.get_by_role('button',name='Cookie preferences',exact=True).click()
+        page.get_by_role('checkbox',name='Optional analytics').check()
+        accept(page,'Save preferences')
         page.wait_for_function('window.wfMockGTM===true')
         check(gtm_count(req)==1,f'{w}: GTM count after accept')
         check(page.evaluate("window.WFTrack('whatsapp_click')"),f'{w}: allowlisted event not accepted')
         check(not page.evaluate("window.WFTrack('unapproved_event')"),f'{w}: unapproved event accepted')
         check(events(page)==[{'event':'wf_whatsapp_click','wf_page_path':'/blog.html','wf_page_type':'journal'}],f'{w}: event payload mismatch')
         check(ad_count(req)==0,f'{w}: ads loaded after analytics consent')
-        page.locator('#wf-cookie-settings').click();accept(page,'Essential only')
+        page.get_by_role('button',name='Cookie settings',exact=True).click();accept(page,'Essential only')
         page.wait_for_load_state('domcontentloaded')
         page.wait_for_function("typeof window.WFTrack==='function' && JSON.parse(localStorage.getItem('wf_consent_v3')).choice==='essential'")
         check(not page.evaluate("window.WFTrack('whatsapp_click')"),f'{w}: event after withdrawal')
@@ -83,6 +86,8 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Send via WhatsApp',exact=True).click()
     page.wait_for_function("!!window.wfTestOpened")
     check(page.evaluate("window.wfTestOpened.startsWith('https://wa.me/923002444460?')"),'consultation URL invalid')
+    check(page.locator('#wf-enquiry-wa-link').is_visible(),'popup fallback not visible')
+    check(page.locator('#wf-enquiry-wa-link').get_attribute('href')==page.evaluate('window.wfTestOpened'),'popup fallback URL mismatch')
     check(any(x['event']=='wf_consultation_whatsapp_open' for x in events(page)),'consultation event missing')
     check('Test User' not in json.dumps(events(page)) and '03001234567' not in json.dumps(events(page)),'PII in analytics payload')
     page.get_by_role('button',name='Load showroom map').click()
