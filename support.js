@@ -710,6 +710,28 @@
       if (pseudoClasses.length) {
         props.className = [props.className, ...pseudoClasses].filter(Boolean).join(" ");
       }
+      // Wall & Floor: keep the reactive drawer and its category accordion on one state owner.
+      const classes = typeof props.className === "string" ? props.className.split(/\s+/) : [];
+      if (classes.includes("wf-mobile-drawer") && vals.drawerStyle && typeof vals.toggleMenu === "function") {
+        const open = vals.drawerStyle.opacity === 1 || vals.drawerStyle.opacity === "1";
+        props.className = classes.filter(c => c !== "is-open" && c !== "open").concat(open ? ["is-open", "open"] : []).join(" ");
+        props["data-open"] = String(open);
+        props["aria-hidden"] = String(!open);
+        props.inert = !open ? "" : undefined;
+      }
+      if (realTag === "button" && (classes.includes("header-menu-btn") || props["aria-label"] === "Open menu") && typeof vals.toggleMenu === "function") {
+        props["data-wf-react-menu"] = "open";
+        props["aria-expanded"] = String(vals.drawerStyle?.opacity === 1 || vals.drawerStyle?.opacity === "1");
+        props.onClick = vals.toggleMenu;
+      } else if (realTag === "button" && props["aria-label"] === "Close menu" && typeof vals.closeMenu === "function") {
+        props["data-wf-react-menu"] = "close";
+        props.onClick = vals.closeMenu;
+      } else if (realTag === "button" && el.closest(".wf-mobile-drawer") && /^Categories$/i.test(el.textContent.trim()) && typeof vals.toggleDrawerCats === "function") {
+        props["data-wf-react-menu"] = "categories";
+        props["aria-expanded"] = String(Boolean(vals.drawerCatsOpen));
+        props.type = "button";
+        props.onClick = vals.toggleDrawerCats;
+      }
       return h(realTag, props, ...kids.map((b, j) => b(vals, ctx, j)));
     };
   }
@@ -1739,7 +1761,7 @@
 
     // Fix drawer: if style still contains template placeholder {{ drawerStyle }}, reset it
     const drawer = document.querySelector('.wf-mobile-drawer');
-    if (drawer) {
+    if (drawer && !drawer.closest('#dc-root')) {
       const currentStyle = drawer.getAttribute('style') || '';
       if (currentStyle.includes('{{') || !currentStyle.includes('opacity')) {
         drawer.style.opacity = '0';
@@ -1756,7 +1778,9 @@
       document.addEventListener('click', (e) => {
         const menuBtn = e.target.closest('.header-menu-btn') || e.target.closest('button[aria-label="Open menu"]');
         const closeBtn = e.target.closest('button[aria-label="Close menu"]');
-        const dr = document.querySelector('.wf-mobile-drawer');
+        const dr = document.querySelector('#dc-root .wf-mobile-drawer') || document.querySelector('.wf-mobile-drawer');
+        // React-bound controls must reach their own handler; the fallback is only for static DOM.
+        if (e.target.closest('[data-wf-react-menu]') || e.target.closest('#dc-root .wf-mobile-drawer a')) return;
 
         if (menuBtn && dr) {
           e.preventDefault();
