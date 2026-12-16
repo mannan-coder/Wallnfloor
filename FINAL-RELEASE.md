@@ -20,3 +20,5 @@ The editorial gate found one reused CTA paragraph across 11 articles and no near
 
 ## Performance and media follow-up
 Latest source gate passed: 148 pages, 565 JSON-LD objects, 1,390 image tags, 2,146 internal link edges; zero reported duplicates, broken local references or missing ALT attributes. Mobile Lighthouse was below target. Replaced blocking Google Fonts CSS import with locally hosted OFL Jost variable subsets, corrected Contact hero preload, reused cached raw template request, and kept desktop video looping while mobile defaults to poster with explicit playback available from the menu. Added dedicated media-control regression. Re-measure performance before declaring targets achieved.
+
+User-requested mobile autoplay restored: normal mobile visitors receive muted inline looping video, with one visible video at a time; reduced-motion, Save-Data and 2G defaults remain respected. Browser regression now checks actual hero playback and playback transfer to the wallpaper section.
