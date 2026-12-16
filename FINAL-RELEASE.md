@@ -15,3 +15,5 @@ Full-site source and browser regression, mobile and desktop Lighthouse, accessib
 
 ## QA follow-up
 First release workflow: source SEO (148 unique titles/descriptions, no reported broken references), 328 render checks, 24 calculator browser checks and 14 brand checks passed; Lighthouse report generation passed. Consent browser test failed because it targeted a retired ID and button label; updated to exercise the actual granular preferences flow. New article-body duplicate audit added and final ZIP promotion requires every workflow job to succeed. Lighthouse metrics are reported, not silently equated with a performance pass. Live hosting, Search Console and Google AdSense account acceptance remain external gates.
+
+The editorial gate found one reused CTA paragraph across 11 articles and no near-duplicate article pairs. Replaced the 11 generic paragraphs with relevant measuring, installation and product-selection advice; updated their sitemap and schema modification dates. Subsequent CI must validate the final commit.
