@@ -2496,81 +2496,12 @@ html body .wf-cat-section .wf-cat-content{
               <a href="vinyl-paper.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Vinyl Paper</span></a>
               <a href="suede-paper.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Suede Paper</span></a>
               <a href="silk-texture.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Silk / Texture</span></a>
-            <button onClick="{{ catById.wallpapers.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
+            <a href="wallpapers.html" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</a>
           </div>
         </sc-if>
       </div>
 
-      <!-- Popup -->
-      <sc-if value="{{ catById.wallpapers.isOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:rgba(9,8,7,0.72); backdrop-filter:blur(6px); animation:wfOverlayIn 0.25s ease;" onClick="{{ closePopup }}">
-          <div onClick="{{ stopClick }}" style="position:relative; width:min(920px, 100%); max-height:86vh; overflow-y:auto; background:rgba(20,17,15,0.92); border:1px solid var(--hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-lift); padding:2.4rem clamp(1.4rem,3vw,2.6rem); animation:wfModalIn 0.38s cubic-bezier(0.22,1,0.36,1);">
-            <button onClick="{{ closePopup }}" aria-label="Close" style="position:absolute; top:1.3rem; right:1.3rem; width:2.2rem; height:2.2rem; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid var(--border-strong); background:transparent; color:var(--text-strong); cursor:pointer;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-            <span style="font-family:var(--font-serif); font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent-gold);">Subcategories</span>
-            <h3 style="font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:clamp(1.5rem,1rem + 1.6vw,2.1rem); color:var(--text-strong); margin:0.5rem 0 1.6rem;">Explore Wallpaper Collection</h3>
-            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
-                              <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Premium Metallic</span>
-                  <a href="premium-metallic.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Non Woven</span>
-                  <a href="non-woven.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Vinyl Paper</span>
-                  <a href="vinyl-paper.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Suede Paper</span>
-                  <a href="suede-paper.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Silk / Texture</span>
-                  <a href="silk-texture.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Grass Cloth / Jute</span>
-                  <a href="grass-cloth-jute.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Wall Murals</span>
-                  <a href="wall-murals.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Fabric Wallpaper</span>
-                  <a href="fabric-wallpaper.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Customized Pictures</span>
-                  <a href="customized-pictures.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Kids Wallpapers</span>
-                  <a href="kids-wallpapers.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Floral Wallpapers</span>
-                  <a href="floral-wallpapers.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Geometric Wallpapers</span>
-                  <a href="geometric-wallpapers.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Brick / Stone Look</span>
-                  <a href="brick-stone-look.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Office Wallpapers</span>
-                  <a href="office-wallpapers.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-            </div>
-          </div>
-        </div>
-      </sc-if>
+      
     </section>
     <section id="wall-panels" ref="{{ catById.wallPanels.setRef }}" class="wf-cat-section" style="{{ catById.wallPanels.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-wallpanels-poster.webp" alt="Wall Panels" style="{{ catById.wallPanels.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-wallpanels-poster-d4dea022-480w.webp 480w, assets/responsive/wf-wallpanels-poster-d4dea022-768w.webp 768w, assets/responsive/wf-wallpanels-poster-d4dea022-1200w.webp 1200w, assets/wf-wallpanels-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
@@ -2593,77 +2524,12 @@ html body .wf-cat-section .wf-cat-content{
               <a href="ps-solid-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">PS Solid Panel</span></a>
               <a href="3d-wall-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">3D Wall Panel</span></a>
               <a href="pu-panel.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">PU Panel</span></a>
-            <button onClick="{{ catById.wallPanels.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
+            <a href="wall-panels.html" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</a>
           </div>
         </sc-if>
       </div>
 
-      <!-- Popup -->
-      <sc-if value="{{ catById.wallPanels.isOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:rgba(9,8,7,0.72); backdrop-filter:blur(6px); animation:wfOverlayIn 0.25s ease;" onClick="{{ closePopup }}">
-          <div onClick="{{ stopClick }}" style="position:relative; width:min(920px, 100%); max-height:86vh; overflow-y:auto; background:rgba(20,17,15,0.92); border:1px solid var(--hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-lift); padding:2.4rem clamp(1.4rem,3vw,2.6rem); animation:wfModalIn 0.38s cubic-bezier(0.22,1,0.36,1);">
-            <button onClick="{{ closePopup }}" aria-label="Close" style="position:absolute; top:1.3rem; right:1.3rem; width:2.2rem; height:2.2rem; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid var(--border-strong); background:transparent; color:var(--text-strong); cursor:pointer;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-            <span style="font-family:var(--font-serif); font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent-gold);">Subcategories</span>
-            <h3 style="font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:clamp(1.5rem,1rem + 1.6vw,2.1rem); color:var(--text-strong); margin:0.5rem 0 1.6rem;">Explore Wall Panel Collection</h3>
-            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
-                              <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">PVC Panel</span>
-                  <a href="pvc-panel.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">WPC Panel</span>
-                  <a href="wpc-panel.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">PS Solid Panel</span>
-                  <a href="ps-solid-panel.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">3D Wall Panel</span>
-                  <a href="3d-wall-panel.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">PU Panel</span>
-                  <a href="pu-panel.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Marble Sheet</span>
-                  <a href="marble-sheet.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Bamboo Charcoal Sheets</span>
-                  <a href="bamboo-charcoal-sheets.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Composite Cladding</span>
-                  <a href="composite-cladding.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Fluted Wall Panels</span>
-                  <a href="fluted-wall-panels.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Wooden Wall Panels</span>
-                  <a href="wooden-wall-panels.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Charcoal Panels</span>
-                  <a href="charcoal-panels.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">TV Wall Panels</span>
-                  <a href="tv-wall-panels.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Waterproof Panels</span>
-                  <a href="waterproof-panels.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-            </div>
-          </div>
-        </div>
-      </sc-if>
+      
     </section>
     <section id="wall-blinds" ref="{{ catById.wallBlinds.setRef }}" class="wf-cat-section" style="{{ catById.wallBlinds.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-blinds-poster.webp" alt="Wall Blinds" style="{{ catById.wallBlinds.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-blinds-poster-4ce6bc72-480w.webp 480w, assets/responsive/wf-blinds-poster-4ce6bc72-768w.webp 768w, assets/responsive/wf-blinds-poster-4ce6bc72-1200w.webp 1200w, assets/wf-blinds-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
@@ -2686,65 +2552,12 @@ html body .wf-cat-section .wf-cat-content{
               <a href="wooden-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Wooden Blinds</span></a>
               <a href="vertical-blinds.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Vertical Blinds</span></a>
               <a href="roman.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Roman Blinds</span></a>
-            <button onClick="{{ catById.wallBlinds.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
+            <a href="wall-blinds.html" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</a>
           </div>
         </sc-if>
       </div>
 
-      <!-- Popup -->
-      <sc-if value="{{ catById.wallBlinds.isOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:rgba(9,8,7,0.72); backdrop-filter:blur(6px); animation:wfOverlayIn 0.25s ease;" onClick="{{ closePopup }}">
-          <div onClick="{{ stopClick }}" style="position:relative; width:min(920px, 100%); max-height:86vh; overflow-y:auto; background:rgba(20,17,15,0.92); border:1px solid var(--hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-lift); padding:2.4rem clamp(1.4rem,3vw,2.6rem); animation:wfModalIn 0.38s cubic-bezier(0.22,1,0.36,1);">
-            <button onClick="{{ closePopup }}" aria-label="Close" style="position:absolute; top:1.3rem; right:1.3rem; width:2.2rem; height:2.2rem; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid var(--border-strong); background:transparent; color:var(--text-strong); cursor:pointer;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-            <span style="font-family:var(--font-serif); font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent-gold);">Subcategories</span>
-            <h3 style="font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:clamp(1.5rem,1rem + 1.6vw,2.1rem); color:var(--text-strong); margin:0.5rem 0 1.6rem;">Explore Wall Blinds Collection</h3>
-            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
-                              <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Roller Blinds</span>
-                  <a href="roller-blinds.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Zebra Blinds</span>
-                  <a href="zebra-blinds.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Wooden Blinds</span>
-                  <a href="wooden-blinds.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Vertical Blinds</span>
-                  <a href="vertical-blinds.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Roman Blinds</span>
-                  <a href="roman.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Blackout Blinds</span>
-                  <a href="blackout-blinds.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Office Blinds</span>
-                  <a href="office-blinds.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Printed Blinds</span>
-                  <a href="printed-blinds.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Motorized Blinds</span>
-                  <a href="motorized-blinds.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Outdoor Blinds</span>
-                  <a href="outdoor-blinds.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-            </div>
-          </div>
-        </div>
-      </sc-if>
+      
     </section>
     <section id="ceiling" ref="{{ catById.ceiling.setRef }}" class="wf-cat-section" style="{{ catById.ceiling.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-ceiling-poster.webp" alt="Ceiling" style="{{ catById.ceiling.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-ceiling-poster-03238f84-480w.webp 480w, assets/responsive/wf-ceiling-poster-03238f84-768w.webp 768w, assets/responsive/wf-ceiling-poster-03238f84-1200w.webp 1200w, assets/wf-ceiling-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
@@ -2767,65 +2580,12 @@ html body .wf-cat-section .wf-cat-content{
               <a href="wooden-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Wooden Ceiling</span></a>
               <a href="gypsum-ceiling.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Gypsum Ceiling</span></a>
               <a href="3d-ceiling-designs.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">3D Ceiling Designs</span></a>
-            <button onClick="{{ catById.ceiling.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
+            <a href="ceiling.html" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</a>
           </div>
         </sc-if>
       </div>
 
-      <!-- Popup -->
-      <sc-if value="{{ catById.ceiling.isOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:rgba(9,8,7,0.72); backdrop-filter:blur(6px); animation:wfOverlayIn 0.25s ease;" onClick="{{ closePopup }}">
-          <div onClick="{{ stopClick }}" style="position:relative; width:min(920px, 100%); max-height:86vh; overflow-y:auto; background:rgba(20,17,15,0.92); border:1px solid var(--hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-lift); padding:2.4rem clamp(1.4rem,3vw,2.6rem); animation:wfModalIn 0.38s cubic-bezier(0.22,1,0.36,1);">
-            <button onClick="{{ closePopup }}" aria-label="Close" style="position:absolute; top:1.3rem; right:1.3rem; width:2.2rem; height:2.2rem; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid var(--border-strong); background:transparent; color:var(--text-strong); cursor:pointer;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-            <span style="font-family:var(--font-serif); font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent-gold);">Subcategories</span>
-            <h3 style="font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:clamp(1.5rem,1rem + 1.6vw,2.1rem); color:var(--text-strong); margin:0.5rem 0 1.6rem;">Explore Ceiling Collection</h3>
-            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
-                              <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">PVC Ceiling Panels</span>
-                  <a href="pvc-ceiling-panels.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">False Ceiling</span>
-                  <a href="false-ceiling.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Wooden Ceiling</span>
-                  <a href="wooden-ceiling.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Gypsum Ceiling</span>
-                  <a href="gypsum-ceiling.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">3D Ceiling Designs</span>
-                  <a href="3d-ceiling-designs.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">LED Ceiling Designs</span>
-                  <a href="led-ceiling-designs.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Ceiling Borders</span>
-                  <a href="ceiling-borders.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Ceiling Panels</span>
-                  <a href="ceiling-panels.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Cove Lighting</span>
-                  <a href="cove-lighting.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Modern Concepts</span>
-                  <a href="modern-concepts.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-            </div>
-          </div>
-        </div>
-      </sc-if>
+      
     </section>
     <section id="moulding" ref="{{ catById.moulding.setRef }}" class="wf-cat-section" style="{{ catById.moulding.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-moulding-poster.webp" alt="Moulding" style="{{ catById.moulding.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-moulding-poster-335fa01b-480w.webp 480w, assets/responsive/wf-moulding-poster-335fa01b-768w.webp 768w, assets/responsive/wf-moulding-poster-335fa01b-1200w.webp 1200w, assets/wf-moulding-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
@@ -2848,65 +2608,12 @@ html body .wf-cat-section .wf-cat-content{
               <a href="decorative-trims.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Decorative Trims</span></a>
               <a href="panel-moulding.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Panel Moulding</span></a>
               <a href="classic-wall-frames.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Classic Wall Frames</span></a>
-            <button onClick="{{ catById.moulding.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
+            <a href="moulding.html" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</a>
           </div>
         </sc-if>
       </div>
 
-      <!-- Popup -->
-      <sc-if value="{{ catById.moulding.isOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:rgba(9,8,7,0.72); backdrop-filter:blur(6px); animation:wfOverlayIn 0.25s ease;" onClick="{{ closePopup }}">
-          <div onClick="{{ stopClick }}" style="position:relative; width:min(920px, 100%); max-height:86vh; overflow-y:auto; background:rgba(20,17,15,0.92); border:1px solid var(--hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-lift); padding:2.4rem clamp(1.4rem,3vw,2.6rem); animation:wfModalIn 0.38s cubic-bezier(0.22,1,0.36,1);">
-            <button onClick="{{ closePopup }}" aria-label="Close" style="position:absolute; top:1.3rem; right:1.3rem; width:2.2rem; height:2.2rem; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid var(--border-strong); background:transparent; color:var(--text-strong); cursor:pointer;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-            <span style="font-family:var(--font-serif); font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent-gold);">Subcategories</span>
-            <h3 style="font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:clamp(1.5rem,1rem + 1.6vw,2.1rem); color:var(--text-strong); margin:0.5rem 0 1.6rem;">Explore Moulding Collection</h3>
-            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
-                              <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Wall Moulding</span>
-                  <a href="wall-moulding.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Ceiling Moulding</span>
-                  <a href="ceiling-moulding.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Decorative Trims</span>
-                  <a href="decorative-trims.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Panel Moulding</span>
-                  <a href="panel-moulding.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Classic Wall Frames</span>
-                  <a href="classic-wall-frames.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Modern Wall Frames</span>
-                  <a href="modern-wall-frames.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Corner Moulding</span>
-                  <a href="corner-moulding.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Skirting</span>
-                  <a href="skirting.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Border Strips</span>
-                  <a href="border-strips.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Gold Accent Trims</span>
-                  <a href="gold-accent-trims.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-            </div>
-          </div>
-        </div>
-      </sc-if>
+      
     </section>
     <section id="flooring" ref="{{ catById.flooring.setRef }}" class="wf-cat-section" style="{{ catById.flooring.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-flooring-poster.webp" alt="Flooring" style="{{ catById.flooring.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-flooring-poster-d0c2eb76-480w.webp 480w, assets/responsive/wf-flooring-poster-d0c2eb76-768w.webp 768w, assets/responsive/wf-flooring-poster-d0c2eb76-1200w.webp 1200w, assets/wf-flooring-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
@@ -2929,73 +2636,12 @@ html body .wf-cat-section .wf-cat-content{
               <a href="spc-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">SPC Flooring</span></a>
               <a href="laminate-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Laminate Flooring</span></a>
               <a href="pvc-flooring.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">PVC Flooring</span></a>
-            <button onClick="{{ catById.flooring.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
+            <a href="flooring.html" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</a>
           </div>
         </sc-if>
       </div>
 
-      <!-- Popup -->
-      <sc-if value="{{ catById.flooring.isOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:rgba(9,8,7,0.72); backdrop-filter:blur(6px); animation:wfOverlayIn 0.25s ease;" onClick="{{ closePopup }}">
-          <div onClick="{{ stopClick }}" style="position:relative; width:min(920px, 100%); max-height:86vh; overflow-y:auto; background:rgba(20,17,15,0.92); border:1px solid var(--hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-lift); padding:2.4rem clamp(1.4rem,3vw,2.6rem); animation:wfModalIn 0.38s cubic-bezier(0.22,1,0.36,1);">
-            <button onClick="{{ closePopup }}" aria-label="Close" style="position:absolute; top:1.3rem; right:1.3rem; width:2.2rem; height:2.2rem; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid var(--border-strong); background:transparent; color:var(--text-strong); cursor:pointer;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-            <span style="font-family:var(--font-serif); font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent-gold);">Subcategories</span>
-            <h3 style="font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:clamp(1.5rem,1rem + 1.6vw,2.1rem); color:var(--text-strong); margin:0.5rem 0 1.6rem;">Explore Flooring Collection</h3>
-            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
-                              <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Wooden Flooring</span>
-                  <a href="wooden-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Vinyl Flooring</span>
-                  <a href="vinyl-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">SPC Flooring</span>
-                  <a href="spc-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Laminate Flooring</span>
-                  <a href="laminate-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">PVC Flooring</span>
-                  <a href="pvc-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Herringbone Flooring</span>
-                  <a href="herringbone-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Carpet Flooring</span>
-                  <a href="carpet-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Artificial Grass</span>
-                  <a href="artificial-grass.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Gym / Rubber Flooring</span>
-                  <a href="gym-rubber-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Outdoor Flooring</span>
-                  <a href="outdoor-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Waterproof Flooring</span>
-                  <a href="waterproof-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Office Flooring</span>
-                  <a href="office-flooring.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-            </div>
-          </div>
-        </div>
-      </sc-if>
+      
     </section>
     <section id="curtains" ref="{{ catById.curtains.setRef }}" class="wf-cat-section" style="{{ catById.curtains.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-curtains-poster.webp" alt="Motorized Curtains" style="{{ catById.curtains.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-curtains-poster-a36b7ddc-480w.webp 480w, assets/responsive/wf-curtains-poster-a36b7ddc-768w.webp 768w, assets/responsive/wf-curtains-poster-a36b7ddc-1200w.webp 1200w, assets/wf-curtains-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
@@ -3018,69 +2664,12 @@ html body .wf-cat-section .wf-cat-content{
               <a href="ripple-fold.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Ripple Fold</span></a>
               <a href="pleated.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Pleated</span></a>
               <a href="smart-tracks.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Smart Tracks</span></a>
-            <button onClick="{{ catById.curtains.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
+            <a href="motorized-curtains.html" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</a>
           </div>
         </sc-if>
       </div>
 
-      <!-- Popup -->
-      <sc-if value="{{ catById.curtains.isOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:rgba(9,8,7,0.72); backdrop-filter:blur(6px); animation:wfOverlayIn 0.25s ease;" onClick="{{ closePopup }}">
-          <div onClick="{{ stopClick }}" style="position:relative; width:min(920px, 100%); max-height:86vh; overflow-y:auto; background:rgba(20,17,15,0.92); border:1px solid var(--hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-lift); padding:2.4rem clamp(1.4rem,3vw,2.6rem); animation:wfModalIn 0.38s cubic-bezier(0.22,1,0.36,1);">
-            <button onClick="{{ closePopup }}" aria-label="Close" style="position:absolute; top:1.3rem; right:1.3rem; width:2.2rem; height:2.2rem; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid var(--border-strong); background:transparent; color:var(--text-strong); cursor:pointer;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-            <span style="font-family:var(--font-serif); font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent-gold);">Subcategories</span>
-            <h3 style="font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:clamp(1.5rem,1rem + 1.6vw,2.1rem); color:var(--text-strong); margin:0.5rem 0 1.6rem;">Explore Motorized Curtains Collection</h3>
-            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
-                              <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Motorized Sheer Curtains</span>
-                  <a href="sheer.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Motorized Blackout Curtains</span>
-                  <a href="blackout.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Ripple Fold Curtains</span>
-                  <a href="ripple-fold.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Motorized Pleated Curtains</span>
-                  <a href="pleated.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Smart Curtain Tracks</span>
-                  <a href="smart-tracks.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Remote Control Curtains</span>
-                  <a href="remote-control-curtains.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">App Controlled Curtains</span>
-                  <a href="app-controlled-curtains.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Voice Controlled Curtains</span>
-                  <a href="voice-controlled-curtains.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Hotel Curtains</span>
-                  <a href="hotel-curtains.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Bedroom Curtains</span>
-                  <a href="bedroom-curtains.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Living Room Curtains</span>
-                  <a href="living-room-curtains.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-            </div>
-          </div>
-        </div>
-      </sc-if>
+      
     </section>
     <section id="turnkey" ref="{{ catById.turnkey.setRef }}" class="wf-cat-section" style="{{ catById.turnkey.revealStyle }} position:relative; height:100svh; min-height:640px; display:flex; align-items:flex-end; overflow:hidden;">
       <img src="assets/wf-turnkey-poster.webp" alt="Turnkey Interior Works" style="{{ catById.turnkey.imageStyle }}" decoding="async" loading="lazy" srcset="assets/responsive/wf-turnkey-poster-bca18420-480w.webp 480w, assets/responsive/wf-turnkey-poster-bca18420-768w.webp 768w, assets/responsive/wf-turnkey-poster-bca18420-1200w.webp 1200w, assets/wf-turnkey-poster.webp 1280w" sizes="100vw" width="1280" height="720" />
@@ -3103,73 +2692,12 @@ html body .wf-cat-section .wf-cat-content{
               <a href="villa-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Villa</span></a>
               <a href="office-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Office</span></a>
               <a href="commercial-interior.html" target="_self" rel="noopener" class="wf-btn wf-btn--gold" style="font-size:0.6rem; padding:0.4rem 0.55rem; text-align:center; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap;"><span class="wf-card-label">Commercial</span></a>
-            <button onClick="{{ catById.turnkey.openFn }}" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</button>
+            <a href="turnkey-interior-works.html" class="wf-btn wf-btn--primary" style="font-size:0.6rem; padding:0.4rem 0.55rem; display:flex; align-items:center; justify-content:center; min-width:0; white-space:nowrap;">Explore Types</a>
           </div>
         </sc-if>
       </div>
 
-      <!-- Popup -->
-      <sc-if value="{{ catById.turnkey.isOpen }}" hint-placeholder-val="{{ false }}">
-        <div style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:rgba(9,8,7,0.72); backdrop-filter:blur(6px); animation:wfOverlayIn 0.25s ease;" onClick="{{ closePopup }}">
-          <div onClick="{{ stopClick }}" style="position:relative; width:min(920px, 100%); max-height:86vh; overflow-y:auto; background:rgba(20,17,15,0.92); border:1px solid var(--hairline); border-radius:var(--radius-lg); box-shadow:var(--shadow-lift); padding:2.4rem clamp(1.4rem,3vw,2.6rem); animation:wfModalIn 0.38s cubic-bezier(0.22,1,0.36,1);">
-            <button onClick="{{ closePopup }}" aria-label="Close" style="position:absolute; top:1.3rem; right:1.3rem; width:2.2rem; height:2.2rem; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid var(--border-strong); background:transparent; color:var(--text-strong); cursor:pointer;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-            <span style="font-family:var(--font-serif); font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent-gold);">Subcategories</span>
-            <h3 style="font-family:var(--font-display); font-weight:700; text-transform:uppercase; font-size:clamp(1.5rem,1rem + 1.6vw,2.1rem); color:var(--text-strong); margin:0.5rem 0 1.6rem;">Turnkey Interior Services</h3>
-            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
-                              <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Complete Home Interior</span>
-                  <a href="complete-home-interior.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Apartment Interior</span>
-                  <a href="apartment-interior.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Villa Interior</span>
-                  <a href="villa-interior.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Office Interior</span>
-                  <a href="office-interior.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Commercial Interior</span>
-                  <a href="commercial-interior.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Bedroom Interior</span>
-                  <a href="bedroom-interior.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Living Room Interior</span>
-                  <a href="living-room-interior.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">TV Lounge Interior</span>
-                  <a href="tv-lounge-interior.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Kitchen Finishing</span>
-                  <a href="kitchen-finishing.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Full Renovation</span>
-                  <a href="full-renovation.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Interior Consultation</span>
-                  <a href="interior-consultation.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-                <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.2rem 1.4rem; display:flex; flex-direction:column; gap:0.8rem;">
-                  <span style="font-family:var(--font-body); font-weight:600; font-size:0.95rem; color:var(--text-strong);">Installation Services</span>
-                  <a href="installation-services.html" target="_self" rel="noopener" style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-gold); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; text-align:center;">View Designs</a>
-                </div>
-            </div>
-          </div>
-        </div>
-      </sc-if>
+      
     </section>
 
       <!-- FOOTER -->
