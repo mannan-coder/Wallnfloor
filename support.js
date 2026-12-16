@@ -1806,5 +1806,5 @@
 /* Shared page utility controls: loaded after legacy page bindings have initialized. */
 (function(){
  if(document.querySelector('script[data-wf-utility-loader]'))return;
- const script=document.createElement('script');script.src='assets/js/site-utility-controls.js?v=3';script.defer=true;script.setAttribute('data-wf-utility-loader','');document.head.appendChild(script);
+ const script=document.createElement('script');script.src='assets/js/site-utility-controls.js?v=4';script.defer=true;script.setAttribute('data-wf-utility-loader','');document.head.appendChild(script);
 })();

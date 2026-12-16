@@ -81,7 +81,7 @@ function init(){
   // A contextual Back shortcut belongs with the existing breadcrumbs, not over the content.
   if(contextBack){
    const crumb=[...document.querySelectorAll('nav[aria-label="Breadcrumb"]')].find(n=>!n.closest('x-dc,template,noscript')&&!n.closest('.wf-mobile-drawer'));
-   if(crumb&&contextBack.nextElementSibling!==crumb){crumb.before(contextBack);if(refreshBack)refreshBack();}
+   if(crumb&&contextBack.parentElement!==crumb){crumb.prepend(contextBack);if(refreshBack)refreshBack();}
   }
  }
  mount();
