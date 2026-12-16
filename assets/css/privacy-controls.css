@@ -206,3 +206,39 @@ html body .wf-mobile-drawer .wf-drawer-categories-grid>a{
 html body .wf-mobile-drawer .wf-drawer-categories-grid>a:focus-visible{outline:2px solid #d9b982!important;outline-offset:2px}
 @media(hover:hover){html body .wf-mobile-drawer .wf-drawer-categories-grid>a:hover{border-color:#d9b982!important;background:#34291f!important}}
 @media(max-width:700px){html body .wf-mobile-drawer .wf-drawer-categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Distinct architectural wordmark — local Outfit, separate from Jost body text. */
+html body header .wf-split-header>.wf-logo .wf-logo-title,
+html body footer.wf-footer .wf-footer-brand span,
+html body .wf-mobile-drawer>div:first-child>span{
+ font-family:"Outfit",Arial,sans-serif!important;font-weight:600!important;
+ letter-spacing:.085em!important;color:#fff8ef!important;text-shadow:none!important;
+}
+html body header .wf-split-header>.wf-logo .wf-logo-title{
+ line-height:1.08!important;margin-right:0!important;white-space:nowrap!important;
+}
+html body header .wf-split-header>.wf-logo .wf-logo-title .wf-amp{
+ font-family:inherit!important;font-weight:600!important;color:#e43a40!important;
+ margin-inline:.12em!important;
+}
+html body header .wf-split-header>.wf-logo .wf-logo-sub,
+html body header .wf-split-header>.wf-logo .wf-logo-sub-text,
+html body header .wf-split-header>.wf-logo .wf-logo-sub-text span,
+html body .wf-mobile-drawer>div:first-child>span::after{
+ font-family:"Outfit",Arial,sans-serif!important;font-weight:500!important;letter-spacing:.12em!important;
+}
+html body header .wf-split-header>.wf-logo .wf-logo-sub{color:#ded2c2!important;margin-right:0!important}
+html body header .wf-split-header>.wf-logo .wf-red-text{color:#e43a40!important}
+html body header .wf-split-header>.wf-logo .wf-logo-sub::before,
+html body header .wf-split-header>.wf-logo .wf-logo-sub::after{background:#b7a18a!important}
+@media(min-width:1024px){
+ html body header .wf-split-header>.wf-logo .wf-logo-title{font-size:1.08rem!important}
+}
+@media(max-width:480px){
+ html body header .wf-split-header>.wf-logo .wf-logo-title{font-size:.90rem!important;letter-spacing:.035em!important}
+ html body header .wf-split-header>.wf-logo .wf-logo-sub{font-size:.43rem!important;letter-spacing:.085em!important}
+}
+@media(max-width:359px){
+ html body header .wf-split-header>.wf-logo .wf-logo-title{font-size:.82rem!important;letter-spacing:.015em!important}
+ html body header .wf-split-header>.wf-logo .wf-logo-sub{letter-spacing:.06em!important}
+}

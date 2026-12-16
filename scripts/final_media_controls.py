@@ -23,6 +23,7 @@ with sync_playwright() as p:
         require(page.locator('video[data-wf-motion] source[src]').count()==0,f'{width}: reduced motion loaded a video')
         require(page.locator('a.wf-global-back-btn:visible,button#bgMusicToggle:visible').count()==0,f'{width}: legacy control visible')
         menu=page.get_by_role('button',name='Open menu',exact=True).first
+        require(page.locator('header .wf-logo-title').evaluate("n=>getComputedStyle(n).fontFamily.includes('Outfit')"),f'{width}: brand font')
         sound=page.locator('header .wf-header-sound')
         sound.wait_for(state='visible')
         require(sound.count()==1,f'{width}: duplicate header speaker')
@@ -84,6 +85,8 @@ with sync_playwright() as p:
                 const controls=[...el.querySelectorAll('.wf-header-actions>:is(.wf-get-quote-btn,.header-menu-btn,.wf-header-sound)')];
                 return {logo:rect(logo),title:rect(title),controls:controls.map(rect),visible:controls.every(n=>n.getClientRects().length>0),viewport:innerWidth};
             }""")
+            brand=page.locator('header .wf-logo-title').evaluate("(n)=>({family:getComputedStyle(n).fontFamily,weight:getComputedStyle(n).fontWeight,body:getComputedStyle(document.body).fontFamily})")
+            require('Outfit' in brand['family'] and brand['weight']=='600',f'{width}: {path} distinctive wordmark typography')
             controls=data['controls']
             require(len(controls)==3 and data['visible'],f'{width}: {path} three visible actions')
             if len(controls)==3:
