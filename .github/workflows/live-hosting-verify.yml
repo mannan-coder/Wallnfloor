@@ -1,0 +1,35 @@
+name: Read-only live hosting verification
+on:
+  push:
+    branches: ['audit/live-hosting-20261217']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/live_hosting_verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-http-report
+          path: live-http-report.json
+  live-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium
+      - run: python3 scripts/live_browser_verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-browser-report
+          path: |
+            live-browser-report.json
+            live-audit-*.png
