@@ -373,7 +373,7 @@
 <noscript>
   <div style="padding:2rem; max-width:920px; margin:0 auto; font-family:sans-serif; color:#E8E2D5; background:#120E0B; line-height:1.65;">
     <h1>Interior Cost Calculator</h1>
-    <p>Estimate wallpaper, flooring, wall panels, blinds, curtains, ceiling and moulding costs for your room or home in Pakistan.</p>
+    <p>Estimate wallpaper, flooring, false ceiling and moulding costs for a room in Pakistan. Dedicated calculators cover panels, blinds and curtains.</p>
     <p><strong>Wall &amp; Floor Home Interior</strong> — Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road, Rawalpindi | Phone: 0300-2444460 | Email: info@wallnfloor.com</p>
     <p><a href="index.html" style="color:#D4A34A;">Home</a> | <a href="wallpapers.html" style="color:#D4A34A;">Wallpapers</a> | <a href="wall-panels.html" style="color:#D4A34A;">Wall Panels</a> | <a href="flooring.html" style="color:#D4A34A;">Flooring</a> | <a href="interior-cost-calculator.html" style="color:#D4A34A;">Cost Calculator</a> | <a href="blog.html" style="color:#D4A34A;">Blog</a> | <a href="about-us.html" style="color:#D4A34A;">About</a> | <a href="contact-us.html" style="color:#D4A34A;">Contact</a> | <a href="privacy-policy.html" style="color:#D4A34A;">Privacy Policy</a> | <a href="terms-conditions.html" style="color:#D4A34A;">Terms</a></p>
   </div>
@@ -523,7 +523,7 @@
       const n=id=>WFCalc.num('m-'+id);
       const L=n('length'),W=n('width'),H=n('height'),waste=10,tier=get('m-tier').value;
       const categories=chips.filter(c=>c.classList.contains('active')).map(c=>c.dataset.cat);
-      if(![L,W,H].every(v=>Number.isFinite(v)&&v>0)){fail('Enter valid room length, width and wall height.');return;}
+      if(![L,W].every(v=>Number.isFinite(v)&&v>0)||(categories.includes('wallpaper')&&(!Number.isFinite(H)||H<=0))){fail('Enter valid room length and width, and a positive wall height for wallpaper.');return;}
       if(!categories.length){fail('Select at least one category.');return;}
       const result=WFCalc.estimateRoom(categories,{length:L,width:W,height:H,wastage:waste,tier,options:{wallpaper:{rollWidth:53,rollLength:10,repeat:0,trim:10},flooring:{packArea:0},moulding:{stockLength:0,extraLength:0}}});
       if(!result){fail('One or more selected categories cannot be estimated. Check room measurements or try a dedicated calculator. No partial total is shown.');return;}
@@ -612,7 +612,7 @@
       </div>
     </div>
   </footer>
-<script src="assets/js/cost-calculator.js?v=20261211-2"></script>
+<script src="assets/js/cost-calculator.js?v=20261216-1"></script>
 <script src="assets/js/lucide-site.min.js?v=1" defer onload="lucide.createIcons()"></script>
 </body>
 </html>

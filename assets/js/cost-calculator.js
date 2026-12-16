@@ -76,7 +76,7 @@ function createAPI(RATES) {
  const sel=id=>{const e=byId(id);return e?e.value:"";};
  const setText=(id,text)=>{const e=byId(id);if(e)e.textContent=text;};
  const show=(id,on)=>{const e=byId(id);if(e)e.hidden=!on;};
- const read=(o,k,d,min,max)=>{const raw=o[k]??d;const n=typeof raw==="string"&&!raw.trim()?NaN:Number(raw);if(!Number.isFinite(n)||n<min||n>max)throw Error("Invalid "+k);return n;};
+ const read=(o,k,d,min,max)=>{const raw=o[k]??d;const n=(typeof raw==="number"||(typeof raw==="string"&&raw.trim()))?Number(raw):NaN;if(!Number.isFinite(n)||n<min||n>max)throw Error("Invalid "+k);return n;};
  const ceil=n=>Math.ceil(n-1e-9);
  function estimate(category,inputs) {
   try {

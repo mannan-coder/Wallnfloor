@@ -213,7 +213,7 @@ function sync(){
     if(!src)continue;
     if(!src.getAttribute('src')){src.src=src.dataset.wfSrc;video.load();}
     video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.setAttribute('loop','');video.setAttribute('playsinline','');
-    const play=video.play();if(play?.catch)play.catch(()=>{});
+    const play=video.play();if(play?.catch)play.catch(()=>{attempted.delete(video);});
   }
 }
 const io='IntersectionObserver' in window?new IntersectionObserver(entries=>{
@@ -1959,7 +1959,7 @@ html body .wf-cat-section .wf-cat-content{
 <noscript>
   <div style="padding:2rem; max-width:900px; margin:0 auto; font-family:sans-serif; color:#eee; background:#120E0B;">
     <h1>Wall &amp; Floor Home Interior — Rawalpindi &amp; Islamabad</h1>
-    <p>Premium home interior finishing company with 10+ years experience and 500+ completed residential &amp; commercial projects.</p>
+    <p>Home interior finishing for residential and commercial projects in Rawalpindi and Islamabad.</p>
     <h2>Our Categories</h2>
     <ul>
       <li><strong>Wallpapers</strong> — From textured vinyl to metallic wallpapers, discover finishes that give every room its own character.</li>
