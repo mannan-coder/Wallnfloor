@@ -2,19 +2,20 @@
 (function(){
 'use strict';
 function init(){
- if(window.__wfUtilityControlsV2)return;
- const oldBack=document.querySelector('.wf-global-back-btn');
+ if(window.__wfUtilityControlsV3)return;
+ const legacyBack=document.querySelector('.wf-global-back-btn');
+ const fallback=document.querySelector('meta[name="wf-back-target"]')?.content||legacyBack?.getAttribute('href');
  const oldToggle=document.getElementById('bgMusicToggle'),oldAudio=document.getElementById('bgMusic');
- if(!oldBack&&!(oldToggle&&oldAudio))return;
- window.__wfUtilityControlsV2=true;
+ if(!fallback&&!oldAudio)return;
+ window.__wfUtilityControlsV3=true;
  const dock=document.createElement('div');dock.id='wf-menu-utilities';dock.setAttribute('role','group');dock.setAttribute('aria-label','Page controls');
  const svg=(body)=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
  let contextBack=null, refreshBack=null;
  const samePage=(a,b)=>a.origin===b.origin&&a.pathname.replace(/\/index\.html$/,'/')===b.pathname.replace(/\/index\.html$/,'/');
  const current=new URL(location.href);
  function internal(raw){try{if(!raw)return null;const u=new URL(raw,current);return u.origin===current.origin&&/^https?:$/.test(u.protocol)&&!samePage(u,current)?u:null;}catch{return null;}}
- if(oldBack){
-  const back=oldBack.cloneNode(false);back.removeAttribute('style');back.className='wf-utility-back';back.setAttribute('aria-label','Back to previous page');back.title='Back';
+ if(fallback){
+  const back=document.createElement('a');back.className='wf-utility-back';back.setAttribute('aria-label','Back to previous page');back.title='Back';
   back.innerHTML=svg('<path d="M19 12H5m7-7-7 7 7 7"/>')+'<span>Back</span>';
   function destination(){
    const ref=internal(document.referrer);if(ref)return ref;
@@ -23,7 +24,7 @@ function init(){
    if(/-calculator\.html$/.test(current.pathname))return new URL('interior-cost-calculator.html',current);
    const crumbs=[...document.querySelectorAll('nav[aria-label="Breadcrumb"] a[href]')].filter(a=>!a.matches('.wf-context-back')&&!a.closest('x-dc')&&a.getClientRects().length);
    for(const a of crumbs.reverse()){const url=internal(a.href);if(url)return url;}
-   return internal(oldBack.getAttribute('href'))||new URL('index.html',current);
+   return internal(fallback)||new URL('index.html',current);
   }
   function updateBack(){const url=destination().href;back.href=url;if(contextBack)contextBack.href=url;}
   function handleBack(e){
@@ -32,13 +33,13 @@ function init(){
    try{const nav=window.navigation,entries=nav?.entries?.(),i=nav?.currentEntry?.index,prev=entries?.[i-1];if(nav?.canGoBack&&prev&&internal(prev.url)?.href===back.href){e.preventDefault();history.back();}}catch{}
   }
   updateBack();back.addEventListener('click',handleBack);refreshBack=updateBack;
-  contextBack=back.cloneNode(true);contextBack.className='wf-context-back';contextBack.addEventListener('click',handleBack);
-  window.addEventListener('pageshow',updateBack);oldBack.remove();dock.appendChild(back);
+  contextBack=back.cloneNode(true);contextBack.className='wf-context-back';contextBack.innerHTML=svg('<path d="M19 12H5m7-7-7 7 7 7"/>')+'<span>Back</span>';contextBack.addEventListener('click',handleBack);
+  window.addEventListener('pageshow',updateBack);legacyBack?.remove();dock.appendChild(back);
  }
- if(oldToggle&&oldAudio){
+ if(oldAudio){
   // Replace legacy per-page listeners, leaving the original media source intact.
-  oldAudio.pause();const music=oldAudio.cloneNode(true),toggle=oldToggle.cloneNode(false);
-  oldAudio.replaceWith(music);oldToggle.remove();
+  oldAudio.pause();const music=oldAudio.cloneNode(true),toggle=document.createElement('button');
+  oldAudio.replaceWith(music);oldToggle?.remove();
   toggle.removeAttribute('style');toggle.removeAttribute('id');toggle.className='wf-utility-sound';toggle.type='button';
   const status=document.createElement('span');status.className='wf-utility-status';status.setAttribute('role','status');status.hidden=true;
   const speaker='<path d="M11 5 6 9H3v6h3l5 4V5z"/>';
@@ -80,7 +81,7 @@ function init(){
   // A contextual Back shortcut belongs with the existing breadcrumbs, not over the content.
   if(contextBack){
    const crumb=[...document.querySelectorAll('nav[aria-label="Breadcrumb"]')].find(n=>!n.closest('x-dc,template,noscript')&&!n.closest('.wf-mobile-drawer'));
-   if(crumb&&contextBack.parentElement!==crumb){crumb.prepend(contextBack);if(refreshBack)refreshBack();}
+   if(crumb&&!(contextBack.parentElement?.classList.contains('wf-context-navigation')&&contextBack.parentElement.contains(crumb))){const row=document.createElement('div');row.className='wf-context-navigation';row.appendChild(contextBack);crumb.before(row);row.appendChild(crumb);if(refreshBack)refreshBack();}
   }
  }
  mount();
