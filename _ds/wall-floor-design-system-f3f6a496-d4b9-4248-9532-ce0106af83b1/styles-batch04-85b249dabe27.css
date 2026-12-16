@@ -1822,3 +1822,34 @@ html body header .wf-header-actions :is(a,button):focus-visible,html body .wf-mo
 html body .wf-mobile-drawer>div:nth-child(2)>a,html body .wf-mobile-drawer>div:nth-child(3) a:not(.wf-btn--primary){transition:background .2s,border-color .2s,color .2s}
 html body .wf-mobile-drawer>div:nth-child(2)>a:active,html body .wf-mobile-drawer>div:nth-child(3) a:not(.wf-btn--primary):active{background:#34291f!important;border-color:#b19576!important}
 @media(prefers-reduced-motion:reduce){html body .wf-mobile-drawer *,html body header .wf-header-actions *{transition:none!important}}
+
+
+/* Shared drawer brand lockup — reuse the original navbar mark and brand typography. */
+html body .wf-mobile-drawer>div:first-child>span{
+ position:relative!important;display:inline-block!important;width:max-content!important;max-width:calc(100% - 52px);
+ flex:0 1 auto;box-sizing:border-box!important;padding:0 0 0 43px!important;
+ font-family:var(--wf-modern-font,"Jost",sans-serif)!important;font-size:1.05rem!important;
+ font-weight:500!important;line-height:1.18!important;letter-spacing:.125em!important;
+ white-space:nowrap!important;text-transform:uppercase!important;
+ color:#fff8ef!important;background:none!important
+}
+html body .wf-mobile-drawer>div:first-child>span::before{
+ content:"";display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);
+ width:34px;height:34px;background:url("../../assets/mark-dark.webp?v=10") center/contain no-repeat;
+ pointer-events:none
+}
+html body .wf-mobile-drawer>div:first-child>span::after{
+ content:"Home Interior";display:block!important;position:static!important;
+ width:auto!important;height:auto!important;margin:3px 0 0!important;padding:0 26px!important;
+ font-family:var(--wf-modern-font,"Jost",sans-serif)!important;font-size:.52rem!important;
+ font-weight:500!important;line-height:1.2!important;letter-spacing:.12em!important;
+ text-transform:uppercase!important;text-align:center!important;color:#e2e8f0!important;
+ background:linear-gradient(#a89580,#a89580) left center/20px 1px no-repeat,
+            linear-gradient(#c4141b,#c4141b) right center/20px 1px no-repeat!important;
+ -webkit-text-fill-color:#e2e8f0
+}
+@media(max-width:480px){
+ html body .wf-mobile-drawer>div:first-child>span{font-size:.9rem!important;letter-spacing:.08em!important;padding-left:36px!important}
+ html body .wf-mobile-drawer>div:first-child>span::before{width:28px;height:28px}
+ html body .wf-mobile-drawer>div:first-child>span::after{font-size:.46rem!important;letter-spacing:.1em!important;padding-inline:18px!important;background-size:13px 1px,13px 1px!important}
+}
