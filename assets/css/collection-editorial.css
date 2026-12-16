@@ -115,3 +115,10 @@ html body .wf-info-flow .wf-info-cta h2{color:#fff8ef!important;margin:10px 0!im
 @media(max-width:1000px){.wf-info-feature-grid,.wf-info-process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-info-cta{grid-template-columns:1fr}.wf-info-cta-actions{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
 @media(max-width:700px){.wf-info-application-grid,.wf-info-gallery,html body .wf-info-flow .subcat-blogs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.wf-info-feature-grid,.wf-info-process-grid,.wf-info-application-grid,.wf-info-gallery,html body .wf-info-flow .subcat-blogs-grid{grid-template-columns:minmax(0,1fr)}.wf-info-cta-actions{flex-direction:column;align-items:stretch}.wf-info-heading{margin-bottom:18px}}
+
+/* In-page navigation: native anchor fallback, with room for the fixed site header. */
+html body .wf-collection-nav a{transition:color .2s ease,border-color .2s ease}
+html body .wf-collection-nav a[aria-current="location"]{color:#fff!important;border-bottom-color:#c4141b}
+html body .wf-info-flow [id],html body #collection{scroll-margin-top:100px}
+@media(prefers-reduced-motion:no-preference){html:has(.wf-collection-nav){scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){html:has(.wf-collection-nav){scroll-behavior:auto}.wf-collection-nav a{transition:none!important}}
