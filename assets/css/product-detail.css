@@ -122,3 +122,27 @@ html body .wf-detail-planning .wf-plan-card h3{
   html body .wf-detail-content > ol.wf-detail-steps:has(>li:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}
   html body .wf-detail-section > .wf-info-heading{margin-bottom:18px}
 }
+
+/* Center the Design & Selection narrative across all product detail pages.
+   Keep the section heading aligned with the other editorial section headings. */
+html body .wf-detail-section[class*="wf-detail-design"] > .wf-detail-content {
+  width:100%;
+  max-width:90ch;
+  margin-inline:auto;
+  text-align:center;
+}
+html body .wf-detail-section[class*="wf-detail-design"] > .wf-detail-content p {
+  max-width:90ch;
+  margin:0 auto 16px;
+  text-align:center!important;
+  line-height:1.75;
+  text-wrap:pretty;
+}
+html body .wf-detail-section[class*="wf-detail-design"] > .wf-detail-content p:last-child {
+  margin-bottom:0;
+}
+@media(max-width:599px){
+  html body .wf-detail-section[class*="wf-detail-design"] > .wf-detail-content p {
+    margin-bottom:14px;
+  }
+}
