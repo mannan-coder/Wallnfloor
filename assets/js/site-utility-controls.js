@@ -77,6 +77,19 @@ function init(){
  const label=document.createElement('span');label.className='wf-utility-label';label.textContent='Page controls';dock.prepend(label);
  function mount(){
   const drawer=[...document.querySelectorAll('.wf-mobile-drawer')].find(n=>!n.closest('x-dc,template,noscript'));
+  // Static calculator drawers previously had no category navigation.
+  if(drawer&&!drawer.closest('#dc-root')&&!drawer.querySelector('.wf-drawer-categories-grid')){
+   const quote=[...drawer.children].find(n=>n.querySelector(':scope > a.wf-btn--primary'));
+   if(quote){
+    const section=document.createElement('div');section.className='wf-drawer-categories-static';
+    const heading=document.createElement('h2');heading.className='wf-drawer-categories-title';heading.textContent='Categories';
+    const grid=document.createElement('div');grid.className='wf-drawer-categories-grid';
+    for(const [name,href] of [['Wallpapers','wallpapers.html'],['Wall Panels','wall-panels.html'],['Wall Blinds','wall-blinds.html'],['Ceiling','ceiling.html'],['Moulding','moulding.html'],['Flooring','flooring.html'],['Motorized Curtains','motorized-curtains.html'],['Turnkey Interior','turnkey-interior-works.html']]){
+     const link=document.createElement('a');link.href=href;link.textContent=name;grid.append(link);
+    }
+    section.append(heading,grid);quote.before(section);
+   }
+  }
   if(drawer&&fallback&&dock.parentElement!==drawer)drawer.appendChild(dock);
   // Put the icon directly after the hamburger, at the right edge in the actual rendered header.
   // React may replace the header; remount the same node, retaining its audio state.

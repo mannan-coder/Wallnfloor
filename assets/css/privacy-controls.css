@@ -139,3 +139,28 @@ html body .wf-header-sound-status[hidden]{display:none!important}
  html body header .wf-split-header .wf-header-actions:has(>.wf-header-sound)>a.wf-get-quote-btn{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){html body header .wf-header-sound{transition:none!important}}
+
+/* Always-expanded category navigation, shared by reactive and static drawers. */
+html body .wf-mobile-drawer>div:has(>.wf-drawer-categories-title){
+ padding:0!important;border-bottom:1px solid #554131!important;flex-shrink:0;
+}
+html body .wf-mobile-drawer .wf-drawer-categories-title{
+ display:block!important;margin:0!important;padding:14px 0 12px!important;
+ font:500 clamp(1rem,1.35vw,1.2rem)/1.35 var(--wf-modern-font,"Jost",sans-serif)!important;
+ color:#e5c59f!important;letter-spacing:0!important;text-transform:none!important;
+}
+html body .wf-mobile-drawer .wf-drawer-categories-title::after{content:none!important}
+html body .wf-mobile-drawer .wf-drawer-categories-grid{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;
+ padding:0 0 18px!important;background:transparent!important;
+}
+html body .wf-mobile-drawer .wf-drawer-categories-grid>a{
+ display:flex!important;align-items:center;justify-content:center;min-height:44px;
+ padding:10px!important;box-sizing:border-box;border:1px solid #44382e!important;border-radius:0!important;
+ background:rgba(255,255,255,.018)!important;color:#fff8ef!important;
+ font:500 .9rem/1.35 var(--wf-modern-font,"Jost",sans-serif)!important;
+ letter-spacing:0!important;text-transform:none!important;white-space:normal;text-align:center;text-decoration:none!important;
+}
+html body .wf-mobile-drawer .wf-drawer-categories-grid>a:focus-visible{outline:2px solid #d9b982!important;outline-offset:2px}
+@media(hover:hover){html body .wf-mobile-drawer .wf-drawer-categories-grid>a:hover{border-color:#d9b982!important;background:#34291f!important}}
+@media(max-width:700px){html body .wf-mobile-drawer .wf-drawer-categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

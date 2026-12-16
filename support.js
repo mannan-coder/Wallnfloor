@@ -1499,6 +1499,13 @@
       );
     }
     let rootName = null;
+  // Production drawer: categories are ordinary links, not conditional UI.
+  function fixedDrawerCategories(html) {
+    return html.replace(/<button\b[^>]*onClick="\{\{\s*toggleDrawerCats\s*\}\}"[^>]*>[\s\S]*?<\/button>\s*<sc-if\b[^>]*value="\{\{\s*drawerCatsOpen\s*\}\}"[^>]*>([\s\S]*?)<\/sc-if>/gi, (all, grid) => {
+      if (!/>\s*Categories\s*</i.test(all) || !/<a\b/i.test(grid)) return all;
+      return '<h2 class="wf-drawer-categories-title">Categories</h2>' + grid.replace(/<div\b[^>]*>/i, '<div class="wf-drawer-categories-grid">');
+    });
+  }
     function updateHtml(name, html) {
       const r = registry.get(name);
       r.html = html;
@@ -1507,7 +1514,7 @@
         if (mode || !r.htmlStreaming) helmet.setDesignDocMode(mode);
       }
       try {
-        r.tpl = compileTemplate(html, host);
+        r.tpl = compileTemplate(fixedDrawerCategories(html), host);
       } catch (e) {
         console.error("[dc-runtime] template compile FAILED for", name, e);
       }
@@ -1806,5 +1813,5 @@
 /* Shared page utility controls: loaded after legacy page bindings have initialized. */
 (function(){
  if(document.querySelector('script[data-wf-utility-loader]'))return;
- const script=document.createElement('script');script.src='assets/js/site-utility-controls.js?v=6';script.defer=true;script.setAttribute('data-wf-utility-loader','');document.head.appendChild(script);
+ const script=document.createElement('script');script.src='assets/js/site-utility-controls.js?v=7';script.defer=true;script.setAttribute('data-wf-utility-loader','');document.head.appendChild(script);
 })();
