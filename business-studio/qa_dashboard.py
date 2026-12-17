@@ -32,7 +32,7 @@ try:
             page.locator('input[type="submit"]').click()
             page.locator(".wf-metrics").wait_for()
             assert page.locator(".wf-metric").count()==6
-            assert page.locator(".wf-module-card").count()==13
+            assert page.locator(".wf-module-card").count()==15
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"dashboard overflow {width}"
             assert page.locator("#wf-nav-details").evaluate("(el)=>el.open")== (width>900)
             page.screenshot(path=str(out/f"overview-{width}.png"),full_page=True)
@@ -46,7 +46,15 @@ try:
             page.locator("#id_title").wait_for()
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"form overflow {width}"
             assert not errors,errors
-            checks+=3
+            page.goto(base+"/admin/monetization/")
+            page.get_by_role("heading",name="Advertisement Manager").wait_for()
+            assert page.locator("#wf-ad-page").is_visible()
+            page.locator("#wf-ad-page").select_option("home")
+            page.get_by_role("button",name="Preview plan").click()
+            assert "Available slots: 0" in page.locator("#content").inner_text()
+            page.screenshot(path=str(out/f"advertisements-{width}.png"),full_page=True)
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"ads overflow {width}"
+            checks+=4
             ctx.close()
         ctx=browser.new_context(viewport={"width":1280,"height":800})
         page=ctx.new_page()

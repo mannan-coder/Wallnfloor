@@ -1,14 +1,16 @@
 from django.contrib import admin
-from .models import Category, Page, MenuLink, MediaAsset, Product, CalculatorRate, AdSettings, AdNetwork, AgentProfile, AgentJob, SocialDraft
+from .models import Category, Page, MenuLink, MediaAsset, Product, CalculatorRate, AdSettings, AdNetwork, AgentProfile, AgentJob, SocialDraft, DirectCampaign
 
-from django.urls import reverse
+from django.urls import reverse, path
+from django.core.exceptions import PermissionDenied
+from .ad_manager import manager_view
 from django.contrib.admin.models import LogEntry
 
 # Only expose models the current staff member is permitted to use.
 NAV_GROUPS = [
     ("Website", [("Page","Content pages","PG"),("Category","Categories","CT"),("MenuLink","Navigation","NV"),("MediaAsset","Media library","ML")]),
     ("Commerce", [("Product","Products & inventory","PR"),("CalculatorRate","Calculator rates","CL")]),
-    ("Monetization", [("AdNetwork","Ad networks","AD"),("AdSettings","Brand safety & rules","BS")]),
+    ("Monetization", [("AdNetwork","Ad networks","AD"),("AdSettings","Brand safety & rules","BS"),("DirectCampaign","Direct sponsorships","DS")]),
     ("AI & marketing", [("AgentProfile","Agent profiles","AI"),("AgentJob","Agent jobs","JB"),("SocialDraft","Social drafts","SO")]),
     ("Administration", [("User","Users","US"),("Group","Roles & permissions","RL")]),
 ]
@@ -19,6 +21,7 @@ DESCRIPTIONS = {
     "MediaAsset":"Manage media references, rights and alt text.",
     "Product":"Maintain SKUs, prices, stock and product details.",
     "CalculatorRate":"Configure material rates and installation allowances.",
+    "DirectCampaign":"Review and schedule direct sponsored placements.",
     "AdNetwork":"Review provider approvals and network configuration.",
     "AdSettings":"Set desired safety policy and advertising limits.",
     "AgentProfile":"Configure agent roles and planning budgets.",
@@ -34,6 +37,9 @@ class StudioAdmin(admin.AdminSite):
     index_title = "Overview"
     enable_nav_sidebar = True
 
+    def get_urls(self):
+        return [path("monetization/", self.admin_view(lambda request: manager_view(self, request)), name="monetization")] + super().get_urls()
+
     def each_context(self, request):
         context = super().each_context(request)
         available = {m["object_name"]:m for app in context["available_apps"] for m in app["models"]}
@@ -48,6 +54,9 @@ class StudioAdmin(admin.AdminSite):
                 if not url:
                     continue
                 links.append({"name":label,"code":code,"url":url,"add_url":model.get("add_url"),"description":DESCRIPTIONS[key],"active":request.path.startswith(url)})
+            if name == "Monetization" and request.user.has_perm("core.view_adsettings") and request.user.has_perm("core.view_adnetwork") and request.user.has_perm("core.view_directcampaign"):
+                url=reverse("studio:monetization")
+                links.insert(0, {"name":"Advertisement Manager","code":"AM","url":url,"add_url":None,"description":"Preview eligibility, safety rules and emergency controls.","active":request.path==url})
             if links:
                 groups.append({"name":name,"links":links})
         context["studio_nav"] = groups
@@ -120,3 +129,22 @@ from django.contrib.auth.models import Group
 from django.contrib.auth.admin import UserAdmin, GroupAdmin
 studio_admin.register(get_user_model(), UserAdmin)
 studio_admin.register(Group, GroupAdmin)
+
+@admin.register(DirectCampaign, site=studio_admin)
+class DirectCampaignAdmin(admin.ModelAdmin):
+    list_display = ("advertiser","headline","status","enabled","family_safe_reviewed","priority","monthly_fee_pkr","starts_at","ends_at")
+    list_filter = ("status","enabled","family_safe_reviewed","category")
+    search_fields = ("advertiser","headline")
+    readonly_fields = ("updated_at",)
+    ordering = ("-priority","advertiser")
+    fieldsets = (
+        ("Creative", {"fields":("advertiser","headline","description","destination","category")}),
+        ("Review & activation", {"fields":("status","family_safe_reviewed","rights_confirmed","review_note","enabled")}),
+        ("Targeting & schedule", {"fields":("blog","calculator","mobile","desktop","starts_at","ends_at")}),
+        ("Commercial terms", {"fields":("priority","monthly_fee_pkr","updated_at")}),
+    )
+    def save_model(self,request,obj,form,change):
+        # A changed creative/destination must be re-reviewed, even if old approval was checked.
+        if change and set(form.changed_data) & {"advertiser","headline","description","destination","category"}:
+            obj.enabled=False;obj.status="draft";obj.family_safe_reviewed=False;obj.rights_confirmed=False;obj.review_note=""
+        super().save_model(request,obj,form,change)

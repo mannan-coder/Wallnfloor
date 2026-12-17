@@ -138,3 +138,38 @@ class SocialDraft(models.Model):
     scheduled_at = models.DateTimeField(null=True, blank=True)
     status = models.CharField(max_length=16, choices=[('draft','Draft'),('review','Review'),('approved','Approved draft')], default='draft')
     def __str__(self): return f"{self.channel}: {self.caption[:50]}"
+
+class DirectCampaign(models.Model):
+    """Reviewed, text-only direct sponsorship; no third-party code."""
+    advertiser = models.CharField(max_length=140)
+    headline = models.CharField(max_length=140)
+    description = models.CharField(max_length=300)
+    destination = models.URLField(max_length=500)
+    category = models.CharField(max_length=24, choices=[(x,x.replace("_"," ").title()) for x in ("home_improvement","furniture","lighting","interior_services","other")])
+    status = models.CharField(max_length=16, choices=[("draft","Draft"),("approved","Approved"),("paused","Paused")], default="draft")
+    family_safe_reviewed = models.BooleanField(default=False)
+    rights_confirmed = models.BooleanField(default=False)
+    enabled = models.BooleanField(default=False)
+    blog = models.BooleanField(default=True)
+    calculator = models.BooleanField(default=True)
+    mobile = models.BooleanField(default=True)
+    desktop = models.BooleanField(default=True)
+    starts_at = models.DateTimeField()
+    ends_at = models.DateTimeField()
+    priority = models.PositiveSmallIntegerField(default=0, validators=[MaxValueValidator(100)], help_text="Manual placement priority, not an auction bid.")
+    monthly_fee_pkr = models.DecimalField(max_digits=12, decimal_places=2, default=0, validators=[MinValueValidator(0)], help_text="Contracted monthly sponsorship amount, not measured earnings.")
+    review_note = models.TextField(blank=True, help_text="Record creative, destination and advertiser review.")
+    updated_at = models.DateTimeField(auto_now=True)
+    def __str__(self): return f"{self.advertiser}: {self.headline}"
+    def clean(self):
+        from urllib.parse import urlsplit
+        super().clean()
+        u = urlsplit(self.destination)
+        if u.scheme != "https" or not u.hostname or u.username or u.password:
+            raise ValidationError({"destination":"Use an HTTPS advertiser URL without embedded credentials."})
+        if self.starts_at and self.ends_at and self.ends_at <= self.starts_at:
+            raise ValidationError({"ends_at":"End must be after start."})
+        if self.enabled and (self.status != "approved" or not self.family_safe_reviewed or not self.rights_confirmed or not self.review_note.strip()):
+            raise ValidationError("Approval, family-safe review, rights confirmation and a review note are required before enabling.")
+        if self.enabled and (not (self.blog or self.calculator) or not (self.mobile or self.desktop)):
+            raise ValidationError("Choose at least one eligible page type and device.")

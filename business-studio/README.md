@@ -33,3 +33,6 @@ Production requires STUDIO_DEBUG=0, STUDIO_SECRET_KEY, STUDIO_ALLOWED_HOSTS, STU
 3. Product/catalog and calculator runtime integration, signed publication manifest and rollback.
 4. Agent adapters for the user's existing agents, persistent queue, spending limits, sources and human approvals.
 5. Social OAuth connectors, idempotent scheduled publishing, CRM, RAG chatbot, and commerce workflows.
+
+## Batch 3: Advertisement Manager
+Run `python manage.py migrate` to add direct campaign records without resetting the database. Open `/admin/monetization/`. Configure network approval manually, review provider-side safety controls, preview page/device eligibility, and manage reviewed text-only sponsorships with scheduling and contract fees. Emergency stop is a permission-checked, CSRF-protected POST with admin activity logging. The publisher snippets are escaped references, not live scripts. All live delivery, advertising consent integration, network reporting and actual deployment remain release gates.

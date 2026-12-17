@@ -1,7 +1,7 @@
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET
 from django.views.decorators.cache import never_cache
-from .models import AdSettings, AdNetwork
+from .ad_manager import evaluate_plan
 
 @require_GET
 def health(request):
@@ -10,14 +10,6 @@ def health(request):
 @require_GET
 @never_cache
 def ad_config(request):
-    # Planning endpoint only. No script URLs, automatic activation or account claims.
-    settings = AdSettings.objects.filter(name="default").first()
-    page = request.GET.get("page","")
-    device = request.GET.get("device","")
-    eligible = bool(settings and settings.enabled and not settings.strict_family_safe and page in {"blog","calculator"} and device in {"mobile","desktop"})
-    networks = []
-    if eligible:
-        for n in AdNetwork.objects.filter(enabled=True, approval="approved", provider_safety_reviewed=True):
-            if getattr(n,page) and getattr(n,device) and n.publisher_id:
-                networks.append({"provider":n.provider})
-    return JsonResponse({"integration_active":False,"configured":eligible,"eligible_networks":networks,"max_slots":settings.max_slots if eligible else 0,"requires_consent":True,"note":"Configuration preview only; no advertising scripts are served."})
+    # Public response never exposes credentials, sponsor details or executable scripts.
+    plan = evaluate_plan(request.GET.get("page",""),request.GET.get("device",""))
+    return JsonResponse({"integration_active":False,"configured":plan["network_eligible"],"eligible_networks":[{"provider":n.provider} for n in plan["networks"]],"max_slots":plan["max_slots"] if plan["network_eligible"] else 0,"requires_consent":True,"note":"Configuration preview only; no advertising scripts are served."})

@@ -1,7 +1,7 @@
 {% extends "admin/base.html" %}
 {% load static %}
 {% block title %}{{ title }} | Wall &amp; Floor{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/studio.css' %}?v=2">{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/studio.css' %}?v=3">{% endblock %}
 {% block extrahead %}{{ block.super }}<script src="{% static 'studio/studio.js' %}?v=2" defer></script>{% endblock %}
 {% block branding %}
 <div class="wf-brand" id="site-name"><a href="{% url 'studio:index' %}"><span class="wf-mark" aria-hidden="true"><i></i><i></i></span><span class="wf-brand-text">WALL <b>&amp;</b> FLOOR<small>BUSINESS STUDIO</small></span></a></div>

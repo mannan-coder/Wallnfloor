@@ -1,0 +1,31 @@
+{% extends "admin/base_site.html" %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<section class="wf-dashboard-heading"><div><span class="wf-kicker">MONETIZATION / CONTROL CENTER</span><h1>Advertisement Manager</h1><p>Plan placements, review advertising safety and manage direct sponsorships.</p></div><div class="wf-environment">Development mode</div></section>
+<div class="wf-notice"><span class="wf-notice-label">NO LIVE ADS</span><p>Configuration is saved locally. This workspace does not load provider scripts or publish to WallnFloor. Provider filtering and consent must be verified separately.</p></div>
+<div class="wf-metrics">
+<div class="wf-metric"><div class="wf-metric-top">Master configuration</div><strong>{% if plan.settings.enabled %}ON{% else %}OFF{% endif %}</strong><small>Live delivery remains disconnected</small></div>
+<div class="wf-metric"><div class="wf-metric-top">Eligible networks</div><strong>{{ plan.networks|length }}</strong><small>For selected page and device</small></div>
+<div class="wf-metric"><div class="wf-metric-top">Reviewed direct placements</div><strong>{{ plan.campaigns|length }}</strong><small>Within schedule and slot cap</small></div>
+</div>
+<section class="wf-ad-box"><h2>Master control &amp; brand safety</h2>
+<p>Strict family-safe mode: <strong>{% if not plan.settings or plan.settings.strict_family_safe %}ON — programmatic networks excluded{% else %}OFF — provider review still required{% endif %}</strong></p>
+<p>Planning CPM: ${{ plan.settings.target_cpm|default:"0" }} per 1,000 impressions. This is not a provider auction floor.</p>
+<div class="wf-ad-policy">{% for cat in plan.settings.blocked_categories %}<span>{{ cat }}</span>{% empty %}<span>No policy categories recorded</span>{% endfor %}</div>
+<div class="wf-ad-controls">
+{% if plan.settings and can_edit_settings %}<a class="button" href="{% url 'studio:core_adsettings_change' plan.settings.pk %}">Edit safety rules</a>{% elif not plan.settings and can_add_settings %}<a class="button" href="{% url 'studio:core_adsettings_add' %}">Create safety rules</a>{% endif %}
+{% if can_stop %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="stop"><button class="wf-ad-stop" type="submit">Emergency stop</button></form>{% endif %}
+</div></section>
+<section class="wf-ad-box"><h2>Provider configuration</h2>
+<div class="wf-ad-table-wrap"><table class="wf-ad-table"><thead><tr><th>Network</th><th>Approval (manual)</th><th>Configured</th><th>Safety reviewed</th><th>Action</th></tr></thead><tbody>
+{% for p in providers %}<tr><td>{{ p.network.get_provider_display }}</td><td>{{ p.network.get_approval_display }}</td><td>{{ p.network.enabled|yesno:"On,Off" }}</td><td>{{ p.network.provider_safety_reviewed|yesno:"Yes,No" }}</td><td><a href="{% url 'studio:core_adnetwork_change' p.network.pk %}">Open record</a></td></tr>{% empty %}<tr><td colspan="5">No provider records.</td></tr>{% endfor %}
+</tbody></table></div>
+{% for p in providers %}{% if p.snippet %}<details><summary>{{ p.network.get_provider_display }} integration reference (not executed)</summary><pre class="wf-code-block">{{ p.snippet }}</pre><p>Reference only. Do not paste scripts site-wide without consent and provider settings review.</p></details>{% endif %}{% endfor %}
+</section>
+<section class="wf-ad-box"><h2>Placement preview</h2>
+<form method="get" class="wf-ad-form"><div><label for="wf-ad-page">Page type</label><select id="wf-ad-page" name="page"><option value="blog"{% if page == 'blog' %} selected{% endif %}>Blog article</option><option value="calculator"{% if page == 'calculator' %} selected{% endif %}>Calculator</option><option value="home"{% if page == 'home' %} selected{% endif %}>Homepage (excluded)</option></select></div><div><label for="wf-ad-device">Device</label><select id="wf-ad-device" name="device"><option value="desktop"{% if device == 'desktop' %} selected{% endif %}>Desktop</option><option value="mobile"{% if device == 'mobile' %} selected{% endif %}>Mobile</option></select></div><input type="submit" value="Preview plan"></form>
+<p>Available slots: {{ plan.max_slots }}. Preview does not call external networks, count impressions or open advertiser links.</p>
+{% for campaign in plan.campaigns %}<article class="wf-ad-preview"><small>SPONSORED / LOCAL PREVIEW</small><h3>{{ campaign.headline }}</h3><p>{{ campaign.description }}</p><p>{{ campaign.advertiser }} · Priority {{ campaign.priority }}</p><small>Contract amount: PKR {{ campaign.monthly_fee_pkr }} / month</small></article>{% empty %}<div class="wf-ad-preview"><small>NO DIRECT AD SELECTED</small><p>Enable a reviewed campaign within its scheduled dates to preview a sponsored placement.</p></div>{% endfor %}
+<div class="wf-ad-controls"><a class="button" href="{% url 'studio:core_directcampaign_changelist' %}">Manage sponsorships</a>{% if can_add_campaign %}<a class="button" href="{% url 'studio:core_directcampaign_add' %}">Create campaign</a>{% endif %}</div></section>
+<section class="wf-ad-box"><h2>Before live activation</h2><p>Confirm actual network approval, provider-side sensitive category exclusions, allowed formats, correct ads.txt entries and advertising consent. Direct sponsorship review is manual; linked destinations can change after review. No automated revenue reporting or CPM guarantee is implemented.</p></section>
+{% endblock %}
