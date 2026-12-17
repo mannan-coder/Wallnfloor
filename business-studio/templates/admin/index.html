@@ -1,0 +1,8 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<p>Development workspace. Changes do not publish to the live website. All ad networks start disabled.</p>
+<div class="studio-metrics">
+<div>Content pages<strong>{{ studio_counts.pages }}</strong></div><div>Products<strong>{{ studio_counts.products }}</strong></div><div>Registered agents<strong>{{ studio_counts.agents }}</strong></div><div>Configured networks enabled<strong>{{ studio_counts.ads }}</strong></div>
+</div>
+{{ block.super }}
+{% endblock %}

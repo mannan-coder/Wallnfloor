@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }} | Wall &amp; Floor{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<style>
+:root,html[data-theme="dark"],html[data-theme="light"]{--primary:#211b16;--secondary:#181410;--accent:#d9b982;--header-color:#fff8ef;--header-branding-color:#d9b982;--header-bg:#181410;--body-bg:#f6f3ee;--body-fg:#211b16;--body-quiet-color:#65574b;--body-loud-color:#211b16;--breadcrumbs-bg:#30261d;--breadcrumbs-fg:#fff8ef;--breadcrumbs-link-fg:#fff8ef;--link-fg:#833019;--link-hover-color:#c4141b;--link-selected-fg:#833019;--border-color:#d5c7b6;--hairline-color:#e3d9cc;--darkened-bg:#eee8e0;--selected-bg:#eee3d5;--selected-row:#f3e8d7;--button-bg:#211b16;--button-hover-bg:#49362b;--default-button-bg:#c4141b;--default-button-hover-bg:#991017}
+.module,.dashboard .module,button,input,select,textarea,.button,.submit-row,.messagelist li{border-radius:0!important}
+#branding h1{font-weight:400;letter-spacing:.045em}
+#header{border-bottom:2px solid #c4141b}
+#content{max-width:1500px}
+.studio-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.studio-metrics div{padding:17px;border:1px solid #cfc0ac;background:#fffaf4}
+.studio-metrics strong{display:block;color:#211b16;font-size:26px;font-weight:500;margin-top:8px}
+@media(max-width:700px){.studio-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'studio:index' %}">WALL &amp; FLOOR / Business Studio</a></div>{% endblock %}

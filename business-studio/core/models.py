@@ -1,0 +1,140 @@
+from django.db import models
+from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator, MaxValueValidator
+
+class Category(models.Model):
+    name = models.CharField(max_length=140, unique=True)
+    slug = models.SlugField(max_length=160, unique=True)
+    parent = models.ForeignKey('self', null=True, blank=True, on_delete=models.PROTECT, related_name='children')
+    description = models.TextField(blank=True)
+    position = models.PositiveIntegerField(default=0)
+    active = models.BooleanField(default=True)
+    def __str__(self): return self.name
+    def clean(self):
+        super().clean()
+        seen = {self.pk} if self.pk else set()
+        p = self.parent
+        while p:
+            if p.pk in seen: raise ValidationError({"parent":"Category cycles are not allowed."})
+            seen.add(p.pk); p = p.parent
+
+class Page(models.Model):
+    title = models.CharField(max_length=220)
+    slug = models.SlugField(max_length=180, unique=True)
+    kind = models.CharField(max_length=24, choices=[('home','Home'),('blog','Blog'),('category','Category'),('product','Product'),('calculator','Calculator'),('standard','Standard')], default='standard')
+    category = models.ForeignKey('Category', null=True, blank=True, on_delete=models.PROTECT)
+    source_path = models.CharField(max_length=240, blank=True)
+    body = models.TextField(blank=True, help_text='Draft text; not published to the live site.')
+    seo_title = models.CharField(max_length=220, blank=True)
+    seo_description = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=[('draft','Draft'),('review','Ready for review'),('approved','Approved for future publishing')], default='draft')
+    updated_at = models.DateTimeField(auto_now=True)
+    def __str__(self): return self.title
+
+class MenuLink(models.Model):
+    label = models.CharField(max_length=100)
+    page = models.ForeignKey('Page', null=True, blank=True, on_delete=models.PROTECT)
+    external_url = models.URLField(blank=True)
+    location = models.CharField(max_length=16, choices=[('header','Header'),('footer','Footer'),('drawer','Hamburger')], default='header')
+    position = models.PositiveIntegerField(default=0)
+    active = models.BooleanField(default=True)
+    def __str__(self): return self.label
+    def clean(self):
+        super().clean()
+        if bool(self.page_id)==bool(self.external_url): raise ValidationError("Select a page OR an external URL.")
+        if self.external_url and not self.external_url.startswith('https://'): raise ValidationError({"external_url":"HTTPS required."})
+
+class MediaAsset(models.Model):
+    title = models.CharField(max_length=180)
+    source_url = models.URLField(blank=True)
+    local_path = models.CharField(max_length=240, blank=True)
+    alt_text = models.CharField(max_length=250, blank=True)
+    license_note = models.TextField(blank=True)
+    rights_confirmed = models.BooleanField(default=False)
+    ai_generated = models.BooleanField(default=False)
+    def __str__(self): return self.title
+
+class Product(models.Model):
+    name = models.CharField(max_length=180)
+    sku = models.CharField(max_length=80, unique=True)
+    slug = models.SlugField(max_length=180, unique=True)
+    category = models.ForeignKey('Category', null=True, blank=True, on_delete=models.PROTECT)
+    description = models.TextField(blank=True)
+    price = models.DecimalField(max_digits=12, decimal_places=2, validators=[MinValueValidator(0)])
+    stock = models.PositiveIntegerField(default=0)
+    unit = models.CharField(max_length=32, default='piece')
+    image = models.ForeignKey('MediaAsset', null=True, blank=True, on_delete=models.PROTECT)
+    active = models.BooleanField(default=False)
+    def __str__(self): return self.name
+    @property
+    def in_stock(self): return self.stock > 0
+
+class CalculatorRate(models.Model):
+    category = models.CharField(max_length=24, choices=[(x,x) for x in ('wallpaper','flooring','wall-panel','blinds','curtains','ceiling','moulding')])
+    tier = models.CharField(max_length=16, choices=[(x,x) for x in ('economy','standard','premium')])
+    unit = models.CharField(max_length=24)
+    minimum = models.DecimalField(max_digits=12, decimal_places=2, validators=[MinValueValidator(0)])
+    maximum = models.DecimalField(max_digits=12, decimal_places=2, validators=[MinValueValidator(0)])
+    installation_pct = models.DecimalField(max_digits=5, decimal_places=2, validators=[MinValueValidator(0),MaxValueValidator(100)])
+    wastage_pct = models.DecimalField(max_digits=5, decimal_places=2, default=10, validators=[MinValueValidator(0),MaxValueValidator(100)])
+    verified = models.BooleanField(default=False)
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['category','tier'], name='unique_calculator_tier')]
+    def __str__(self): return f"{self.category} / {self.tier}"
+    def clean(self):
+        super().clean()
+        if self.minimum is not None and self.maximum is not None and self.minimum > self.maximum: raise ValidationError({"maximum":"Must be at least the minimum."})
+
+class AdSettings(models.Model):
+    name = models.CharField(max_length=30, unique=True, default='default')
+    enabled = models.BooleanField(default=False)
+    strict_family_safe = models.BooleanField(default=True, help_text='Strict mode excludes programmatic networks; direct campaigns require review.')
+    target_cpm = models.DecimalField(max_digits=8, decimal_places=2, default=0, validators=[MinValueValidator(0)], help_text='Planning target only; not an AdSense auction floor.')
+    blocked_categories = models.JSONField(default=list, blank=True, help_text='Desired policy; configure matching restrictions in each provider.')
+    max_slots = models.PositiveSmallIntegerField(default=2, validators=[MaxValueValidator(4)])
+    def __str__(self): return self.name
+    def clean(self):
+        super().clean()
+        if self.name != 'default': raise ValidationError({"name":"Use the default singleton record."})
+
+class AdNetwork(models.Model):
+    provider = models.CharField(max_length=24, unique=True, choices=[('adsense','Google AdSense'),('infolinks','Infolinks'),('adsterra','Adsterra')])
+    publisher_id = models.CharField(max_length=100, blank=True)
+    site_id = models.CharField(max_length=60, blank=True)
+    approval = models.CharField(max_length=16, choices=[('pending','Pending'),('approved','Approved'),('rejected','Rejected')], default='pending')
+    enabled = models.BooleanField(default=False)
+    blog = models.BooleanField(default=True)
+    calculator = models.BooleanField(default=True)
+    mobile = models.BooleanField(default=True)
+    desktop = models.BooleanField(default=True)
+    provider_safety_reviewed = models.BooleanField(default=False, help_text='Confirm provider-side restrictions and formats separately.')
+    def __str__(self): return self.get_provider_display()
+    def clean(self):
+        super().clean()
+        if self.enabled and (self.approval!='approved' or not self.publisher_id or not self.provider_safety_reviewed): raise ValidationError("Before enabling, verify approval, publisher ID and provider safety settings.")
+
+class AgentProfile(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    role = models.CharField(max_length=24, choices=[(x,x) for x in ('research','writing','design','seo','publishing','social','revenue','support')])
+    description = models.TextField(blank=True)
+    adapter_key = models.SlugField(max_length=80, blank=True, help_text='Future registered adapter; no executable code or credentials.')
+    enabled = models.BooleanField(default=False)
+    daily_budget_usd = models.DecimalField(max_digits=9, decimal_places=2, default=0, validators=[MinValueValidator(0)])
+    def __str__(self): return self.name
+
+class AgentJob(models.Model):
+    agent = models.ForeignKey('AgentProfile', on_delete=models.PROTECT)
+    brief = models.TextField()
+    status = models.CharField(max_length=20, choices=[('draft','Draft'),('review','Awaiting review'),('approved','Approved brief'),('cancelled','Cancelled')], default='draft')
+    output = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    def __str__(self): return f"{self.agent}: {self.pk or 'new'}"
+
+class SocialDraft(models.Model):
+    page = models.ForeignKey('Page', null=True, blank=True, on_delete=models.PROTECT)
+    channel = models.CharField(max_length=24, choices=[(x,x) for x in ('facebook','instagram','pinterest','linkedin','tiktok','youtube','x')])
+    caption = models.TextField()
+    media = models.ForeignKey('MediaAsset', null=True, blank=True, on_delete=models.PROTECT)
+    scheduled_at = models.DateTimeField(null=True, blank=True)
+    status = models.CharField(max_length=16, choices=[('draft','Draft'),('review','Review'),('approved','Approved draft')], default='draft')
+    def __str__(self): return f"{self.channel}: {self.caption[:50]}"
