@@ -27,4 +27,23 @@ eq(estimateRoom(['curtains'],c),null);
 const room=estimateRoom(['flooring','ceiling','moulding','wallpaper'],c);
 eq(room.totalMin,room.rows.reduce((a,r)=>a+r.totalMin,0));
 eq(room.totalMax,room.rows.reduce((a,r)=>a+r.totalMax,0));
+
+const walls=[14,12,14,12].map(length=>({length,height:9}));
+eq(estimate('wallpaper',{surfaces:walls}).qty,12);
+eq(estimate('wallpaper',{surfaces:[walls[0]]}).qty,4);
+eq(estimate('wallpaper',{surfaces:walls.slice(0,2)}).qty,6);
+eq(estimate('wallpaper',{surfaces:walls.slice(0,3)}).qty,10);
+eq(estimate('wallpaper',{surfaces:[{length:14,height:9,openings:20}]}).netArea,106);
+eq(estimate('wallpaper',{surfaces:[{length:14,height:9,openings:200}]}),null);
+eq(estimate('moulding',{surfaces:[{length:14},{length:12}]}).qty,29);
+eq(estimate('flooring',{surfaces:[{length:14,width:12},{length:10,width:10}]}).qty,295);
+eq(estimate('ceiling',{surfaces:[{length:14,width:12},{length:10,width:10}]}).qty,268);
+eq(estimate('wall-panel',{surfaces:[{length:10,height:8},{length:6,height:9}]}).qty,148);
+eq(estimate('blinds',{surfaces:[{length:2,width:2},{length:4,width:5}],minimumArea:10}).qty,30);
+eq(estimate('curtains',{surfaces:[{length:6,width:8},{length:4,width:7}],fullness:2}).qty,152);
+eq(estimate('flooring',{surfaces:[]}),null);
+eq(estimate('flooring',{surfaces:[{length:0,width:1}]}),null);
+eq(estimate('flooring',{surfaces:[{length:14,width:12},{length:10,width:10}],extraMin:100}).extraMax,100);
+eq(estimateRoom(['wallpaper','flooring'],{length:14,width:12,height:9,options:{wallpaper:{surfaces:[walls[0]]},flooring:{surfaces:[{length:14,width:12}]}}}).rows[0].qty,4);
+
 console.log(n+' calculator assertions passed');

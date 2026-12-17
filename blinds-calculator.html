@@ -256,7 +256,7 @@
 </script>
 <link rel="stylesheet" href="assets/css/calculator-directory.css?v=1">
 <link rel="stylesheet" href="assets/css/calculator-report.css?v=1">
-<link rel="stylesheet" href="assets/css/calculator-experience.css?v=5">
+<link rel="stylesheet" href="assets/css/calculator-experience.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -379,7 +379,7 @@
           </select>
         </div>
       </div>
-      <p class="wf-fixed-allowance">Assumes identical windows. Minimum billable area is optional; motor and hardware costs need a quotation.</p><section class="wf-calc-group"><h3>Material details</h3><p>Use defaults if product dimensions are unknown.</p><div class="calc-grid wf-calc-fields"><div class="calc-field"><label for="c-minimum-area">Minimum billable area per window (sq.ft)</label><input type="number" id="c-minimum-area" value="0" min="0" step="any"></div></div></section><section class="wf-calc-group"><h3>Additional quoted costs (optional)</h3><p>Leave both blank or zero if no separate quote is available. For one fixed extra cost, enter the same amount in both fields or leave the maximum blank.</p><div class="calc-grid wf-calc-fields"><div class="calc-field"><label for="c-extra-min">Extra quoted costs minimum (PKR)</label><input type="number" id="c-extra-min" value="0" min="0" step="any"></div>
+      <p class="wf-fixed-allowance">Supports identical or separately measured windows. Minimum billable area is optional; motor and hardware costs need a quotation.</p><section class="wf-calc-group"><h3>Material details</h3><p>Use defaults if product dimensions are unknown.</p><div class="calc-grid wf-calc-fields"><div class="calc-field"><label for="c-minimum-area">Minimum billable area per window (sq.ft)</label><input type="number" id="c-minimum-area" value="0" min="0" step="any"></div></div></section><section class="wf-calc-group"><h3>Additional quoted costs (optional)</h3><p>Leave both blank or zero if no separate quote is available. For one fixed extra cost, enter the same amount in both fields or leave the maximum blank.</p><div class="calc-grid wf-calc-fields"><div class="calc-field"><label for="c-extra-min">Extra quoted costs minimum (PKR)</label><input type="number" id="c-extra-min" value="0" min="0" step="any"></div>
 <div class="calc-field"><label for="c-extra-max">Extra quoted costs maximum (PKR)</label><input type="number" id="c-extra-max" placeholder="Same as minimum" min="0" step="any"></div></div></section><p id="c-error" role="alert" hidden></p>
 <button class="calc-btn" id="c-calc-btn" type="button">Calculate Cost</button>
       <section class="calc-result" id="c-box" tabindex="-1" data-category="blinds" hidden aria-labelledby="wf-report-heading"><p class="wf-report-kicker">ITEMIZED BUDGET ESTIMATE · PKR</p><h3 id="wf-report-heading">Your blinds estimate</h3><p id="wf-report-sub"></p><div class="wf-report-grid"><section class="wf-report-panel"><h4>Quantity &amp; measurements</h4><dl class="wf-report-data" id="wf-report-quantity"></dl></section><section class="wf-report-panel"><h4>Cost breakdown</h4><dl class="wf-report-data" id="wf-report-cost"></dl></section></div><div class="wf-report-total"><span>Total estimated cost</span><span id="wf-report-total" aria-live="polite"></span></div><p id="wf-report-note"></p><a id="c-wa" target="_blank" rel="noopener noreferrer" class="calc-wa-btn">Get Exact Quote on WhatsApp</a></section>
@@ -449,8 +449,9 @@
       </div>
     </div>
   </footer>
-<script src="assets/js/cost-calculator.js?v=20261216-1"></script>
-<script src="assets/js/calculator-report.js?v=20261216-1" defer></script>
+<script src="assets/js/cost-calculator.js?v=20261217-2"></script>
+<script src="assets/js/calculator-scope.js?v=1"></script>
+<script src="assets/js/calculator-report.js?v=20261217-2" defer></script>
 <script src="assets/js/lucide-site.min.js?v=1" defer onload="lucide.createIcons()"></script>
 <audio id="bgMusic" loop preload="none">
   <source src="assets/the_mountain-design-171609.mp3" type="audio/mpeg">

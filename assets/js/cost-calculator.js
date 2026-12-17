@@ -79,6 +79,7 @@ function createAPI(RATES) {
  const read=(o,k,d,min,max)=>{const raw=o[k]??d;const n=(typeof raw==="number"||(typeof raw==="string"&&raw.trim()))?Number(raw):NaN;if(!Number.isFinite(n)||n<min||n>max)throw Error("Invalid "+k);return n;};
  const ceil=n=>Math.ceil(n-1e-9);
  function estimate(category,inputs) {
+  if(inputs&&Object.hasOwn(inputs,"surfaces"))return estimateSurfaces(category,inputs);
   try {
    if(!Object.prototype.hasOwnProperty.call(RATES,category))return null;
    const r=RATES[category], key=inputs.tier??"standard";
@@ -129,6 +130,67 @@ function createAPI(RATES) {
    return {qty,qtyLabel,area,detail,measurement,tier,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax};
   }catch(e){return null;}
  }
+
+ // Selected surfaces use actual dimensions; identical material specification per category.
+ function estimateSurfaces(category,inputs){
+  try{
+   const surfaces=inputs.surfaces;
+   if(!Array.isArray(surfaces)||!surfaces.length||surfaces.length>20||!Object.hasOwn(RATES,category))return null;
+   const base={...inputs};delete base.surfaces;
+   const normalized=surfaces.map(x=>{
+    if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Invalid surface');
+    const length=read(x,'length',NaN,.01,1000);
+    const width=['flooring','ceiling','blinds','curtains'].includes(category)?read(x,'width',NaN,.01,1000):0;
+    const height=['wallpaper','wall-panel'].includes(category)?read(x,'height',NaN,.01,100):0;
+    const openings=['wallpaper','wall-panel'].includes(category)?read(x,'openings',0,0,length*height):0;
+    return {length,width,height,openings};
+   });
+   const tier=RATES[category].tiers[base.tier??'standard'];
+   if(!tier||!Object.hasOwn(RATES[category].tiers,base.tier??'standard'))return null;
+   const waste=read(base,'wastage',10,0,100)/100,extraMin=read(base,'extraMin',0,0,1e9),extraMax=read(base,'extraMax',extraMin,extraMin,1e9);
+   const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+   let area=0,qty=0,qtyLabel='',measurement={},detail='',rows=[];
+   if(category==='wallpaper'){
+    const rw=read(base,'rollWidth',53,1,300)/100,rl=read(base,'rollLength',10,.1,100),repeat=read(base,'repeat',0,0,300)/100,trim=read(base,'trim',10,0,100)/100;
+    const groups=new Map();
+    for(const x of normalized){
+     const raw=x.height*.3048+trim,drop=repeat>0?ceil(raw/repeat)*repeat:raw,per=Math.floor((rl+1e-9)/drop);
+     if(per<1)return null;
+     const drops=ceil(x.length*.3048/rw),key=drop.toFixed(9);
+     const g=groups.get(key)||{dropLength:drop,dropsPerRoll:per,baseDrops:0};g.baseDrops+=drops;groups.set(key,g);
+     rows.push({...x,area:x.length*x.height,drops});
+    }
+    const groupRows=[...groups.values()].map(g=>({...g,requiredDrops:ceil(g.baseDrops*(1+waste)),baseRolls:ceil(g.baseDrops/g.dropsPerRoll),rolls:ceil(ceil(g.baseDrops*(1+waste))/g.dropsPerRoll)}));
+    area=sum(rows,x=>x.area);qty=sum(groupRows,x=>x.rolls);qtyLabel=qty+' rolls';
+    measurement={baseDrops:sum(groupRows,x=>x.baseDrops),requiredDrops:sum(groupRows,x=>x.requiredDrops),baseRolls:sum(groupRows,x=>x.baseRolls),dropsPerRoll:groupRows.length===1?groupRows[0].dropsPerRoll:null,dropLength:groupRows.length===1?round(groupRows[0].dropLength):null,groups:groupRows};
+    detail='Full-height drops grouped by cut length; no opening deduction or mixed-length offcut reuse.';
+   }else if(category==='moulding'){
+    area=sum(normalized,x=>x.length);const extra=read(base,'extraLength',0,0,10000),stock=read(base,'stockLength',0,0,100),cut=(area+extra)*(1+waste);
+    qty=stock>0?ceil(cut/stock)*stock:ceil(cut);qtyLabel=stock>0?ceil(cut/stock)+' lengths ('+round(qty)+' ft)':qty+' ft';
+    rows=normalized.map(x=>({...x,area:x.length}));detail='Selected horizontal trim runs; custom frames require extra trim length.';
+   }else if(category==='flooring'||category==='ceiling'){
+    rows=normalized.map(x=>({...x,area:x.length*x.width}));area=sum(rows,x=>x.area);
+    if(category==='flooring'){const pack=read(base,'packArea',0,0,1000),cut=area*(1+waste);qty=pack>0?ceil(cut/pack)*pack:ceil(cut);qtyLabel=pack>0?ceil(cut/pack)+' packs ('+round(qty)+' sq.ft)':qty+' sq.ft';}
+    else{qty=area;qtyLabel=round(qty)+' sq.ft ceiling';}
+   }else if(category==='wall-panel'){
+    const pw=read(base,'panelWidth',0,0,100),ph=read(base,'panelHeight',0,0,100);
+    if((pw===0)!==(ph===0)||pw>0&&normalized.some(x=>x.height>ph))return null;
+    rows=normalized.map(x=>({...x,area:x.length*x.height,...(pw>0?{panels:ceil(x.length/pw)}:{})}));
+    area=sum(rows,x=>x.area);
+    if(pw>0){const n=ceil(sum(rows,x=>x.panels)*(1+waste));qty=n*pw*ph;qtyLabel=n+' panels ('+round(qty)+' sq.ft stock)';}
+    else{qty=ceil(area*(1+waste));qtyLabel=qty+' sq.ft';}
+   }else if(category==='blinds'||category==='curtains'){
+    rows=normalized.map(x=>{const r=estimate(category,{...base,...x,qty:1,extraMin:0,extraMax:0});if(!r)throw Error('Invalid window');return {...x,area:r.area,qty:r.qty};});
+    area=sum(rows,x=>x.area);qty=sum(rows,x=>x.qty);qtyLabel=round(qty)+(category==='blinds'?' billable sq.ft':' sq.ft fabric')+' ('+rows.length+' windows)';
+   }else return null;
+   const matMin=qty*tier.min,matMax=qty*tier.max,installMin=matMin*RATES[category].installPct,installMax=matMax*RATES[category].installPct;
+   const totalMin=matMin+installMin+extraMin,totalMax=matMax+installMax+extraMax;
+   if(!Number.isFinite(totalMax)||qty<=0)return null;
+   const openings=sum(normalized,x=>x.openings);
+   return {qty,qtyLabel,area,detail,measurement,tier,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax,surfaces:rows,openings,netArea:area-openings};
+  }catch(e){return null;}
+ }
+
  function round(n){return Math.round(n*100)/100;}
  function stripText(s,p,d,o){return s+" full drops; "+p+" per roll; "+round(d)+" m per matched drop. "+(o>0?"Openings recorded, but not deducted from full-drop purchasing estimate. ":"")+"Straight match; offcut reuse and half-drop patterns require a layout check.";}
  function run(category,inputs,ids){const r=estimate(category,inputs);show(ids.box,!!r);if(!r)return null;setText(ids.qty,r.qtyLabel);setText(ids.tierLabel,r.tier.label);setText(ids.material,fmtPKR(r.matMin)+" – "+fmtPKR(r.matMax));setText(ids.install,fmtPKR(r.installMin)+" – "+fmtPKR(r.installMax));setText(ids.total,fmtPKR(r.totalMin)+" – "+fmtPKR(r.totalMax));setText(ids.detail,r.detail);return r;}

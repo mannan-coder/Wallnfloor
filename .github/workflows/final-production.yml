@@ -25,6 +25,8 @@ jobs:
           node --check assets/js/cost-calculator.js
           node --check assets/js/calculator-report.js
           node --check assets/js/brand-contact.js
+          node --check assets/js/calculator-scope.js
+          node --check assets/js/calculator-report.js
           node tests/final-calculators.cjs
       - name: Full-site SEO source audit
         run: python scripts/batch03_seo.py
@@ -65,6 +67,9 @@ jobs:
       - name: Verify calculators and journal
         if: always()
         run: python scripts/batch02_browser.py
+      - name: Verify selected surfaces and multi-area calculations
+        if: always()
+        run: python scripts/calculator_scope_browser.py
       - name: Verify media controls and reduced motion
         if: always()
         run: python scripts/final_media_controls.py
