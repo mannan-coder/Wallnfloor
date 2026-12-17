@@ -28,6 +28,7 @@ function mount(anchor,cat,prefix,onChange){
  }
  const custom=el('div','wf-scope-custom'),countField=el('div','calc-field wf-scope-count'),countLabel=el('label','','Number of '+(unit==='ceiling'?'ceilings':unit+'s')),count=el('select');count.id=id+'-count';countLabel.htmlFor=count.id;for(let i=1;i<=20;i++){const o=el('option','',String(i));o.value=String(i);count.append(o);}countField.append(countLabel,count);custom.append(countField);
  const note=el('p','wf-scope-help');custom.append(note);
+ const firstOpening=wallPanel?input(custom,'Wall 1 openings (sq.ft, optional)','first-openings','0',true):null;
  const rows=el('div','wf-scope-rows');custom.append(rows);section.append(custom);
  const cache=new Map();let activeRows=[];
  function redraw(){
@@ -55,9 +56,9 @@ function mount(anchor,cat,prefix,onChange){
  anchor.before(section);sync();
  function read(){
   if(mode==='identical')return undefined;
-  if(mode==='room')return selected.flatMap((on,i)=>on?[{length:base(i%2===0?'length':'width'),...(cat==='wallpaper'?{height:base('height'),openings:openingInputs[i].value.trim()===''?0:num(openingInputs[i])}:{})}]:[]);
+  if(mode==='room')return selected.flatMap((on,i)=>on?[{label:'Wall '+(i+1),length:base(i%2===0?'length':'width'),...(cat==='wallpaper'?{height:base('height'),openings:openingInputs[i].value.trim()===''?0:num(openingInputs[i])}:{})}]:[]);
   const independent=mode==='custom'&&(wallRoom||cat==='blinds'),out=[];
-  if(!independent){const first={length:base('length')};if(cat!=='moulding')first[isWall?'height':'width']=base(isWall?'height':'width');if(opening)first.openings=0;out.push(first);}
+  if(!independent){const first={length:base('length')};if(cat!=='moulding')first[isWall?'height':'width']=base(isWall?'height':'width');if(opening)first.openings=firstOpening&&firstOpening.value.trim()!==''?num(firstOpening):0;out.push(first);}
   for(const r of activeRows){const data={};for(const [k,n] of Object.entries(r.fields))data[k]=k==='openings'&&n.value.trim()===''?0:num(n);out.push(data);}
   return out;
  }

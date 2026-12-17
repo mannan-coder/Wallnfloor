@@ -24,7 +24,7 @@ case "moulding":q=[["Selected trim length",f(r.area)+" ft"],["Additional trim",f
 if(r.surfaces){
  const unit=cat==='flooring'?'Floor':cat==='ceiling'?'Ceiling':cat==='blinds'||cat==='curtains'?'Window':'Wall';
  const wall=cat==='wallpaper'||cat==='wall-panel';
- const dimensions=r.surfaces.map((x,j)=>[unit+' '+(j+1),f(x.length)+(cat==='moulding'?' ft':" × "+f(wall?x.height:x.width)+" ft")+(wall&&x.openings?' · openings '+f(x.openings)+' sq.ft':'')]);
+ const dimensions=r.surfaces.map((x,j)=>[x.label||unit+' '+(j+1),f(x.length)+(cat==='moulding'?' ft':" × "+f(wall?x.height:x.width)+" ft")+(wall&&x.openings?' · openings '+f(x.openings)+' sq.ft':'')]);
  if(cat==='blinds'||cat==='curtains')q=q.filter(([k])=>!['Window dimensions','Track width','Drop height','Windows'].includes(k));
  q.unshift(['Selected '+unit.toLowerCase()+'s',String(r.surfaces.length)],...dimensions);
  if(wall&&r.openings>0)q.push(['Recorded openings',f(r.openings)+' sq.ft'],['Net wall area (reference)',f(r.netArea)+' sq.ft']);

@@ -561,11 +561,11 @@
           note='Area-based estimate. Special framing, lighting and electrical components require a separate quotation.';
         }else{
           measures=[['Selected trim length',fmt(r.area)+' ft'],['10% cutting allowance',fmt(r.area*waste/100)+' ft'],['Purchase quantity',fmt(r.qty)+' ft',true]];
-          note='Perimeter trim only. Individual decorative frames, stock lengths and corners require a separate layout.';
+          note='Selected horizontal trim runs only. Individual decorative frames, stock lengths and corners require a separate layout.';
         }
         if(r.surfaces){
           const unit=r.category==='flooring'?'Floor':r.category==='ceiling'?'Ceiling':'Wall';
-          measures.unshift(['Selected '+unit.toLowerCase()+'s',String(r.surfaces.length)],...r.surfaces.map((x,j)=>[unit+' '+(j+1),fmt(x.length)+(r.category==='moulding'?' ft':' × '+fmt(r.category==='wallpaper'?x.height:x.width)+' ft')+(x.openings?' · openings '+fmt(x.openings)+' sq.ft':'')]));
+          measures.unshift(['Selected '+unit.toLowerCase()+'s',String(r.surfaces.length)],...r.surfaces.map((x,j)=>[x.label||unit+' '+(j+1),fmt(x.length)+(r.category==='moulding'?' ft':' × '+fmt(r.category==='wallpaper'?x.height:x.width)+' ft')+(x.openings?' · openings '+fmt(x.openings)+' sq.ft':'')]));
           if(r.openings>0)measures.push(['Recorded openings',fmt(r.openings)+' sq.ft'],['Net wall area (reference)',fmt(r.netArea)+' sq.ft']);
           if(r.category==='wallpaper'&&r.measurement.groups?.length>1)for(const g of r.measurement.groups)measures.push(['Cut length '+fmt(g.dropLength)+' m',g.requiredDrops+' drops · '+g.rolls+' rolls']);
         }

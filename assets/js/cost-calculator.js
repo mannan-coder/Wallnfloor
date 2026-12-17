@@ -143,7 +143,7 @@ function createAPI(RATES) {
     const width=['flooring','ceiling','blinds','curtains'].includes(category)?read(x,'width',NaN,.01,1000):0;
     const height=['wallpaper','wall-panel'].includes(category)?read(x,'height',NaN,.01,100):0;
     const openings=['wallpaper','wall-panel'].includes(category)?read(x,'openings',0,0,length*height):0;
-    return {length,width,height,openings};
+    return {length,width,height,openings,...(typeof x.label==='string'?{label:x.label.slice(0,40)}:{})};
    });
    const tier=RATES[category].tiers[base.tier??'standard'];
    if(!tier||!Object.hasOwn(RATES[category].tiers,base.tier??'standard'))return null;
