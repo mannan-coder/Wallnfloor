@@ -1,8 +1,23 @@
-{% extends "admin/index.html" %}
+{% extends "admin/base_site.html" %}
+{% block bodyclass %}{{ block.super }} wf-dashboard{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
 {% block content %}
-<p>Development workspace. Changes do not publish to the live website. All ad networks start disabled.</p>
-<div class="studio-metrics">
-<div>Content pages<strong>{{ studio_counts.pages }}</strong></div><div>Products<strong>{{ studio_counts.products }}</strong></div><div>Registered agents<strong>{{ studio_counts.agents }}</strong></div><div>Configured networks enabled<strong>{{ studio_counts.ads }}</strong></div>
-</div>
-{{ block.super }}
+<section class="wf-dashboard-heading">
+<div><span class="wf-kicker">OPERATIONS / OVERVIEW</span><h1>Business Studio</h1><p>Manage your content, commerce and automation from one workspace.</p></div>
+<div class="wf-environment"><span class="wf-status-dot"></span> Development mode</div>
+</section>
+<div class="wf-notice"><span class="wf-notice-label">SAFE WORKSPACE</span><p>Changes are saved locally. Live publishing, ad delivery and external AI execution are not connected.</p></div>
+<section aria-labelledby="wf-metrics-title"><div class="wf-section-heading"><h2 id="wf-metrics-title">Workspace snapshot</h2><span>Current database records</span></div>
+<div class="wf-metrics">{% for m in studio_metrics %}<a class="wf-metric" href="{{ m.url }}"><div class="wf-metric-top"><span>{{ m.label }}</span><span class="wf-code">{{ m.code }}</span></div><strong>{{ m.value }}</strong><small>{{ m.note }}</small></a>{% empty %}<p>No readable modules assigned to this account.</p>{% endfor %}</div>
+</section>
+<div class="wf-dashboard-columns"><section aria-labelledby="wf-modules-title"><div class="wf-section-heading"><h2 id="wf-modules-title">Management modules</h2><span>Open a workspace</span></div>
+{% for group in studio_nav %}<section class="wf-module-section"><h3>{{ group.name }}</h3><div class="wf-module-grid">{% for item in group.links %}<article class="wf-module-card"><a class="wf-module-main" href="{{ item.url }}"><span class="wf-code">{{ item.code }}</span><h4>{{ item.name }}</h4><p>{{ item.description }}</p><span class="wf-open">Open module <span aria-hidden="true">↗</span></span></a>{% if item.add_url %}<a class="wf-add" href="{{ item.add_url }}" aria-label="Add {{ item.name }}">+ Add</a>{% endif %}</article>{% endfor %}</div></section>{% endfor %}
+</section>
+<aside class="wf-dashboard-aside" aria-label="Workspace activity">
+<section class="wf-side-card"><h2>System readiness</h2><dl><div><dt>Database</dt><dd>Connected</dd></div><div><dt>Live publishing</dt><dd>Not connected</dd></div><div><dt>Advertising</dt><dd>Not serving</dd></div><div><dt>AI execution</dt><dd>Not connected</dd></div><div><dt>Social publishing</dt><dd>Not connected</dd></div></dl></section>
+<section class="wf-side-card"><h2>Recent activity</h2>{% for action in studio_actions %}<div class="wf-activity"><strong>{{ action.object_repr|truncatechars:65 }}</strong><span>{{ action.get_action_flag_display }} · {{ action.action_time|date:"M j, H:i" }}</span></div>{% empty %}<p class="wf-muted">No recent changes recorded for your account.</p>{% endfor %}</section>
+<section class="wf-side-card"><h2>Roadmap</h2><p class="wf-muted">Upcoming modules, not active yet.</p><ul class="wf-roadmap"><li>Visual page builder</li><li>Ad delivery & consent</li><li>Content publishing & revisions</li><li>Agent execution & social APIs</li><li>Customer chat & quotations</li></ul></section>
+</aside></div>
 {% endblock %}
+{% block sidebar %}{% endblock %}

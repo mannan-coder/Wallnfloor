@@ -60,3 +60,29 @@ class StudioTests(TestCase):
         self.assertEqual(Page.objects.count(),count)
         self.assertEqual(Page.objects.get(slug="index").title,"My draft title")
         self.assertFalse(AdNetwork.objects.filter(enabled=True).exists())
+
+    def test_dashboard_actual_counts_and_links(self):
+        call_command("bootstrap_studio",stdout=StringIO())
+        user=get_user_model().objects.create_superuser("metric-owner","metric@example.test","local-testing-password")
+        self.client.force_login(user)
+        r=self.client.get("/admin/")
+        values={m["label"]:m["value"] for m in r.context["studio_metrics"]}
+        self.assertEqual(values["Website pages"],148)
+        self.assertEqual(values["Blog records"],34)
+        self.assertEqual(values["Calculator pages"],8)
+        self.assertEqual(values["Networks enabled"],0)
+        for group in r.context["studio_nav"]:
+            for link in group["links"]:
+                self.assertEqual(self.client.get(link["url"]).status_code,200)
+        self.assertContains(r,"Live publishing, ad delivery and external AI execution are not connected.")
+    def test_limited_staff_navigation_and_metrics(self):
+        from django.contrib.auth.models import Permission
+        staff=get_user_model().objects.create_user("limited",password="local-testing-password",is_staff=True)
+        staff.user_permissions.add(Permission.objects.get(content_type__app_label="core",codename="view_page"))
+        self.client.force_login(staff)
+        r=self.client.get("/admin/")
+        self.assertEqual(r.status_code,200)
+        self.assertEqual([m["label"] for m in r.context["studio_metrics"]],["Website pages","Blog records","Calculator pages"])
+        self.assertEqual([item["name"] for group in r.context["studio_nav"] for item in group["links"]],["Content pages"])
+        self.assertEqual(self.client.get(reverse("studio:core_adnetwork_changelist")).status_code,403)
+        self.assertNotContains(r,"Add Content pages")

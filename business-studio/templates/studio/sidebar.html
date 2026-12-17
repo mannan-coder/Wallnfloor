@@ -1,0 +1,13 @@
+<aside class="wf-studio-sidebar" aria-label="Studio navigation">
+<details id="wf-nav-details" open>
+<summary>Navigation <span aria-hidden="true">+</span></summary>
+<nav>
+<p class="wf-sidebar-eyebrow">WORKSPACE / DEVELOPMENT</p>
+<a class="wf-nav-link wf-nav-home{% if studio_overview_active %} is-active{% endif %}" href="{% url 'studio:index' %}"{% if studio_overview_active %} aria-current="page"{% endif %}><span class="wf-nav-code">OV</span>Overview</a>
+{% for group in studio_nav %}
+<div class="wf-nav-group"><h2>{{ group.name }}</h2>
+{% for item in group.links %}<a class="wf-nav-link{% if item.active %} is-active{% endif %}" href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}><span class="wf-nav-code">{{ item.code }}</span>{{ item.name }}</a>{% endfor %}
+</div>
+{% endfor %}
+<div class="wf-nav-foot"><span class="wf-status-dot"></span> Development workspace<br><small>Live website disconnected</small></div>
+</nav></details></aside>

@@ -1,13 +1,75 @@
 from django.contrib import admin
 from .models import Category, Page, MenuLink, MediaAsset, Product, CalculatorRate, AdSettings, AdNetwork, AgentProfile, AgentJob, SocialDraft
 
+from django.urls import reverse
+from django.contrib.admin.models import LogEntry
+
+# Only expose models the current staff member is permitted to use.
+NAV_GROUPS = [
+    ("Website", [("Page","Content pages","PG"),("Category","Categories","CT"),("MenuLink","Navigation","NV"),("MediaAsset","Media library","ML")]),
+    ("Commerce", [("Product","Products & inventory","PR"),("CalculatorRate","Calculator rates","CL")]),
+    ("Monetization", [("AdNetwork","Ad networks","AD"),("AdSettings","Brand safety & rules","BS")]),
+    ("AI & marketing", [("AgentProfile","Agent profiles","AI"),("AgentJob","Agent jobs","JB"),("SocialDraft","Social drafts","SO")]),
+    ("Administration", [("User","Users","US"),("Group","Roles & permissions","RL")]),
+]
+DESCRIPTIONS = {
+    "Page":"Draft content, page types and SEO metadata.",
+    "Category":"Organize categories and nested collections.",
+    "MenuLink":"Manage planned header, footer and drawer links.",
+    "MediaAsset":"Manage media references, rights and alt text.",
+    "Product":"Maintain SKUs, prices, stock and product details.",
+    "CalculatorRate":"Configure material rates and installation allowances.",
+    "AdNetwork":"Review provider approvals and network configuration.",
+    "AdSettings":"Set desired safety policy and advertising limits.",
+    "AgentProfile":"Configure agent roles and planning budgets.",
+    "AgentJob":"Manage briefs and review agent job records.",
+    "SocialDraft":"Prepare captions and planned publishing dates.",
+    "User":"Manage staff accounts and access.",
+    "Group":"Configure model-level roles and permissions.",
+}
+
 class StudioAdmin(admin.AdminSite):
     site_header = "Wall & Floor | Business Studio"
     site_title = "Business Studio"
-    index_title = "Administration • Development workspace"
+    index_title = "Overview"
+    enable_nav_sidebar = True
+
+    def each_context(self, request):
+        context = super().each_context(request)
+        available = {m["object_name"]:m for app in context["available_apps"] for m in app["models"]}
+        groups = []
+        for name, items in NAV_GROUPS:
+            links = []
+            for key, label, code in items:
+                model = available.get(key)
+                if not model:
+                    continue
+                url = model.get("admin_url") or model.get("add_url")
+                if not url:
+                    continue
+                links.append({"name":label,"code":code,"url":url,"add_url":model.get("add_url"),"description":DESCRIPTIONS[key],"active":request.path.startswith(url)})
+            if links:
+                groups.append({"name":name,"links":links})
+        context["studio_nav"] = groups
+        context["studio_overview_active"] = request.path == reverse("studio:index")
+        return context
+
     def index(self, request, extra_context=None):
-        counts = {"pages":Page.objects.count(),"products":Product.objects.count(),"agents":AgentProfile.objects.count(),"ads":AdNetwork.objects.filter(enabled=True).count()}
-        return super().index(request, {**(extra_context or {}),"studio_counts":counts})
+        def can_read(model):
+            opts=model._meta
+            return any(request.user.has_perm(f"{opts.app_label}.{action}_{opts.model_name}") for action in ("view","change"))
+        metrics=[]
+        def metric(model,label,value,note,code):
+            if can_read(model):
+                metrics.append({"label":label,"value":value(),"note":note,"code":code,"url":reverse(f"studio:{model._meta.app_label}_{model._meta.model_name}_changelist")})
+        metric(Page,"Website pages",lambda:Page.objects.count(),"Imported and new page records","PG")
+        metric(Page,"Blog records",lambda:Page.objects.filter(kind="blog").exclude(slug="blog").count(),"Content drafts and metadata","BL")
+        metric(Page,"Calculator pages",lambda:Page.objects.filter(kind="calculator").count(),"Existing estimator pages","CL")
+        metric(Product,"Products",lambda:Product.objects.count(),"Catalog and inventory","PR")
+        metric(AgentProfile,"Agent profiles",lambda:AgentProfile.objects.count(),"Registered profiles, not active agents","AI")
+        metric(AdNetwork,"Networks enabled",lambda:AdNetwork.objects.filter(enabled=True).count(),"Configuration only; live ads disconnected","AD")
+        actions = LogEntry.objects.filter(user=request.user).select_related("content_type").order_by("-action_time")[:8]
+        return super().index(request, {**(extra_context or {}),"studio_metrics":metrics,"studio_actions":actions})
 
 studio_admin = StudioAdmin(name="studio")
 @admin.register(Category, site=studio_admin)

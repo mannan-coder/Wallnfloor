@@ -1,0 +1,66 @@
+"""Local browser regression: no external calls or live website changes."""
+import os
+os.environ.setdefault("DJANGO_SETTINGS_MODULE","studio.settings")
+import django
+django.setup()
+from django.contrib.auth import get_user_model
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+from uuid import uuid4
+from django.contrib.auth.models import Permission
+User=get_user_model()
+username="browser-"+uuid4().hex[:10]
+password=uuid4().hex+uuid4().hex
+user=User.objects.create_superuser(username,"qa@example.test",password)
+limited=User.objects.create_user(username+"-limited",password=password,is_staff=True)
+limited.user_permissions.add(Permission.objects.get(content_type__app_label="core",codename="view_page"))
+out=Path("qa-screenshots");out.mkdir(exist_ok=True)
+base="http://127.0.0.1:8090"
+checks=0
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch()
+        for width,height in [(1440,900),(1024,768),(768,1024),(375,812),(320,720)]:
+            ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
+            ctx.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base+"/") else route.abort())
+            page=ctx.new_page()
+            errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.goto(base+"/admin/")
+            page.locator("#id_username").fill(username)
+            page.locator("#id_password").fill(password)
+            page.locator('input[type="submit"]').click()
+            page.locator(".wf-metrics").wait_for()
+            assert page.locator(".wf-metric").count()==6
+            assert page.locator(".wf-module-card").count()==13
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"dashboard overflow {width}"
+            assert page.locator("#wf-nav-details").evaluate("(el)=>el.open")== (width>900)
+            page.screenshot(path=str(out/f"overview-{width}.png"),full_page=True)
+            if width<=900:
+                page.locator("#wf-nav-details summary").click()
+            page.locator(".wf-studio-sidebar a",has_text="Content pages").click()
+            page.locator("#result_list").wait_for()
+            assert page.locator('.wf-nav-link.is-active',has_text="Content pages").count()==1
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"list overflow {width}"
+            page.locator("#result_list tbody th a").first.click()
+            page.locator("#id_title").wait_for()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"form overflow {width}"
+            assert not errors,errors
+            checks+=3
+            ctx.close()
+        ctx=browser.new_context(viewport={"width":1280,"height":800})
+        page=ctx.new_page()
+        page.goto(base+"/admin/")
+        page.locator("#id_username").fill(limited.username)
+        page.locator("#id_password").fill(password)
+        page.locator('input[type="submit"]').click()
+        page.locator(".wf-metrics").wait_for()
+        assert page.locator(".wf-module-card").count()==1
+        assert page.locator(".wf-metric").count()==3
+        assert page.goto(base+"/admin/core/adnetwork/").status==403
+        checks+=1
+        ctx.close()
+        browser.close()
+    print(f"{checks} browser regression checks passed")
+finally:
+    User.objects.filter(pk__in=[user.pk,limited.pk]).delete()
