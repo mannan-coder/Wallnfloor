@@ -62,9 +62,9 @@ try:
                 page.get_by_role("button",name="↓ Down",exact=True).click()
                 assert page.locator('[data-block-index="0"] .doc-heading').inner_text()=="Second section"
                 page.get_by_role("button",name="Page",exact=True).click()
-                page.get_by_label("Theme",exact=True).select_option("light")
+                page.locator('select[aria-label="Theme"]').select_option("light")
                 assert page.locator("#ve-document").get_attribute("data-theme")=="light"
-                slider=page.get_by_label(re.compile("Default block spacing"))
+                slider=page.locator('input[aria-label="Default block spacing"]')
                 slider.evaluate("(e)=>{e.value=38;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}")
                 assert page.locator("#ve-document").evaluate("e=>e.style.getPropertyValue('--doc-gap')")=="38px"
                 page.get_by_role("button",name="Add block",exact=False).first.click()

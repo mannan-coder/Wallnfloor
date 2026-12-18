@@ -2,7 +2,7 @@
 <meta name="robots" content="noindex,nofollow"><title>Visual editor | {{ title }}</title>
 <link rel="stylesheet" href="{% static 'studio/visual_editor.css' %}?v=1">
 <style>{% include "studio/document_style.html" %}</style>
-<script src="{% static 'studio/visual_editor.js' %}?v=1" defer></script>
+<script src="{% static 'studio/visual_editor.js' %}?v=2" defer></script>
 </head><body>
 {{ state|json_script:"visual-state" }}
 <form hidden id="editor-csrf">{% csrf_token %}</form>
