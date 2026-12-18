@@ -1,0 +1,8 @@
+<nav class="studio-pages" aria-label="{{ location }} pagination">
+<span>{{ listing.start_index }}–{{ listing.end_index }} of {{ listing.paginator.count }} · Page {{ listing.number }} of {{ listing.paginator.num_pages }}</span>
+{% if listing.has_previous %}<a href="{% querystring p=1 %}">First</a><a href="{% querystring p=listing.previous_page_number %}">Previous</a>{% endif %}
+{% for n in numbers %}
+{% if n == listing.number %}<strong aria-current="page">{{ n }}</strong>{% elif n == listing.paginator.ELLIPSIS %}…{% else %}<a href="{% querystring p=n %}" aria-label="Page {{ n }}">{{ n }}</a>{% endif %}
+{% endfor %}
+{% if listing.has_next %}<a href="{% querystring p=listing.next_page_number %}">Next</a><a href="{% querystring p=listing.paginator.num_pages %}">Last</a>{% endif %}
+</nav>

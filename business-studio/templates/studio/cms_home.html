@@ -3,10 +3,53 @@
 <section class="wf-dashboard-heading"><div><span class="wf-kicker">WEBSITE / EDITORIAL</span><h1>Content Studio</h1><p>Manage saved pages, visual previews and reviewed staging exports.</p></div></section>
 <div class="wf-ad-controls">{% if perms.core.add_page %}<a class="button" href="{% url 'studio:cms_visual_new' %}">New page</a>{% endif %}<a class="button" href="{% url 'studio:core_category_changelist' %}">Categories</a><a class="button" href="{% url 'studio:core_menulink_changelist' %}">Navigation</a><a class="button" href="{% url 'studio:core_mediaasset_changelist' %}">Media library</a></div>
 <div class="wf-metrics wf-cms-metrics"><div class="wf-metric"><span>Drafts</span><strong>{{ drafts }}</strong></div><div class="wf-metric"><span>In review</span><strong>{{ review }}</strong></div><div class="wf-metric"><span>Approved revisions</span><strong>{{ approved }}</strong></div></div>
-<div class="wf-notice"><p>New pages use the CMS editorial template. Imported articles can be edited after content import. Home, calculators and the journal index stay protected. Navigation changes apply to generated pages only; the live website is not overwritten.</p></div>
-<form method="get" class="wf-ad-form"><div><label for="wf-content-search">Find pages</label><input id="wf-content-search" name="q" value="{{ q }}" placeholder="Title or slug"></div><button class="button" type="submit">Search</button></form>
-<div class="wf-ad-table-wrap"><table class="wf-ad-table"><thead><tr><th>Page</th><th>Type</th><th>Status</th><th>Source</th><th>Actions</th></tr></thead><tbody>
-{% for page in listing %}<tr><td><strong>{{ page.title }}</strong><br><small>{{ page.slug }}.html</small></td><td>{{ page.get_kind_display }}</td><td>{{ page.get_status_display }}</td><td>{% if page.imported_at %}Imported{% elif page.source_path %}Metadata only{% else %}CMS{% endif %}</td><td><a href="{% url 'studio:core_page_change' page.pk %}">{% if perms.core.change_page %}Edit{% else %}View{% endif %}</a> · <a href="{% url 'studio:cms_preview' page.pk %}" target="_blank" rel="noopener">Preview</a>{% if perms.core.delete_page %} · <a class="wf-delete" href="{% url 'studio:core_page_delete' page.pk %}">Delete</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No matching pages.</td></tr>{% endfor %}
+<style>
+.studio-pages,.studio-find,.studio-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.studio-pages{margin:15px 0;font-size:13px}
+.studio-pages span{margin-right:auto}
+.studio-pages a,.studio-pages strong,.studio-find button{background:white;border:1px solid #d6cec4;min-width:34px;text-align:center;padding:9px;box-sizing:border-box}
+.studio-pages strong,.studio-pages a:hover,.studio-find button{background:#211b16;color:white;cursor:pointer}
+.studio-pages strong{background:#af141b;cursor:default}
+.studio-find{align-items:end;gap:10px;padding:14px;background:#eee8df}
+.studio-find label{display:grid;gap:5px;min-width:0;flex:1 1 112px}
+.studio-find label:first-child{flex-basis:180px}
+.studio-find input,.studio-find select{box-sizing:border-box;width:100%;height:36px;min-width:0;padding:6px}
+.studio-find a{padding:10px}
+.studio-list td{overflow-wrap:anywhere}
+.studio-links a{padding:3px 4px;text-decoration:underline;text-underline-offset:3px}
+.studio-links .wf-delete{color:#af141b}
+.studio-list small{color:#695e52}
+@media(max-width:850px){
+.studio-pages span{width:100%}
+.studio-list,.studio-list tbody,.studio-list tr,.studio-list td{display:block;white-space:normal}
+.studio-list thead{display:none}
+.studio-list tr{margin-bottom:12px;border:1px solid #ddd4ca}
+.studio-list td[data-label]:before{content:attr(data-label) " · ";font-weight:bold}
+}
+</style>
+<form method="get" class="studio-find">
+<label>Find pages<input id="wf-content-search" name="q" value="{{ q }}" placeholder="Title or slug"></label>
+<label>Status<select name="status"><option value="">All statuses</option>{% for k,v in statuses %}<option value="{{ k }}" {% if request.GET.status == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Type<select name="kind"><option value="">All types</option>{% for k,v in kinds %}<option value="{{ k }}" {% if request.GET.kind == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Category<select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.pk }}" {% if request.GET.category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+<label>Sort by<select name="sort">{% for k,v in orders %}<option value="{{ k }}" {% if request.GET.sort == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Per page<select name="size">{% for n in sizes %}<option {% if n == size %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+<button type="submit">Apply</button><a href="{% url 'studio:cms_home' %}">Reset</a>
+</form>
+{% include "studio/pager.html" with location="Top" %}
+<div class="wf-ad-table-wrap"><table class="wf-ad-table studio-list"><thead><tr><th>Page</th><th>Type / Source</th><th>Status</th><th>Updated · PKT</th><th>Actions</th></tr></thead><tbody>
+{% for page in listing %}<tr><td><strong>{{ page.title }}</strong><br><small>{{ page.slug }}.html{% if page.category %} · {{ page.category }}{% endif %}</small></td>
+<td data-label="Type">{{ page.get_kind_display }} · {% if page.imported_at %}Imported{% elif page.source_path %}Metadata only{% else %}CMS{% endif %}</td>
+<td data-label="Status">{{ page.get_status_display }}</td>
+<td data-label="Updated"><time datetime="{{ page.updated_at|date:'c' }}">{{ page.updated_at|date:"d M Y, H:i" }}</time></td>
+<td><div class="studio-links">
+<a href="{% url 'studio:core_page_change' page.pk %}">{% if perms.core.change_page %}Edit{% else %}View{% endif %}</a>
+<a href="{% url 'studio:cms_preview' page.pk %}" target="_blank" rel="noopener">Preview</a>
+{% if perms.core.add_page %}{% if page.has_blocks or page.body or page.hero_id or page.excerpt %}<a href="{% url 'studio:cms_visual_new' %}?copy={{ page.pk }}">Duplicate</a>{% endif %}{% endif %}
+<a href="{% url 'studio:core_page_history' page.pk %}">History</a>
+<a href="{% url 'studio:cms_checks' page.pk %}">Publishing checks</a>
+{% if perms.core.delete_page %}<a class="wf-delete" href="{% url 'studio:core_page_delete' page.pk %}">Delete</a>{% endif %}
+</div></td></tr>{% empty %}<tr><td colspan="5">No matching pages. <a href="{% url 'studio:cms_home' %}">Clear filters</a></td></tr>{% endfor %}
 </tbody></table></div>
-<p>{% if listing.has_previous %}<a href="?q={{ q|urlencode }}&amp;p={{ listing.previous_page_number }}">Previous</a> · {% endif %}Page {{ listing.number }} of {{ listing.paginator.num_pages }}{% if listing.has_next %} · <a href="?q={{ q|urlencode }}&amp;p={{ listing.next_page_number }}">Next</a>{% endif %}</p>
+{% include "studio/pager.html" with location="Bottom" %}
 {% endblock %}

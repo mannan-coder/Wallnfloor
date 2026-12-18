@@ -144,6 +144,15 @@ try:
             page.goto(base+"/admin/content/")
             page.get_by_role("heading",name="Content Studio",exact=True).last.wait_for()
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"CMS overflow {width}"
+            if imported_pk:
+                page.goto(base+"/admin/content/?p=5&size=30&sort=recent")
+                assert page.locator(".studio-pages strong").first.inner_text()=="5"
+                page.locator('.studio-pages a[aria-label="Page 1"]').last.click()
+                assert page.locator(".studio-pages strong").first.inner_text()=="1"
+                assert "sort=recent" in page.url
+                assert fixture.slug in page.locator(".studio-list tbody tr").first.inner_text()
+                page.screenshot(path=str(out/f"studio-list-{width}.png"))
+                checks+=4
             href=page.locator(".wf-ad-table a",has_text="Preview").first.get_attribute("href")
             page.goto(base+href)
             assert page.locator(".preview").is_visible()

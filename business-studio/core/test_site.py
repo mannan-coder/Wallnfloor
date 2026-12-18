@@ -41,3 +41,35 @@ class SiteTests(TestCase):
         MenuLink.objects.filter(location='header').delete()
         self.assertEqual(seed_navigation(settings.STUDIO_SITE_ROOT,pages),0)
         self.assertEqual(navigation_snapshot(self.page)['header'],[])
+
+    def test_numbered_paging(self):
+        url=reverse('studio:cms_home')
+        Page.objects.bulk_create([Page(title=f'A & B {i}',slug=f'item-{i}') for i in range(49)])
+        response=self.client.get(url,{'q':'A & B','kind':'standard','status':'draft','sort':'az','size':'10','p':5})
+        self.assertEqual(response.context['listing'].number,5)
+        self.assertContains(response,'aria-label="Page 1"',count=2)
+        self.assertContains(response,'q=A+%26+B&amp;kind=standard&amp;status=draft&amp;sort=az&amp;size=10&amp;p=1')
+        self.assertNotContains(response,'original.html')
+        self.assertEqual(self.client.get(url,{'size':'999'}).context['size'],30)
+
+    def test_recent_edits(self):
+        url=reverse('studio:cms_home')
+        last=Page.objects.create(title='Z',slug='last')
+        self.assertEqual(self.client.get(url).context['listing'][0],last)
+        self.page.save()
+        self.assertEqual(self.client.get(url).context['listing'][0],self.page)
+        self.assertEqual(self.client.get(url,{'sort':'new'}).context['listing'][0],last)
+        self.assertEqual(self.client.get(reverse('studio:core_page_changelist')).context['cl'].result_list[0],self.page)
+
+    def test_duplicate_shortcut_and_checks(self):
+        response=self.client.get(reverse('studio:cms_visual_new'),{'copy':self.page.pk})
+        self.assertContains(response,'Copy of Original')
+        self.assertEqual(Page.objects.count(),1)
+        url=reverse('studio:cms_checks',args=[self.page.pk])
+        self.assertContains(self.client.get(url),'Add an SEO description')
+        self.page.seo_title='Original'
+        self.page.seo_description='Description'
+        self.page.save()
+        response=self.client.get(url)
+        self.assertContains(response,'passed staging checks')
+        self.assertNotContains(response,'Download staging ZIP')

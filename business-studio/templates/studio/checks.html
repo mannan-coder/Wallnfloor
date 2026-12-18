@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<section class="wf-ad-box">
+<a href="{% url 'studio:cms_home' %}">← Content Studio</a>
+<h1>{{ page.title }}</h1>
+<p>{{ page.get_status_display }} · {{ page.slug }}.html</p>
+<p>These checks use the saved page. Approval allows a staging ZIP download. Nothing here goes live.</p>
+{% if issues %}<h2>Resolve before export</h2>
+<ul class="errorlist">{% for issue in issues %}<li>{{ issue }}</li>{% endfor %}</ul>
+<p>Run checks again after saving changes.</p>
+{% else %}<h2>Saved page passed staging checks</h2>{% endif %}
+<div class="wf-ad-controls">
+<a href="{% url 'studio:cms_visual' page.pk %}">Open editor</a>
+<a href="{% url 'studio:cms_preview' page.pk %}" target="_blank" rel="noopener">Preview</a>
+{% if perms.core.change_mediaasset %}<a href="{% url 'studio:core_mediaasset_changelist' %}">Media library</a>{% endif %}
+{% if perms.core.change_page %}<a href="{% url 'studio:core_page_change' page.pk %}?advanced=1">Review &amp; approval</a>{% endif %}
+{% if not issues and page.status == 'approved' and perms.core.approve_page_revision %}<a class="button" href="{% url 'studio:cms_export' page.pk %}">Download staging ZIP</a>{% endif %}
+</div></section>
+{% endblock %}

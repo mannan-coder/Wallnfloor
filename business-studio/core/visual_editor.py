@@ -185,7 +185,13 @@ def new_page(site,request):
         kind=forms.ChoiceField(choices=[('blog','Blog post'),('standard','Standard page'),('category','Category page'),('product','Product information page')])
         slug=forms.SlugField(max_length=180,required=False,help_text='Optional. Leave blank to generate it from the title.')
         category=forms.ModelChoiceField(queryset=Category.objects.filter(active=True).order_by('name'),required=False)
-    form=NewPageForm(request.POST or None,initial={'layout':'blank'})
+    initial={'layout':'blank'}
+    source_id=request.GET.get('copy','')
+    if request.method=='GET' and source_id.isascii() and source_id.isdigit() and len(source_id)<19:
+        source=get_object_or_404(candidates,pk=int(source_id))
+        initial.update(layout='copy',source=source.pk,title=('Copy of '+source.title)[:220],
+                       kind=source.kind if source.kind in cms.SUPPORTED else 'standard')
+    form=NewPageForm(request.POST or None,initial=initial)
     if request.method=='POST' and form.is_valid():
         data=form.cleaned_data
         slug=data['slug'] or slugify(data['title'])[:174]

@@ -126,3 +126,42 @@ cd business-studio
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8090
 ```
+
+## Site content, menus and starter layouts (4.2)
+
+Stop the local server and back up db.sqlite3 and uploads before updating.
+After pulling the development branch, run these from business-studio:
+
+    .\.venv\Scripts\python.exe manage.py migrate
+    .\.venv\Scripts\python.exe manage.py sync_site
+
+For a fresh database run bootstrap_studio before sync_site. Existing installations
+with imported pages need only migrate and sync_site. The command uses checked-out
+HTML, not a live crawl. It skips pages with an existing import, body, hero, excerpt,
+blocks, reviews or revisions. It reads initial header, drawer and footer links from
+index.html once and remembers initialization even if all links are later removed.
+Edit order and visibility at /admin/core/menulink/ and click Save. Links to new
+draft pages require staging their destination separately before deploying menus.
+
+The visual editor exposes Exit and Delete page. Exit offers save, discard or cancel
+when dirty. Delete opens Django confirmation and respects protected references
+(including approved revisions and linked pages). Delete affects the CMS database
+only. It does not delete the original HTML. Running bootstrap_studio again may
+recreate removed source page records. Single-row selection exposes actions above
+the page, category and navigation lists, subject to account permissions.
+
+Use Content Studio > New page for blank, journal, collection, detail or existing
+page layouts. An existing page is copied as independent draft blocks with shared
+media references. Review the copy's links, category, SEO fields and usage rights.
+The importer converts static text, images, lists, tables, FAQs and card links into
+editable blocks. Scripts, interactive forms, calculators, video playback and exact
+legacy layout behavior are outside the static import. Preview before any release.
+
+## Content Studio list and publishing checks
+
+The default order is last saved first, with the ID breaking ties. Newest added
+uses descending IDs, including imports. Filters and sorting stay in the URL.
+Use Duplicate to start a new draft, or History to inspect admin activity.
+Publishing checks validates saved content for staging. Review the preview,
+then use Review & approval. Approval creates a snapshot. Export rechecks
+that snapshot. The ZIP is a single-page staging artifact, not a deployment.

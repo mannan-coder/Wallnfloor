@@ -42,6 +42,7 @@ class StudioAdmin(admin.AdminSite):
     def get_urls(self):
         return [
             path("monetization/", self.admin_view(lambda request: manager_view(self, request)), name="monetization"),
+            path("content/<int:pk>/checks/", self.admin_view(lambda request, pk: cms.checks(self,request,pk)), name="cms_checks"),
             path("content/", self.admin_view(lambda request: cms.cms_home(self, request)), name="cms_home"),
             path("content/<int:pk>/preview/", self.admin_view(lambda request, pk: cms.preview(self,request,pk)), name="cms_preview"),
             path("content/<int:pk>/workflow/", self.admin_view(lambda request, pk: cms.workflow(self,request,pk)), name="cms_workflow"),
@@ -139,6 +140,7 @@ class ContentBlockInline(admin.StackedInline):
 
 @admin.register(Page, site=studio_admin)
 class PageAdmin(VisibleActions):
+    ordering = ("-updated_at", "-pk")
     list_display = ("title","kind","content_source","status","updated_at")
     @admin.display(description='Content')
     def content_source(self,obj):

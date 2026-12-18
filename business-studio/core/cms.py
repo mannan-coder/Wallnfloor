@@ -129,12 +129,62 @@ def cms_home(site,request):
     require_read(request)
     from django.core.paginator import Paginator
     query=request.GET.get('q','').strip()[:180]
-    pages=Page.objects.select_related('category').order_by('kind','title')
+    from django.db.models import Q, Exists, OuterRef
+    from .models import Category, ContentBlock
+    pages=Page.objects.select_related('category').annotate(
+        has_blocks=Exists(ContentBlock.objects.filter(page_id=OuterRef('pk'))))
     if query:
-        from django.db.models import Q
         pages=pages.filter(Q(title__icontains=query)|Q(slug__icontains=query))
-    listing=Paginator(pages,30).get_page(request.GET.get('p'))
-    return render(request,'studio/cms_home.html',{**site.each_context(request),'title':'Content Studio','listing':listing,'q':query,'drafts':Page.objects.filter(status='draft').count(),'review':Page.objects.filter(status='review').count(),'approved':Page.objects.filter(status='approved',revisions__isnull=False).distinct().count()})
+    statuses=Page._meta.get_field('status').choices
+    kinds=Page._meta.get_field('kind').choices
+    for key,choices in [('kind',kinds),('status',statuses)]:
+        if request.GET.get(key) in dict(choices):
+            pages=pages.filter(**{key:request.GET[key]})
+    category=request.GET.get('category','')
+    if category.isascii() and category.isdigit() and len(category)<19:
+        pages=pages.filter(category_id=int(category))
+    orders={'recent':('-updated_at','-pk'),'new':('-pk',),'old':('updated_at','pk'),
+            'az':('title','pk'),'za':('-title','-pk')}
+    sort=request.GET.get('sort','recent')
+    size=request.GET.get('size','30')
+    size=int(size) if size in ('10','30','50','100') else 30
+    pager=Paginator(pages.order_by(*orders.get(sort,orders['recent'])),size)
+    listing=pager.get_page(request.GET.get('p'))
+    return render(request,'studio/cms_home.html',{
+        **site.each_context(request),'title':'Content Studio','listing':listing,'q':query,
+        'numbers':list(pager.get_elided_page_range(listing.number,on_each_side=2,on_ends=1)),
+        'sizes':[10,30,50,100],'size':size,'statuses':statuses,'kinds':kinds,
+        'categories':Category.objects.order_by('name'),
+        'orders':[('recent','Recently updated'),('new','Newest added'),('old','Oldest update'),('az','Title A–Z'),('za','Title Z–A')],
+        'drafts':Page.objects.filter(status='draft').count(),
+        'review':Page.objects.filter(status='review').count(),
+        'approved':Page.objects.filter(status='approved',revisions__isnull=False).distinct().count()})
+
+
+def checks(site,request,pk):
+    require_read(request)
+    page=get_object_or_404(Page,pk=pk)
+    issues=[]
+    if page.kind not in SUPPORTED or page.slug in ("blog","index"):
+        issues.append("Protected page. Home, journal index and calculators require their original runtime.")
+    if not page.seo_title.strip(): issues.append('Add an SEO title.')
+    if not page.seo_description.strip(): issues.append('Add an SEO description.')
+    if not page.body.strip() and not page.blocks.exists(): issues.append('Add page content.')
+    if page.category_id and not page.category.active: issues.append('Choose an active category.')
+    for asset in MediaAsset.objects.filter(pk__in=page.blocks.values('image_id')) | MediaAsset.objects.filter(pk=page.hero_id):
+        if not (asset.rights_confirmed and asset.license_note.strip() and asset.alt_text.strip()):
+            issues.append(f'{asset.title} — check image rights, license note and alt text.')
+    try:
+        data=make_snapshot(page,strict=True)
+        if page.status=='approved':
+            revision=page.revisions.first()
+            if not revision or digest_snapshot(data)!=revision.digest or digest_snapshot(revision.content)!=revision.digest:
+                issues.append('Approval is outdated. Reopen the draft and submit again.')
+    except ValidationError as exc:
+        if not issues: issues.extend(exc.messages)
+    return render(request,'studio/checks.html',{**site.each_context(request),
+        'title':'Publishing checks','page':page,'issues':issues})
+
 
 def preview(site,request,pk):
     require_read(request)
