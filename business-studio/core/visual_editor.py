@@ -57,7 +57,7 @@ def visual(site,request,pk):
     state={'document':doc,'blockDefaults':BLOCK_DEFAULTS,'token':token(page),'status':page.status,'media':media,'editable':may_edit(request.user),
            'categories':list(Category.objects.filter(Q(active=True)|Q(pk=page.category_id)).order_by('name').values('id','name')),
            'targets':list(Page.objects.order_by('title').values('id','title','slug')),
-           'source':bool(page.source_path),'nav':cms.navigation_snapshot(page),'canApprove':request.user.has_perm('core.approve_page_revision'),'canUpload':request.user.has_perm('core.add_mediaasset'),
+           'source':bool(page.source_path),'nav':cms.preview_context({'hero':None,'blocks':[],'nav':cms.navigation_snapshot(page)})['nav'],'canApprove':request.user.has_perm('core.approve_page_revision'),'canUpload':request.user.has_perm('core.add_mediaasset'),
            'saveUrl':reverse('studio:cms_visual_save',args=[pk]),'mediaUrl':reverse('studio:cms_visual_media'),
            'uploadUrl':reverse('studio:cms_visual_upload'),'previewUrl':reverse('studio:cms_preview',args=[pk])}
     return render(request,'studio/visual_editor.html',{'title':page.title,'page':page,'state':state,'editable':state['editable'],

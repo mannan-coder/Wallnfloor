@@ -4,7 +4,7 @@
 <style>body{margin:0}.preview{background:#f1dfbc;padding:10px 20px;color:#211b16;text-align:center;font:14px/1.5 system-ui,sans-serif}.preview a{color:#8f1b1b}{% include "studio/document_style.html" %}</style></head><body>
 {% if preview %}<div class="preview">Private CMS preview · Saved draft only · <a href="{{ edit_url }}">Return to editor</a></div>{% else %}<div class="preview">Staging preview — not for production deployment</div>{% endif %}
 <div class="wf-document" data-theme="{{ content.design.theme }}" data-lines="{{ content.design.section_lines|yesno:'true,false' }}" style="{{ content.css }}">
-<header class="doc-nav"><strong class="doc-brand">WALL <span>&amp;</span> FLOOR</strong><nav class="doc-nav-links" aria-label="Main navigation">{% for link in content.nav.header %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</nav><details><summary>Menu</summary><nav aria-label="Mobile navigation">{% for link in content.nav.drawer %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</nav></details></header>
+{% include "studio/bar.html" with nav=content.nav area="header" %}
 <main class="doc-inner"><section class="doc-hero"><span class="doc-kicker">{{ content.category|default:"Wall & Floor" }}{% if content.kind == 'blog' %} / The Journal{% endif %}</span><h1>{{ content.title }}</h1>{% if content.excerpt %}<p>{{ content.excerpt }}</p>{% endif %}{% if content.hero %}{% if content.hero.unavailable %}<div class="doc-missing">Hero image unavailable; review the media record.</div>{% else %}<img src="{{ content.hero.name }}" alt="{{ content.hero.alt }}">{% endif %}{% endif %}</section>
 <article>{% if content.body %}<div class="doc-block"><p class="doc-copy">{{ content.body }}</p></div>{% endif %}
 {% for b in content.blocks %}
@@ -20,5 +20,5 @@
 </div>
 {% endfor %}
 </article></main>
-<footer class="doc-footer"><span>WALL &amp; FLOOR HOME INTERIOR</span><nav aria-label="Footer navigation">{% for link in content.nav.footer %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</nav></footer>
+{% include "studio/bar.html" with nav=content.nav area="footer" %}
 </div></body></html>

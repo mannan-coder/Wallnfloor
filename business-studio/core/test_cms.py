@@ -121,3 +121,18 @@ class CMSTests(TestCase):
         MenuLink.objects.all().delete()
         (self.root/'assets'/'photo.png').write_bytes(b'no longer image')
         self.assertEqual(self.client.get(self.url('export')).status_code,409)
+
+    def test_logo_staging_and_reapproval(self):
+        from .models import SiteLayout
+        asset=self.asset()
+        layout=SiteLayout.objects.create(pk=1,header_logo=asset,footer_logo=asset)
+        self.assertContains(self.client.get(self.url('preview')),reverse('studio:cms_image',args=[asset.pk]),count=2)
+        self.approve()
+        response=self.client.get(self.url('export'))
+        with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+            images=[n for n in archive.namelist() if n.endswith('.png')]
+            self.assertEqual(len(images),1)
+            self.assertEqual(archive.read('fresh-guide.html').count(images[0].encode()),2)
+        layout.options={'footer_style':'stack'}
+        layout.save()
+        self.assertEqual(self.client.get(self.url('export')).status_code,409)

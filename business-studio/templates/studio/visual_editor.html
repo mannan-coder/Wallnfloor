@@ -1,10 +1,12 @@
 {% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Visual editor | {{ title }}</title>
-<link rel="stylesheet" href="{% static 'studio/visual_editor.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'studio/visual_editor.css' %}?v=4">
 <style>{% include "studio/document_style.html" %}</style>
-<script src="{% static 'studio/visual_editor.js' %}?v=3" defer></script>
+<script src="{% static 'studio/visual_editor.js' %}?v=4" defer></script>
 </head><body>
 {{ state|json_script:"visual-state" }}
+<template id="site-header">{% include "studio/bar.html" with nav=state.nav area="header" %}</template>
+<template id="site-footer">{% include "studio/bar.html" with nav=state.nav area="footer" %}</template>
 <form hidden id="editor-csrf">{% csrf_token %}</form>
 <header class="ve-top">
   <div class="ve-top-start"><a class="ve-back" href="{% url 'studio:cms_home' %}" id="ve-exit" aria-label="Exit editor">← Exit</a><div class="ve-brand"><b>WALL <span>&amp;</span> FLOOR</b><small>Visual editor</small></div><span class="ve-title" id="ve-title">{{ page.title }}</span></div>
@@ -14,6 +16,7 @@
     {% if editable %}<button type="button" id="ve-save" class="ve-primary">Save draft</button>{% endif %}
     {% if perms.core.delete_page %}<a class="ve-delete-page" id="ve-delete-page" href="{% url 'studio:core_page_delete' page.pk %}">Delete page</a>{% endif %}
     <details class="ve-more"><summary aria-label="More actions">⋯</summary><div>
+      <a href="{% url 'studio:core_menulink_changelist' %}" target="_blank" rel="noopener">Navigation &amp; logos</a>
       <a href="{% url 'studio:cms_preview' page.pk %}" target="_blank" rel="noopener" id="ve-saved-preview">Open saved preview</a>
       <a href="{% url 'studio:core_page_change' page.pk %}?advanced=1">Advanced record form</a>
       <a href="{% url 'studio:core_page_history' page.pk %}">Edit history</a>

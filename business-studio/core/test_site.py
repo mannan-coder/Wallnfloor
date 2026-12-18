@@ -27,7 +27,7 @@ class SiteTests(TestCase):
         link=MenuLink.objects.create(page=self.page,label='Page')
         for obj in (category,link,self.page):
             base='studio:core_'+obj._meta.model_name
-            listing=self.client.get(reverse(base+'_changelist'))
+            listing=self.client.get(reverse(base+'_changelist'),{'_list':1} if obj==link else {})
             self.assertContains(listing,reverse(base+'_delete',args=[obj.pk]))
             self.assertContains(listing,reverse(base+'_change',args=[obj.pk]))
             self.assertEqual(self.client.get(reverse(base+'_delete',args=[obj.pk])).status_code,200)
@@ -73,3 +73,32 @@ class SiteTests(TestCase):
         response=self.client.get(url)
         self.assertContains(response,'passed staging checks')
         self.assertNotContains(response,'Download staging ZIP')
+
+    def test_shared_bars(self):
+        url=reverse('studio:core_menulink_changelist')
+        link=MenuLink.objects.create(location='header',label='My link',page=self.page)
+        data=self.client.get(url).context['data']
+        body=dict(data['state'],token=data['token'])
+        body['options'].update(footer_text='Custom footer',header_position='right',footer_style='columns')
+        body['links'].append(dict(label='Visit',location='footer',external_url='https://example.com',active=True,page=None))
+        result=self.client.post(url,body,content_type='application/json')
+        self.assertEqual(result.status_code,200,result.content)
+        self.assertEqual(self.client.post(url,body,content_type='application/json').status_code,409)
+        second=Page.objects.create(title='Another',slug='another')
+        for page in [second,self.page]:
+            for name in ('cms_preview','cms_visual'):
+                view=self.client.get(reverse('studio:'+name,args=[page.pk]))
+                self.assertContains(view,'Custom footer')
+                self.assertContains(view,'data-pos="right"')
+                self.assertContains(view,'data-style="columns"')
+                self.assertContains(view,'Visit')
+
+    def test_invalid_design_rollback(self):
+        link=MenuLink.objects.create(page=self.page,label='Keep this')
+        url=reverse('studio:core_menulink_changelist')
+        data=self.client.get(url).context['data']
+        body=dict(data['state'],token=data['token'])
+        body['options']['header_width']=5000
+        body['links']=[]
+        self.assertEqual(self.client.post(url,body,content_type='application/json').status_code,400)
+        self.assertTrue(MenuLink.objects.filter(pk=link.pk).exists())

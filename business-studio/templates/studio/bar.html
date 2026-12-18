@@ -1,0 +1,15 @@
+{% if area == 'header' %}
+<header class="nb-bar nb-header" data-pos="{{ nav.style.header_position }}">
+{% include "studio/brand.html" with visible=nav.style.header_visible logo=nav.header_logo width=nav.style.header_width mobile=nav.style.header_mobile %}
+<nav class="nb-first" aria-label="Main navigation">{% for link in nav.header_start %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</nav>
+{% if nav.header_end %}<nav class="nb-last" aria-label="More main links">{% for link in nav.header_end %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</nav>{% endif %}
+<details class="nb-drawer"><summary>☰ {{ nav.style.drawer_label }}</summary><nav aria-label="Hamburger menu">{% for link in nav.drawer|default:nav.header %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</nav></details>
+</header>
+{% else %}
+<footer class="nb-bar nb-footer" data-pos="{{ nav.style.footer_position }}" data-style="{{ nav.style.footer_style }}">
+{% include "studio/brand.html" with visible=nav.style.footer_visible logo=nav.footer_logo width=nav.style.footer_width mobile=nav.style.footer_mobile %}
+<nav class="nb-first" aria-label="Footer navigation">{% for link in nav.footer_start %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</nav>
+{% if nav.footer_end %}<nav class="nb-last" aria-label="More footer links">{% for link in nav.footer_end %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</nav>{% endif %}
+{% if nav.style.footer_text %}<small>{{ nav.style.footer_text }}</small>{% endif %}
+</footer>
+{% endif %}

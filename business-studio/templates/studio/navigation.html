@@ -1,0 +1,74 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block content %}
+<style>
+{% include "studio/bar_css.html" %}
+#nb{color:#29231d;max-width:100%;min-width:0}
+#nb *{box-sizing:border-box}
+#nb .tools,#nb .line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#nb .tools{justify-content:space-between;margin:10px 0}
+#nb button,#nb input:not([type=checkbox]),#nb select{padding:8px 10px;border:1px solid #d6d0c6;border-radius:2px;background:white;color:#332b24;max-width:100%;min-height:36px;height:auto;font:inherit}
+#nb button{cursor:pointer}
+#nb button:disabled{opacity:.48;cursor:default}
+#nb button[aria-pressed=true],#nb .solid{background:#231d18;color:white;border-color:#231d18}
+#nb button:not(:disabled):hover{border-color:#bc171e}
+#nb #save-nav{background:#b6131b;color:white;border-color:#b6131b}
+#nb .panel{background:#fffdf9;border:1px solid #ddd6ca;padding:16px;min-width:0}
+#nb .split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);align-items:start;gap:16px}
+#nb .item{padding:10px 0;border-top:1px solid #ebe4da;gap:5px}
+#nb .item small{display:block;color:#776958;overflow-wrap:anywhere}
+#nb .item .name{flex:1;min-width:90px;overflow-wrap:anywhere}
+#nb .item button{padding:6px 8px;min-height:32px}
+#nb .danger,#nb .error{color:#a60c16}
+#nb .field{display:grid;gap:5px;margin:12px 0;min-width:0}
+#nb .field>*{width:100%;min-width:0}
+#nb .stage{background:#e7e2da;max-width:100%;overflow:auto;padding:10px;margin-bottom:14px}
+#nb .wf-document{margin:auto;max-width:100%;box-shadow:0 4px 12px #0002}
+#nb .sample{background:#faf8f4;color:#746452;text-align:center;letter-spacing:.12em;text-transform:uppercase;font-size:11px;padding:26px}
+#nb .open .sample{height:280px}
+#nb .open .nb-drawer nav{max-height:270px}
+#nb .bar-top{position:sticky;top:0;z-index:10;background:#f8f6f2;padding:8px 0}
+#nb .nb-bar a{cursor:default}
+#nb .nb-bar{font-size:14px}
+#nb dialog{padding:20px;width:min(440px,94vw);background:#fffdf9;border:1px solid #ccc;color:#211b16}
+#nb dialog::backdrop{background:#211b1677}
+#nb .heading{font-size:17px;font-weight:600}
+#nb .grip{cursor:grab;font-size:20px}
+#nb .drop{border-top:2px solid #ba151b}
+#nb [hidden]{display:none}
+@media(max-width:1100px){#nb .split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="nb">
+{{ data|json_script:"nav-data" }}
+{% csrf_token %}
+<p>Shared across all CMS pages. Save updates previews and future staging exports. The live website stays unchanged.</p>
+<div class="tools bar-top"><div class="line" id="tabs"><button data-area="header">Header</button><button data-area="drawer">☰ Hamburger</button><button data-area="footer">Footer</button></div>
+<div class="line"><span role="status" id="notice"></span><button id="reset-nav">Discard changes</button><button id="save-nav">Save navigation</button></div></div>
+<div class="tools"><strong>Live preview</strong><div class="line" id="devices"><button data-width="100%">Desktop</button><button data-width="700px">Tablet</button><button data-width="375px">Mobile</button></div></div>
+<div class="stage"><div class="wf-document" id="sample"></div></div>
+<div class="split">
+<div class="panel"><div class="tools"><strong class="heading" id="group"></strong><button class="solid" id="add-link">＋ Add link</button></div>
+<p id="hint"></p><div id="rows"></div></div>
+<div class="panel" id="settings"></div>
+</div>
+<p><a href="?_list=1">Advanced link table</a> · <a href="{% url 'studio:cms_home' %}">Content Studio</a></p>
+<dialog id="link-dialog"><form id="link-form"><strong class="heading" id="edit-title"></strong>
+<label class="field">Link text<input required maxlength="100" id="label"></label>
+<label class="field">Show in<select id="location"><option value="header">Header</option><option value="drawer">Hamburger</option><option value="footer">Footer</option></select></label>
+<label class="field">Destination<select id="type"><option value="page">Website page</option><option value="url">External website</option></select></label>
+<div id="internal"><label class="field">Find a page<input type="search" id="search" placeholder="Search by title or URL"></label>
+<label class="field">Page<select id="page"></select></label></div>
+<label class="field" id="external">HTTPS address<input type="url" pattern="https://.+" maxlength="200" id="address" placeholder="https://"></label>
+<label><input type="checkbox" id="active"> Visible</label>
+<div class="tools"><button type="button" data-close>Cancel</button><button class="solid">Apply to preview</button></div></form></dialog>
+<dialog id="upload-dialog"><form id="upload-form" action="{% url 'studio:cms_visual_upload' %}">
+<strong class="heading">Upload logo to media library</strong>
+<label class="field">PNG, WebP or JPEG<input type="file" name="image" accept="image/png,image/jpeg,image/webp" required></label>
+<label class="field">Alternative text<input name="alt" required maxlength="250"></label>
+<label class="field">License or ownership note<input name="license" required></label>
+<label><input type="checkbox" name="rights" value="1" required> I have permission to use this logo</label>
+<p class="error" id="upload-error"></p><div class="tools"><button type="button" data-close>Cancel</button><button class="solid">Upload &amp; select</button></div></form></dialog>
+</section>
+<noscript>Enable JavaScript or open the advanced link table.</noscript>
+<script src="{% static 'studio/navigation.js' %}" defer></script>
+{% endblock %}

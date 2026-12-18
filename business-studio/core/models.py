@@ -235,3 +235,10 @@ class SiteImport(models.Model):
     """Remember completed imports even if an editor deletes every menu link."""
     key = models.CharField(max_length=40, primary_key=True)
     completed_at = models.DateTimeField(auto_now_add=True)
+
+
+class SiteLayout(models.Model):
+    """One shared design for all CMS documents."""
+    header_logo = models.ForeignKey(MediaAsset, null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    footer_logo = models.ForeignKey(MediaAsset, null=True, blank=True, on_delete=models.PROTECT, related_name='+')
+    options = models.JSONField(default=dict, blank=True)

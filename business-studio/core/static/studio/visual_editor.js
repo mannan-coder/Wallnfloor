@@ -54,13 +54,18 @@ function blockNode(b,i){const n=el("section","doc-block");n.dataset.select=Strin
  else {if(b.heading)n.append(heading());if(b.text||b.rich||!b.heading||!preview)n.append(richField(b,i,"doc-copy","p",b.kind==="table"?"Enter table text…":"Write paragraph…"))}
  return n
 }
-function renderCanvas(){activeRich=null;root.replaceChildren();const nav=el("header","doc-nav");const brand=el("strong","doc-brand");brand.append(document.createTextNode("WALL "),el("span","","&"),document.createTextNode(" FLOOR"));const links=el("nav","doc-nav-links");state.nav.header.forEach(x=>links.append(el("a","",x.label)));const menu=el("details");menu.append(el("summary","","Menu"));state.nav.drawer.forEach(x=>menu.append(el("a","",x.label)));nav.append(brand,links,menu);root.append(nav);
+function siteBar(area){
+ const bar=document.getElementById('site-'+area).content.cloneNode(true);
+ bar.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
+ return bar;
+}
+function renderCanvas(){activeRich=null;root.replaceChildren();root.append(siteBar('header'));
  const main=el("main","doc-inner"),hero=el("section","doc-hero");hero.dataset.select="hero";hero.append(tools("hero"));const cat=state.categories.find(x=>x.id===doc.category);hero.append(el("span","doc-kicker",(cat?cat.name:"Wall & Floor")+(doc.kind==="blog"?" / The Journal":"")));hero.append(fieldText("h1","",doc.title,"Page title","hero",v=>doc.title=v));if(doc.excerpt||!preview)hero.append(fieldText("p","",doc.excerpt,"Write the page introduction…","hero",v=>doc.excerpt=v));if(doc.hero||!preview)hero.append(photo(doc.hero,"hero",""));hero.onclick=()=>{if(!preview&&selected!=="hero")select("hero")};main.append(hero);
  const article=el("article");if(doc.body||!preview){const body=el("div","doc-block ve-body");body.dataset.select="body";body.append(fieldText("p","doc-copy",doc.body,"Opening paragraph (optional)…","body",v=>doc.body=v));body.onclick=()=>{if(!preview&&selected!=="body")select("body")};article.append(body)}
  if(editable&&!preview)article.append(insertLine(0,"body"));
  doc.blocks.forEach((b,i)=>{article.append(blockNode(b,i));if(editable&&!preview)article.append(insertLine(i+1,i))});
  if(!doc.blocks.length&&!preview&&editable){const p=el("div","doc-missing");p.append(btn("＋ Add your first block",()=>openInsert(0)));article.append(p)}
- main.append(article);root.append(main);const footer=el("footer","doc-footer");footer.append(el("span","","WALL & FLOOR HOME INTERIOR"));const footLinks=el("nav");state.nav.footer.forEach(x=>footLinks.append(el("a","",x.label)));footer.append(footLinks);root.append(footer);applyDesign();renderSelection()
+ main.append(article);root.append(main);root.append(siteBar('footer'));applyDesign();renderSelection()
 }
 function outlineText(b){return b.heading||b.text.split("\n")[0].slice(0,58)||typeNames[b.kind]}
 function renderOutline(){const list=$("ve-outline-list");list.replaceChildren();$("ve-hero-outline").setAttribute("aria-current",String(selected==="hero"));$("ve-body-outline").setAttribute("aria-current",String(selected==="body"));doc.blocks.forEach((b,i)=>{const n=btn("",()=>select(i,true),"ve-view");n.append(el("span","ve-grip",editable?"⋮⋮":"·"),el("span","",outlineText(b)));n.title=typeNames[b.kind]+": "+outlineText(b);n.setAttribute("aria-current",String(selected===i));if(editable){n.draggable=true;n.ondragstart=e=>{dragFrom=i;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(i))};n.ondragover=e=>{if(dragFrom!==null){e.preventDefault();n.classList.add("ve-drop")}};n.ondragleave=()=>n.classList.remove("ve-drop");n.ondragend=()=>{dragFrom=null;n.classList.remove("ve-drop")};n.ondrop=e=>{e.preventDefault();n.classList.remove("ve-drop");if(dragFrom!==null)move(dragFrom,i);dragFrom=null}}list.append(n)})}

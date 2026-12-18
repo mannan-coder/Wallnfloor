@@ -127,12 +127,39 @@ try:
                     page.locator("#id_source").select_option(str(imported_pk))
                     assert page.locator("#preview-source").is_visible()
                     page.goto(base+"/admin/core/menulink/")
-                    assert page.locator("#result_list tbody tr").count()==29
+                    assert page.locator("#rows .item").count()==6
+                    page.locator('[data-area="drawer"]').click()
+                    assert page.locator("#rows .item").count()==14
+                    page.locator('[data-area="footer"]').click()
+                    assert page.locator("#rows .item").count()==9
+                    page.locator("#setting-footer_style").select_option("columns")
+                    page.locator("#setting-footer_position").select_option("right")
+                    page.locator("#rows .item").first.get_by_text("Hide",exact=True).click()
+                    assert page.locator("#sample footer nav a").count()==8
+                    page.locator("#save-nav").click()
+                    page.get_by_text("Saved for all CMS pages").wait_for(timeout=6000)
+                    page.reload()
+                    page.locator('[data-area="footer"]').click()
+                    assert page.locator("#sample footer").get_attribute("data-style")=="columns"
+                    page.locator("#rows .item").first.get_by_text("Show",exact=True).click()
+                    page.locator("#setting-footer_style").select_option("line")
+                    page.locator("#setting-footer_position").select_option("left")
+                    page.locator("#save-nav").click()
+                    page.get_by_text("Saved for all CMS pages").wait_for(timeout=6000)
+                    checks+=5
                     page.goto(base+"/admin/core/category/")
                     page.locator(".wf-row-action",has_text="Delete").first.wait_for()
                 checks+=9
             checks+=1
             assert not errors,errors
+            page.goto(base+"/admin/core/menulink/")
+            page.locator("#rows .item").first.wait_for()
+            page.locator('[data-width="375px"]').click()
+            page.locator('[data-area="drawer"]').click()
+            assert page.locator("#sample details").evaluate("e=>e.open")
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"menu overflow {width}"
+            page.screenshot(path=str(out/f"navigation-{width}.png"))
+            checks+=2
             page.goto(base+"/admin/monetization/")
             page.get_by_role("heading",name="Advertisement Manager").wait_for()
             assert page.locator("#wf-ad-page").is_visible()

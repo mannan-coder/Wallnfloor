@@ -65,7 +65,8 @@ def navigation_snapshot(page,strict=False):
             nav[m.location].append({'label':m.label,'url':url})
         except ValidationError:
             if strict: raise
-    return nav
+    from .navigation import decorate,current
+    return decorate(nav,current(),strict)
 
 def make_snapshot(page, strict=False):
     path = target_path(page)
@@ -104,6 +105,8 @@ def digest_snapshot(content):
 
 def image_refs(content):
     yield content['hero']
+    for key in ('header_logo','footer_logo'):
+        yield content['nav'].get(key)
     for block in content['blocks']:
         yield block['image']
 

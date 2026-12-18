@@ -212,6 +212,17 @@ class SocialAdmin(admin.ModelAdmin):
     list_filter = ("channel","status")
 @admin.register(MenuLink,site=studio_admin)
 class MenuAdmin(VisibleActions):
+    def changelist_view(self,request,extra_context=None):
+        from .navigation import builder
+        if (cms.can_read(request.user) and self.has_change_permission(request)
+                and '_popup' not in request.GET and '_list' not in request.GET
+                and (request.method=='GET' or request.content_type=='application/json')):
+            return builder(request,self.admin_site)
+        if '_list' in request.GET:
+            request.GET=request.GET.copy()
+            request.GET.pop('_list')
+        return super().changelist_view(request,extra_context)
+
     ordering=('location','position','pk')
     list_display=('label','location','destination','position','active')
     list_editable=('position','active')
