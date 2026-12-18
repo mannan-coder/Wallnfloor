@@ -130,7 +130,7 @@ try:
                     assert page.locator("#preview-source").is_visible()
                     page.goto(base+"/admin/core/menulink/")
                     assert page.locator("#rows .item").count()==6
-                    quote=page.locator("#sample header a.nb-primary",has_text="Get Quote")
+                    quote=page.locator("#sample header > nav a.nb-primary",has_text="Get Quote")
                     assert quote.count()==1
                     assert quote.evaluate("el=>getComputedStyle(el).backgroundColor")=="rgb(196, 20, 27)"
                     quote.click()
@@ -141,7 +141,7 @@ try:
                     page.locator("#link-dialog [data-close]").click()
                     # Saved previews use the real destination while the builder edits.
                     page.goto(base+f"/admin/content/{fixture.pk}/preview/")
-                    quote=page.locator("header a.nb-primary",has_text="Get Quote")
+                    quote=page.locator("header > nav a.nb-primary",has_text="Get Quote")
                     assert quote.get_attribute("href").startswith("https://wa.me/")
                     assert quote.get_attribute("target")=="_blank"
                     page.goto(base+"/admin/core/menulink/")
