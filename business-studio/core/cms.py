@@ -18,7 +18,6 @@ from .editor_design import page_design,block_design,page_css,block_css,sanitize_
 SITE = 'https://www.wallnfloor.com/'
 SUPPORTED = {'blog','category','standard','product'}
 SAFE_SLUG = re.compile(r'^[a-z0-9][a-z0-9_-]{0,179}$')
-DEFAULT_NAV = [('Home','index.html'),('Collections','wallpapers.html'),('Journal','blog.html'),('Calculators','interior-cost-calculator.html'),('Contact','contact-us.html')]
 
 def target_path(page):
     if not SAFE_SLUG.fullmatch(page.slug):
@@ -53,14 +52,11 @@ def media_snapshot(asset, strict=False):
 
 def navigation_snapshot(page,strict=False):
     nav = {loc:[] for loc in ('header','footer','drawer')}
-    for label, dest in DEFAULT_NAV:
-        for loc in nav:
-            nav[loc].append({'label':label,'url':SITE+dest})
     for m in MenuLink.objects.filter(active=True).select_related('page').order_by('position','pk'):
         try:
             m.full_clean()
             if m.page:
-                url = link_url(m.page,page)
+                url = link_url(m.page,page) if m.page.source_path else target_path(m.page)
             else:
                 parts=urlsplit(m.external_url)
                 if parts.scheme!='https' or not parts.hostname or parts.username or parts.password:

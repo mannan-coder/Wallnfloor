@@ -99,8 +99,25 @@ class StudioAdmin(admin.AdminSite):
         return super().index(request, {**(extra_context or {}),"studio_metrics":metrics,"studio_actions":actions})
 
 studio_admin = StudioAdmin(name="studio")
+from django.utils.html import format_html_join
+
+class VisibleActions(admin.ModelAdmin):
+    change_list_template = 'studio/action_list.html'
+    def get_list_display(self, request):
+        base = super().get_list_display(request)
+        @admin.display(description='Actions')
+        def row_actions(obj):
+            prefix = 'studio:core_' + self.model._meta.model_name
+            links = [(reverse(prefix+'_change',args=[obj.pk]), 'Edit' if self.has_change_permission(request,obj) else 'View')]
+            if self.model is Page and cms.can_read(request.user):
+                links.append((reverse('studio:cms_preview',args=[obj.pk]),'Preview'))
+            if self.has_delete_permission(request,obj):
+                links.append((reverse(prefix+'_delete',args=[obj.pk]),'Delete'))
+            return format_html_join(' ', '<a class="wf-row-action" href="{}">{}</a>',links)
+        return (base[0],row_actions,*base[1:])
+
 @admin.register(Category, site=studio_admin)
-class CategoryAdmin(admin.ModelAdmin):
+class CategoryAdmin(VisibleActions):
     list_display = ("name","parent","position","active")
     search_fields = ("name","slug")
     prepopulated_fields = {"slug":("name",)}
@@ -121,8 +138,11 @@ class ContentBlockInline(admin.StackedInline):
         return request.user.has_perm('core.change_page')
 
 @admin.register(Page, site=studio_admin)
-class PageAdmin(admin.ModelAdmin):
-    list_display = ("title","kind","status","updated_at")
+class PageAdmin(VisibleActions):
+    list_display = ("title","kind","content_source","status","updated_at")
+    @admin.display(description='Content')
+    def content_source(self,obj):
+        return 'Imported' if obj.imported_at else ('Local draft' if not obj.source_path or obj.body or obj.blocks.exists() else 'Needs sync')
     list_filter = ("kind","status")
     search_fields = ("title","slug","source_path")
     prepopulated_fields = {"slug":("title",)}
@@ -189,8 +209,15 @@ class SocialAdmin(admin.ModelAdmin):
     list_display = ("channel","page","status","scheduled_at")
     list_filter = ("channel","status")
 @admin.register(MenuLink,site=studio_admin)
-class MenuAdmin(admin.ModelAdmin):
-    list_display=('label','location','position','active','page','external_url')
+class MenuAdmin(VisibleActions):
+    ordering=('location','position','pk')
+    list_display=('label','location','destination','position','active')
+    list_editable=('position','active')
+    @admin.display(description='Destination')
+    def destination(self,obj):
+        return obj.page.slug+'.html' if obj.page_id else obj.external_url
+    def get_queryset(self,request):
+        return super().get_queryset(request).select_related('page')
     list_filter=('location','active')
     search_fields=('label',)
     autocomplete_fields=('page',)

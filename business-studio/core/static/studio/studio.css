@@ -151,3 +151,10 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
  .wf-environment{display:inline-block!important;white-space:normal!important;max-width:100%;box-sizing:border-box;margin-top:12px}
  .wf-dashboard-heading>div{min-width:0;max-width:100%}
 }
+#result_list .field-row_actions{white-space:nowrap}
+#result_list .wf-row-action,.wf-selected a,.wf-menu-tabs a{display:inline-block;border:1px solid #cec0b0;background:#fff;padding:6px 9px;font-size:12px;text-decoration:none}
+#result_list .wf-row-action[href$="/delete/"],.wf-selected a[href$="/delete/"],.wf-delete{color:#aa151b!important}
+.wf-selected,.wf-menu-tabs{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:8px 0 15px}
+.wf-selected[hidden]{display:none}
+#result_list .field-destination{overflow-wrap:anywhere;white-space:normal;max-width:290px}
+@media(max-width:700px){#result_list .field-row_actions{white-space:normal}#result_list .field-row_actions a{margin-bottom:3px}#result_list th.field-title{max-width:38vw;white-space:normal;overflow-wrap:anywhere}}

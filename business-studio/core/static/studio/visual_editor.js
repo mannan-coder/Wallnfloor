@@ -120,7 +120,11 @@ $("ve-toggle-inspector").onclick=()=>{workspace.classList.toggle("no-inspector")
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 document.querySelectorAll("[data-format]").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if(!editable||preview||!activeRich||!root.contains(activeRich)){setStatus("Select paragraph text first.",true);return}const cmd=b.dataset.format;let val=null;if(cmd==="createLink"){val=window.prompt("Enter an HTTPS link");if(!val)return;try{const u=new URL(val);if(u.protocol!=="https:"||u.username||u.password)throw Error()}catch(e){setStatus("Use a valid HTTPS link.",true);return}}activeRich.focus();document.execCommand(cmd,false,val);activeRich.dispatchEvent(new Event("input",{bubbles:true}));record()}});
 if($("ve-workflow"))$("ve-workflow").onsubmit=e=>{if(isDirty()){e.preventDefault();setStatus("Save your draft before changing its review status.",true)}};
-window.addEventListener("beforeunload",e=>{if(isDirty()){e.preventDefault();e.returnValue=""}});
+let leaving=false;
+$("ve-exit").onclick=e=>{if(busy||isDirty()){e.preventDefault();if(!busy)$("exit-confirm").showModal()}};
+$("save-exit").onclick=async()=>{$("exit-confirm").close();await save();if(!isDirty()&&!busy)location.assign($("ve-exit").href)};
+$("discard-exit").onclick=()=>{leaving=true;location.assign($("ve-exit").href)};
+window.addEventListener("beforeunload",e=>{if(!leaving&&isDirty()){e.preventDefault();e.returnValue=""}});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save()}});
 if(!editable)workspace.classList.add("ve-readonly");
 if(window.innerWidth<=800){workspace.classList.add("no-outline");$("ve-toggle-outline").setAttribute("aria-expanded","false")}

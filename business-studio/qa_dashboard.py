@@ -20,7 +20,7 @@ limited.user_permissions.add(Permission.objects.get(content_type__app_label="cor
 fixture=Page.objects.create(title="QA Visual Draft",slug="qa-visual-"+uuid4().hex[:10],kind="blog",seo_title="QA visual",seo_description="QA description")
 ContentBlock.objects.create(page=fixture,kind="text",heading="First section",text="First paragraph",position=10)
 ContentBlock.objects.create(page=fixture,kind="text",heading="Second section",text="Second paragraph",position=20)
-imported=Page.objects.filter(imported_at__isnull=False).first()
+imported=Page.objects.filter(slug="zebra-blinds",imported_at__isnull=False).first()
 imported_pk=imported.pk if imported else None
 imported_count=imported.blocks.count() if imported else 0
 out=Path("qa-screenshots");out.mkdir(exist_ok=True)
@@ -51,6 +51,11 @@ try:
             page.locator("#result_list").wait_for()
             assert page.locator('.wf-nav-link.is-active',has_text="Content pages").count()==1
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"list overflow {width}"
+            if width==1440:
+                page.locator(".action-select").first.check()
+                page.locator("#selected-actions a",has_text="Delete").wait_for()
+                page.locator("#selected-actions a",has_text="Edit").wait_for()
+                page.locator(".action-select").first.uncheck()
             page.locator("#result_list tbody th a").first.click()
             page.locator("#ve-document h1").wait_for()
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"visual editor overflow {width}"
@@ -112,6 +117,19 @@ try:
                     page.locator("#ve-document h1").wait_for()
                     assert page.locator(".doc-block[data-block-index]").count()==imported_count
                     page.screenshot(path=str(out/"visual-imported-article.png"),full_page=False)
+                    page.locator("#ve-document h1").fill("Unsaved QA example")
+                    page.locator("#ve-exit").click()
+                    page.locator("#exit-confirm").wait_for()
+                    page.locator("#discard-exit").click()
+                    page.wait_for_url(base+"/admin/content/")
+                    page.goto(base+"/admin/content/new/")
+                    page.locator('input[value="copy"]').check()
+                    page.locator("#id_source").select_option(str(imported_pk))
+                    assert page.locator("#preview-source").is_visible()
+                    page.goto(base+"/admin/core/menulink/")
+                    assert page.locator("#result_list tbody tr").count()==29
+                    page.goto(base+"/admin/core/category/")
+                    page.locator(".wf-row-action",has_text="Delete").first.wait_for()
                 checks+=9
             checks+=1
             assert not errors,errors

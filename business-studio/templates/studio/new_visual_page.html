@@ -1,8 +1,36 @@
 {% extends "admin/base_site.html" %}
 {% block content %}
-<div class="wf-ad-box" style="max-width:620px">
-<h2>Create a new page</h2>
-<p>Choose a title and page type. Add content, images, styling and SEO details visually in the next step.</p>
-<form method="post">{% csrf_token %}{{ form.as_p }}<div class="wf-ad-controls"><button class="button" type="submit">Create and open editor</button><a href="{% url 'studio:cms_home' %}">Cancel</a></div></form>
-</div>
+<style>
+.starters{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0}
+.starters label{display:grid;gap:10px;background:white;border:1px solid #ded5c9;padding:12px;cursor:pointer}
+.starters label:has(:checked){outline:2px solid #ac2228}
+.starters label:before{content:"";height:74px;background:linear-gradient(#c4141b,#c4141b) 12px 29px/25% 2px no-repeat,linear-gradient(#fff,#fff) 12px 16px/66% 6px no-repeat,repeating-linear-gradient(#937e69 0 2px,transparent 2px 7px) 12px 43px/74% 19px no-repeat,#211b16}
+.starters label:first-child:before{background:#f6f4f1}
+.starters label:nth-child(3):before{background:linear-gradient(90deg,#66523c 47%,#211b16 47% 53%,#90795f 53%) center/84% 70% no-repeat,#211b16}
+.starters label:nth-child(4):before{background:linear-gradient(90deg,#74624e 42%,transparent 42%),repeating-linear-gradient(#b79976 0 2px,transparent 2px 9px) right center/48% 60% no-repeat,#211b16}
+.starters label:last-child:before{background:linear-gradient(#eee6d9,#eee6d9) 60% 60%/40% 58% no-repeat,linear-gradient(#aa8e6e,#aa8e6e) 44% 40%/40% 58% no-repeat,#211b16}
+#create-page input[type=text],#create-page select{max-width:100%;width:100%;box-sizing:border-box;padding:9px;height:auto}
+#create-page p label{display:block;margin-bottom:5px}
+</style>
+<form id="create-page" method="post" class="wf-ad-box" style="max-width:980px">{% csrf_token %}
+{{ form.non_field_errors }}{{ form.layout.errors }}
+<h2>Choose a starting layout</h2>
+<div class="starters">{% for choice in form.layout %}<label><span>{{ choice.tag }} {{ choice.choice_label }}</span></label>{% endfor %}</div>
+<div id="copy-options">{{ form.source.errors }}{{ form.source }} <a id="preview-source" hidden target="_blank" rel="noopener">Preview selected page</a>
+<p>Copy content and styling into a new draft. Images are shared through the media library. The original page stays unchanged.</p></div>
+{% for field in form %}{% if field.name != 'layout' and field.name != 'source' %}<p>{{ field.errors }}{{ field.label_tag }}{{ field }} <small>{{ field.help_text }}</small></p>{% endif %}{% endfor %}
+<div class="wf-ad-controls"><button class="button" type="submit">Create and open editor</button><a href="{% url 'studio:cms_home' %}">Cancel</a></div></form>
+<script>
+const form=document.getElementById('create-page'), menu=form.elements.source, preview=document.getElementById('preview-source');
+function refresh(){
+ const copy=form.elements.layout.value==='copy';
+ document.getElementById('copy-options').hidden=!copy;
+ menu.disabled=!copy;preview.hidden=!menu.value;
+ preview.href="{% url 'studio:cms_preview' 999999 %}".replace('/999999/','/'+menu.value+'/');
+}
+form.addEventListener('change',e=>{
+ if(e.target.name==='layout')form.elements.kind.value=({collection:'category',detail:'product',journal:'blog'})[e.target.value]||form.elements.kind.value;
+ refresh();
+});refresh();
+</script>
 {% endblock %}

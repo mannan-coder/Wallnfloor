@@ -1,0 +1,24 @@
+{% extends "admin/change_list.html" %}
+{% block content_title %}
+<h1>{{ opts.verbose_name_plural|capfirst }}</h1>
+{% if opts.model_name == 'menulink' %}
+<nav class="wf-menu-tabs" aria-label="Menu locations"><a href="?">All menus</a><a href="?location__exact=header">Header</a><a href="?location__exact=drawer">Hamburger</a><a href="?location__exact=footer">Footer</a></nav>
+<p>Use position to set the order within each menu. Clear Active to hide a link. Save updates CMS previews and staging only.</p>
+{% endif %}
+<div class="wf-selected" id="selected-actions" hidden></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const bar=document.getElementById('selected-actions');
+ function update(){
+  const checked=document.querySelectorAll('#result_list .action-select:checked');
+  bar.replaceChildren();bar.hidden=!checked.length;
+  if(checked.length===1){
+   const row=checked[0].closest('tr');
+   bar.append(document.createTextNode(row.querySelector('th').textContent+' '));
+   row.querySelectorAll('.wf-row-action').forEach(a=>bar.append(a.cloneNode(true)));
+  }else if(checked.length)bar.textContent=checked.length+' selected. Use the Action menu for bulk operations.';
+ }
+ document.addEventListener('change',()=>setTimeout(update,0));update();
+});
+</script>
+{% endblock %}

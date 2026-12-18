@@ -230,3 +230,8 @@ class PageRevision(models.Model):
     class Meta:
         ordering = ['-created_at','-pk']
     def __str__(self): return f'{self.page.slug} / revision {self.pk}'
+
+class SiteImport(models.Model):
+    """Remember completed imports even if an editor deletes every menu link."""
+    key = models.CharField(max_length=40, primary_key=True)
+    completed_at = models.DateTimeField(auto_now_add=True)

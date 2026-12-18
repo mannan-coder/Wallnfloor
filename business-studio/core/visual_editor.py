@@ -172,12 +172,20 @@ def new_page(site,request):
     if not request.user.has_perm('core.add_page'): raise PermissionDenied
     from django import forms
     from django.utils.text import slugify
+    candidates=Page.objects.filter(Q(blocks__isnull=False)|~Q(body='')|Q(hero__isnull=False)|~Q(excerpt='')).distinct().order_by('title')
     class NewPageForm(forms.Form):
+        layout=forms.ChoiceField(required=False,choices=[('blank','Blank'),('journal','Journal article'),('collection','Collection'),('detail','Product detail'),('copy','Use an existing page')],widget=forms.RadioSelect)
+        source=forms.ModelChoiceField(required=False,queryset=candidates,empty_label='Choose a page to copy')
+        def clean(self):
+            data=super().clean()
+            if data.get('layout')=='copy' and not data.get('source'):
+                self.add_error('source','Choose a source page.')
+            return data
         title=forms.CharField(max_length=220)
         kind=forms.ChoiceField(choices=[('blog','Blog post'),('standard','Standard page'),('category','Category page'),('product','Product information page')])
         slug=forms.SlugField(max_length=180,required=False,help_text='Optional. Leave blank to generate it from the title.')
         category=forms.ModelChoiceField(queryset=Category.objects.filter(active=True).order_by('name'),required=False)
-    form=NewPageForm(request.POST or None)
+    form=NewPageForm(request.POST or None,initial={'layout':'blank'})
     if request.method=='POST' and form.is_valid():
         data=form.cleaned_data
         slug=data['slug'] or slugify(data['title'])[:174]
@@ -185,7 +193,29 @@ def new_page(site,request):
         page=Page(title=data['title'],slug=slug,kind=data['kind'],category=data['category'],seo_title=data['title'])
         try:
             with transaction.atomic():
+                layout=data['layout']
+                source=data['source'] if layout=='copy' else None
+                if source:
+                    page.appearance=source.appearance
+                    page.hero=source.hero
+                    page.excerpt=source.excerpt
+                    page.body=source.body
+                    page.category=page.category or source.category
                 page.full_clean();cms.target_path(page);page.save()
+                if source:
+                    copies=[]
+                    for block in source.blocks.all():
+                        block.pk=None
+                        block.page=page
+                        if block.target_id==source.pk: block.target=page
+                        copies.append(block)
+                    ContentBlock.objects.bulk_create(copies)
+                else:
+                    presets={
+                        'journal':[('heading','Introduction'),('text',''),('image',''),('heading','Key considerations'),('text',''),('separator',''),('faq','Frequently asked question')],
+                        'collection':[('heading','Explore the collection'),('card','First design'),('card','Second design'),('separator',''),('heading','Planning your installation'),('text',''),('faq','Frequently asked question')],
+                        'detail':[('heading','Overview'),('text',''),('image',''),('heading','Features and benefits'),('text',''),('heading','Specifications'),('table',''),('separator',''),('faq','Frequently asked question')]}
+                    ContentBlock.objects.bulk_create([ContentBlock(page=page,position=i*10,kind=k,heading=h) for i,(k,h) in enumerate(presets.get(layout,[]))])
                 from django.contrib.admin.models import ADDITION,LogEntry
                 LogEntry.objects.log_actions(user_id=request.user.pk,queryset=Page.objects.filter(pk=page.pk),action_flag=ADDITION,change_message='Created a new visual editor draft.')
             from django.shortcuts import redirect
