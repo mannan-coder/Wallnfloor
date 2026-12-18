@@ -51,7 +51,7 @@ def media_snapshot(asset, strict=False):
         return {'id':asset.pk,'alt':asset.alt_text,'unavailable':True}
 
 def navigation_snapshot(page,strict=False):
-    nav = {loc:[] for loc in ('header','footer','drawer')}
+    nav = {loc:[] for loc,_ in MenuLink._meta.get_field('location').choices}
     for m in MenuLink.objects.filter(active=True).select_related('page').order_by('position','pk'):
         try:
             m.full_clean()

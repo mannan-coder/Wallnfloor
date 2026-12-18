@@ -165,3 +165,22 @@ Use Duplicate to start a new draft, or History to inspect admin activity.
 Publishing checks validates saved content for staging. Review the preview,
 then use Review & approval. Approval creates a snapshot. Export rechecks
 that snapshot. The ZIP is a single-page staging artifact, not a deployment.
+
+## Navigation and logos
+
+Back up the local database and uploads. Apply migrations with manage.py migrate.
+Open Navigation, then Header, Hamburger or Footer. Main and Extra menus
+control separate rows. Empty extra rows disappear. Select the destination
+by title or use HTTPS. Drag or use the arrows, then Save navigation.
+Hiding a link keeps the destination page intact. An empty hamburger falls
+back to visible header links. The default logo is a text wordmark.
+Select existing library artwork or upload an owned raster image. Uploads
+are saved to the library immediately even if menu edits are discarded.
+Logo widths are independent per location and device. Mobile widths shrink
+to keep controls accessible. One-line footers scroll if too wide and wrap
+on phones. Use the extra footer menu only if a second row is wanted.
+
+Changes affect all CMS previews and subsequent staging packages. Reload
+open editor tabs. New navigation or logo content invalidates prior export
+approvals. Review again before export. Source HTML and live hosting are
+unchanged. Editors need menu change access and CMS read permissions.

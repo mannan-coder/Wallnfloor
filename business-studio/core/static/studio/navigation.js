@@ -1,7 +1,8 @@
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id), data=JSON.parse($("nav-data").textContent);
-const names={header:"Header",drawer:"Hamburger",footer:"Footer"};
+const names={header:"Header",drawer:"Hamburger",footer:"Footer",top:"Header extra",bottom:"Footer extra"};
+const parent=()=>({top:"header",bottom:"footer"})[area]||area;
 const csrf=document.querySelector('[name=csrfmiddlewaretoken]').value;
 let state=structuredClone(data.state), area=Object.hasOwn(names,data.area)?data.area:"header";
 let width="100%",dirty=false,editing,drag;
@@ -42,8 +43,14 @@ function bar(k){
  return n
 }
 function preview(){
- const s=$("sample");s.style.width=width;s.classList.toggle("open",area==="drawer");
+ const s=$("sample");s.style.width=width==="100%"?"1200px":width;
+ s.style.maxWidth="none";
+ s.style.zoom=Math.min(1,(s.parentElement.clientWidth-20)/parseInt(s.style.width));s.classList.toggle("open",area==="drawer");
  s.replaceChildren(bar("header"),el("div","Your page content","sample"),bar("footer"));
+ for(const where of ["top","bottom"]){
+  const items=group(where).filter(x=>x.active);
+  if(items.length)s[where==="top"?"prepend":"append"](links(items,"nb-bar nb-extra"))
+ }
  $("devices").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.width===width));
 }
 function move(item,target){
@@ -53,8 +60,13 @@ function move(item,target){
 }
 function rows(){
  const list=group(area),box=$("rows");box.replaceChildren();
+ const tabs=$("subtabs");tabs.replaceChildren();
+ if(parent()!=="drawer")for(const id of [parent(),parent()==="header"?"top":"bottom"]){
+  const tab=button(id===parent()?"Main menu":"Extra menu",()=>{area=id;render()});
+  tab.setAttribute("aria-pressed",area===id);tabs.append(tab)
+ }
  $("group").textContent=names[area]+" links · "+list.length;
- $("hint").textContent=({header:"Top of every page. On small screens the hamburger replaces these links.",drawer:"Opens from ☰ Menu. If no links are visible, the header links are used.",footer:"Bottom of every page. Choose a layout in Footer settings."})[area]+" Drag to reorder or use ↑ ↓.";
+ $("hint").textContent=({top:"Optional strip above the header. Leave empty to hide.",bottom:"Optional strip below the footer. Leave empty for one line.",header:"Top of every page. On small screens the hamburger replaces these links.",drawer:"Opens from ☰ Menu. If no links are visible, the header links are used.",footer:"Bottom of every page. Choose a layout in Footer settings."})[area]+" Drag to reorder or use ↑ ↓.";
  if(!list.length)box.append(el("p","No links yet. Use Add link to get started."));
  list.forEach((x,i)=>{
   const row=el("div","","line item"),name=el("div",x.label,"name");
@@ -73,7 +85,7 @@ function rows(){
  })
 }
 function settings(){
- const box=$("settings"),o=state.options,k=area;
+ const box=$("settings"),o=state.options,k=parent();
  box.replaceChildren(el("strong",names[k]+" settings","heading"));
  function field(key,title,choices,max){
   const label=el("label",title,"field"),control=el(choices?"select":"input");control.id="setting-"+key;
@@ -113,7 +125,7 @@ function settings(){
  field(k+"_width","Desktop width",null,320);field(k+"_mobile","Mobile width",null,220)
 }
 function render(){
- $("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.area===area));
+ $("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.area===parent()));
  $("reset-nav").disabled=$("save-nav").disabled=!dirty;
  rows();settings();preview()
 }
@@ -155,7 +167,7 @@ async function send(url,body,json=false){
 }
 $("upload-form").onsubmit=async e=>{
  e.preventDefault();const form=e.target;form.inert=true;
- try{const {item}=await send(form.action,new FormData(form));data.media.unshift(item);state.options[area+"_logo"]=item.id;$("upload-dialog").close();form.reset();changed()}
+ try{const {item}=await send(form.action,new FormData(form));data.media.unshift(item);state.options[parent()+"_logo"]=item.id;$("upload-dialog").close();form.reset();changed()}
  catch(err){$("upload-error").textContent=err.message}finally{form.inert=false}
 };
 $("save-nav").onclick=async()=>{
@@ -164,6 +176,7 @@ $("save-nav").onclick=async()=>{
  data.token=result.token;data.state=result.state;state=structuredClone(result.state);dirty=false;render();notice("Saved for all CMS pages")}
  catch(err){notice(err.message,true)}finally{$("nb").inert=false}
 };
+new ResizeObserver(()=>{const s=$("sample");s.style.zoom=Math.min(1,(s.parentElement.clientWidth-20)/parseInt(s.style.width))}).observe($("sample").parentElement);
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 render()
 })();

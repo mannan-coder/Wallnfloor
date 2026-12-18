@@ -43,6 +43,8 @@ try:
             assert page.locator(".wf-metric").count()==6
             assert page.locator(".wf-module-card").count()==16
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"), f"dashboard overflow {width}: " + str(page.evaluate("({innerWidth, width:document.documentElement.clientWidth, mobile:matchMedia('(max-width:767px)').matches, header:getComputedStyle(document.querySelector('#header')).display, heading:getComputedStyle(document.querySelector('.wf-dashboard-heading')).display})")) + str(page.evaluate("Array.from(document.querySelectorAll('*')).filter(x=>x.getBoundingClientRect().right>innerWidth+2).slice(0,15).map(x=>[x.tagName,x.id,x.className,x.getBoundingClientRect().right])"))
+            page.wait_for_load_state("domcontentloaded")
+            page.wait_for_function("document.getElementById('wf-nav-details').open === (innerWidth > 900)",timeout=5000)
             assert page.locator("#wf-nav-details").evaluate("(el)=>el.open")== (width>900)
             page.screenshot(path=str(out/f"overview-{width}.png"),full_page=True)
             if width<=900:
@@ -146,7 +148,19 @@ try:
                     page.locator("#setting-footer_position").select_option("left")
                     page.locator("#save-nav").click()
                     page.get_by_text("Saved for all CMS pages").wait_for(timeout=6000)
-                    checks+=5
+                    page.get_by_role("button",name="Extra menu",exact=True).click()
+                    page.locator("#add-link").click()
+                    page.locator("#label").fill("Test footer link")
+                    page.locator("#page").select_option(str(fixture.pk))
+                    page.get_by_text("Apply to preview").click()
+                    assert page.locator("#sample .nb-extra a").inner_text()=="Test footer link"
+                    page.locator('[data-area="header"]').click()
+                    page.locator("#setting-header_logo").select_option(label=page.locator("#setting-header_logo option",has_text="QA image").first.inner_text())
+                    page.wait_for_function("document.querySelector('#sample header img')?.naturalWidth>0",timeout=5000)
+                    page.once("dialog",lambda d:d.accept())
+                    page.locator("#reset-nav").click()
+                    assert page.locator("#sample .nb-extra").count()==0
+                    checks+=8
                     page.goto(base+"/admin/core/category/")
                     page.locator(".wf-row-action",has_text="Delete").first.wait_for()
                 checks+=9

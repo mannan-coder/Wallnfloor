@@ -43,7 +43,7 @@ class MenuLink(models.Model):
     label = models.CharField(max_length=100)
     page = models.ForeignKey('Page', null=True, blank=True, on_delete=models.PROTECT)
     external_url = models.URLField(blank=True)
-    location = models.CharField(max_length=16, choices=[('header','Header'),('footer','Footer'),('drawer','Hamburger')], default='header')
+    location = models.CharField(max_length=16, choices=[('header','Header'),('footer','Footer'),('drawer','Hamburger'),('top','Header extra'),('bottom','Footer extra')], default='header')
     position = models.PositiveIntegerField(default=0)
     active = models.BooleanField(default=True)
     def __str__(self): return self.label

@@ -10,7 +10,7 @@ import json
 from . import cms
 from .models import SiteLayout, MenuLink, Page, MediaAsset
 
-AREAS = ('header','drawer','footer')
+AREAS = tuple(dict(MenuLink._meta.get_field('location').choices))
 DEFAULTS = dict(header_position='center',footer_position='left',header_width=182,
                 footer_width=150,header_mobile=148,footer_mobile=132,
                 footer_style='line',footer_text='',drawer_label='Menu',
@@ -26,7 +26,7 @@ class Options(forms.Form):
         locals()[area+'_visible']=forms.BooleanField(required=False)
         locals()[area+'_width']=forms.IntegerField(min_value=60,max_value=320)
         locals()[area+'_mobile']=forms.IntegerField(min_value=60,max_value=220)
-        locals()[area+'_logo']=forms.ModelChoiceField(queryset=MediaAsset.objects.all(),required=False)
+        locals()[area+'_logo']=forms.ModelChoiceField(queryset=MediaAsset.objects.filter(source_url=''),required=False)
 
 
 def current():

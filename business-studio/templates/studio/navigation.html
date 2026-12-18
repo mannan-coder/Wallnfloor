@@ -47,14 +47,14 @@
 <div class="tools"><strong>Live preview</strong><div class="line" id="devices"><button data-width="100%">Desktop</button><button data-width="700px">Tablet</button><button data-width="375px">Mobile</button></div></div>
 <div class="stage"><div class="wf-document" id="sample"></div></div>
 <div class="split">
-<div class="panel"><div class="tools"><strong class="heading" id="group"></strong><button class="solid" id="add-link">＋ Add link</button></div>
+<div class="panel"><div class="line" id="subtabs"></div><div class="tools"><strong class="heading" id="group"></strong><button class="solid" id="add-link">＋ Add link</button></div>
 <p id="hint"></p><div id="rows"></div></div>
 <div class="panel" id="settings"></div>
 </div>
 <p><a href="?_list=1">Advanced link table</a> · <a href="{% url 'studio:cms_home' %}">Content Studio</a></p>
 <dialog id="link-dialog"><form id="link-form"><strong class="heading" id="edit-title"></strong>
 <label class="field">Link text<input required maxlength="100" id="label"></label>
-<label class="field">Show in<select id="location"><option value="header">Header</option><option value="drawer">Hamburger</option><option value="footer">Footer</option></select></label>
+<label class="field">Show in<select id="location"><option value="header">Header</option><option value="drawer">Hamburger</option><option value="footer">Footer</option><option value="top">Header extra</option><option value="bottom">Footer extra</option></select></label>
 <label class="field">Destination<select id="type"><option value="page">Website page</option><option value="url">External website</option></select></label>
 <div id="internal"><label class="field">Find a page<input type="search" id="search" placeholder="Search by title or URL"></label>
 <label class="field">Page<select id="page"></select></label></div>

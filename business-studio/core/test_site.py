@@ -102,3 +102,12 @@ class SiteTests(TestCase):
         body['links']=[]
         self.assertEqual(self.client.post(url,body,content_type='application/json').status_code,400)
         self.assertTrue(MenuLink.objects.filter(pk=link.pk).exists())
+
+    def test_optional_menus(self):
+        url=reverse('studio:cms_preview',args=[self.page.pk])
+        self.assertNotContains(self.client.get(url),'aria-label="Footer extra"')
+        MenuLink.objects.create(location='top',label='Estimate',page=self.page)
+        MenuLink.objects.create(location='bottom',label='Contact team',page=self.page)
+        html=self.client.get(url).content.decode()
+        self.assertLess(html.index('>Estimate</a>'),html.index('<header class="nb-bar'))
+        self.assertGreater(html.index('>Contact team</a>'),html.index('</footer>'))
