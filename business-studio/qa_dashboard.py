@@ -20,6 +20,9 @@ limited.user_permissions.add(Permission.objects.get(content_type__app_label="cor
 fixture=Page.objects.create(title="QA Visual Draft",slug="qa-visual-"+uuid4().hex[:10],kind="blog",seo_title="QA visual",seo_description="QA description")
 ContentBlock.objects.create(page=fixture,kind="text",heading="First section",text="First paragraph",position=10)
 ContentBlock.objects.create(page=fixture,kind="text",heading="Second section",text="Second paragraph",position=20)
+imported=Page.objects.filter(imported_at__isnull=False).first()
+imported_pk=imported.pk if imported else None
+imported_count=imported.blocks.count() if imported else 0
 out=Path("qa-screenshots");out.mkdir(exist_ok=True)
 base="http://127.0.0.1:8090"
 checks=0
@@ -104,11 +107,10 @@ try:
                 page.wait_for_function("document.querySelector('.doc-photo').naturalWidth>0")
                 page.screenshot(path=str(out/"visual-saved-preview.png"),full_page=True)
                 # Real imported content: visual canvas displays complete ordered blocks.
-                imported=Page.objects.filter(imported_at__isnull=False).first()
-                if imported:
-                    page.goto(base+f"/admin/content/{imported.pk}/edit/")
+                if imported_pk:
+                    page.goto(base+f"/admin/content/{imported_pk}/edit/")
                     page.locator("#ve-document h1").wait_for()
-                    assert page.locator(".doc-block[data-block-index]").count()==imported.blocks.count()
+                    assert page.locator(".doc-block[data-block-index]").count()==imported_count
                     page.screenshot(path=str(out/"visual-imported-article.png"),full_page=False)
                 checks+=9
             checks+=1
