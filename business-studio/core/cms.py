@@ -64,7 +64,7 @@ def navigation_snapshot(page,strict=False):
                 if parts.scheme!='https' or not parts.hostname or parts.username or parts.password:
                     raise ValidationError('Invalid navigation URL.')
                 url=m.external_url
-            nav[m.location].append({'label':m.label,'url':url,'appearance':m.appearance,'button_size':m.button_size,'new_tab':m.new_tab,'page_id':m.page_id})
+            nav[m.location].append({'label':m.label,'url':url,'appearance':m.appearance,'placement':m.placement,'button_size':m.button_size,'new_tab':m.new_tab,'page_id':m.page_id})
         except ValidationError:
             if strict: raise
     from .navigation import decorate,current

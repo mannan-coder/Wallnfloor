@@ -50,6 +50,28 @@ def seed_navigation(root, pages):
     return count
 
 
+def seed_hero(root,pages):
+    if SiteImport.objects.filter(key='native-hero-v1').exists():
+        return 0
+    from core.native_site import HERO_TARGETS
+    soup=parse((root/'index.html').read_bytes())
+    anchors=soup.select('#top .wf-hero-grid > a')
+    if not anchors:
+        raise CommandError('Home category bar not found.')
+    count=0
+    for i,a in enumerate(anchors,1):
+        target=pages.get(HERO_TARGETS.get(a.get('href'),''))
+        if not target:
+            raise CommandError('Unresolved home category: '+str(a.get('href')))
+        link=MenuLink(location='hero',page=target,label=clean_text(a),position=i*10)
+        link.full_clean()
+        if not MenuLink.objects.filter(location='hero',page=target).exists():
+            link.save()
+            count+=1
+    SiteImport.objects.create(key='native-hero-v1')
+    return count
+
+
 def import_static(page, root, pages):
     if (page.imported_at or page.status!='draft' or page.body or page.excerpt or
             page.hero_id or page.blocks.exists() or page.revisions.exists()):
@@ -134,7 +156,7 @@ class Command(BaseCommand):
         root=Path(opts['source']).resolve()
         pages={p.source_path:p for p in Page.objects.select_for_update().exclude(source_path='')}
         if not pages: raise CommandError('Run bootstrap_studio first.')
-        count=seed_navigation(root,pages)
+        count=seed_navigation(root,pages)+seed_hero(root,pages)
         totals={'imported':0,'preserved':0,'missing':0}
         for page in pages.values():
             result=import_static(page,root,pages)

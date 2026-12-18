@@ -1,6 +1,6 @@
 {% extends "admin/base_site.html" %}
 {% block content %}
-<section class="wf-dashboard-heading"><div><span class="wf-kicker">WEBSITE / EDITORIAL</span><h1>Content Studio</h1><p>Manage saved pages, visual previews and reviewed staging exports.</p></div></section>
+<section class="wf-dashboard-heading"><div><span class="wf-kicker">WEBSITE / EDITORIAL</span><h1>Content Studio</h1><p>Manage saved pages, visual previews and reviewed staging exports.</p><p><a href="{% url 'studio:native_site' %}">Original website preview &amp; navigation staging</a></p></div></section>
 <div class="wf-ad-controls">{% if perms.core.add_page %}<a class="button" href="{% url 'studio:cms_visual_new' %}">New page</a>{% endif %}<a class="button" href="{% url 'studio:core_category_changelist' %}">Categories</a><a class="button" href="{% url 'studio:core_menulink_changelist' %}">Navigation</a><a class="button" href="{% url 'studio:core_mediaasset_changelist' %}">Media library</a></div>
 <div class="wf-metrics wf-cms-metrics"><div class="wf-metric"><span>Drafts</span><strong>{{ drafts }}</strong></div><div class="wf-metric"><span>In review</span><strong>{{ review }}</strong></div><div class="wf-metric"><span>Approved revisions</span><strong>{{ approved }}</strong></div></div>
 <style>

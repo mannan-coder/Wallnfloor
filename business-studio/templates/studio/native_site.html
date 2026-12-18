@@ -1,0 +1,20 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div style="max-width:1080px">
+<p>Preview the original website with saved global navigation, logos and footer. The original page content, scripts, videos and calculators are retained. Visual editor body drafts are not included in this preview.</p>
+<p><a href="{% url 'studio:core_menulink_changelist' %}">← Navigation & logos</a> · <a href="{% url 'studio:cms_home' %}">Content Studio</a></p>
+{% if error %}<p class="errornote">{{ error }}</p>{% endif %}
+{% for warning in warnings %}<p class="errornote">{{ warning }}</p>{% endfor %}
+<h2>Open original preview</h2>
+<p>Start the read-only preview server in a second terminal:</p>
+<pre style="white-space:pre-wrap">python manage.py runserver 127.0.0.1:8091 --settings=studio.native_preview_settings --noreload</pre>
+<p><a class="button" href="http://127.0.0.1:8091/" target="_blank" rel="noopener">Open homepage ↗</a></p>
+<h2>Staging download</h2>
+<p>Download the original HTML pages with the saved navigation applied, plus selected logo files and a verification manifest. Overlay the ZIP onto a separate copy of the matching website source. It is not a live deployment, and does not contain every existing website asset. Test the staging copy before publishing.</p>
+{% if can_export %}<form method="post">{% csrf_token %}<button class="button" type="submit">Download navigation staging ZIP</button></form>{% endif %}
+<h2>Original pages ({{ pages.count }})</h2>
+<table style="width:100%"><thead><tr><th>Page</th><th>Original preview</th></tr></thead><tbody>
+{% for page in pages %}<tr><td>{{ page.title }}</td><td><a href="http://127.0.0.1:8091/{{ page.source_path }}" target="_blank" rel="noopener">Open original ↗</a></td></tr>{% empty %}<tr><td colspan="2">Run sync_site first.</td></tr>{% endfor %}
+</tbody></table>
+</div>
+{% endblock %}

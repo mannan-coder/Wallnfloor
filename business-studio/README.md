@@ -199,3 +199,25 @@ in the hamburger; configure an equivalent mobile CTA in that menu as needed.
 The upgrade restores the existing imported Get Quote button style and its
 new-tab behavior without changing the URL. Navigation changes require
 fresh revision approval for a staging export.
+
+### Original website navigation preview and staging
+
+After pulling the development branch, back up the Studio database, then run
+`python manage.py migrate` and `python manage.py sync_site`. Existing navigation
+edits are preserved; the homepage category bar is initialized once.
+
+Keep the admin at port 8090. In a separate terminal, run:
+
+```powershell
+python manage.py runserver 127.0.0.1:8091 --settings=studio.native_preview_settings --noreload
+```
+
+Open http://127.0.0.1:8091/ for the original site with saved global navigation,
+branding, action buttons and footer. The source website assets must be present
+in the parent checkout. This is a read-only loopback preview, not a production
+server; external tracking and form submissions are restricted. For the
+navigation-only staging ZIP and links to original pages, open
+http://127.0.0.1:8090/admin/native-site/. The ZIP must be overlaid on a separate
+copy of the matching original site, not on the live hosting account. Original
+HTML body has not been replaced by the visual editor; draft content and new CMS
+pages still require a separate reviewed publication workflow.

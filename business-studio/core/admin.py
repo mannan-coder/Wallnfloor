@@ -4,7 +4,7 @@ from .models import Category, Page, MenuLink, MediaAsset, Product, CalculatorRat
 from django.urls import reverse, path
 from django.core.exceptions import PermissionDenied
 from .ad_manager import manager_view
-from . import cms, visual_editor
+from . import cms, visual_editor, native_admin
 from django.shortcuts import redirect
 from django.contrib.admin.models import LogEntry
 
@@ -41,6 +41,7 @@ class StudioAdmin(admin.AdminSite):
 
     def get_urls(self):
         return [
+            path("native-site/", self.admin_view(lambda request: native_admin.staging(request,self)), name="native_site"),
             path("monetization/", self.admin_view(lambda request: manager_view(self, request)), name="monetization"),
             path("content/<int:pk>/checks/", self.admin_view(lambda request, pk: cms.checks(self,request,pk)), name="cms_checks"),
             path("content/", self.admin_view(lambda request: cms.cms_home(self, request)), name="cms_home"),

@@ -32,7 +32,10 @@ jobs:
         run: |
           python manage.py sync_site
           python manage.py sync_site
-          python manage.py shell -c "from core.models import Page, MenuLink; from core.visual_editor import document; pages=Page.objects.all(); print('Missing:',list(pages.filter(imported_at__isnull=True).values_list('slug',flat=True))); assert pages.filter(imported_at__isnull=False).count()==148; assert all(document(p)['blocks'] for p in pages); z=pages.get(slug='zebra-blinds'); assert z.hero_id and z.blocks.filter(kind='faq').exists() and z.blocks.filter(kind='table').exists() and z.blocks.filter(kind='image').exists(); assert MenuLink.objects.count()==29"
+          python manage.py shell -c "from core.models import Page, MenuLink; from core.visual_editor import document; pages=Page.objects.all(); print('Missing:',list(pages.filter(imported_at__isnull=True).values_list('slug',flat=True))); assert pages.filter(imported_at__isnull=False).count()==148; assert all(document(p)['blocks'] for p in pages); z=pages.get(slug='zebra-blinds'); assert z.hero_id and z.blocks.filter(kind='faq').exists() and z.blocks.filter(kind='table').exists() and z.blocks.filter(kind='image').exists(); assert MenuLink.objects.count()==37"
+      - name: Validate original website navigation staging (all source pages)
+        run: |
+          python manage.py shell -c "from core.native_site import build_bundle; data, manifest=build_bundle(); assert manifest['page_count']==148; print('Original HTML staged:',manifest['page_count'])"
       - run: python manage.py test --verbosity 2
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
@@ -43,6 +46,12 @@ jobs:
             if curl -fsS http://127.0.0.1:8090/health/; then break; fi
             sleep 1
           done
+          python manage.py runserver 127.0.0.1:8091 --settings=studio.native_preview_settings --noreload > /tmp/wf-native-server.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8091/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          python qa_native.py
           python qa_dashboard.py
       - uses: actions/upload-artifact@v4
         if: always()

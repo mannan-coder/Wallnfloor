@@ -45,7 +45,8 @@ class MenuLink(models.Model):
     label = models.CharField(max_length=100)
     page = models.ForeignKey('Page', null=True, blank=True, on_delete=models.PROTECT)
     external_url = models.URLField(blank=True)
-    location = models.CharField(max_length=16, choices=[('header','Header'),('footer','Footer'),('drawer','Hamburger'),('top','Header extra'),('bottom','Footer extra')], default='header')
+    location = models.CharField(max_length=16, choices=[('header','Header'),('footer','Footer'),('drawer','Hamburger'),('top','Header extra'),('bottom','Footer extra'),('hero','Home category bar')], default='header')
+    placement = models.CharField(max_length=12, choices=[('auto','Automatic'),('left','Left of logo'),('right','Right of logo'),('actions','Action buttons'),('main','Main links'),('categories','Category links'),('social','Social links')], default='auto')
     position = models.PositiveIntegerField(default=0)
     active = models.BooleanField(default=True)
     appearance = models.CharField(max_length=12, choices=[('link','Text link'),('primary','Solid button'),('outline','Outline button')], default='link')
@@ -68,6 +69,9 @@ class MenuLink(models.Model):
 
     def clean(self):
         super().clean()
+        allowed={'header':{'auto','left','right','actions'},'drawer':{'auto','main','categories','actions'},'footer':{'auto','main','social'},'top':{'auto'},'bottom':{'auto'},'hero':{'auto'}}
+        if self.placement not in allowed.get(self.location,set()):
+            raise ValidationError({'placement':'Choose a placement available for this menu.'})
         if self.action == 'link':
             if bool(self.page_id)==bool(self.external_url):
                 raise ValidationError("Select a page OR an external URL.")

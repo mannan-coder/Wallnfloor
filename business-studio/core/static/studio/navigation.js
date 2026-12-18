@@ -1,7 +1,7 @@
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id), data=JSON.parse($("nav-data").textContent);
-const names={header:"Header",drawer:"Hamburger",footer:"Footer",top:"Header extra",bottom:"Footer extra"};
+const names={header:"Header",drawer:"Hamburger",footer:"Footer",top:"Header extra",bottom:"Footer extra",hero:"Home categories"};
 const parent=()=>({top:"header",bottom:"footer"})[area]||area;
 const csrf=document.querySelector('[name=csrfmiddlewaretoken]').value;
 let state=structuredClone(data.state), area=Object.hasOwn(names,data.area)?data.area:"header";
@@ -13,6 +13,20 @@ const pageBy=id=>data.pages.find(x=>x.id===id);
 const assetBy=id=>data.media.find(x=>x.id===id);
 function notice(text,error=false){$("notice").textContent=text;$("notice").className=error?"error":""}
 function changed(full=true){dirty=true;notice("Unsaved changes");$("save-nav").disabled=$("reset-nav").disabled=false;if(full)render();else preview()}
+const placements={
+ header:[["auto","Automatic"],["left","Left of logo"],["right","Right of logo"],["actions","Action buttons"]],
+ drawer:[["auto","Automatic"],["main","Main links"],["categories","Category grid"],["actions","Action buttons"]],
+ footer:[["auto","Automatic"],["main","Main links"],["social","Social links"]],
+ top:[["auto","Extra header row"]],bottom:[["auto","Extra footer row"]],hero:[["auto","Home category bar"]]
+};
+function slot(x){
+ if(x.placement&&x.placement!=="auto")return x.placement;
+ const slug=pageBy(x.page)?.slug;
+ if(x.location==="header")return x.appearance!=="link"?"actions":["index","about-us","contact-us"].includes(slug)?"left":"right";
+ if(x.location==="drawer")return x.appearance!=="link"?"actions":["wallpapers","wall-panels","wall-blinds","ceiling","moulding","flooring","motorized-curtains","turnkey-interior-works"].includes(slug)?"categories":"main";
+ if(x.location==="footer")return /https:\/\/(www\.)?(facebook|instagram)\.com\//.test(x.external_url||"")?"social":"main";
+ return x.location;
+}
 function actionLabel(x){
  if(x.action==="whatsapp")return "WhatsApp · "+x.contact_value;
  if(x.action==="phone")return "Call · "+x.contact_value;
@@ -41,9 +55,13 @@ function bar(k){
   else {const mark=el("span");mark.append("WALL ",el("b","&")," FLOOR");logo.append(mark)}
   n.append(logo)
  }
- const cut=visible&&pos==="center"?Math.ceil(items.length/2):items.length;
- n.append(links(items.slice(0,cut),"nb-first"));
- if(cut<items.length)n.append(links(items.slice(cut),"nb-last"));
+ if(k==="header"){
+  n.append(links(items.filter(x=>slot(x)==="left"),"nb-first"));
+  n.append(links(items.filter(x=>slot(x)!=="left"),"nb-last"));
+ }else{
+  n.append(links(items.filter(x=>slot(x)==="main"),"nb-first"));
+  n.append(links(items.filter(x=>slot(x)==="social"),"nb-last"));
+ }
  if(k==="header"){
   const drawer=el("details","","nb-drawer"),mobile=group("drawer").filter(x=>x.active);
   drawer.append(el("summary","☰ "+o.drawer_label),links(mobile.length?mobile:items,""));drawer.open=area==="drawer";n.append(drawer);
@@ -58,7 +76,10 @@ function preview(){
  const s=$("sample");s.style.width=width==="100%"?"1200px":width;
  s.style.maxWidth="none";
  s.style.zoom=Math.min(1,(s.parentElement.clientWidth-20)/parseInt(s.style.width));s.classList.toggle("open",area==="drawer");
- s.replaceChildren(bar("header"),el("div","Your page content","sample"),bar("footer"));
+ const sample=el("div","Your page content","sample");
+ const hero=group("hero").filter(x=>x.active);
+ if(area==="hero"&&hero.length){sample.append(links(hero,"nb-bar nb-extra"))}
+ s.replaceChildren(bar("header"),sample,bar("footer"));
  for(const where of ["top","bottom"]){
   const items=group(where).filter(x=>x.active);
   if(items.length)s[where==="top"?"prepend":"append"](links(items,"nb-bar nb-extra"))
@@ -73,16 +94,16 @@ function move(item,target){
 function rows(){
  const list=group(area),box=$("rows");box.replaceChildren();
  const tabs=$("subtabs");tabs.replaceChildren();
- if(parent()!=="drawer")for(const id of [parent(),parent()==="header"?"top":"bottom"]){
+ if(!["drawer","hero"].includes(parent()))for(const id of [parent(),parent()==="header"?"top":"bottom"]){
   const tab=button(id===parent()?"Main menu":"Extra menu",()=>{area=id;render()});
   tab.setAttribute("aria-pressed",area===id);tabs.append(tab)
  }
  $("group").textContent=names[area]+" links · "+list.length;
- $("hint").textContent=({top:"Optional strip above the header. Leave empty to hide.",bottom:"Optional strip below the footer. Leave empty for one line.",header:"Top of every page. On small screens the hamburger replaces these links.",drawer:"Opens from ☰ Menu. If no links are visible, the header links are used.",footer:"Bottom of every page. Choose a layout in Footer settings."})[area]+" Drag to reorder or use ↑ ↓.";
+ $("hint").textContent=({hero:"Home page collection cards, in their original order and design.",top:"Optional strip above the header. Leave empty to hide.",bottom:"Optional strip below the footer. Leave empty for one line.",header:"Top of every page. On small screens the hamburger replaces these links.",drawer:"Opens from ☰ Menu. If no links are visible, the header links are used.",footer:"Bottom of every page. Choose a layout in Footer settings."})[area]+" Drag to reorder or use ↑ ↓.";
  if(!list.length)box.append(el("p","No links yet. Use Add link to get started."));
  list.forEach((x,i)=>{
   const row=el("div","","line item"),name=el("div",x.label,"name");
-  name.append(el("small",(x.active?"":"Hidden · ")+(x.appearance==="primary"?"Solid button · ":x.appearance==="outline"?"Outline button · ":"")+actionLabel(x)));
+  name.append(el("small",(x.active?"":"Hidden · ")+(slot(x)?slot(x)+" · ":"")+(x.appearance==="primary"?"Solid button · ":x.appearance==="outline"?"Outline button · ":"")+actionLabel(x)));
   row.draggable=true;row.ondragstart=e=>{drag=x;e.dataTransfer.setData("text/plain",x.label)};
   row.ondragover=e=>{e.preventDefault();row.classList.add("drop")};row.ondragleave=()=>row.classList.remove("drop");
   row.ondrop=e=>{e.preventDefault();row.classList.remove("drop");if(drag)move(drag,x);drag=null};
@@ -110,6 +131,12 @@ function settings(){
    changed(false)
   };
   label.append(control);box.append(label)
+ }
+ if(k==="hero"){box.append(el("p","These links update the original homepage category bar. Blog filters are unchanged."));return}
+ if(k==="header"){
+  const cb=el("input"),label=el("label");cb.type="checkbox";cb.checked=o.sound_visible;
+  cb.onchange=()=>{o.sound_visible=cb.checked;changed(false)};
+  label.append(cb," Show native sound control where supported");box.append(label);
  }
  if(k==="drawer"){
   field("drawer_label","Menu button text",null,30);
@@ -145,6 +172,11 @@ function pages(){
  const q=$("search").value.toLowerCase(),select=$("page");select.replaceChildren(new Option("Choose a page",""));
  for(const p of data.pages)if((p.title+" "+p.slug).toLowerCase().includes(q))select.add(new Option(p.title+" · "+p.slug+".html",p.id))
 }
+function placementOptions(value){
+ const select=$("placement");select.replaceChildren();
+ for(const [key,name] of placements[$("location").value])select.add(new Option(name,key));
+ select.value=value||"auto";if(!select.value)select.value="auto";
+}
 function actionFields(){
  const type=$("type").value,local=type==="page",external=type==="url",contact=!local&&!external;
  $("internal").hidden=!local;$("external").hidden=!external;$("contact").hidden=!contact;
@@ -175,7 +207,7 @@ function describeAction(){
 }
 function edit(item){
  editing=item;$("edit-title").textContent=(item?"Edit":"Add")+" link or button";
- $("label").value=item?.label||"";$("location").value=item?.location||area;
+ $("label").value=item?.label||"";$("location").value=item?.location||area;placementOptions(item?.placement);
  $("type").value=item?.action&&item.action!=="link"?item.action:item?.external_url?"url":"page";
  $("search").value="";pages();$("page").value=item?.page||"";$("address").value=item?.external_url||"";
  $("contact-value").value=item?.contact_value||"";$("contact-message").value=item?.contact_message||"";
@@ -194,7 +226,7 @@ function edit(item){
 }
 $("link-form").onsubmit=e=>{
  e.preventDefault();const t=$("type").value,local=t==="page",external=t==="url";
- const x={id:editing?.id??null,label:$("label").value.trim(),location:$("location").value,
+ const x={id:editing?.id??null,label:$("label").value.trim(),location:$("location").value,placement:$("placement").value,
  page:local?Number($("page").value):null,external_url:external?$("address").value.trim():"",
  active:$("active").checked,appearance:$("appearance").value,button_size:$("button-size").value,
  new_tab:!$("new-tab").disabled&&$("new-tab").checked,action:local||external?"link":t,
@@ -205,7 +237,7 @@ $("link-form").onsubmit=e=>{
  area=x.location;$("link-dialog").close();changed()
 };
 $("search").oninput=pages;$("type").onchange=()=>{if($("type").value==="whatsapp")$("new-tab").checked=true;actionFields()};
-$("appearance").onchange=actionFields;
+$("appearance").onchange=actionFields;$("location").onchange=()=>placementOptions();
 for(const id of ["address","contact-value","contact-message","new-tab"])$(id).oninput=describeAction;
 $("page").onchange=()=>{if(!$("label").value)$("label").value=(pageBy(Number($("page").value))?.title||"").slice(0,100);describeAction()};
 $("add-link").hidden=!data.canAdd;$("add-link").onclick=()=>edit(null);

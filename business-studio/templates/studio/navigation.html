@@ -41,10 +41,10 @@
 <section id="nb">
 {{ data|json_script:"nav-data" }}
 {% csrf_token %}
-<p>Shared across all CMS pages. Save updates previews and future staging exports. The live website stays unchanged.</p>
-<div class="tools bar-top"><div class="line" id="tabs"><button data-area="header">Header</button><button data-area="drawer">☰ Hamburger</button><button data-area="footer">Footer</button></div>
+<p>Save updates CMS previews and original website staging. The layout below is a schematic; open the original preview to check the actual website design. The live website stays unchanged.</p>
+<div class="tools bar-top"><div class="line" id="tabs"><button data-area="header">Header</button><button data-area="drawer">☰ Hamburger</button><button data-area="footer">Footer</button><button data-area="hero">Home categories</button></div>
 <div class="line"><span role="status" id="notice"></span><button id="reset-nav">Discard changes</button><button id="save-nav">Save navigation</button></div></div>
-<div class="tools"><strong>Live preview <small>· Select a link or button to edit</small></strong><div class="line" id="devices"><button data-width="100%">Desktop</button><button data-width="700px">Tablet</button><button data-width="375px">Mobile</button></div></div>
+<div class="tools"><strong>Layout preview <small>· Select a link or button to edit</small></strong> <a href="http://127.0.0.1:8091/" target="_blank" rel="noopener">Open original website preview</a> <a href="{% url 'studio:native_site' %}">Website staging</a><div class="line" id="devices"><button data-width="100%">Desktop</button><button data-width="700px">Tablet</button><button data-width="375px">Mobile</button></div></div>
 <div class="stage"><div class="wf-document" id="sample"></div></div>
 <div class="split">
 <div class="panel"><div class="line" id="subtabs"></div><div class="tools"><strong class="heading" id="group"></strong><button class="solid" id="add-link">＋ Add link / button</button></div>
@@ -54,7 +54,8 @@
 <p><a href="?_list=1">Advanced link table</a> · <a href="{% url 'studio:cms_home' %}">Content Studio</a></p>
 <dialog id="link-dialog"><form id="link-form"><strong class="heading" id="edit-title"></strong>
 <label class="field">Link text<input required maxlength="100" id="label"></label>
-<label class="field">Show in<select id="location"><option value="header">Header</option><option value="drawer">Hamburger</option><option value="footer">Footer</option><option value="top">Header extra</option><option value="bottom">Footer extra</option></select></label>
+<label class="field">Show in<select id="location"><option value="header">Header</option><option value="drawer">Hamburger</option><option value="footer">Footer</option><option value="top">Header extra</option><option value="bottom">Footer extra</option><option value="hero">Home category bar</option></select></label>
+<label class="field">Placement<select id="placement"></select></label>
 <label class="field">Destination<select id="type"><option value="page">Website page</option><option value="url">External website</option><option value="whatsapp">WhatsApp chat</option><option value="phone">Call a number</option><option value="email">Send email</option></select></label>
 <div id="internal"><label class="field">Find a page<input type="search" id="search" placeholder="Search by title or URL"></label>
 <label class="field">Page<select id="page"></select></label></div>
@@ -76,5 +77,5 @@
 <p class="error" id="upload-error"></p><div class="tools"><button type="button" data-close>Cancel</button><button class="solid">Upload &amp; select</button></div></form></dialog>
 </section>
 <noscript>Enable JavaScript or open the advanced link table.</noscript>
-<script src="{% static 'studio/navigation.js' %}?v=2" defer></script>
+<script src="{% static 'studio/navigation.js' %}?v=4" defer></script>
 {% endblock %}
