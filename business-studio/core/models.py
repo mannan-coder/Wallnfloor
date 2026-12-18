@@ -1,6 +1,7 @@
 from django.db import models
 from django.core.exceptions import ValidationError
-from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.validators import MinValueValidator, MaxValueValidator, FileExtensionValidator
+from django.conf import settings
 
 class Category(models.Model):
     name = models.CharField(max_length=140, unique=True)
@@ -24,11 +25,17 @@ class Page(models.Model):
     kind = models.CharField(max_length=24, choices=[('home','Home'),('blog','Blog'),('category','Category'),('product','Product'),('calculator','Calculator'),('standard','Standard')], default='standard')
     category = models.ForeignKey('Category', null=True, blank=True, on_delete=models.PROTECT)
     source_path = models.CharField(max_length=240, blank=True)
-    body = models.TextField(blank=True, help_text='Draft text; not published to the live site.')
+    body = models.TextField(blank=True, help_text='Plain-text opening paragraphs. Add ordered sections below.')
+    excerpt = models.TextField(blank=True, help_text='Short introduction for the page hero.')
+    hero = models.ForeignKey('MediaAsset', null=True, blank=True, on_delete=models.PROTECT, related_name='hero_pages')
+    imported_at = models.DateTimeField(null=True, blank=True, editable=False)
+    source_digest = models.CharField(max_length=64, blank=True, editable=False)
     seo_title = models.CharField(max_length=220, blank=True)
     seo_description = models.TextField(blank=True)
     status = models.CharField(max_length=20, choices=[('draft','Draft'),('review','Ready for review'),('approved','Approved for future publishing')], default='draft')
     updated_at = models.DateTimeField(auto_now=True)
+    class Meta:
+        permissions = [('approve_page_revision', 'Can approve CMS revisions for staging export')]
     def __str__(self): return self.title
 
 class MenuLink(models.Model):
@@ -52,7 +59,19 @@ class MediaAsset(models.Model):
     license_note = models.TextField(blank=True)
     rights_confirmed = models.BooleanField(default=False)
     ai_generated = models.BooleanField(default=False)
+    upload = models.ImageField(upload_to='editorial/%Y/%m/', blank=True, validators=[FileExtensionValidator(['jpg','jpeg','png','webp'])])
     def __str__(self): return self.title
+    def clean(self):
+        super().clean()
+        from .cms_assets import check_asset
+        if sum(bool(x) for x in (self.upload,self.local_path,self.source_url)) != 1:
+            raise ValidationError('Choose exactly one image source: upload, existing asset path, or reference URL.')
+        if self.source_url and not self.source_url.startswith('https://'):
+            raise ValidationError({'source_url':'Use an HTTPS reference URL.'})
+        if self.upload or self.local_path:
+            check_asset(self)
+        if self.rights_confirmed and (not self.license_note.strip() or not self.alt_text.strip()):
+            raise ValidationError('Rights confirmation requires a license note and alternative text.')
 
 class Product(models.Model):
     name = models.CharField(max_length=180)
@@ -173,3 +192,38 @@ class DirectCampaign(models.Model):
             raise ValidationError("Approval, family-safe review, rights confirmation and a review note are required before enabling.")
         if self.enabled and (not (self.blog or self.calculator) or not (self.mobile or self.desktop)):
             raise ValidationError("Choose at least one eligible page type and device.")
+
+
+class ContentBlock(models.Model):
+    page = models.ForeignKey(Page, on_delete=models.CASCADE, related_name='blocks')
+    position = models.PositiveIntegerField(default=0)
+    kind = models.CharField(max_length=12, choices=[('text','Text section'),('image','Image and caption'),('faq','FAQ'),('card','Collection card'),('link','Related link'),('table','Table (text)')], default='text')
+    heading = models.CharField(max_length=220, blank=True)
+    text = models.TextField(blank=True)
+    image = models.ForeignKey(MediaAsset, null=True, blank=True, on_delete=models.PROTECT)
+    target = models.ForeignKey(Page, null=True, blank=True, on_delete=models.PROTECT, related_name='linked_blocks')
+    class Meta:
+        ordering = ['position','pk']
+    def __str__(self): return self.heading or self.get_kind_display()
+    def clean(self):
+        super().clean()
+        if self.kind in ('image','card') and not self.image_id:
+            raise ValidationError({'image':'Choose an image for this block.'})
+        if self.kind in ('faq','card','link') and not self.heading.strip():
+            raise ValidationError({'heading':'A heading is required.'})
+        if self.kind in ('card','link') and not self.target_id:
+            raise ValidationError({'target':'Choose an internal page.'})
+        if self.kind == 'faq' and not self.text.strip():
+            raise ValidationError({'text':'Enter an answer.'})
+        if self.kind in ('text','table') and not (self.heading.strip() or self.text.strip()):
+            raise ValidationError('Enter a heading or text.')
+
+class PageRevision(models.Model):
+    page = models.ForeignKey(Page, on_delete=models.PROTECT, related_name='revisions')
+    content = models.JSONField()
+    digest = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
+    approved_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
+    class Meta:
+        ordering = ['-created_at','-pk']
+    def __str__(self): return f'{self.page.slug} / revision {self.pk}'

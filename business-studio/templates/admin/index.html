@@ -17,7 +17,7 @@
 <aside class="wf-dashboard-aside" aria-label="Workspace activity">
 <section class="wf-side-card"><h2>System readiness</h2><dl><div><dt>Database</dt><dd>Connected</dd></div><div><dt>Live publishing</dt><dd>Not connected</dd></div><div><dt>Advertising</dt><dd>Not serving</dd></div><div><dt>AI execution</dt><dd>Not connected</dd></div><div><dt>Social publishing</dt><dd>Not connected</dd></div></dl></section>
 <section class="wf-side-card"><h2>Recent activity</h2>{% for action in studio_actions %}<div class="wf-activity"><strong>{{ action.object_repr|truncatechars:65 }}</strong><span>{{ action.get_action_flag_display }} · {{ action.action_time|date:"M j, H:i" }}</span></div>{% empty %}<p class="wf-muted">No recent changes recorded for your account.</p>{% endfor %}</section>
-<section class="wf-side-card"><h2>Roadmap</h2><p class="wf-muted">Upcoming modules, not active yet.</p><ul class="wf-roadmap"><li>Visual page builder</li><li>Ad delivery & consent</li><li>Content publishing & revisions</li><li>Agent execution & social APIs</li><li>Customer chat & quotations</li></ul></section>
+<section class="wf-side-card"><h2>Roadmap</h2><p class="wf-muted">Upcoming modules, not active yet.</p><ul class="wf-roadmap"><li>Visual page builder extensions</li><li>Ad delivery & consent</li><li>Live publishing integration</li><li>Agent execution & social APIs</li><li>Customer chat & quotations</li></ul></section>
 </aside></div>
 {% endblock %}
 {% block sidebar %}{% endblock %}

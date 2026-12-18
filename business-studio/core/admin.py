@@ -1,9 +1,10 @@
 from django.contrib import admin
-from .models import Category, Page, MenuLink, MediaAsset, Product, CalculatorRate, AdSettings, AdNetwork, AgentProfile, AgentJob, SocialDraft, DirectCampaign
+from .models import Category, Page, MenuLink, MediaAsset, Product, CalculatorRate, AdSettings, AdNetwork, AgentProfile, AgentJob, SocialDraft, DirectCampaign, ContentBlock, PageRevision
 
 from django.urls import reverse, path
 from django.core.exceptions import PermissionDenied
 from .ad_manager import manager_view
+from . import cms
 from django.contrib.admin.models import LogEntry
 
 # Only expose models the current staff member is permitted to use.
@@ -38,7 +39,14 @@ class StudioAdmin(admin.AdminSite):
     enable_nav_sidebar = True
 
     def get_urls(self):
-        return [path("monetization/", self.admin_view(lambda request: manager_view(self, request)), name="monetization")] + super().get_urls()
+        return [
+            path("monetization/", self.admin_view(lambda request: manager_view(self, request)), name="monetization"),
+            path("content/", self.admin_view(lambda request: cms.cms_home(self, request)), name="cms_home"),
+            path("content/<int:pk>/preview/", self.admin_view(lambda request, pk: cms.preview(self,request,pk)), name="cms_preview"),
+            path("content/<int:pk>/workflow/", self.admin_view(lambda request, pk: cms.workflow(self,request,pk)), name="cms_workflow"),
+            path("content/<int:pk>/export/", self.admin_view(lambda request, pk: cms.export(self,request,pk)), name="cms_export"),
+            path("content/image/<int:pk>/", self.admin_view(lambda request, pk: cms.image_view(self,request,pk)), name="cms_image"),
+        ] + super().get_urls()
 
     def each_context(self, request):
         context = super().each_context(request)
@@ -54,6 +62,9 @@ class StudioAdmin(admin.AdminSite):
                 if not url:
                     continue
                 links.append({"name":label,"code":code,"url":url,"add_url":model.get("add_url"),"description":DESCRIPTIONS[key],"active":request.path.startswith(url)})
+            if name == "Website" and cms.can_read(request.user):
+                url=reverse("studio:cms_home")
+                links.insert(0, {"name":"Content Studio","code":"CS","url":url,"add_url":None,"description":"Drafts, visual preview, review and static staging export.","active":request.path.startswith(url)})
             if name == "Monetization" and request.user.has_perm("core.view_adsettings") and request.user.has_perm("core.view_adnetwork") and request.user.has_perm("core.view_directcampaign"):
                 url=reverse("studio:monetization")
                 links.insert(0, {"name":"Advertisement Manager","code":"AM","url":url,"add_url":None,"description":"Preview eligibility, safety rules and emergency controls.","active":request.path==url})
@@ -86,12 +97,48 @@ class CategoryAdmin(admin.ModelAdmin):
     list_display = ("name","parent","position","active")
     search_fields = ("name","slug")
     prepopulated_fields = {"slug":("name",)}
+class ContentBlockInline(admin.StackedInline):
+    model = ContentBlock
+    fk_name = 'page'
+    extra = 0
+    fields = ('position','kind','heading','text','image','target')
+    autocomplete_fields = ('image','target')
+    # Inline permissions follow the parent page permissions.
+    def has_view_permission(self, request, obj=None):
+        return request.user.has_perm('core.view_page') or request.user.has_perm('core.change_page')
+    def has_change_permission(self,request,obj=None):
+        return request.user.has_perm('core.change_page')
+    def has_add_permission(self,request,obj=None):
+        return request.user.has_perm('core.change_page') or request.user.has_perm('core.add_page')
+    def has_delete_permission(self,request,obj=None):
+        return request.user.has_perm('core.change_page')
+
 @admin.register(Page, site=studio_admin)
 class PageAdmin(admin.ModelAdmin):
     list_display = ("title","kind","status","updated_at")
     list_filter = ("kind","status")
     search_fields = ("title","slug","source_path")
     prepopulated_fields = {"slug":("title",)}
+    inlines = [ContentBlockInline]
+    change_form_template = 'admin/core/page/change_form.html'
+    fieldsets = (
+        ('Page identity', {'fields':('title','slug','kind','category','source_path','status','imported_at')}),
+        ('Hero and introduction', {'fields':('excerpt','hero','body')}),
+        ('Search engine metadata', {'fields':('seo_title','seo_description')}),
+    )
+    readonly_fields = ('source_path','status','imported_at')
+    autocomplete_fields = ('hero','category')
+    def get_readonly_fields(self,request,obj=None):
+        return self.readonly_fields + (('slug','kind') if obj and obj.source_path else ())
+    def get_prepopulated_fields(self,request,obj=None):
+        return {} if obj and obj.source_path else super().get_prepopulated_fields(request,obj)
+    def save_model(self,request,obj,form,change):
+        if change: obj.status='draft'
+        super().save_model(request,obj,form,change)
+    def change_view(self,request,object_id,form_url='',extra_context=None):
+        obj=self.get_object(request,object_id)
+        context={'cms_read':cms.can_read(request.user),'cms_approve':request.user.has_perm('core.approve_page_revision'),'cms_revision':obj.revisions.first() if obj else None}
+        return super().change_view(request,object_id,form_url,{**(extra_context or {}),**context})
 @admin.register(Product, site=studio_admin)
 class ProductAdmin(admin.ModelAdmin):
     list_display = ("name","sku","price","stock","active")
@@ -122,8 +169,19 @@ class JobAdmin(admin.ModelAdmin):
 class SocialAdmin(admin.ModelAdmin):
     list_display = ("channel","page","status","scheduled_at")
     list_filter = ("channel","status")
-studio_admin.register(MenuLink)
-studio_admin.register(MediaAsset)
+@admin.register(MenuLink,site=studio_admin)
+class MenuAdmin(admin.ModelAdmin):
+    list_display=('label','location','position','active','page','external_url')
+    list_filter=('location','active')
+    search_fields=('label',)
+    autocomplete_fields=('page',)
+
+@admin.register(MediaAsset,site=studio_admin)
+class MediaAdmin(admin.ModelAdmin):
+    list_display=('title','local_path','rights_confirmed','ai_generated')
+    list_filter=('rights_confirmed','ai_generated')
+    search_fields=('title','alt_text','local_path')
+    fieldsets=(('Image',{'fields':('title','upload','local_path','source_url','alt_text')}),('Rights',{'fields':('rights_confirmed','license_note','ai_generated')}))
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.contrib.auth.admin import UserAdmin, GroupAdmin

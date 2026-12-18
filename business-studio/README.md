@@ -36,3 +36,55 @@ Production requires STUDIO_DEBUG=0, STUDIO_SECRET_KEY, STUDIO_ALLOWED_HOSTS, STU
 
 ## Batch 3: Advertisement Manager
 Run `python manage.py migrate` to add direct campaign records without resetting the database. Open `/admin/monetization/`. Configure network approval manually, review provider-side safety controls, preview page/device eligibility, and manage reviewed text-only sponsorships with scheduling and contract fees. Emergency stop is a permission-checked, CSRF-protected POST with admin activity logging. The publisher snippets are escaped references, not live scripts. All live delivery, advertising consent integration, network reporting and actual deployment remain release gates.
+
+## Batch 4 — Content Studio (development / staging only)
+
+From the existing `business-studio` directory, install updated requirements, migrate,
+and import article sections:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py bootstrap_studio
+.\.venv\Scripts\python.exe manage.py import_editorial
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8090
+```
+
+Open `http://127.0.0.1:8090/admin/content/` as an authorized staff member.
+
+- Content Studio lists drafts, revisions and sources. Create page records with a
+  hero, introduction, SEO title/description, category, and ordered text/image/FAQ/
+  collection-card/related-link sections. Save before previewing.
+- The article importer extracts editable text, headings, lists, FAQ and local image
+  references from the checked-out `.blog-body` HTML. Internal links in paragraphs
+  become separate related-link sections; tables become plain text. It preserves
+  original files, previously imported drafts and operator edits. It does **not**
+  reproduce all original markup, scripts, galleries, metadata or components.
+  Local image references are unconfirmed until a human verifies rights and alt text.
+- Media accepts private JPG/PNG/WebP uploads (12 MB, 24 megapixels, no animated
+  images) or validated `assets/...` paths. HTTPS references are metadata only;
+  they must be uploaded manually for use in approved content. Back up uploads
+  and the database together. Do not expose the upload folder as a public directory.
+- Set header, footer and drawer navigation in Navigation. The generated template
+  includes base site links plus active custom links in position order. New pages
+  can link to themselves; other page targets must already be imported website URLs.
+  Existing live site menus are **not** rewritten.
+- To stage: save, preview, submit, then approve. Approval needs the custom
+  `approve_page_revision` permission as well as page change and content view
+  permissions. The latest approved snapshot is stored in the database and audited.
+  Editing a page resets its draft status. Changed media, navigation, content or
+  source HTML blocks export until reviewed again.
+- Download staging ZIP includes generated HTML, content-addressed raster images
+  and a source/revision manifest; it is intentionally noindex and has a visible
+  staging notice. It doesn't upload or overwrite any site file. Use it only for
+  isolated review, not as a production release. Before live integration, review
+  original layout/component parity, schema, canonical URLs, menus, internal links,
+  consent, accessibility, and production deployment/rollback.
+- Home, journal listing, calculator runtime and metadata-only imported pages
+  cannot be exported as replacements. Product templates here are editorial,
+  not an e-commerce checkout; rates, stock, APIs and automated publishing are
+  later integration work.
+
+The new CMS template uses the existing Wall & Floor palette and sharp editorial
+presentation but is not a pixel-identical copy of the legacy static header,
+footer and card components. The production branch remains unchanged.

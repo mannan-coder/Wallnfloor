@@ -19,7 +19,7 @@ base="http://127.0.0.1:8090"
 checks=0
 try:
     with sync_playwright() as p:
-        browser=p.chromium.launch()
+        browser=p.chromium.launch(executable_path=os.environ.get("STUDIO_QA_CHROMIUM"))
         for width,height in [(1440,900),(1024,768),(768,1024),(375,812),(320,720)]:
             ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
             ctx.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base+"/") else route.abort())
@@ -32,8 +32,8 @@ try:
             page.locator('input[type="submit"]').click()
             page.locator(".wf-metrics").wait_for()
             assert page.locator(".wf-metric").count()==6
-            assert page.locator(".wf-module-card").count()==15
-            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"dashboard overflow {width}"
+            assert page.locator(".wf-module-card").count()==16
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"), f"dashboard overflow {width}: " + str(page.evaluate("Array.from(document.querySelectorAll('*')).filter(x=>x.getBoundingClientRect().right>innerWidth+2).slice(0,15).map(x=>[x.tagName,x.id,x.className,x.getBoundingClientRect().right])"))
             assert page.locator("#wf-nav-details").evaluate("(el)=>el.open")== (width>900)
             page.screenshot(path=str(out/f"overview-{width}.png"),full_page=True)
             if width<=900:
@@ -54,7 +54,15 @@ try:
             assert "Available slots: 0" in page.locator("#content").inner_text()
             page.screenshot(path=str(out/f"advertisements-{width}.png"),full_page=True)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"ads overflow {width}"
-            checks+=4
+            page.goto(base+"/admin/content/")
+            page.get_by_role("heading",name="Content Studio",exact=True).last.wait_for()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"CMS overflow {width}"
+            href=page.locator(".wf-ad-table a",has_text="Preview").first.get_attribute("href")
+            page.goto(base+href)
+            assert page.locator(".preview").is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"CMS preview overflow {width}"
+            page.screenshot(path=str(out/f"cms-preview-{width}.png"),full_page=True)
+            checks+=6
             ctx.close()
         ctx=browser.new_context(viewport={"width":1280,"height":800})
         page=ctx.new_page()

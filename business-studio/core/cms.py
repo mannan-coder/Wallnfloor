@@ -1,0 +1,223 @@
+"""Editorial workflow, immutable approved snapshots and offline static staging packages."""
+import hashlib, io, json, re, zipfile
+from pathlib import Path
+from urllib.parse import urlsplit
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.admin.models import LogEntry, CHANGE
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.http import Http404, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.template.loader import render_to_string
+from django.urls import reverse
+from .models import Page, PageRevision, MenuLink, MediaAsset
+from .cms_assets import asset_bytes
+
+SITE = 'https://www.wallnfloor.com/'
+SUPPORTED = {'blog','category','standard','product'}
+SAFE_SLUG = re.compile(r'^[a-z0-9][a-z0-9_-]{0,179}$')
+DEFAULT_NAV = [('Home','index.html'),('Collections','wallpapers.html'),('Journal','blog.html'),('Calculators','interior-cost-calculator.html'),('Contact','contact-us.html')]
+
+def target_path(page):
+    if not SAFE_SLUG.fullmatch(page.slug):
+        raise ValidationError('Use a lowercase URL slug with letters, numbers, hyphens or underscores.')
+    expected = page.slug + '.html'
+    if page.source_path and page.source_path != expected:
+        raise ValidationError('Imported source URL and slug must match.')
+    if not page.source_path and (Path(settings.STUDIO_SITE_ROOT)/expected).exists():
+        raise ValidationError('This URL already belongs to an existing website page.')
+    return expected
+
+def link_url(page, current):
+    # Only existing site URLs or self-links. New pages may be linked after deployment.
+    path = target_path(page)
+    if page.pk == current.pk:
+        return path
+    if page.source_path and (Path(settings.STUDIO_SITE_ROOT)/path).is_file():
+        return SITE + path
+    raise ValidationError(f'Linked page "{page.title}" is not an imported website URL yet.')
+
+def media_snapshot(asset, strict=False):
+    if not asset:
+        return None
+    try:
+        if strict and (not asset.rights_confirmed or not asset.license_note.strip() or not asset.alt_text.strip()):
+            raise ValidationError(f'Confirm image rights, license note and alt text: {asset.title}')
+        data, ext, mime, digest = asset_bytes(asset)
+        return {'id':asset.pk,'alt':asset.alt_text,'name':f'cms-assets/{digest}.{ext}','sha256':digest}
+    except ValidationError:
+        if strict: raise
+        return {'id':asset.pk,'alt':asset.alt_text,'unavailable':True}
+
+def make_snapshot(page, strict=False):
+    path = target_path(page)
+    if strict:
+        if page.kind not in SUPPORTED or page.slug in ('blog','index'):
+            raise ValidationError('Home, blog index and calculator runtime pages are protected from template replacement.')
+        if page.source_path:
+            if not page.source_digest:
+                raise ValidationError('Existing metadata-only pages cannot be replaced by the CMS template. Import an article first.')
+            try:
+                original=(Path(settings.STUDIO_SITE_ROOT)/path).read_bytes()
+            except OSError as exc:
+                raise ValidationError('Original source unavailable.') from exc
+            if hashlib.sha256(original).hexdigest()!=page.source_digest:
+                raise ValidationError('Original website source changed after import; resolve differences before approval.')
+        if not page.title.strip() or not page.seo_title.strip() or not page.seo_description.strip():
+            raise ValidationError('Title, SEO title and SEO description are required.')
+        if not page.body.strip() and not page.blocks.exists():
+            raise ValidationError('Add opening content or content blocks.')
+        if page.category_id and not page.category.active:
+            raise ValidationError('The assigned category is inactive.')
+    nav = {loc:[] for loc in ('header','footer','drawer')}
+    for label, dest in DEFAULT_NAV:
+        for loc in nav:
+            nav[loc].append({'label':label,'url':SITE+dest})
+    for m in MenuLink.objects.filter(active=True).select_related('page').order_by('position','pk'):
+        try:
+            m.full_clean()
+            if m.page:
+                url = link_url(m.page,page)
+            else:
+                parts=urlsplit(m.external_url)
+                if parts.scheme!='https' or not parts.hostname or parts.username or parts.password:
+                    raise ValidationError('Invalid navigation URL.')
+                url=m.external_url
+            nav[m.location].append({'label':m.label,'url':url})
+        except ValidationError:
+            if strict: raise
+    blocks=[]
+    for b in page.blocks.select_related('image','target').all():
+        if strict: b.full_clean()
+        url=''
+        if b.target:
+            try: url=link_url(b.target,page)
+            except ValidationError:
+                if strict: raise
+        blocks.append({'kind':b.kind,'heading':b.heading,'text':b.text,'image':media_snapshot(b.image,strict),'url':url})
+    return {'path':path,'source_path':page.source_path,'source_digest':page.source_digest,'kind':page.kind,'title':page.title,'seo_title':page.seo_title,'seo_description':page.seo_description,'excerpt':page.excerpt,'body':page.body,'category':page.category.name if page.category_id else '', 'hero':media_snapshot(page.hero,strict),'blocks':blocks,'nav':nav,'canonical':SITE+path}
+
+def digest_snapshot(content):
+    return hashlib.sha256(json.dumps(content,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def image_refs(content):
+    yield content['hero']
+    for block in content['blocks']:
+        yield block['image']
+
+def preview_context(content):
+    # Explicitly local, staff-authenticated image endpoints. No remote media.
+    import copy
+    result=copy.deepcopy(content)
+    for item in image_refs(result):
+        if item and not item.get('unavailable'):
+            item['name']=reverse('studio:cms_image',args=[item['id']])
+    return result
+
+def can_read(user):
+    return user.has_perms(['core.view_page','core.view_mediaasset','core.view_menulink','core.view_category'])
+
+def require_read(request):
+    if not can_read(request.user): raise PermissionDenied
+
+def log(request,page,message):
+    LogEntry.objects.log_actions(user_id=request.user.pk,queryset=Page.objects.filter(pk=page.pk),action_flag=CHANGE,change_message=message)
+
+def cms_home(site,request):
+    require_read(request)
+    from django.core.paginator import Paginator
+    query=request.GET.get('q','').strip()[:180]
+    pages=Page.objects.select_related('category').order_by('kind','title')
+    if query:
+        from django.db.models import Q
+        pages=pages.filter(Q(title__icontains=query)|Q(slug__icontains=query))
+    listing=Paginator(pages,30).get_page(request.GET.get('p'))
+    return render(request,'studio/cms_home.html',{**site.each_context(request),'title':'Content Studio','listing':listing,'q':query,'drafts':Page.objects.filter(status='draft').count(),'review':Page.objects.filter(status='review').count(),'approved':Page.objects.filter(status='approved',revisions__isnull=False).distinct().count()})
+
+def preview(site,request,pk):
+    require_read(request)
+    page=get_object_or_404(Page,pk=pk)
+    try: content=preview_context(make_snapshot(page))
+    except ValidationError as exc: return HttpResponse('; '.join(exc.messages),status=400,content_type='text/plain')
+    response=render(request,'studio/cms_page.html',{'content':content,'preview':True,'edit_url':reverse('studio:core_page_change',args=[pk])})
+    response['X-Robots-Tag']='noindex, nofollow'
+    response['Content-Security-Policy']="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    return response
+
+def image_view(site,request,pk):
+    require_read(request)
+    asset=get_object_or_404(MediaAsset,pk=pk)
+    try: data,ext,mime,digest=asset_bytes(asset)
+    except ValidationError: raise Http404
+    response=HttpResponse(data,content_type=mime)
+    response['Content-Security-Policy']="default-src 'none'; sandbox"
+    return response
+
+@transaction.atomic
+def workflow(site,request,pk):
+    require_read(request)
+    if request.method!='POST': return HttpResponse('POST required',status=405)
+    if not request.user.has_perm('core.change_page'): raise PermissionDenied
+    page=get_object_or_404(Page.objects.select_for_update(),pk=pk)
+    action=request.POST.get('action')
+    url=reverse('studio:core_page_change',args=[pk])
+    try:
+        if action=='review':
+            make_snapshot(page,strict=True)
+            page.status='review'
+            page.save(update_fields=['status','updated_at'])
+            log(request,page,'Submitted for CMS review.')
+        elif action=='approve':
+            if not request.user.has_perm('core.approve_page_revision'): raise PermissionDenied
+            if page.status!='review': raise ValidationError('Submit the saved page for review first.')
+            data=make_snapshot(page,strict=True)
+            PageRevision.objects.create(page=page,content=data,digest=digest_snapshot(data),approved_by=request.user)
+            page.status='approved'
+            page.save(update_fields=['status','updated_at'])
+            log(request,page,'Approved immutable CMS staging revision.')
+        elif action=='reopen':
+            page.status='draft'
+            page.save(update_fields=['status','updated_at'])
+            log(request,page,'Reopened CMS draft.')
+        else: return HttpResponse('Unknown action',status=400)
+        messages.success(request,'Workflow updated. Live website unchanged.')
+    except ValidationError as exc:
+        messages.error(request,' '.join(exc.messages))
+    return redirect(url)
+
+def export(site,request,pk):
+    require_read(request)
+    if not request.user.has_perm('core.approve_page_revision'): raise PermissionDenied
+    page=get_object_or_404(Page,pk=pk)
+    revision=page.revisions.first()
+    if page.status!='approved' or not revision:
+        return HttpResponse('Approve an editorial revision before export.',status=409,content_type='text/plain')
+    try:
+        data=make_snapshot(page,strict=True)
+        if digest_snapshot(data)!=revision.digest or digest_snapshot(revision.content)!=revision.digest:
+            raise ValidationError('Content, navigation or media changed since approval. Reopen and review again.')
+        if data['source_path']:
+            current=(Path(settings.STUDIO_SITE_ROOT)/data['path']).read_bytes()
+            if not data['source_digest'] or hashlib.sha256(current).hexdigest()!=data['source_digest']:
+                raise ValidationError('Original source changed or has not been imported. Re-import/review before exporting.')
+        buffer=io.BytesIO()
+        with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr(data['path'],render_to_string('studio/cms_page.html',{'content':revision.content,'preview':False}))
+            written=set()
+            total=0
+            for ref in image_refs(data):
+                if not ref or ref['name'] in written: continue
+                asset=MediaAsset.objects.get(pk=ref['id'])
+                raw,ext,mime,sha=asset_bytes(asset)
+                if sha!=ref['sha256']: raise ValidationError('Image changed during export.')
+                total+=len(raw)
+                if total>64*1024*1024: raise ValidationError('Export media exceeds 64 MB.')
+                archive.writestr(ref['name'],raw)
+                written.add(ref['name'])
+            archive.writestr('CMS-STAGING.json',json.dumps({'revision':revision.pk,'sha256':revision.digest,'target':data['path'],'replace_existing':bool(data['source_path']),'source_sha256':data['source_digest'],'live_published':False,'instruction':'Staging preview only. Review design, links, SEO, functionality and source differences before any deployment. Navigation applies only to this generated page.'},indent=2))
+        response=HttpResponse(buffer.getvalue(),content_type='application/zip')
+        response['Content-Disposition']=f'attachment; filename="{page.slug}-r{revision.pk}-staging.zip"'
+        return response
+    except (ValidationError,OSError,MediaAsset.DoesNotExist) as exc:
+        return HttpResponse(str(exc),status=409,content_type='text/plain')

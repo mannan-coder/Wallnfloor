@@ -1,0 +1,25 @@
+{% extends "admin/change_form.html" %}
+{% block object-tools-items %}
+{% if cms_read and original %}
+<li><a href="{% url 'studio:cms_preview' original.pk %}" target="_blank" rel="noopener">Preview saved page</a></li>
+{% if cms_approve and cms_revision and original.status == 'approved' %}<li><a href="{% url 'studio:cms_export' original.pk %}">Download staging ZIP</a></li>{% endif %}
+{% endif %}
+{{ block.super }}
+{% endblock %}
+{% block content %}
+{% if cms_read and original %}
+<section class="wf-ad-box wf-cms-workflow">
+<h2>Editorial workflow</h2>
+<p>Save changes first. Preview and approve the saved draft only. Export is a staging package, never a live deployment.</p>
+{% if cms_revision %}<p>Latest approved revision: {{ cms_revision.pk }} · {{ cms_revision.created_at|date:"M j, Y H:i" }}</p>{% endif %}
+{% if has_change_permission %}
+<form method="post" action="{% url 'studio:cms_workflow' original.pk %}" class="wf-ad-controls">{% csrf_token %}
+{% if original.status == 'draft' %}<button type="submit" class="button" name="action" value="review">Submit for review</button>
+{% elif original.status == 'review' %}{% if cms_approve %}<button type="submit" class="button" name="action" value="approve">Approve staging revision</button>{% endif %}<button type="submit" class="button" name="action" value="reopen">Return to draft</button>
+{% else %}<button type="submit" class="button" name="action" value="reopen">Reopen draft</button>{% endif %}
+</form>
+{% endif %}
+</section>
+{% endif %}
+{{ block.super }}
+{% endblock %}

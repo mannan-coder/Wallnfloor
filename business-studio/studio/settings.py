@@ -36,3 +36,7 @@ CSRF_COOKIE_SECURE = not DEBUG
 SESSION_COOKIE_SECURE = not DEBUG
 SECURE_SSL_REDIRECT = not DEBUG
 SECURE_HSTS_SECONDS = 86400 if not DEBUG else 0
+
+# Private editorial files; never serve MEDIA_ROOT as an unrestricted URL.
+MEDIA_ROOT = BASE_DIR / "uploads"
+STUDIO_SITE_ROOT = BASE_DIR.parent
