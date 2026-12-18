@@ -138,3 +138,16 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
  .wf-ad-box{padding:12px}
  .wf-ad-table-wrap{overflow:auto}
 }
+
+/* Explicit single-column mobile header; inherited admin tools must not
+   retain desktop inline/float geometry. */
+@media screen and (max-width: 767px) {
+ #header{display:block!important;width:100%!important;min-width:0!important;padding:13px 14px!important}
+ #branding{display:block;width:100%;margin:0!important}
+ #user-tools{display:block!important;float:none!important;clear:both;width:100%!important;max-width:100%!important;margin:10px 0 0!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:left!important}
+ #user-tools a,#user-tools strong,#logout-form,#logout-form button{white-space:normal!important;overflow-wrap:anywhere;max-width:100%}
+ #logout-form{display:inline!important}
+ .wf-dashboard-heading{display:block!important;max-width:100%;min-width:0}
+ .wf-environment{display:inline-block!important;white-space:normal!important;max-width:100%;box-sizing:border-box;margin-top:12px}
+ .wf-dashboard-heading>div{min-width:0;max-width:100%}
+}

@@ -33,7 +33,7 @@ try:
             page.locator(".wf-metrics").wait_for()
             assert page.locator(".wf-metric").count()==6
             assert page.locator(".wf-module-card").count()==16
-            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"), f"dashboard overflow {width}: " + str(page.evaluate("Array.from(document.querySelectorAll('*')).filter(x=>x.getBoundingClientRect().right>innerWidth+2).slice(0,15).map(x=>[x.tagName,x.id,x.className,x.getBoundingClientRect().right])"))
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"), f"dashboard overflow {width}: " + str(page.evaluate("({innerWidth, width:document.documentElement.clientWidth, mobile:matchMedia('(max-width:767px)').matches, header:getComputedStyle(document.querySelector('#header')).display, heading:getComputedStyle(document.querySelector('.wf-dashboard-heading')).display})")) + str(page.evaluate("Array.from(document.querySelectorAll('*')).filter(x=>x.getBoundingClientRect().right>innerWidth+2).slice(0,15).map(x=>[x.tagName,x.id,x.className,x.getBoundingClientRect().right])"))
             assert page.locator("#wf-nav-details").evaluate("(el)=>el.open")== (width>900)
             page.screenshot(path=str(out/f"overview-{width}.png"),full_page=True)
             if width<=900:
