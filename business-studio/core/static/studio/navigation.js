@@ -13,9 +13,21 @@ const pageBy=id=>data.pages.find(x=>x.id===id);
 const assetBy=id=>data.media.find(x=>x.id===id);
 function notice(text,error=false){$("notice").textContent=text;$("notice").className=error?"error":""}
 function changed(full=true){dirty=true;notice("Unsaved changes");$("save-nav").disabled=$("reset-nav").disabled=false;if(full)render();else preview()}
+function actionLabel(x){
+ if(x.action==="whatsapp")return "WhatsApp · "+x.contact_value;
+ if(x.action==="phone")return "Call · "+x.contact_value;
+ if(x.action==="email")return "Email · "+x.contact_value;
+ return x.page?(pageBy(x.page)?.slug||"")+".html":x.external_url;
+}
 function links(items,cls){
  const box=el("nav","",cls);
- for(const x of items){const a=el("a",x.label);a.title=x.page?pageBy(x.page)?.slug+".html":x.external_url;box.append(a)}
+ for(const x of items){
+  const a=el("a",x.label,"nb-link nb-"+(x.appearance||"link")+" nb-"+(x.button_size||"compact"));
+  a.title=actionLabel(x)+(x.new_tab?" · New tab":"");
+  a.tabIndex=0;a.setAttribute("role","button");a.style.cursor="pointer";
+  a.onclick=()=>edit(x);a.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();edit(x)}};
+  box.append(a)
+ }
  return box
 }
 function bar(k){
@@ -70,7 +82,7 @@ function rows(){
  if(!list.length)box.append(el("p","No links yet. Use Add link to get started."));
  list.forEach((x,i)=>{
   const row=el("div","","line item"),name=el("div",x.label,"name");
-  name.append(el("small",(x.active?"":"Hidden · ")+(x.page?pageBy(x.page)?.slug+".html":x.external_url)));
+  name.append(el("small",(x.active?"":"Hidden · ")+(x.appearance==="primary"?"Solid button · ":x.appearance==="outline"?"Outline button · ":"")+actionLabel(x)));
   row.draggable=true;row.ondragstart=e=>{drag=x;e.dataTransfer.setData("text/plain",x.label)};
   row.ondragover=e=>{e.preventDefault();row.classList.add("drop")};row.ondragleave=()=>row.classList.remove("drop");
   row.ondrop=e=>{e.preventDefault();row.classList.remove("drop");if(drag)move(drag,x);drag=null};
@@ -103,7 +115,7 @@ function settings(){
   field("drawer_label","Menu button text",null,30);
   if(data.canAdd)box.append(button("Add missing header links",()=>{
    for(const x of group("header").filter(x=>x.active)){
-    if(!group("drawer").some(y=>x.page===y.page&&x.external_url===y.external_url))state.links.push({...x,id:null,location:"drawer"})
+    if(!group("drawer").some(y=>x.page===y.page&&x.external_url===y.external_url&&x.action===y.action&&x.contact_value===y.contact_value&&x.contact_message===y.contact_message))state.links.push({...x,id:null,location:"drawer"})
    }changed()
   }));
   return
@@ -133,27 +145,69 @@ function pages(){
  const q=$("search").value.toLowerCase(),select=$("page");select.replaceChildren(new Option("Choose a page",""));
  for(const p of data.pages)if((p.title+" "+p.slug).toLowerCase().includes(q))select.add(new Option(p.title+" · "+p.slug+".html",p.id))
 }
-function destination(){
- const internal=$("type").value==="page";
- $("internal").hidden=!internal;$("external").hidden=internal;
- $("address").disabled=internal;$("page").disabled=!internal;
- $("address").required=!internal;$("page").required=internal
+function actionFields(){
+ const type=$("type").value,local=type==="page",external=type==="url",contact=!local&&!external;
+ $("internal").hidden=!local;$("external").hidden=!external;$("contact").hidden=!contact;
+ $("message-field").hidden=type!=="whatsapp";
+ $("address").disabled=!external;$("page").disabled=!local;
+ $("address").required=external;$("page").required=local;
+ const v=$("contact-value");v.disabled=!contact;v.required=contact;
+ v.type=type==="email"?"email":"tel";
+ v.placeholder=type==="email"?"hello@example.com":"+923001234567";
+ $("contact-label").textContent=type==="email"?"Email address":"International phone number, including + country code";
+ if(type==="email")v.removeAttribute("pattern");
+ else v.pattern="[+][1-9][0-9]{6,14}";
+ $("contact-message").disabled=type!=="whatsapp";
+ const tab=type==="phone"||type==="email";$("tab-field").hidden=tab;
+ $("new-tab").disabled=tab;if(tab)$("new-tab").checked=false;
+ $("size-field").hidden=$("appearance").value==="link";
+ describeAction()
+}
+function describeAction(){
+ const t=$("type").value;
+ let desc="";
+ if(t==="page")desc="Opens "+(pageBy(Number($("page").value))?.title||"the selected page");
+ else if(t==="url")desc="Opens "+($("address").value||"the website address");
+ else if(t==="whatsapp")desc="Opens a WhatsApp chat with "+($("contact-value").value||"the specified number")+( $("contact-message").value?" and pre-fills the message.":".");
+ else if(t==="phone")desc="Opens the device's dialer for "+($("contact-value").value||"the specified number")+".";
+ else desc="Opens the email app for "+($("contact-value").value||"the specified address")+".";
+ $("action-preview").textContent=desc+($("new-tab").checked?" (New tab)":"")
 }
 function edit(item){
- editing=item;$("edit-title").textContent=(item?"Edit":"Add")+" link";
- $("label").value=item?.label||"";$("location").value=area;$("type").value=item?.external_url?"url":"page";
+ editing=item;$("edit-title").textContent=(item?"Edit":"Add")+" link or button";
+ $("label").value=item?.label||"";$("location").value=item?.location||area;
+ $("type").value=item?.action&&item.action!=="link"?item.action:item?.external_url?"url":"page";
  $("search").value="";pages();$("page").value=item?.page||"";$("address").value=item?.external_url||"";
- $("active").checked=item?.active??true;destination();$("link-dialog").showModal()
+ $("contact-value").value=item?.contact_value||"";$("contact-message").value=item?.contact_message||"";
+ // Recognize the original imported WhatsApp CTA without losing its preset text.
+ try{
+  const url=new URL(item?.external_url||"");
+  if(url.origin==="https://wa.me"&&/^\/[1-9][0-9]{6,14}$/.test(url.pathname)&&
+     [...url.searchParams.keys()].every(k=>k==="text")&&!url.hash){
+   $("type").value="whatsapp";$("contact-value").value="+"+url.pathname.slice(1);
+   $("contact-message").value=url.searchParams.get("text")||""
+  }
+ }catch{}
+ $("appearance").value=item?.appearance||"link";$("button-size").value=item?.button_size||"compact";
+ $("new-tab").checked=item?.new_tab??false;$("active").checked=item?.active??true;
+ actionFields();$("link-dialog").showModal();$("label").focus()
 }
 $("link-form").onsubmit=e=>{
- e.preventDefault();const local=$("type").value==="page";
- const x={id:editing?.id??null,label:$("label").value.trim(),location:$("location").value,page:local?Number($("page").value):null,external_url:local?"":$("address").value.trim(),active:$("active").checked};
+ e.preventDefault();const t=$("type").value,local=t==="page",external=t==="url";
+ const x={id:editing?.id??null,label:$("label").value.trim(),location:$("location").value,
+ page:local?Number($("page").value):null,external_url:external?$("address").value.trim():"",
+ active:$("active").checked,appearance:$("appearance").value,button_size:$("button-size").value,
+ new_tab:!$("new-tab").disabled&&$("new-tab").checked,action:local||external?"link":t,
+ contact_value:local||external?"":$("contact-value").value.trim(),
+ contact_message:t==="whatsapp"?$("contact-message").value.trim():""};
  if(!x.label)return $("label").focus();
  if(editing)Object.assign(editing,x);else state.links.push(x);
  area=x.location;$("link-dialog").close();changed()
 };
-$("search").oninput=pages;$("type").onchange=destination;
-$("page").onchange=()=>{if(!$("label").value)$("label").value=(pageBy(Number($("page").value))?.title||"").slice(0,100)};
+$("search").oninput=pages;$("type").onchange=()=>{if($("type").value==="whatsapp")$("new-tab").checked=true;actionFields()};
+$("appearance").onchange=actionFields;
+for(const id of ["address","contact-value","contact-message","new-tab"])$(id).oninput=describeAction;
+$("page").onchange=()=>{if(!$("label").value)$("label").value=(pageBy(Number($("page").value))?.title||"").slice(0,100);describeAction()};
 $("add-link").hidden=!data.canAdd;$("add-link").onclick=()=>edit(null);
 document.querySelectorAll("#nb [data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 $("tabs").onclick=e=>{if(e.target.dataset.area){area=e.target.dataset.area;render()}};

@@ -44,10 +44,10 @@
 <p>Shared across all CMS pages. Save updates previews and future staging exports. The live website stays unchanged.</p>
 <div class="tools bar-top"><div class="line" id="tabs"><button data-area="header">Header</button><button data-area="drawer">☰ Hamburger</button><button data-area="footer">Footer</button></div>
 <div class="line"><span role="status" id="notice"></span><button id="reset-nav">Discard changes</button><button id="save-nav">Save navigation</button></div></div>
-<div class="tools"><strong>Live preview</strong><div class="line" id="devices"><button data-width="100%">Desktop</button><button data-width="700px">Tablet</button><button data-width="375px">Mobile</button></div></div>
+<div class="tools"><strong>Live preview <small>· Select a link or button to edit</small></strong><div class="line" id="devices"><button data-width="100%">Desktop</button><button data-width="700px">Tablet</button><button data-width="375px">Mobile</button></div></div>
 <div class="stage"><div class="wf-document" id="sample"></div></div>
 <div class="split">
-<div class="panel"><div class="line" id="subtabs"></div><div class="tools"><strong class="heading" id="group"></strong><button class="solid" id="add-link">＋ Add link</button></div>
+<div class="panel"><div class="line" id="subtabs"></div><div class="tools"><strong class="heading" id="group"></strong><button class="solid" id="add-link">＋ Add link / button</button></div>
 <p id="hint"></p><div id="rows"></div></div>
 <div class="panel" id="settings"></div>
 </div>
@@ -55,11 +55,17 @@
 <dialog id="link-dialog"><form id="link-form"><strong class="heading" id="edit-title"></strong>
 <label class="field">Link text<input required maxlength="100" id="label"></label>
 <label class="field">Show in<select id="location"><option value="header">Header</option><option value="drawer">Hamburger</option><option value="footer">Footer</option><option value="top">Header extra</option><option value="bottom">Footer extra</option></select></label>
-<label class="field">Destination<select id="type"><option value="page">Website page</option><option value="url">External website</option></select></label>
+<label class="field">Destination<select id="type"><option value="page">Website page</option><option value="url">External website</option><option value="whatsapp">WhatsApp chat</option><option value="phone">Call a number</option><option value="email">Send email</option></select></label>
 <div id="internal"><label class="field">Find a page<input type="search" id="search" placeholder="Search by title or URL"></label>
 <label class="field">Page<select id="page"></select></label></div>
 <label class="field" id="external">HTTPS address<input type="url" pattern="https://.+" maxlength="200" id="address" placeholder="https://"></label>
+<label class="field" id="contact"><span id="contact-label">International phone number</span><input id="contact-value" maxlength="254" placeholder="+923001234567"></label>
+<label class="field" id="message-field">Optional WhatsApp message<textarea id="contact-message" rows="2" maxlength="300"></textarea></label>
+<label class="field">Appearance<select id="appearance"><option value="link">Text link</option><option value="primary">Solid red button</option><option value="outline">Outline button</option></select></label>
+<label class="field" id="size-field">Button size<select id="button-size"><option value="compact">Compact</option><option value="regular">Regular</option></select></label>
+<label id="tab-field"><input type="checkbox" id="new-tab"> Open in a new tab</label>
 <label><input type="checkbox" id="active"> Visible</label>
+<p id="action-preview" style="overflow-wrap:anywhere"></p>
 <div class="tools"><button type="button" data-close>Cancel</button><button class="solid">Apply to preview</button></div></form></dialog>
 <dialog id="upload-dialog"><form id="upload-form" action="{% url 'studio:cms_visual_upload' %}">
 <strong class="heading">Upload logo to media library</strong>
@@ -70,5 +76,5 @@
 <p class="error" id="upload-error"></p><div class="tools"><button type="button" data-close>Cancel</button><button class="solid">Upload &amp; select</button></div></form></dialog>
 </section>
 <noscript>Enable JavaScript or open the advanced link table.</noscript>
-<script src="{% static 'studio/navigation.js' %}" defer></script>
+<script src="{% static 'studio/navigation.js' %}?v=2" defer></script>
 {% endblock %}

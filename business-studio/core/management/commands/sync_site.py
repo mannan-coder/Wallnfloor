@@ -39,7 +39,9 @@ def seed_navigation(root, pages):
             if not label:
                 raise CommandError(f'Unlabelled link: {href}')
             link = MenuLink(location=location, label=label, position=i*10,
-                            page=target, external_url='' if target else href)
+                            page=target, external_url='' if target else href,
+                            appearance='primary' if 'wf-btn--primary' in a.get('class',[]) else 'link',
+                            new_tab=a.get('target')=='_blank')
             link.full_clean()
             if not MenuLink.objects.filter(location=location,page=target,external_url=link.external_url).exists():
                 link.save()

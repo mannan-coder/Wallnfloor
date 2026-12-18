@@ -49,7 +49,9 @@ def state(layout, rows):
     return {'options':{**DEFAULTS,**layout.options,'header_logo':layout.header_logo_id,
                        'footer_logo':layout.footer_logo_id},
             'links':[dict(id=r.pk,label=r.label,location=r.location,page=r.page_id,
-                          external_url=r.external_url,active=r.active) for r in rows]}
+                          external_url=r.external_url,active=r.active,appearance=r.appearance,
+                          button_size=r.button_size,new_tab=r.new_tab,action=r.action,
+                          contact_value=r.contact_value,contact_message=r.contact_message) for r in rows]}
 
 
 @require_http_methods(['GET','POST'])
@@ -107,6 +109,12 @@ def builder(request,site):
             row.active=item['active']
             row.page_id=item['page'] or None
             row.external_url=item['external_url'].strip()
+            row.appearance=item.get('appearance','link')
+            row.button_size=item.get('button_size','compact')
+            row.new_tab=item.get('new_tab',False)
+            row.action=item.get('action','link')
+            row.contact_value=item.get('contact_value','').strip()
+            row.contact_message=item.get('contact_message','').strip()
             row.full_clean()
             changes.append(row)
         if pending and not request.user.has_perm('core.delete_menulink'):

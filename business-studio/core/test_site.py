@@ -38,6 +38,10 @@ class SiteTests(TestCase):
         from django.conf import settings
         pages={p.source_path:p for p in Page.objects.all()}
         self.assertEqual(seed_navigation(settings.STUDIO_SITE_ROOT,pages),29)
+        quote=MenuLink.objects.get(location='header',label='Get Quote')
+        self.assertEqual(quote.appearance,'primary')
+        self.assertTrue(quote.new_tab)
+        self.assertTrue(quote.external_url.startswith('https://wa.me/'))
         MenuLink.objects.filter(location='header').delete()
         self.assertEqual(seed_navigation(settings.STUDIO_SITE_ROOT,pages),0)
         self.assertEqual(navigation_snapshot(self.page)['header'],[])
@@ -111,3 +115,45 @@ class SiteTests(TestCase):
         html=self.client.get(url).content.decode()
         self.assertLess(html.index('>Estimate</a>'),html.index('<header class="nb-bar'))
         self.assertGreater(html.index('>Contact team</a>'),html.index('</footer>'))
+
+    def test_navigation_button_actions(self):
+        from urllib.parse import urlsplit, parse_qs
+        url=reverse('studio:core_menulink_changelist')
+        data=self.client.get(url).context['data']
+        body=dict(data['state'],token=data['token'])
+        common=dict(location='footer',active=True,page=None,external_url='',appearance='outline')
+        body['links']=[
+            {**common,'label':'WhatsApp','action':'whatsapp','contact_value':'+923001234567','contact_message':'Quote & details','new_tab':True,'appearance':'primary'},
+            dict(common,label='Call',action='phone',contact_value='+923001234567'),
+            dict(common,label='Email',action='email',contact_value='hello@example.com'),
+            dict(common,label='New page',page=self.page.pk)
+        ]
+        result=self.client.post(url,body,content_type='application/json')
+        self.assertEqual(result.status_code,200,result.content)
+        links=navigation_snapshot(self.page)['footer']
+        self.assertEqual(links[0]['appearance'],'primary')
+        self.assertEqual(parse_qs(urlsplit(links[0]['url']).query)['text'],['Quote & details'])
+        self.assertEqual(links[1]['url'],'tel:+923001234567')
+        self.assertEqual(links[2]['url'],'mailto:hello@example.com')
+        preview=self.client.get(reverse('studio:cms_preview',args=[self.page.pk]))
+        self.assertContains(preview,'href="tel:+923001234567"')
+        self.assertContains(preview,'href="mailto:hello@example.com"')
+        self.assertContains(preview,'href="'+reverse('studio:cms_preview',args=[self.page.pk])+'"')
+        self.assertContains(preview,'target="_blank" rel="noopener noreferrer"')
+        self.assertContains(preview,'nb-primary')
+        body=dict(result.json()['state'],token=result.json()['token'])
+        body['links'][0]['contact_value']='javascript:alert(1)'
+        self.assertEqual(self.client.post(url,body,content_type='application/json').status_code,400)
+        self.assertEqual(MenuLink.objects.get(label='WhatsApp').contact_value,'+923001234567')
+
+    def test_reject_unsafe_nav_actions(self):
+        from django.core.exceptions import ValidationError
+        for kwargs in [
+            dict(external_url='javascript:alert(1)'),
+            dict(external_url='https://user:secret@example.com'),
+            dict(action='email',contact_value='foo@example.com?subject=spam'),
+            dict(action='phone',contact_value='+123;alert(1)'),
+            dict(action='whatsapp',contact_value='+1234567890',page=self.page),
+        ]:
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValidationError):
+                MenuLink(label='Bad',**kwargs).full_clean()

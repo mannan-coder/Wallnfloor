@@ -43,3 +43,12 @@
 .nb-footer[data-style=line][data-pos=right] .nb-logo{align-self:flex-end}
 }
 .wf-document .nb-extra{justify-content:center;flex-wrap:wrap;padding:9px 3%;font-size:13px;background:#28211b}
+
+/* CTA links share the exact styles in the builder and every rendered page. */
+.wf-document .nb-bar .nb-link:is(.nb-primary,.nb-outline){display:inline-flex;align-items:center;justify-content:center;border:1px solid #c4141b;padding:7px 13px;min-height:34px;line-height:1.2;font-weight:600;white-space:normal;text-align:center;transition:background-color .16s,color .16s}
+.wf-document .nb-bar .nb-link.nb-primary{background:#c4141b;color:#fff}
+.wf-document .nb-bar .nb-link.nb-outline{background:transparent;color:#fff8ef}
+.wf-document .nb-bar .nb-link:is(.nb-primary,.nb-outline):hover{background:#941015;color:white}
+.wf-document .nb-bar .nb-link.nb-regular:is(.nb-primary,.nb-outline){padding:10px 18px;min-height:44px}
+.wf-document .nb-bar .nb-link:focus-visible{outline:2px solid #edce9e;outline-offset:3px}
+.nb-drawer nav a.nb-primary,.nb-drawer nav a.nb-outline{margin:6px 10px}

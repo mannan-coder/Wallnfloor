@@ -228,7 +228,7 @@ class MenuAdmin(VisibleActions):
     list_editable=('position','active')
     @admin.display(description='Destination')
     def destination(self,obj):
-        return obj.page.slug+'.html' if obj.page_id else obj.external_url
+        return obj.page.slug+'.html' if obj.page_id else obj.contact_url()
     def get_queryset(self,request):
         return super().get_queryset(request).select_related('page')
     list_filter=('location','active')

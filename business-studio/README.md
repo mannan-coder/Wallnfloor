@@ -184,3 +184,18 @@ Changes affect all CMS previews and subsequent staging packages. Reload
 open editor tabs. New navigation or logo content invalidates prior export
 approvals. Review again before export. Source HTML and live hosting are
 unchanged. Editors need menu change access and CMS read permissions.
+
+### Navigation buttons
+
+Use Add link / button or select any item in the builder preview. Appearance
+chooses text, solid red or outline, with compact or regular button size.
+Destination supports a website page, HTTPS URL, WhatsApp (international
+number and optional message), phone and email. New tab is available for
+web destinations. Phone and email use handlers installed on the visitor's
+device. No arbitrary JavaScript or automated message sending is supported.
+Saved CMS previews use staff-only internal page previews and real external
+destinations. Staging HTML uses website URLs. Mobile header links are shown
+in the hamburger; configure an equivalent mobile CTA in that menu as needed.
+The upgrade restores the existing imported Get Quote button style and its
+new-tab behavior without changing the URL. Navigation changes require
+fresh revision approval for a staging export.

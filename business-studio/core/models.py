@@ -1,6 +1,8 @@
 from django.db import models
 from django.core.exceptions import ValidationError
-from django.core.validators import MinValueValidator, MaxValueValidator, FileExtensionValidator
+from django.core.validators import MinValueValidator, MaxValueValidator, FileExtensionValidator, validate_email
+from urllib.parse import urlsplit, quote, urlencode
+import re
 from django.conf import settings
 
 class Category(models.Model):
@@ -46,11 +48,54 @@ class MenuLink(models.Model):
     location = models.CharField(max_length=16, choices=[('header','Header'),('footer','Footer'),('drawer','Hamburger'),('top','Header extra'),('bottom','Footer extra')], default='header')
     position = models.PositiveIntegerField(default=0)
     active = models.BooleanField(default=True)
+    appearance = models.CharField(max_length=12, choices=[('link','Text link'),('primary','Solid button'),('outline','Outline button')], default='link')
+    button_size = models.CharField(max_length=12, choices=[('compact','Compact'),('regular','Regular')], default='compact')
+    new_tab = models.BooleanField(default=False)
+    action = models.CharField(max_length=12, choices=[('link','Page or website'),('whatsapp','WhatsApp chat'),('phone','Call'),('email','Email')], default='link')
+    contact_value = models.CharField(max_length=254, blank=True)
+    contact_message = models.CharField(max_length=300, blank=True)
     def __str__(self): return self.label
+
+    def contact_url(self):
+        if self.action == 'whatsapp':
+            phone = self.contact_value.removeprefix('+')
+            return 'https://wa.me/'+phone+('?' + urlencode({'text':self.contact_message}) if self.contact_message else '')
+        if self.action == 'phone':
+            return 'tel:'+self.contact_value
+        if self.action == 'email':
+            return 'mailto:'+quote(self.contact_value, safe='@+._-')
+        return self.external_url
+
     def clean(self):
         super().clean()
-        if bool(self.page_id)==bool(self.external_url): raise ValidationError("Select a page OR an external URL.")
-        if self.external_url and not self.external_url.startswith('https://'): raise ValidationError({"external_url":"HTTPS required."})
+        if self.action == 'link':
+            if bool(self.page_id)==bool(self.external_url):
+                raise ValidationError("Select a page OR an external URL.")
+            if self.external_url:
+                try:
+                    parts=urlsplit(self.external_url)
+                    if parts.scheme!='https' or not parts.hostname or parts.username or parts.password:
+                        raise ValueError()
+                except ValueError:
+                    raise ValidationError({"external_url":"Use a valid HTTPS address without credentials."})
+            if self.contact_value or self.contact_message:
+                raise ValidationError("Clear contact details for page or website links.")
+        else:
+            if self.page_id or self.external_url:
+                raise ValidationError("Contact actions cannot also link to a page or external URL.")
+            if self.action in ('phone','whatsapp'):
+                if not re.fullmatch(r'\+[1-9][0-9]{6,14}',self.contact_value):
+                    raise ValidationError({"contact_value":"Enter an international number such as +923001234567 (digits only after +)."})
+            elif self.action=='email':
+                try: validate_email(self.contact_value)
+                except ValidationError:
+                    raise ValidationError({"contact_value":"Enter a valid email address."})
+                if any(c in self.contact_value for c in '?&#%\r\n'):
+                    raise ValidationError({"contact_value":"Email address contains unsupported characters."})
+            if self.action!='whatsapp' and self.contact_message:
+                raise ValidationError("A preset message is only supported for WhatsApp.")
+            if self.action in ('phone','email') and self.new_tab:
+                raise ValidationError("Call and email actions use the device's app, not a new browser tab.")
 
 class MediaAsset(models.Model):
     title = models.CharField(max_length=180)

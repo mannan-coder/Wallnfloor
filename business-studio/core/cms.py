@@ -55,14 +55,16 @@ def navigation_snapshot(page,strict=False):
     for m in MenuLink.objects.filter(active=True).select_related('page').order_by('position','pk'):
         try:
             m.full_clean()
-            if m.page:
+            if m.action != 'link':
+                url=m.contact_url()
+            elif m.page:
                 url = link_url(m.page,page) if m.page.source_path else target_path(m.page)
             else:
                 parts=urlsplit(m.external_url)
                 if parts.scheme!='https' or not parts.hostname or parts.username or parts.password:
                     raise ValidationError('Invalid navigation URL.')
                 url=m.external_url
-            nav[m.location].append({'label':m.label,'url':url})
+            nav[m.location].append({'label':m.label,'url':url,'appearance':m.appearance,'button_size':m.button_size,'new_tab':m.new_tab,'page_id':m.page_id})
         except ValidationError:
             if strict: raise
     from .navigation import decorate,current
@@ -117,6 +119,13 @@ def preview_context(content):
     for item in image_refs(result):
         if item and not item.get('unavailable'):
             item['name']=reverse('studio:cms_image',args=[item['id']])
+    # Internal navigation opens the corresponding staff-only draft preview.
+    # Release snapshots still contain the real website destinations.
+    for key,links in result['nav'].items():
+        if isinstance(links,list):
+            for link in links:
+                if link.get('page_id'):
+                    link['url']=reverse('studio:cms_preview',args=[link['page_id']])
     return result
 
 def can_read(user):
