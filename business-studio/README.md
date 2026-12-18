@@ -88,3 +88,41 @@ Open `http://127.0.0.1:8090/admin/content/` as an authorized staff member.
 The new CMS template uses the existing Wall & Floor palette and sharp editorial
 presentation but is not a pixel-identical copy of the legacy static header,
 footer and card components. The production branch remains unchanged.
+
+## Visual editor upgrade (Batch 4.1)
+
+Click any content page to open the visual canvas, not the advanced Django form.
+The editor uses the website's existing Jost typeface (from the checked-out design
+system, where available) and dark journal palette by default. Choose warm light
+or alternative fonts from Page settings.
+
+- Click the title, introduction, heading, or paragraph directly to edit.
+  Select paragraph text for bold, italic, underline and HTTPS links.
+- Add blocks from the top toolbar or the plus control between blocks. Drag
+  in the document outline or use Up/Down in the block panel; positions are
+  calculated automatically. Undo/redo works for the current unsaved session.
+- Page settings control theme, width, base font, heading size, line height,
+  global spacing and section dividers. Selected-block settings control local
+  font, size, weight, color, alignment, before/after spacing and image width.
+  Spacer and separator blocks are explicit.
+- Choose an image from the thumbnail media library or upload a private
+  JPG/PNG/WebP directly. Existing media rights/alt text are still reviewed
+  before approval. Save before opening the saved preview or review workflow.
+- Desktop/tablet/mobile width and Preview layout are available before saving.
+  The same document styles are rendered in the saved preview and static ZIP.
+- The advanced record form is still accessible under More actions. The
+  editor preserves existing page IDs and existing block IDs, detects changes
+  from another tab, validates settings and sanitizes inline formatting. No
+  earlier article import is needed after migration.
+- Previous approved snapshots use the prior staging template and must be
+  reopened/reviewed before exporting with the upgraded renderer. Live site
+  files are not overwritten. The generated document is styled to match the
+  site journal but does not reproduce every legacy component or script.
+
+Update:
+```powershell
+git pull --ff-only origin development/business-studio
+cd business-studio
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8090
+```

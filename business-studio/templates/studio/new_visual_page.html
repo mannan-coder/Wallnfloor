@@ -1,0 +1,8 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div class="wf-ad-box" style="max-width:620px">
+<h2>Create a new page</h2>
+<p>Choose a title and page type. Add content, images, styling and SEO details visually in the next step.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<div class="wf-ad-controls"><button class="button" type="submit">Create and open editor</button><a href="{% url 'studio:cms_home' %}">Cancel</a></div></form>
+</div>
+{% endblock %}

@@ -13,6 +13,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from .models import Page, PageRevision, MenuLink, MediaAsset
 from .cms_assets import asset_bytes
+from .editor_design import page_design,block_design,page_css,block_css,sanitize_inline
 
 SITE = 'https://www.wallnfloor.com/'
 SUPPORTED = {'blog','category','standard','product'}
@@ -50,6 +51,26 @@ def media_snapshot(asset, strict=False):
         if strict: raise
         return {'id':asset.pk,'alt':asset.alt_text,'unavailable':True}
 
+def navigation_snapshot(page,strict=False):
+    nav = {loc:[] for loc in ('header','footer','drawer')}
+    for label, dest in DEFAULT_NAV:
+        for loc in nav:
+            nav[loc].append({'label':label,'url':SITE+dest})
+    for m in MenuLink.objects.filter(active=True).select_related('page').order_by('position','pk'):
+        try:
+            m.full_clean()
+            if m.page:
+                url = link_url(m.page,page)
+            else:
+                parts=urlsplit(m.external_url)
+                if parts.scheme!='https' or not parts.hostname or parts.username or parts.password:
+                    raise ValidationError('Invalid navigation URL.')
+                url=m.external_url
+            nav[m.location].append({'label':m.label,'url':url})
+        except ValidationError:
+            if strict: raise
+    return nav
+
 def make_snapshot(page, strict=False):
     path = target_path(page)
     if strict:
@@ -70,23 +91,7 @@ def make_snapshot(page, strict=False):
             raise ValidationError('Add opening content or content blocks.')
         if page.category_id and not page.category.active:
             raise ValidationError('The assigned category is inactive.')
-    nav = {loc:[] for loc in ('header','footer','drawer')}
-    for label, dest in DEFAULT_NAV:
-        for loc in nav:
-            nav[loc].append({'label':label,'url':SITE+dest})
-    for m in MenuLink.objects.filter(active=True).select_related('page').order_by('position','pk'):
-        try:
-            m.full_clean()
-            if m.page:
-                url = link_url(m.page,page)
-            else:
-                parts=urlsplit(m.external_url)
-                if parts.scheme!='https' or not parts.hostname or parts.username or parts.password:
-                    raise ValidationError('Invalid navigation URL.')
-                url=m.external_url
-            nav[m.location].append({'label':m.label,'url':url})
-        except ValidationError:
-            if strict: raise
+    nav = navigation_snapshot(page,strict)
     blocks=[]
     for b in page.blocks.select_related('image','target').all():
         if strict: b.full_clean()
@@ -95,8 +100,8 @@ def make_snapshot(page, strict=False):
             try: url=link_url(b.target,page)
             except ValidationError:
                 if strict: raise
-        blocks.append({'kind':b.kind,'heading':b.heading,'text':b.text,'image':media_snapshot(b.image,strict),'url':url})
-    return {'path':path,'source_path':page.source_path,'source_digest':page.source_digest,'kind':page.kind,'title':page.title,'seo_title':page.seo_title,'seo_description':page.seo_description,'excerpt':page.excerpt,'body':page.body,'category':page.category.name if page.category_id else '', 'hero':media_snapshot(page.hero,strict),'blocks':blocks,'nav':nav,'canonical':SITE+path}
+        blocks.append({'kind':b.kind,'heading':b.heading,'text':b.text,'rich':sanitize_inline(b.rich_text),'design':block_design(b.appearance),'css':block_css(b.appearance),'image':media_snapshot(b.image,strict),'url':url})
+    return {'template_version':2,'design':page_design(page.appearance),'css':page_css(page.appearance),'path':path,'source_path':page.source_path,'source_digest':page.source_digest,'kind':page.kind,'title':page.title,'seo_title':page.seo_title,'seo_description':page.seo_description,'excerpt':page.excerpt,'body':page.body,'category':page.category.name if page.category_id else '', 'hero':media_snapshot(page.hero,strict),'blocks':blocks,'nav':nav,'canonical':SITE+path}
 
 def digest_snapshot(content):
     return hashlib.sha256(json.dumps(content,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
@@ -140,9 +145,9 @@ def preview(site,request,pk):
     page=get_object_or_404(Page,pk=pk)
     try: content=preview_context(make_snapshot(page))
     except ValidationError as exc: return HttpResponse('; '.join(exc.messages),status=400,content_type='text/plain')
-    response=render(request,'studio/cms_page.html',{'content':content,'preview':True,'edit_url':reverse('studio:core_page_change',args=[pk])})
+    response=render(request,'studio/cms_page.html',{'content':content,'preview':True,'edit_url':reverse('studio:cms_visual',args=[pk]),'font_base':reverse('studio:cms_font',args=['jost-latin-wght-normal.woff2']).removesuffix('jost-latin-wght-normal.woff2/'),'font_suffix':'/'})
     response['X-Robots-Tag']='noindex, nofollow'
-    response['Content-Security-Policy']="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    response['Content-Security-Policy']="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     return response
 
 def image_view(site,request,pk):
@@ -203,7 +208,11 @@ def export(site,request,pk):
                 raise ValidationError('Original source changed or has not been imported. Re-import/review before exporting.')
         buffer=io.BytesIO()
         with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as archive:
-            archive.writestr(data['path'],render_to_string('studio/cms_page.html',{'content':revision.content,'preview':False}))
+            archive.writestr(data['path'],render_to_string('studio/cms_page.html',{'content':revision.content,'preview':False,'font_base':'cms-assets/','font_suffix':''}))
+            from .visual_editor import FONT_NAMES,font_path
+            for name in FONT_NAMES:
+                try: archive.writestr('cms-assets/'+name,font_path(name).read_bytes())
+                except Http404: pass
             written=set()
             total=0
             for ref in image_refs(data):

@@ -1,0 +1,46 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Visual editor | {{ title }}</title>
+<link rel="stylesheet" href="{% static 'studio/visual_editor.css' %}?v=1">
+<style>{% include "studio/document_style.html" %}</style>
+<script src="{% static 'studio/visual_editor.js' %}?v=1" defer></script>
+</head><body>
+{{ state|json_script:"visual-state" }}
+<form hidden id="editor-csrf">{% csrf_token %}</form>
+<header class="ve-top">
+  <div class="ve-top-start"><a class="ve-back" href="{% url 'studio:cms_home' %}" aria-label="Back to Content Studio">←</a><div class="ve-brand"><b>WALL <span>&amp;</span> FLOOR</b><small>Visual editor</small></div><span class="ve-title" id="ve-title">{{ page.title }}</span></div>
+  <div class="ve-top-actions">
+    <div class="ve-segment" aria-label="Canvas width"><button type="button" data-device="desktop" aria-label="Desktop" aria-pressed="true">Desktop</button><button type="button" data-device="tablet" aria-label="Tablet" aria-pressed="false">Tablet</button><button type="button" data-device="mobile" aria-label="Mobile" aria-pressed="false">Mobile</button></div>
+    <button type="button" id="ve-preview-mode" aria-pressed="false">Preview layout</button>
+    {% if editable %}<button type="button" id="ve-save" class="ve-primary">Save draft</button>{% endif %}
+    <details class="ve-more"><summary aria-label="More actions">⋯</summary><div>
+      <a href="{% url 'studio:cms_preview' page.pk %}" target="_blank" rel="noopener" id="ve-saved-preview">Open saved preview</a>
+      <a href="{% url 'studio:core_page_change' page.pk %}?advanced=1">Advanced record form</a>
+      <a href="{% url 'studio:core_page_history' page.pk %}">Edit history</a>
+      {% if page.source_path %}<a href="https://www.wallnfloor.com/{{ page.source_path }}" target="_blank" rel="noopener">Open original public page</a>{% endif %}
+      {% if can_approve and approved %}<a id="ve-export" href="{% url 'studio:cms_export' page.pk %}">Download staging ZIP</a>{% endif %}
+      {% if editable %}<form method="post" id="ve-workflow" action="{% url 'studio:cms_workflow' page.pk %}">{% csrf_token %}
+        {% if page.status == 'draft' %}<button name="action" value="review">Submit for review</button>{% elif page.status == 'review' %}{% if can_approve %}<button name="action" value="approve">Approve staging revision</button>{% endif %}<button name="action" value="reopen">Return to draft</button>{% else %}<button name="action" value="reopen">Reopen draft</button>{% endif %}
+      </form>{% endif %}
+    </div></details>
+  </div>
+</header>
+{% if messages %}<div class="ve-messages">{% for message in messages %}<div>{{ message }}</div>{% endfor %}</div>{% endif %}
+<div class="ve-workbar"><div class="ve-tools">
+  <button type="button" id="ve-toggle-outline" aria-expanded="true" aria-label="Toggle document outline">☰ Outline</button>
+  {% if editable %}<button type="button" id="ve-add" class="ve-add">＋ Add block</button><button type="button" id="ve-undo" aria-label="Undo" title="Undo">↶</button><button type="button" id="ve-redo" aria-label="Redo" title="Redo">↷</button>{% endif %}
+  <div id="ve-format" class="ve-format" aria-label="Text formatting" {% if not editable %}hidden{% endif %}>
+    <button type="button" data-format="bold" title="Bold" aria-label="Bold"><b>B</b></button><button type="button" data-format="italic" title="Italic" aria-label="Italic"><i>I</i></button><button type="button" data-format="underline" title="Underline" aria-label="Underline"><u>U</u></button><button type="button" data-format="createLink" title="Insert link" aria-label="Insert link">Link</button><button type="button" data-format="removeFormat" title="Remove formatting" aria-label="Remove formatting">Clear</button>
+  </div></div><div class="ve-work-end"><span id="ve-status" role="status" aria-live="polite">Saved draft</span><button type="button" id="ve-toggle-inspector" aria-expanded="true">Settings</button></div>
+</div>
+<div class="ve-workspace" id="ve-workspace">
+<aside class="ve-outline" id="ve-outline"><div class="ve-panel-heading"><h2>Document</h2><small>Drag to reorder</small></div><button class="ve-outline-top" type="button" id="ve-hero-outline">Title &amp; hero</button><button class="ve-outline-top" type="button" id="ve-body-outline">Introduction</button><div id="ve-outline-list" class="ve-outline-list"></div></aside>
+<main class="ve-canvas-zone" id="ve-canvas-zone"><div class="ve-canvas" id="ve-canvas" data-device="desktop"><div id="ve-document" class="wf-document"></div></div></main>
+<aside class="ve-inspector" id="ve-inspector"><div class="ve-tabs"><button type="button" data-tab="block" aria-selected="true">Block</button><button type="button" data-tab="page" aria-selected="false">Page</button><button type="button" data-tab="seo" aria-selected="false">SEO</button></div><div id="ve-inspector-content" class="ve-inspector-content"></div></aside>
+</div>
+<dialog id="ve-inserter" class="ve-dialog"><div class="ve-dialog-head"><h2>Add a block</h2><button type="button" data-close="ve-inserter" aria-label="Close">×</button></div><div id="ve-block-options" class="ve-block-options"></div></dialog>
+<dialog id="ve-media" class="ve-dialog ve-media"><div class="ve-dialog-head"><div><h2>Media library</h2><small>Choose an existing image or upload a new one</small></div><button type="button" data-close="ve-media" aria-label="Close">×</button></div>
+<div class="ve-media-tools"><input type="search" id="ve-media-search" placeholder="Search images" aria-label="Search images">{% if editable and state.canUpload %}<button type="button" id="ve-upload-toggle">Upload image</button>{% endif %}</div>
+{% if editable and state.canUpload %}<form id="ve-upload-form" class="ve-upload" hidden><label>Image file<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label><label>Title<input name="title" maxlength="180"></label><label>Alternative text<input name="alt" maxlength="250"></label><label>License / usage note<input name="license"></label><label class="ve-check"><input name="rights" type="checkbox" value="1"> I confirm usage rights</label><button class="ve-primary" type="submit">Upload and use image</button></form>{% endif %}
+<div id="ve-media-error" role="status"></div><div id="ve-media-grid" class="ve-media-grid"></div><div class="ve-pagination"><button type="button" id="ve-media-prev">Previous</button><span id="ve-media-count"></span><button type="button" id="ve-media-next">Next</button></div></dialog>
+<noscript>JavaScript is required for the visual editor. <a href="{% url 'studio:core_page_change' page.pk %}?advanced=1">Open the advanced form</a>.</noscript>
+</body></html>

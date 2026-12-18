@@ -6,6 +6,9 @@ django.setup()
 from django.contrib.auth import get_user_model
 from playwright.sync_api import sync_playwright
 from pathlib import Path
+import io,re
+from PIL import Image
+from core.models import Page, ContentBlock
 from uuid import uuid4
 from django.contrib.auth.models import Permission
 User=get_user_model()
@@ -14,6 +17,9 @@ password=uuid4().hex+uuid4().hex
 user=User.objects.create_superuser(username,"qa@example.test",password)
 limited=User.objects.create_user(username+"-limited",password=password,is_staff=True)
 limited.user_permissions.add(Permission.objects.get(content_type__app_label="core",codename="view_page"))
+fixture=Page.objects.create(title="QA Visual Draft",slug="qa-visual-"+uuid4().hex[:10],kind="blog",seo_title="QA visual",seo_description="QA description")
+ContentBlock.objects.create(page=fixture,kind="text",heading="First section",text="First paragraph",position=10)
+ContentBlock.objects.create(page=fixture,kind="text",heading="Second section",text="Second paragraph",position=20)
 out=Path("qa-screenshots");out.mkdir(exist_ok=True)
 base="http://127.0.0.1:8090"
 checks=0
@@ -43,8 +49,69 @@ try:
             assert page.locator('.wf-nav-link.is-active',has_text="Content pages").count()==1
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"list overflow {width}"
             page.locator("#result_list tbody th a").first.click()
-            page.locator("#id_title").wait_for()
-            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"form overflow {width}"
+            page.locator("#ve-document h1").wait_for()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"visual editor overflow {width}"
+            page.goto(base+f"/admin/content/{fixture.pk}/edit/")
+            page.locator("#ve-document h1").wait_for()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"visual fixture overflow {width}"
+            page.screenshot(path=str(out/f"visual-editor-{width}.png"),full_page=False)
+            if width==1440:
+                page.locator("#ve-document h1").fill("Updated visual guide")
+                page.locator('[data-block-index="0"] .doc-copy').fill("Edited from the canvas")
+                page.locator('[data-block-index="0"] .doc-heading').click()
+                page.get_by_role("button",name="↓ Down",exact=True).click()
+                assert page.locator('[data-block-index="0"] .doc-heading').inner_text()=="Second section"
+                page.get_by_role("button",name="Page",exact=True).click()
+                page.get_by_label("Theme",exact=True).select_option("light")
+                assert page.locator("#ve-document").get_attribute("data-theme")=="light"
+                slider=page.get_by_label(re.compile("Default block spacing"))
+                slider.evaluate("(e)=>{e.value=38;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}")
+                assert page.locator("#ve-document").evaluate("e=>e.style.getPropertyValue('--doc-gap')")=="38px"
+                page.get_by_role("button",name="Add block",exact=False).first.click()
+                page.locator("#ve-inserter").get_by_role("button",name=re.compile("Separator")).click()
+                assert page.locator("#ve-document .doc-separator").count()==1
+                page.locator("#ve-add").click()
+                page.locator("#ve-inserter").get_by_role("button",name=re.compile("Image")).click()
+                page.locator("#ve-media").wait_for(state="visible")
+                page.locator("#ve-upload-toggle").click()
+                buf=io.BytesIO();Image.new("RGB",(320,240),"#a99d89").save(buf,"PNG")
+                page.locator("#ve-upload-form input[name=image]").set_input_files({"name":"qa-room.png","mimeType":"image/png","buffer":buf.getvalue()})
+                page.locator("#ve-upload-form input[name=title]").fill("QA image")
+                page.locator("#ve-upload-form input[name=alt]").fill("A sample room")
+                page.locator("#ve-upload-form input[name=license]").fill("QA synthetic image")
+                page.locator("#ve-upload-form input[name=rights]").check()
+                page.get_by_role("button",name="Upload and use image").click()
+                page.locator("#ve-media").wait_for(state="hidden")
+                page.locator("#ve-document .doc-photo").wait_for()
+                page.get_by_role("button",name="Save draft",exact=True).click()
+                page.wait_for_function("document.querySelector('#ve-status').textContent.includes('saved') && document.querySelector('#ve-save').disabled")
+                page.reload()
+                page.locator("#ve-document h1").wait_for()
+                assert page.locator("#ve-document h1").inner_text()=="Updated visual guide"
+                assert page.locator("#ve-document").get_attribute("data-theme")=="light"
+                assert page.locator("#ve-document .doc-separator").count()==1
+                assert page.locator("#ve-document .doc-photo").count()==1
+                assert page.locator('[data-block-index="0"] .doc-heading').inner_text()=="Second section"
+                page.get_by_role("button",name="Mobile",exact=True).click()
+                assert page.locator("#ve-canvas").get_attribute("data-device")=="mobile"
+                page.get_by_role("button",name="Preview layout",exact=True).click()
+                assert page.locator("#ve-workspace").evaluate("e=>e.classList.contains('is-preview')")
+                page.goto(base+f"/admin/content/{fixture.pk}/preview/")
+                assert page.locator(".wf-document").get_attribute("data-theme")=="light"
+                assert page.locator(".doc-separator").count()==1
+                assert page.locator(".doc-photo").count()==1
+                page.locator(".doc-photo").scroll_into_view_if_needed()
+                page.wait_for_function("document.querySelector('.doc-photo').naturalWidth>0")
+                page.screenshot(path=str(out/"visual-saved-preview.png"),full_page=True)
+                # Real imported content: visual canvas displays complete ordered blocks.
+                imported=Page.objects.filter(imported_at__isnull=False).first()
+                if imported:
+                    page.goto(base+f"/admin/content/{imported.pk}/edit/")
+                    page.locator("#ve-document h1").wait_for()
+                    assert page.locator(".doc-block[data-block-index]").count()==imported.blocks.count()
+                    page.screenshot(path=str(out/"visual-imported-article.png"),full_page=False)
+                checks+=9
+            checks+=1
             assert not errors,errors
             page.goto(base+"/admin/monetization/")
             page.get_by_role("heading",name="Advertisement Manager").wait_for()
@@ -79,4 +146,5 @@ try:
         browser.close()
     print(f"{checks} browser regression checks passed")
 finally:
+    fixture.delete()
     User.objects.filter(pk__in=[user.pk,limited.pk]).delete()

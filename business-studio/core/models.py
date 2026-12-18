@@ -28,6 +28,7 @@ class Page(models.Model):
     body = models.TextField(blank=True, help_text='Plain-text opening paragraphs. Add ordered sections below.')
     excerpt = models.TextField(blank=True, help_text='Short introduction for the page hero.')
     hero = models.ForeignKey('MediaAsset', null=True, blank=True, on_delete=models.PROTECT, related_name='hero_pages')
+    appearance = models.JSONField(default=dict, blank=True, editable=False)
     imported_at = models.DateTimeField(null=True, blank=True, editable=False)
     source_digest = models.CharField(max_length=64, blank=True, editable=False)
     seo_title = models.CharField(max_length=220, blank=True)
@@ -197,11 +198,13 @@ class DirectCampaign(models.Model):
 class ContentBlock(models.Model):
     page = models.ForeignKey(Page, on_delete=models.CASCADE, related_name='blocks')
     position = models.PositiveIntegerField(default=0)
-    kind = models.CharField(max_length=12, choices=[('text','Text section'),('image','Image and caption'),('faq','FAQ'),('card','Collection card'),('link','Related link'),('table','Table (text)')], default='text')
+    kind = models.CharField(max_length=12, choices=[('text','Text section'),('heading','Heading'),('image','Image and caption'),('faq','FAQ'),('card','Collection card'),('link','Related link'),('table','Table (text)'),('separator','Separator'),('spacer','Spacer')], default='text')
     heading = models.CharField(max_length=220, blank=True)
     text = models.TextField(blank=True)
     image = models.ForeignKey(MediaAsset, null=True, blank=True, on_delete=models.PROTECT)
     target = models.ForeignKey(Page, null=True, blank=True, on_delete=models.PROTECT, related_name='linked_blocks')
+    appearance = models.JSONField(default=dict, blank=True, editable=False)
+    rich_text = models.TextField(blank=True, editable=False)
     class Meta:
         ordering = ['position','pk']
     def __str__(self): return self.heading or self.get_kind_display()
@@ -209,7 +212,7 @@ class ContentBlock(models.Model):
         super().clean()
         if self.kind in ('image','card') and not self.image_id:
             raise ValidationError({'image':'Choose an image for this block.'})
-        if self.kind in ('faq','card','link') and not self.heading.strip():
+        if self.kind in ('heading','faq','card','link') and not self.heading.strip():
             raise ValidationError({'heading':'A heading is required.'})
         if self.kind in ('card','link') and not self.target_id:
             raise ValidationError({'target':'Choose an internal page.'})

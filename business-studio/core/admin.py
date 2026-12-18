@@ -4,7 +4,8 @@ from .models import Category, Page, MenuLink, MediaAsset, Product, CalculatorRat
 from django.urls import reverse, path
 from django.core.exceptions import PermissionDenied
 from .ad_manager import manager_view
-from . import cms
+from . import cms, visual_editor
+from django.shortcuts import redirect
 from django.contrib.admin.models import LogEntry
 
 # Only expose models the current staff member is permitted to use.
@@ -45,6 +46,12 @@ class StudioAdmin(admin.AdminSite):
             path("content/<int:pk>/preview/", self.admin_view(lambda request, pk: cms.preview(self,request,pk)), name="cms_preview"),
             path("content/<int:pk>/workflow/", self.admin_view(lambda request, pk: cms.workflow(self,request,pk)), name="cms_workflow"),
             path("content/<int:pk>/export/", self.admin_view(lambda request, pk: cms.export(self,request,pk)), name="cms_export"),
+            path("content/new/", self.admin_view(lambda request: visual_editor.new_page(self,request)), name="cms_visual_new"),
+            path("content/<int:pk>/edit/", self.admin_view(lambda request, pk: visual_editor.visual(self,request,pk)), name="cms_visual"),
+            path("content/<int:pk>/save/", self.admin_view(visual_editor.save), name="cms_visual_save"),
+            path("content/media/", self.admin_view(visual_editor.media), name="cms_visual_media"),
+            path("content/upload/", self.admin_view(visual_editor.upload), name="cms_visual_upload"),
+            path("content/font/<str:name>/", self.admin_view(visual_editor.font_view), name="cms_font"),
             path("content/image/<int:pk>/", self.admin_view(lambda request, pk: cms.image_view(self,request,pk)), name="cms_image"),
         ] + super().get_urls()
 
@@ -135,8 +142,20 @@ class PageAdmin(admin.ModelAdmin):
     def save_model(self,request,obj,form,change):
         if change: obj.status='draft'
         super().save_model(request,obj,form,change)
+    def save_formset(self,request,form,formset,change):
+        if formset.model is ContentBlock:
+            for block_form in formset.forms:
+                if 'text' in block_form.changed_data and block_form.instance.pk:
+                    block_form.instance.rich_text=''
+        super().save_formset(request,form,formset,change)
+    def add_view(self,request,form_url='',extra_context=None):
+        if request.method=='GET' and request.GET.get('advanced')!='1' and '_popup' not in request.GET and cms.can_read(request.user) and self.has_add_permission(request):
+            return redirect('studio:cms_visual_new')
+        return super().add_view(request,form_url,extra_context)
     def change_view(self,request,object_id,form_url='',extra_context=None):
         obj=self.get_object(request,object_id)
+        if obj and request.method=='GET' and request.GET.get('advanced')!='1' and '_popup' not in request.GET and cms.can_read(request.user):
+            return redirect('studio:cms_visual',pk=obj.pk)
         context={'cms_read':cms.can_read(request.user),'cms_approve':request.user.has_perm('core.approve_page_revision'),'cms_revision':obj.revisions.first() if obj else None}
         return super().change_view(request,object_id,form_url,{**(extra_context or {}),**context})
 @admin.register(Product, site=studio_admin)
