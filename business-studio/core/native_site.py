@@ -452,7 +452,7 @@ def render_file(path,config,root=None):
     return NativePage(source,path,config,_default_quote_urls(root)).render()
 
 
-def build_bundle(root=None, revision_ids=()):
+def build_bundle(root=None, revision_ids=(), *, published=False):
     root=Path(root or settings.STUDIO_SITE_ROOT).resolve()
     from .models import PageRevision, MediaAsset
     selected={}
@@ -466,7 +466,7 @@ def build_bundle(root=None, revision_ids=()):
         page=revision.page
         target=cms.target_path(page)
         try:
-            payload,latest=cms.approved_archive(page)
+            payload,latest=cms.approved_archive(page,published=published)
         except (ValidationError,MediaAsset.DoesNotExist) as exc:
             raise ValidationError(f'{target}: {exc}') from exc
         if latest.pk!=revision.pk or target in selected:

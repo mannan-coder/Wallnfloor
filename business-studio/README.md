@@ -1,6 +1,6 @@
 # Wall & Floor Business Studio — development foundation
 
-This isolated Django application is **not** the production public website. The existing static website and production release branch remain unchanged. No ad scripts, AI API requests, paid services, social posting, or live publishing are performed.
+This isolated Django application is **not** the production public website. The existing static website and production release branch remain unchanged. Live publishing is disabled until a release directory and web server are configured. No ad scripts, AI requests, paid services or social posting are enabled.
 
 ## Run on Windows PowerShell
 From repository root:
@@ -221,3 +221,54 @@ http://127.0.0.1:8090/admin/native-site/. The ZIP must be overlaid on a separate
 copy of the matching original site, not on the live hosting account. Original
 HTML body has not been replaced by the visual editor; draft content and new CMS
 pages still require a separate reviewed publication workflow.
+
+## Batch 4 publication and recovery
+
+Content Studio → Publish website & backups (/admin/publish/) is restricted to
+active staff superusers. The Windows development workflow still supports
+preview and ZIP exports. Publication uses a Linux filesystem shared by Django,
+the worker and the static web server. It does not upload over FTP or configure
+a hosting account.
+
+### Initial setup
+
+1. Back up the existing public site, database and uploads independently.
+   Use a private directory outside the checkout and document root, for example
+   /srv/wallnfloor-releases. Put the complete public static site including
+   media, fonts, JS, CSS and sitemap.xml in its baseline directory. Never copy
+   the application, database, credentials or repository metadata there.
+   HTML bytes must match the imported website checkout. Baseline stays intact.
+2. From the private directory, run `ln -s baseline current` once. Set
+   STUDIO_RELEASE_ROOT to the absolute private directory for Django and the
+   worker. Give the service user write access and the static server read
+   access to the website. Serve only current/ as the document root. Prevent
+   script execution and directory listings. Never expose sibling files.
+   Test the symlink switch on a private host before directing live traffic.
+3. Use production settings, PostgreSQL and a stable private STUDIO_SECRET_KEY.
+   Preserve the signing key with the backups. For isolated local tests only,
+   a .local-test-only file in the private directory allows DEBUG mode.
+4. Run `python manage.py publish_due` every minute using a system timer or
+   cron in the same virtual environment, working directory and settings.
+   Monitor nonzero exits. Only one scheduled release is allowed at a time.
+   Stale or altered releases stay blocked until cancelled and reviewed again.
+5. Provision disk space for a full copy per release. Monitor storage and
+   retain separate off-host backups. The restore button covers website files,
+   not the database, editor history, secrets or user uploads.
+
+### Editorial workflow
+
+Review navigation and the combined staging ZIP first. Select every approved
+CMS page that should be online. Previously active matching revisions are
+selected automatically. Unchanged original pages keep the native runtime.
+A selected replacement uses the entire CMS template. Staging banners and
+noindex are omitted for published CMS pages. Publish now or schedule in PKT.
+New pages enter the sitemap on publication. Re-approve affected pages after
+navigation changes. To unpublish, remove incoming menu links, deselect the
+page and confirm its removal under Unpublish. A replaced original returns to
+its baseline body with current navigation. A CMS-only page disappears.
+
+Backups are prior static releases. Restore checks the signed inventory before
+switching the current link. The displaced release remains available for
+recovery. Restore does not modify CMS drafts. If a schedule is pending,
+cancel it before switching releases. For an offline drill use
+`python manage.py test core.test_combined core.test_native_site core.test_releases`.

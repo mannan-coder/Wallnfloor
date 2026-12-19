@@ -1,0 +1,48 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<style>
+#release{max-width:960px;line-height:1.6}#release section{border:1px solid var(--hairline-color);padding:18px;margin:16px 0}
+#release label{display:block;padding:9px 0;overflow-wrap:anywhere}#release button{padding:12px 18px;cursor:pointer;margin:5px 0}
+#release input[type=datetime-local]{padding:9px;max-width:95%}#release small{overflow-wrap:anywhere}
+#release summary{cursor:pointer;font-weight:bold}#release .go{background:#ae1621;color:white;border:0}
+</style>
+<div id="release">
+<a href="{% url 'studio:native_site' %}">← Preview &amp; staging</a>
+{% if error %}<p class="errornote">{{ error }} Staging downloads remain available.</p>
+{% else %}
+<p><strong>{% if sandbox %}Local test site{% else %}Live publication{% endif %}</strong> · <small>{{ current }}</small></p>
+{% if job %}
+<section><h2>Scheduled for {{ due|date:"j M Y, H:i" }} PKT</h2>
+<p>The publication worker rechecks approvals before activation. Check the worker log if overdue.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="current" value="{{ current }}"><input type="hidden" name="job" value="{{ job }}">
+<button name="action" value="cancel">Cancel schedule</button></form></section>
+{% else %}
+<form method="post">{% csrf_token %}
+<input type="hidden" name="current" value="{{ current }}"><input type="hidden" name="config" value="{{ config }}">
+<section><h2>Approved pages</h2>
+<p>All saved navigation, logo and footer changes are included. Select the full set of CMS pages to keep online. Replacements use the complete CMS template.</p>
+{% for warning in warnings %}<p>{{ warning }}</p>{% endfor %}
+{% for row in rows %}<label><input type="checkbox" name="revision" value="{{ row.key }}" {% if row.checked %}checked{% endif %}>
+{{ row.title }} · r{{ row.key }} · {% if row.replaces %}Replace{% else %}Add{% endif %} {{ row.path }}</label>
+{% empty %}<p>No approved pages. You can still publish navigation.</p>{% endfor %}
+{% if active %}<details><summary>Unpublish a page</summary>
+<p>Untick the approved page above and confirm it below. Original pages revert to the baseline. CMS-only pages are removed. Remove menu links to deleted pages first.</p>
+{% for path,key in active.items %}<label><input type="checkbox" name="remove" value="{{ path }}">Unpublish {{ path }} · r{{ key }}</label>{% endfor %}</details>{% endif %}
+</section>
+<section><h2>Publish now or schedule</h2>
+<label><input type="checkbox" required name="confirm" value="yes"> I reviewed the staging copy and confirm these changes.</label>
+<button class="go" name="action" value="publish">Publish now</button>
+<details><summary>Schedule for later</summary>
+<label>Pakistan time <input type="datetime-local" name="due"></label>
+<button name="action" value="schedule">Schedule release</button></details></section>
+</form>
+<section><h2>Backups &amp; rollback</h2>
+{% for backup in backups %}<details><summary>{{ backup.created }} · {{ backup.pages|length }} CMS page(s)</summary>
+<small>{{ backup.name }}</small>
+<form method="post">{% csrf_token %}<input type="hidden" name="current" value="{{ current }}">
+<input type="hidden" name="backup" value="{{ backup.name }}">
+<label><input type="checkbox" required> Replace the entire website with this version</label>
+<button name="action" value="restore">Restore backup</button></form></details>
+{% empty %}<p>The current site is retained automatically on the first publication.</p>{% endfor %}</section>
+{% endif %}{% endif %}</div>
+{% endblock %}

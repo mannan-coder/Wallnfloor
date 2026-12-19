@@ -1,5 +1,6 @@
 {% extends "admin/base_site.html" %}
 {% block content %}
+{% if request.user.is_superuser %}<p><a class="button" href="{% url 'studio:publish_site' %}">Publish website &amp; backups</a></p>{% endif %}
 <div style="max-width:1080px">
 <p>Preview the original website with saved global navigation, logos and footer. The original page content, scripts, videos and calculators are retained. Visual editor body drafts are not included in this preview.</p>
 <p><a href="{% url 'studio:core_menulink_changelist' %}">← Navigation & logos</a> · <a href="{% url 'studio:cms_home' %}">Content Studio</a></p>

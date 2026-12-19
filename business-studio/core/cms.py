@@ -262,7 +262,7 @@ def export(site,request,pk):
         return HttpResponse(str(exc),status=409,content_type='text/plain')
 
 
-def approved_archive(page):
+def approved_archive(page, *, published=False):
     """Validate the latest approval for both single and multi-page downloads."""
     revision=page.revisions.first()
     if page.status!='approved' or not revision:
@@ -276,7 +276,7 @@ def approved_archive(page):
             raise ValidationError('Original source changed or has not been imported. Re-import/review before exporting.')
     buffer=io.BytesIO()
     with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr(data['path'],render_to_string('studio/cms_page.html',{'content':revision.content,'preview':False,'font_base':'cms-assets/','font_suffix':''}))
+        archive.writestr(data['path'],render_to_string('studio/cms_page.html',{'content':revision.content,'preview':False,'published':published,'font_base':'cms-assets/','font_suffix':''}))
         from .visual_editor import FONT_NAMES,font_path
         for name in FONT_NAMES:
             try: archive.writestr('cms-assets/'+name,font_path(name).read_bytes())

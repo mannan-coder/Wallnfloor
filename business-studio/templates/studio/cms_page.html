@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ content.seo_title|default:content.title }}</title><meta name="description" content="{{ content.seo_description }}"><meta name="robots" content="noindex,nofollow">
+<title>{{ content.seo_title|default:content.title }}</title><meta name="description" content="{{ content.seo_description }}">{% if not published %}<meta name="robots" content="noindex,nofollow">{% endif %}
 <link rel="canonical" href="{{ content.canonical }}"><meta property="og:title" content="{{ content.title }}"><meta property="og:description" content="{{ content.seo_description }}">
 <style>body{margin:0}.preview{background:#f1dfbc;padding:10px 20px;color:#211b16;text-align:center;font:14px/1.5 system-ui,sans-serif}.preview a{color:#8f1b1b}{% include "studio/document_style.html" %}</style></head><body>
-{% if preview %}<div class="preview">Private CMS preview · Saved draft only · <a href="{{ edit_url }}">Return to editor</a></div>{% else %}<div class="preview">Staging preview — not for production deployment</div>{% endif %}
+{% if preview %}<div class="preview">Private CMS preview · Saved draft only · <a href="{{ edit_url }}">Return to editor</a></div>{% elif not published %}<div class="preview">Staging preview — not for production deployment</div>{% endif %}
 <div class="wf-document" data-theme="{{ content.design.theme }}" data-lines="{{ content.design.section_lines|yesno:'true,false' }}" style="{{ content.css }}">
 {% include "studio/bar.html" with nav=content.nav area="header" %}
 <main class="doc-inner"><section class="doc-hero"><span class="doc-kicker">{{ content.category|default:"Wall & Floor" }}{% if content.kind == 'blog' %} / The Journal{% endif %}</span><h1>{{ content.title }}</h1>{% if content.excerpt %}<p>{{ content.excerpt }}</p>{% endif %}{% if content.hero %}{% if content.hero.unavailable %}<div class="doc-missing">Hero image unavailable; review the media record.</div>{% else %}<img src="{{ content.hero.name }}" alt="{{ content.hero.alt }}">{% endif %}{% endif %}</section>

@@ -88,3 +88,21 @@ class NativeSiteTests(TestCase):
         with zipfile.ZipFile(BytesIO(data)) as archive:
             self.assertEqual(set(archive.namelist()),{'index.html','blinds-calculator.html','CMS-NATIVE-STAGING.json'})
             self.assertEqual(json.loads(archive.read('CMS-NATIVE-STAGING.json')),manifest)
+
+    def test_every_original_in_navigation_release(self):
+        data,manifest=native_site.build_bundle()
+        expected=set(Page.objects.values_list('source_path',flat=True))
+        self.assertEqual(len(expected),148)
+        self.assertEqual({entry['path'] for entry in manifest['pages']},expected)
+        with zipfile.ZipFile(BytesIO(data)) as archive:
+            for name in sorted(expected):
+                with self.subTest(page=name):
+                    before=BeautifulSoup((self.root/name).read_text(encoding='utf8'),'html.parser')
+                    after=BeautifulSoup(archive.read(name).decode('utf8'),'html.parser')
+                    for selector in ('script','form,video,audio','title,h1,link[rel=canonical]',
+                                     '.wf-split-header button','img:not(header img):not(footer img)'):
+                        self.assertEqual(list(map(str,before.select(selector))),
+                                         list(map(str,after.select(selector))),selector)
+                    for selector in ('.wf-split-header .wf-logo','.wf-footer-container',
+                                     '.wf-header-actions a.wf-btn--primary'):
+                        self.assertEqual(len(after.select(selector)),1,selector)
