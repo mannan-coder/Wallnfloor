@@ -106,3 +106,16 @@ class NativeSiteTests(TestCase):
                     for selector in ('.wf-split-header .wf-logo','.wf-footer-container',
                                      '.wf-header-actions a.wf-btn--primary'):
                         self.assertEqual(len(after.select(selector)),1,selector)
+
+
+class PreviewStartupTests(TestCase):
+    def test_preview_settings_pass_django_checks(self):
+        """Use a fresh process so this checks the actual preview app registry."""
+        import subprocess
+        import sys
+        result = subprocess.run(
+            [sys.executable, 'manage.py', 'check', '--settings=studio.native_preview_settings'],
+            cwd=Path(__file__).resolve().parent.parent,
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

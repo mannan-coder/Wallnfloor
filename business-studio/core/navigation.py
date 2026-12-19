@@ -1,5 +1,4 @@
 from django import forms
-from django.contrib.admin.models import LogEntry, CHANGE
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.http import JsonResponse
@@ -127,6 +126,7 @@ def builder(request,site):
     layout.save()
     MenuLink.objects.filter(pk__in=pending).delete()
     for row in changes: row.save()
+    from django.contrib.admin.models import LogEntry, CHANGE
     LogEntry.objects.log_actions(user_id=request.user.pk,queryset=SiteLayout.objects.filter(pk=1),
         action_flag=CHANGE,change_message=f'Updated global navigation and branding. {len(changes)} links, {len(pending)} removed.')
     saved=state(layout,list(qs.all()))

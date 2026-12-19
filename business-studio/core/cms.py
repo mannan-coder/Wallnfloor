@@ -4,7 +4,6 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.admin.models import LogEntry, CHANGE
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.http import Http404, HttpResponse
@@ -135,6 +134,7 @@ def require_read(request):
     if not can_read(request.user): raise PermissionDenied
 
 def log(request,page,message):
+    from django.contrib.admin.models import LogEntry, CHANGE
     LogEntry.objects.log_actions(user_id=request.user.pk,queryset=Page.objects.filter(pk=page.pk),action_flag=CHANGE,change_message=message)
 
 def cms_home(site,request):
