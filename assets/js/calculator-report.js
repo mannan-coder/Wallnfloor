@@ -2,6 +2,24 @@
 function init(){const get=id=>document.getElementById(id),box=get("c-box");if(!box||box.dataset.wfReady)return;const cat=box.dataset.category,cfg=CONFIG[cat];if(!cfg)return;box.dataset.wfReady="1";const error=get("c-error"),quote=get("c-wa");
 function clear(){box.hidden=true;error.hidden=true;error.textContent="";quote.removeAttribute("href");}
 function fail(msg){error.textContent=msg;error.hidden=false;}
+const selector=get('c-tier'),info=get('wf-product-info');
+function describe(){
+ const selected=window.WFCalc?.RATES[cat].tiers[selector.value];
+ if(!info||!selected)return;
+ const item=selected.product;
+ info.replaceChildren();
+ if(item){
+   if(item.image){
+     const img=document.createElement('img');
+     img.src=item.image.name;img.alt=item.image.alt;img.width=90;img.style.display='block';info.append(img);
+   }
+   info.append(document.createTextNode(item.description+' · '+item.stock+' '+WFCalc.RATES[cat].unit+' available. Confirm stock before purchase. '));
+ }
+ const pct=selected.installPct??WFCalc.RATES[cat].installPct;
+ info.append(document.createTextNode('Installation '+Number((pct*100).toFixed(2))+'%'+(cfg.fixed.wastage!=null?' · Cutting '+(selected.wastage??10)+'%':'')));
+}
+selector.addEventListener('change',describe);
+describe();
 const scope=window.WFScope?.mount(document.querySelector("#estimate .wf-fixed-allowance"),cat,"c",clear);
 for(const id of [...Object.values(cfg.fields),"tier","extra-min","extra-max"]){const e=get("c-"+id);e.addEventListener("input",clear);e.addEventListener("change",clear);}
 function render(id,rows){const list=get(id);list.replaceChildren();for(const [label,value] of rows){const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;row.append(dt,dd);list.appendChild(row);}}
@@ -12,15 +30,15 @@ const extraMin=n("extra-min",0),extraMax=n("extra-max",extraMin);
 const i={...cfg.fixed,tier:get("c-tier").value,extraMin,extraMax};
 for(const [k,id] of Object.entries(cfg.fields))i[k]=n(id,optional.has(id)?0:NaN);
 const selected=scope?.read();if(selected!==undefined)i.surfaces=selected;
-const r=WFCalc.estimate(cat,i);if(!r){fail("Select at least one surface and check positive measurements, opening areas, material dimensions and additional costs.");return;}
+const r=WFCalc.estimate(cat,i);if(!r){if(WFCalc.RATES[cat].tiers[i.tier]?.product){fail("Check measurements and available stock. Choose a different material if the required quantity exceeds stock.");return;}fail("Select at least one surface and check positive measurements, opening areas, material dimensions and additional costs.");return;}
 const f=n=>Number(n.toFixed(2)).toLocaleString("en-PK"),money=(a,b)=>WFCalc.fmtPKR(a)+" – "+WFCalc.fmtPKR(b);let q=[];
-switch(cat){case "wallpaper":{const m=r.measurement;q=[["Gross wall area",f(r.area)+" sq.ft"],["Roll dimensions",f(i.rollWidth)+" cm × "+f(i.rollLength)+" m"],["Pattern repeat",f(i.repeat)+" cm"],["Full-height drops",String(m.baseDrops)],["10% cutting allowance",String(m.requiredDrops-m.baseDrops)+" extra drops"],["Trimmed drop length",m.dropLength===null?"Multiple cut lengths":f(m.dropLength)+" m"],["Drops per roll",m.dropsPerRoll===null?"Varies by cut length":String(m.dropsPerRoll)],["Rolls before allowance",String(m.baseRolls)]];break;}
-case "flooring":q=[["Actual floor area",f(r.area)+" sq.ft"],["10% cutting allowance",f(r.area*.1)+" sq.ft"],["Pack coverage",i.packArea?f(i.packArea)+" sq.ft":"Area-based"]];break;
-case "wall-panel":q=[["Actual wall area",f(r.area)+" sq.ft"],["Cutting allowance","10%"],["Stock panel dimensions",i.panelWidth?f(i.panelWidth)+" × "+f(i.panelHeight)+" ft":"Area-based"],["Base allowance area",f(r.area*.1)+" sq.ft"]];break;
+switch(cat){case "wallpaper":{const m=r.measurement;q=[["Gross wall area",f(r.area)+" sq.ft"],["Roll dimensions",f(i.rollWidth)+" cm × "+f(i.rollLength)+" m"],["Pattern repeat",f(i.repeat)+" cm"],["Full-height drops",String(m.baseDrops)],[f(r.wastage)+"% cutting allowance",String(m.requiredDrops-m.baseDrops)+" extra drops"],["Trimmed drop length",m.dropLength===null?"Multiple cut lengths":f(m.dropLength)+" m"],["Drops per roll",m.dropsPerRoll===null?"Varies by cut length":String(m.dropsPerRoll)],["Rolls before allowance",String(m.baseRolls)]];break;}
+case "flooring":q=[["Actual floor area",f(r.area)+" sq.ft"],[f(r.wastage)+"% cutting allowance",f(r.area*r.wastage/100)+" sq.ft"],["Pack coverage",i.packArea?f(i.packArea)+" sq.ft":"Area-based"]];break;
+case "wall-panel":q=[["Actual wall area",f(r.area)+" sq.ft"],["Cutting allowance",f(r.wastage)+"%"],["Stock panel dimensions",i.panelWidth?f(i.panelWidth)+" × "+f(i.panelHeight)+" ft":"Area-based"],["Base allowance area",f(r.area*r.wastage/100)+" sq.ft"]];break;
 case "blinds":q=[["Window dimensions",f(i.length)+" × "+f(i.width)+" ft"],["Windows",String(i.qty)],["Actual total area",f(r.area)+" sq.ft"],["Minimum billable area per window",f(i.minimumArea)+" sq.ft"]];break;
 case "curtains":q=[["Track width",f(i.length)+" ft"],["Drop height",f(i.width)+" ft"],["Fullness",f(i.fullness)+"×"],["Hems",f(i.hem)+" ft"],["Fabric width",i.fabricWidth?f(i.fabricWidth)+" ft":"Area-based"],["Base gathered area",f(r.area)+" sq.ft"]];break;
 case "ceiling":q=[["Actual ceiling area",f(r.area)+" sq.ft"],["Extra cutting allowance","Not applied"]];break;
-case "moulding":q=[["Selected trim length",f(r.area)+" ft"],["Additional trim",f(i.extraLength)+" ft"],["10% cutting allowance",f((r.area+i.extraLength)*.1)+" ft"],["Stock length",i.stockLength?f(i.stockLength)+" ft":"Length-based"]];break;}
+case "moulding":q=[["Selected trim length",f(r.area)+" ft"],["Additional trim",f(i.extraLength)+" ft"],[f(r.wastage)+"% cutting allowance",f((r.area+i.extraLength)*r.wastage/100)+" ft"],["Stock length",i.stockLength?f(i.stockLength)+" ft":"Length-based"]];break;}
 if(r.surfaces){
  const unit=cat==='flooring'?'Floor':cat==='ceiling'?'Ceiling':cat==='blinds'||cat==='curtains'?'Window':'Wall';
  const wall=cat==='wallpaper'||cat==='wall-panel';
@@ -30,6 +48,6 @@ if(r.surfaces){
  if(wall&&r.openings>0)q.push(['Recorded openings',f(r.openings)+' sq.ft'],['Net wall area (reference)',f(r.netArea)+' sq.ft']);
  if(cat==='wallpaper'&&r.measurement.groups?.length>1)for(const g of r.measurement.groups)q.push(['Cut length '+f(g.dropLength)+' m',g.requiredDrops+' drops · '+g.rolls+' rolls']);
 }
-q.push(["Estimated purchase quantity",r.qtyLabel]);const rate=WFCalc.RATES[cat],cost=[["Material rate / "+rate.unit,money(r.tier.min,r.tier.max)],["Material cost",money(r.matMin,r.matMax)],["Installation rate",f(rate.installPct*100)+"%"],["Installation cost",money(r.installMin,r.installMax)],["Additional quoted costs",money(r.extraMin,r.extraMax)]];
-render("wf-report-quantity",q);render("wf-report-cost",cost);get("wf-report-sub").textContent=r.tier.label+" · Indicative estimate in PKR";get("wf-report-total").textContent=money(r.totalMin,r.totalMax);get("wf-report-note").textContent=cfg.note+(r.openings>0?" Recorded openings reduce reference net area only; purchasing quantity remains conservative.":"")+" Final price requires supplier confirmation.";quote.href=WFCalc.waLink("Hi Wall & Floor, please confirm my "+cat+" estimate. "+r.tier.label+" | "+q.concat(cost).map(([k,v])=>k+": "+v).join(" | ")+" | Total: "+get("wf-report-total").textContent);box.hidden=false;box.tabIndex=-1;box.focus({preventScroll:true});window.WFTrack?.('calculator_estimate_generated');});}
+q.push(["Estimated purchase quantity",r.qtyLabel]);const rate=WFCalc.RATES[cat],cost=[["Material rate / "+rate.unit,money(r.tier.min,r.tier.max)],["Material cost",money(r.matMin,r.matMax)],["Installation rate",f(r.installPct*100)+"%"],["Installation cost",money(r.installMin,r.installMax)],["Additional quoted costs",money(r.extraMin,r.extraMax)]];
+render("wf-report-quantity",q);render("wf-report-cost",cost);get("wf-report-sub").textContent=r.tier.label+" · Indicative estimate in PKR";get("wf-report-total").textContent=money(r.totalMin,r.totalMax);get("wf-report-note").textContent=cfg.note.replace("10% cutting",f(r.wastage)+"% cutting")+(r.openings>0?" Recorded openings reduce reference net area only; purchasing quantity remains conservative.":"")+" Final price requires supplier confirmation.";quote.href=WFCalc.waLink("Hi Wall & Floor, please confirm my "+cat+" estimate. "+r.tier.label+" | "+q.concat(cost).map(([k,v])=>k+": "+v).join(" | ")+" | Total: "+get("wf-report-total").textContent);box.hidden=false;box.tabIndex=-1;box.focus({preventScroll:true});window.WFTrack?.('calculator_estimate_generated');});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();

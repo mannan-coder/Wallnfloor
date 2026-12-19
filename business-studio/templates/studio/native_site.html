@@ -11,8 +11,8 @@
 <pre style="white-space:pre-wrap">python manage.py runserver 127.0.0.1:8091 --settings=studio.native_preview_settings --noreload</pre>
 <p><a class="button" href="http://127.0.0.1:8091/" target="_blank" rel="noopener">Open homepage ↗</a></p>
 <h2>Staging download</h2>
-<p>Download the original HTML pages with the saved navigation applied, plus selected logo files and a verification manifest. Overlay the ZIP onto a separate copy of the matching website source. It is not a live deployment, and does not contain every existing website asset. Test the staging copy before publishing.</p>
-{% if can_export %}<form method="post">{% csrf_token %}<button class="button" type="submit">Download navigation staging ZIP</button></form>{% endif %}
+<p>Download the original HTML pages with the saved navigation applied, plus verified pricing, available linked products, selected logo files and a verification manifest. Overlay the ZIP onto a separate copy of the matching website source. It is not a live deployment, and does not contain every existing website asset. Test the staging copy before publishing.</p>
+{% if can_export %}<form method="post">{% csrf_token %}<button class="button" type="submit">Download website staging ZIP</button></form>{% endif %}
 {% if can_export %}
 <h2>Combine navigation with approved pages</h2>
 <p>Select only the pages you want to add or replace. Each selected page uses the full CMS template. Unselected originals keep their content and scripts. Include every new page linked from navigation.</p>

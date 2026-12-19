@@ -44,7 +44,7 @@ def action(request,base):
                 raise ValidationError('Choose a future date and time.')
         config,_,_=service.native_site.load_config()
         if service.cms.digest_snapshot(config)!=post.get('config'):
-            raise ValidationError('Navigation changed. Preview and refresh first.')
+            raise ValidationError('Navigation, products or pricing changed. Preview and refresh first.')
         record=service.prepare(base,post.getlist('revision'),request.user,expected,post.getlist('remove'),post.get('config'))
         if mode=='schedule':
             service.write(pending,dict(name=record['name'],due=due.timestamp()))
@@ -76,7 +76,7 @@ def panel(request,site):
                 rows.append(dict(title=page.title,path=path,key=latest.pk,checked=active.get(path)==latest.pk,
                                  replaces=bool(page.source_path)))
         config,_,warnings=service.native_site.load_config()
-        context.update(current=name,active=active,rows=rows,warnings=warnings,
+        context.update(pricing=config.get("commerce"),current=name,active=active,rows=rows,warnings=warnings,
                        config=service.cms.digest_snapshot(config),sandbox=(base/'.local-test-only').exists(),
                        backups=sorted(backups,key=lambda x:x['created'],reverse=True))
     except (ValidationError,OSError) as exc:

@@ -69,7 +69,7 @@
 
 function createAPI(RATES) {
  const WA_NUMBER="923002444460";
- const fmtPKR=n=>"PKR "+Math.round(n).toLocaleString("en-PK");
+ const fmtPKR=n=>"PKR "+n.toLocaleString("en-PK",{maximumFractionDigits:2});
  const waLink=text=>"https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(text);
  const byId=id=>typeof document!=="undefined"&&document.getElementById(id);
  const num=id=>{const e=byId(id);if(!e||!String(e.value).trim())return NaN;return Number(e.value);};
@@ -84,7 +84,7 @@ function createAPI(RATES) {
    if(!Object.prototype.hasOwnProperty.call(RATES,category))return null;
    const r=RATES[category], key=inputs.tier??"standard";
    if(!Object.prototype.hasOwnProperty.call(r.tiers,key))return null;
-   const tier=r.tiers[key], L=read(inputs,"length",NaN,.01,1000), W=category==="wall-panel"?0:read(inputs,"width",NaN,.01,1000), H=["wallpaper","wall-panel"].includes(category)?read(inputs,"height",9,.01,100):0, waste=read(inputs,"wastage",10,0,100)/100;
+   const tier=r.tiers[key], L=read(inputs,"length",NaN,.01,1000), W=category==="wall-panel"?0:read(inputs,"width",NaN,.01,1000), H=["wallpaper","wall-panel"].includes(category)?read(inputs,"height",9,.01,100):0, waste=(tier.wastage??read(inputs,"wastage",10,0,100))/100;
    let qty,qtyLabel,area,detail="", measurement={};
    switch(category){
     case "wallpaper":{
@@ -125,9 +125,10 @@ function createAPI(RATES) {
     }
    }
    const extraMin=read(inputs,"extraMin",0,0,1e9),extraMax=read(inputs,"extraMax",extraMin,extraMin,1e9);
-   const matMin=qty*tier.min,matMax=qty*tier.max,installMin=matMin*r.installPct,installMax=matMax*r.installPct,totalMin=matMin+installMin+extraMin,totalMax=matMax+installMax+extraMax;
+   const matMin=qty*tier.min,matMax=qty*tier.max,installPct=tier.installPct??r.installPct,installMin=matMin*installPct,installMax=matMax*installPct,totalMin=matMin+installMin+extraMin,totalMax=matMax+installMax+extraMax;
    if(!Number.isFinite(totalMax)||qty<=0)return null;
-   return {qty,qtyLabel,area,detail,measurement,tier,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax};
+   if(tier.product && qty>tier.product.stock+1e-9)return null;
+   return {qty,qtyLabel,area,detail,measurement,tier,installPct,wastage:waste*100,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax};
   }catch(e){return null;}
  }
 
@@ -147,7 +148,7 @@ function createAPI(RATES) {
    });
    const tier=RATES[category].tiers[base.tier??'standard'];
    if(!tier||!Object.hasOwn(RATES[category].tiers,base.tier??'standard'))return null;
-   const waste=read(base,'wastage',10,0,100)/100,extraMin=read(base,'extraMin',0,0,1e9),extraMax=read(base,'extraMax',extraMin,extraMin,1e9);
+   const waste=(tier.wastage??read(base,'wastage',10,0,100))/100,extraMin=read(base,'extraMin',0,0,1e9),extraMax=read(base,'extraMax',extraMin,extraMin,1e9);
    const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
    let area=0,qty=0,qtyLabel='',measurement={},detail='',rows=[];
    if(category==='wallpaper'){
@@ -183,11 +184,12 @@ function createAPI(RATES) {
     rows=normalized.map(x=>{const r=estimate(category,{...base,...x,qty:1,extraMin:0,extraMax:0});if(!r)throw Error('Invalid window');return {...x,area:r.area,qty:r.qty};});
     area=sum(rows,x=>x.area);qty=sum(rows,x=>x.qty);qtyLabel=round(qty)+(category==='blinds'?' billable sq.ft':' sq.ft fabric')+' ('+rows.length+' windows)';
    }else return null;
-   const matMin=qty*tier.min,matMax=qty*tier.max,installMin=matMin*RATES[category].installPct,installMax=matMax*RATES[category].installPct;
+   const matMin=qty*tier.min,matMax=qty*tier.max,installPct=tier.installPct??RATES[category].installPct,installMin=matMin*installPct,installMax=matMax*installPct;
    const totalMin=matMin+installMin+extraMin,totalMax=matMax+installMax+extraMax;
    if(!Number.isFinite(totalMax)||qty<=0)return null;
    const openings=sum(normalized,x=>x.openings);
-   return {qty,qtyLabel,area,detail,measurement,tier,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax,surfaces:rows,openings,netArea:area-openings};
+   if(tier.product && qty>tier.product.stock+1e-9)return null;
+   return {qty,qtyLabel,area,detail,measurement,tier,installPct,wastage:waste*100,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax,surfaces:rows,openings,netArea:area-openings};
   }catch(e){return null;}
  }
 
@@ -208,5 +210,21 @@ function createAPI(RATES) {
  }
  return {RATES,fmtPKR,waLink,num,sel,setText,show,estimate,estimateRoom,run};
 }
+// Static, reviewed settings travel with the published page.
+if (typeof document !== 'undefined') {
+ const config=document.getElementById('wf-pricing');
+ if(config){
+  const {rates,products}=JSON.parse(config.textContent);
+  for(const row of rates){
+   Object.assign(RATES[row.category].tiers[row.tier],row);
+  }
+  for(const product of products){
+   const tiers=RATES[product.category].tiers;
+   tiers[product.key]={...tiers[product.tier],min:product.price,max:product.price,
+     label:product.name+' · '+product.sku,product};
+  }
+ }
+}
 const api=createAPI(RATES); if(typeof module==="object"&&module.exports)module.exports=api; if(typeof window!=="undefined")window.WFCalc=api;
 })();
+

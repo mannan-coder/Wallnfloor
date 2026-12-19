@@ -272,3 +272,33 @@ switching the current link. The displaced release remains available for
 recovery. Restore does not modify CMS drafts. If a schedule is pending,
 cancel it before switching releases. For an offline drill use
 `python manage.py test core.test_combined core.test_native_site core.test_releases`.
+
+## Batch 5 · Products, inventory and calculator pricing
+
+Back up the Studio database, then run `python manage.py migrate` and
+`python manage.py bootstrap_studio` from business-studio. Bootstrap fills
+missing starter tiers without replacing saved settings. Open
+`/admin/commerce/` with product and calculator rate viewing permissions.
+
+1. Review PKR ranges, installation and cutting percentages for each tier.
+   Only verified rows replace website defaults. Wallpaper uses rolls,
+   moulding uses running feet and other calculators use square feet.
+   Blinds, curtains and ceilings use billable area with zero cutting waste.
+2. In Products, give each item a unique SKU and URL slug. Record opening
+   stock as a positive adjustment with a reference. Use signed whole-unit
+   adjustments for receipts, sales and corrections. Existing stock is
+   retained on migration. Movement history starts with the first adjustment.
+   Use the reorder threshold for low-stock alerts. Deactivate items with
+   movements to retain their history.
+3. Leave the calculator link blank for internal items. Linking an active
+   item to a verified tier publishes its SKU, name, description, price,
+   available stock count and optional licensed image on the category
+   calculator. Zero-stock and inactive products are omitted on next export.
+   The room estimator uses quality tiers. Individual calculators also
+   support exact product selection and reject quantities above listed stock.
+4. Review the native preview and website staging ZIP before publishing.
+   Price and availability are static snapshots. Publish again after changes.
+   Changed published values invalidate a pending schedule. Estimates do not
+   reserve units or process orders. A website rollback also restores its
+   previous public prices and availability, leaving the inventory ledger intact.
+5. Tests: `python manage.py test core.test_commerce core.test_releases`.

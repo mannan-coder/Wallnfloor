@@ -91,6 +91,15 @@ class PublicationTests(TestCase):
         self.client.post(self.url,dict(action='cancel',current='baseline',job=releases.read(path)['name']))
         self.assertFalse(path.exists())
 
+    def test_schedule_blocks_pricing_drift(self):
+        from .models import CalculatorRate
+        due=self.schedule()
+        CalculatorRate.objects.create(category='flooring',tier='standard',unit='sq.ft',
+            minimum=100,maximum=200,installation_pct=10,wastage_pct=5,verified=True)
+        with patch('django.utils.timezone.now',return_value=due),self.assertRaises(ValidationError):
+            releases.run_due()
+        self.assertEqual(releases.current(self.base),'baseline')
+
     def test_permissions(self):
         self.user.is_superuser=False
         self.user.save()

@@ -123,7 +123,26 @@ class MediaAsset(models.Model):
         if self.rights_confirmed and (not self.license_note.strip() or not self.alt_text.strip()):
             raise ValidationError('Rights confirmation requires a license note and alternative text.')
 
+UNITS = {'wallpaper':'roll', 'moulding':'ft', 'flooring':'sq.ft', 'wall-panel':'sq.ft',
+         'blinds':'sq.ft', 'ceiling':'sq.ft', 'curtains':'sq.ft'}
+CUTTING = {'wallpaper','flooring','wall-panel','moulding'}
+
+
 class Product(models.Model):
+    calculator_rate = models.ForeignKey('CalculatorRate', null=True, blank=True, on_delete=models.PROTECT,
+        help_text='Optional. Active products appear on the linked calculator after rate verification and publication.')
+    reorder_level = models.PositiveIntegerField(default=0, help_text='Low stock warning at or below this quantity.')
+
+    def clean(self):
+        super().clean()
+        if self.calculator_rate_id:
+            if self.unit != UNITS[self.calculator_rate.category]:
+                raise ValidationError({'unit':'Use '+UNITS[self.calculator_rate.category]+' for this calculator.'})
+            if self.active and (self.price is None or self.price<=0):
+                raise ValidationError({'price':'A published product needs a positive PKR price.'})
+            if self.active and not self.calculator_rate.verified:
+                raise ValidationError({'calculator_rate':'Verify this tier before activating the product.'})
+
     name = models.CharField(max_length=180)
     sku = models.CharField(max_length=80, unique=True)
     slug = models.SlugField(max_length=180, unique=True)
@@ -137,6 +156,17 @@ class Product(models.Model):
     def __str__(self): return self.name
     @property
     def in_stock(self): return self.stock > 0
+
+class StockMovement(models.Model):
+    product = models.ForeignKey(Product,on_delete=models.PROTECT,related_name='movements')
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL,null=True,on_delete=models.SET_NULL)
+    change = models.IntegerField()
+    balance = models.PositiveIntegerField()
+    reason = models.CharField(max_length=180)
+    created_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        ordering = ['-pk']
+
 
 class CalculatorRate(models.Model):
     category = models.CharField(max_length=24, choices=[(x,x) for x in ('wallpaper','flooring','wall-panel','blinds','curtains','ceiling','moulding')])
@@ -152,6 +182,13 @@ class CalculatorRate(models.Model):
     def __str__(self): return f"{self.category} / {self.tier}"
     def clean(self):
         super().clean()
+        if self.verified and self.category in UNITS:
+            if self.unit != UNITS[self.category]:
+                raise ValidationError({'unit':'Expected '+UNITS[self.category]})
+            if self.category not in CUTTING and self.wastage_pct:
+                raise ValidationError({'wastage_pct':'This calculator uses actual billable area. Set wastage to zero.'})
+            if not self.minimum:
+                raise ValidationError({'minimum':'Verified rates must be positive.'})
         if self.minimum is not None and self.maximum is not None and self.minimum > self.maximum: raise ValidationError({"maximum":"Must be at least the minimum."})
 
 class AdSettings(models.Model):

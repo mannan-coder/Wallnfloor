@@ -1,0 +1,31 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<style>
+.wf-commerce{max-width:1100px;line-height:1.6}.wf-commerce .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}
+.wf-commerce .stats a{padding:18px;border:1px solid var(--hairline-color);color:inherit}
+.wf-commerce strong{display:block;font-size:24px}.wf-commerce .scroll{overflow:auto;margin-bottom:26px}
+.wf-commerce table{width:100%;white-space:nowrap}.wf-commerce th,.wf-commerce td{padding:10px}.wf-commerce h2{margin-top:22px}
+</style>
+<div class="wf-commerce">
+{% url 'studio:core_product_changelist' as products %}
+{% url 'studio:core_calculatorrate_changelist' as tiers %}
+{% if perms.core.add_product %}<a class="button" href="{% url 'studio:core_product_add' %}">Add product</a> · {% endif %}
+<a href="{{ products }}">Manage inventory</a> · <a href="{{ tiers }}">Edit rates</a>
+{% if request.user.is_superuser %} · <a href="{% url 'studio:publish_site' %}">Publish website</a>{% endif %}
+<div class="stats">
+<a href="{{ products }}"><strong>{{ total }}</strong>Products</a>
+<a href="{{ products }}?availability=low"><strong>{{ low }}</strong>Low stock</a>
+<a href="{{ products }}?availability=out"><strong>{{ out }}</strong>Out of stock</a>
+<a href="{{ tiers }}?verified__exact=1"><strong>{{ verified }} / 21</strong>Verified rates</a>
+</div>
+<h2>Calculator rates · PKR</h2>
+<p>Open a tier to confirm prices, installation and wastage. Unverified tiers use website defaults. Link active products to a verified tier and add stock. Preview and publish again after changes.</p>
+<div class="scroll"><table><thead><tr><th>Calculator</th><th>Tier</th><th>PKR per unit</th><th>Installation</th><th>Wastage</th><th>Source on next release</th></tr></thead>
+<tbody>{% for r in rates %}<tr><td>{{ r.category|capfirst }}</td><td><a href="{% url 'studio:core_calculatorrate_change' r.pk %}">{{ r.tier|capfirst }}</a></td><td>{{ r.minimum }} – {{ r.maximum }} / {{ r.unit }}</td><td>{{ r.installation_pct }}%</td><td>{{ r.wastage_pct }}%</td><td>{% if r.verified %}Verified rate{% else %}Website default{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">Run bootstrap_studio to load starter rates.</td></tr>{% endfor %}</tbody></table></div>
+<h2>Latest stock movements</h2>
+<div class="scroll"><table><thead><tr><th>Date · PKT</th><th>SKU</th><th>Change</th><th>Balance</th><th>Reason</th><th>By</th></tr></thead>
+<tbody>{% for m in moves %}<tr><td>{{ m.created_at|date:"d M Y H:i" }}</td><td><a href="{% url 'studio:core_product_change' m.product.pk %}">{{ m.product.sku }}</a></td><td>{{ m.change }}</td><td>{{ m.balance }} {{ m.product.unit }}</td><td>{{ m.reason }}</td><td>{{ m.actor|default:"Former user" }}</td></tr>
+{% empty %}<tr><td colspan="6">No stock adjustments yet.</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

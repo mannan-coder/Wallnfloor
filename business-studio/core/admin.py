@@ -41,6 +41,7 @@ class StudioAdmin(admin.AdminSite):
 
     def get_urls(self):
         return [
+            path("commerce/", self.admin_view(self.commerce), name="commerce"),
             path("publish/", self.admin_view(lambda request: release_admin.panel(request,self)), name="publish_site"),
             path("native-site/", self.admin_view(lambda request: native_admin.staging(request,self)), name="native_site"),
             path("monetization/", self.admin_view(lambda request: manager_view(self, request)), name="monetization"),
@@ -75,6 +76,10 @@ class StudioAdmin(admin.AdminSite):
             if name == "Website" and cms.can_read(request.user):
                 url=reverse("studio:cms_home")
                 links.insert(0, {"name":"Content Studio","code":"CS","url":url,"add_url":None,"description":"Drafts, visual preview, review and static staging export.","active":request.path.startswith(url)})
+            if name=="Commerce" and request.user.has_perms(['core.view_product','core.view_calculatorrate']):
+                url=reverse('studio:commerce')
+                links.insert(0,dict(name='Commerce overview',code='CO',url=url,add_url=None,
+                                    description='Check stock and pricing before publication.',active=request.path==url))
             if name == "Monetization" and request.user.has_perm("core.view_adsettings") and request.user.has_perm("core.view_adnetwork") and request.user.has_perm("core.view_directcampaign"):
                 url=reverse("studio:monetization")
                 links.insert(0, {"name":"Advertisement Manager","code":"AM","url":url,"add_url":None,"description":"Preview eligibility, safety rules and emergency controls.","active":request.path==url})
@@ -83,6 +88,18 @@ class StudioAdmin(admin.AdminSite):
         context["studio_nav"] = groups
         context["studio_overview_active"] = request.path == reverse("studio:index")
         return context
+
+    def commerce(self,request):
+        from django.shortcuts import render
+        if not request.user.has_perms(['core.view_product','core.view_calculatorrate']):
+            raise PermissionDenied
+        rates=CalculatorRate.objects.order_by('category','tier')
+        products=Product.objects.all()
+        return render(request,'studio/commerce.html',{**self.each_context(request),
+            'title':'Commerce overview','rates':rates,'verified':rates.filter(verified=True).count(),
+            'total':products.count(),'out':products.filter(stock=0).count(),
+            'low':products.filter(stock__gt=0,stock__lte=F('reorder_level')).count(),
+            'moves':StockMovement.objects.select_related('product','actor')[:15]})
 
     def index(self, request, extra_context=None):
         def can_read(model):
@@ -182,16 +199,108 @@ class PageAdmin(VisibleActions):
             return redirect('studio:cms_visual',pk=obj.pk)
         context={'cms_read':cms.can_read(request.user),'cms_approve':request.user.has_perm('core.approve_page_revision'),'cms_revision':obj.revisions.first() if obj else None}
         return super().change_view(request,object_id,form_url,{**(extra_context or {}),**context})
+from django import forms
+from django.db.models import F
+from .models import StockMovement
+
+
+class StockFilter(admin.SimpleListFilter):
+    title = 'Stock status'
+    parameter_name = 'availability'
+    def lookups(self,request,model_admin):
+        return [('out','Out of stock'),('low','Low stock'),('ok','Available')]
+    def queryset(self,request,queryset):
+        if self.value()=='out': return queryset.filter(stock=0)
+        if self.value()=='low': return queryset.filter(stock__gt=0,stock__lte=F('reorder_level'))
+        if self.value()=='ok': return queryset.filter(stock__gt=F('reorder_level'))
+        return queryset
+
+
+class ProductForm(forms.ModelForm):
+    stock_version = forms.IntegerField(widget=forms.HiddenInput,required=False)
+
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        if self.instance.pk:
+            self.initial['stock_version']=self.instance.movements.values_list('pk',flat=True).first() or 0
+
+    adjustment = forms.IntegerField(required=False,help_text='Use +10 to receive or -3 to issue stock.')
+    reason = forms.CharField(max_length=180,required=False,help_text='Required for any change in stock.')
+    class Meta:
+        model = Product
+        fields = '__all__'
+
+    def clean(self):
+        data=super().clean()
+        delta=data.get('adjustment') or 0
+        if delta and not data.get('reason'):
+            self.add_error('reason','Enter an invoice, sale or correction reference.')
+        if self.instance.pk:
+            current=Product.objects.select_for_update().get(pk=self.instance.pk)
+            latest=current.movements.values_list('pk',flat=True).first() or 0
+            if delta and data.get('stock_version')!=latest:
+                raise forms.ValidationError('Stock changed. Reload the product and check its balance before adjusting.')
+            if (latest or current.stock) and data.get('unit')!=current.unit:
+                self.add_error('unit','Create a separate SKU for a different stock unit.')
+            self.instance.stock=current.stock
+        if not 0<=self.instance.stock+delta<=2147483647:
+            self.add_error('adjustment','The resulting stock must be between 0 and 2,147,483,647.')
+        return data
+
+
+class Movements(admin.TabularInline):
+    model=StockMovement
+    fields=readonly_fields=('created_at','actor','change','balance','reason')
+    extra=0
+    can_delete=False
+    def has_add_permission(self,request,obj=None): return False
+    def has_change_permission(self,request,obj=None): return False
+    def has_view_permission(self,request,obj=None): return request.user.has_perm('core.view_product')
+
+
 @admin.register(Product, site=studio_admin)
-class ProductAdmin(admin.ModelAdmin):
-    list_display = ("name","sku","price","stock","active")
-    list_filter = ("active","category")
-    search_fields = ("name","sku")
-    prepopulated_fields = {"slug":("name",)}
+class ProductAdmin(VisibleActions):
+    form=ProductForm
+    inlines=[Movements]
+    readonly_fields=('stock',)
+    fieldsets=(
+        ('Product',{'fields':('name','sku','slug','category','description','image')}),
+        ('Price and calculator',{'fields':('unit','price','calculator_rate','active'),
+          'description':'Use PKR per roll, sq.ft or ft. Verified tiers supply installation and cutting allowances. Publishing an active linked product makes its name, SKU, description, image, price and available quantity public. Leave the calculator blank to keep it internal.'}),
+        ('Inventory',{'fields':('stock','stock_version','adjustment','reason','reorder_level'),
+          'description':'Enter opening stock as a positive adjustment. Estimates never deduct inventory.'}),
+    )
+    list_display = ('name','sku','price','unit','stock','availability','calculator_rate','active')
+    list_filter = (StockFilter,'active','category','calculator_rate__category')
+    list_select_related=('calculator_rate',)
+    search_fields = ('name','sku','slug')
+    prepopulated_fields = {'slug':('name',)}
+    list_per_page=25
+    ordering=('-pk',)
+
+    @admin.display(description='Availability')
+    def availability(self,obj):
+        return 'Out of stock' if not obj.stock else 'Low stock' if obj.stock<=obj.reorder_level else 'Available'
+
+    def save_model(self,request,obj,form,change):
+        delta=form.cleaned_data.get('adjustment') or 0
+        obj.stock+=delta
+        super().save_model(request,obj,form,change)
+        if delta:
+            StockMovement.objects.create(product=obj,actor=request.user,change=delta,
+                                         balance=obj.stock,reason=form.cleaned_data['reason'])
+
+
 @admin.register(CalculatorRate, site=studio_admin)
-class RateAdmin(admin.ModelAdmin):
-    list_display = ("category","tier","minimum","maximum","installation_pct","verified")
-    list_filter = ("category","tier","verified")
+class RateAdmin(VisibleActions):
+    list_display = ('category','tier','unit','minimum','maximum','installation_pct','wastage_pct','verified')
+    list_filter = ('category','tier','verified')
+    ordering=('category','tier')
+    def get_readonly_fields(self,request,obj=None):
+        return ('category','tier') if obj else ()
+    def has_delete_permission(self,request,obj=None): return False
+
+
 @admin.register(AdNetwork, site=studio_admin)
 class NetworkAdmin(admin.ModelAdmin):
     list_display = ("provider","approval","enabled","provider_safety_reviewed")

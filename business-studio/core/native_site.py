@@ -20,7 +20,7 @@ from django.core.exceptions import ValidationError
 from .models import MenuLink, Page, SiteImport
 from .navigation import DEFAULTS, Options, current
 from .cms_assets import asset_bytes
-from . import cms
+from . import cms, commerce
 
 
 HERO_TARGETS = {
@@ -163,6 +163,9 @@ def load_config(root=None,strict=False, included=()):
             if sha!=ref['sha256']: raise ValidationError('Logo changed while reading.')
             assets[ref['name']]=data
             config['logos'][area]={'path':ref['name'],'alt':media.alt_text or media.title}
+    pricing=commerce.snapshot(root,assets)
+    if pricing:
+        config['commerce']=pricing
     return config,assets,warnings
 
 
@@ -449,7 +452,7 @@ def render_file(path,config,root=None):
     if Path(path).name!=path or not path.endswith('.html') or not (root/path).is_file():
         raise ValidationError('Original website page not found: '+path)
     source=(root/path).read_bytes().decode('utf-8')
-    return NativePage(source,path,config,_default_quote_urls(root)).render()
+    return commerce.render(path,NativePage(source,path,config,_default_quote_urls(root)).render(),config)
 
 
 def build_bundle(root=None, revision_ids=(), *, published=False):
@@ -497,7 +500,7 @@ def build_bundle(root=None, revision_ids=(), *, published=False):
                 if hashlib.sha256(source).hexdigest()!=selected[path][1].content['source_digest']:
                     raise ValidationError('Source changed during export: '+path)
                 continue
-            result=NativePage(source.decode('utf-8'),path,config,default_quotes).render().encode('utf-8')
+            result=commerce.render(path,NativePage(source.decode('utf-8'),path,config,default_quotes).render(),config).encode('utf-8')
             archive.writestr(path,result)
             entries.append({'path':path,'source_sha256':hashlib.sha256(source).hexdigest(),'staged_sha256':hashlib.sha256(result).hexdigest(),'changed':source!=result})
         for path,(html,revision) in selected.items():
