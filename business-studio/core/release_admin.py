@@ -76,7 +76,7 @@ def panel(request,site):
                 rows.append(dict(title=page.title,path=path,key=latest.pk,checked=active.get(path)==latest.pk,
                                  replaces=bool(page.source_path)))
         config,_,warnings=service.native_site.load_config()
-        context.update(pricing=config.get("commerce"),current=name,active=active,rows=rows,warnings=warnings,
+        context.update(shop=config.get('shop'),pricing=config.get("commerce"),current=name,active=active,rows=rows,warnings=warnings,
                        config=service.cms.digest_snapshot(config),sandbox=(base/'.local-test-only').exists(),
                        backups=sorted(backups,key=lambda x:x['created'],reverse=True))
     except (ValidationError,OSError) as exc:

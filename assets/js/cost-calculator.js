@@ -78,6 +78,17 @@ function createAPI(RATES) {
  const show=(id,on)=>{const e=byId(id);if(e)e.hidden=!on;};
  const read=(o,k,d,min,max)=>{const raw=o[k]??d;const n=(typeof raw==="number"||(typeof raw==="string"&&raw.trim()))?Number(raw):NaN;if(!Number.isFinite(n)||n<min||n>max)throw Error("Invalid "+k);return n;};
  const ceil=n=>Math.ceil(n-1e-9);
+ function purchase(qty,tier,category){
+  const p=tier.product;
+  if(!p)return {low:qty*tier.min,high:qty*tier.max};
+  const raw=qty/(p.coverage||1),size=p.size||1;
+  let units=p.unit===RATES[category].unit&&size===1&&p.coverage===1?raw:ceil(raw);
+  if(p.only)units=ceil(units/size)*size;
+  if(units>p.stock+1e-9)throw Error("Stock exceeded");
+  const packs=size>1?Math.floor(units/size):0,loose=units-packs*size;
+  const low=packs*(p.packPrice||0)+loose*p.price;
+  return {low,high:low,units,packs,loose,label:(packs?packs+" bundle(s) × "+size+" + "+loose+" loose · ":"")+round(units)+" "+p.unit};
+ }
  function estimate(category,inputs) {
   if(inputs&&Object.hasOwn(inputs,"surfaces"))return estimateSurfaces(category,inputs);
   try {
@@ -125,10 +136,10 @@ function createAPI(RATES) {
     }
    }
    const extraMin=read(inputs,"extraMin",0,0,1e9),extraMax=read(inputs,"extraMax",extraMin,extraMin,1e9);
-   const matMin=qty*tier.min,matMax=qty*tier.max,installPct=tier.installPct??r.installPct,installMin=matMin*installPct,installMax=matMax*installPct,totalMin=matMin+installMin+extraMin,totalMax=matMax+installMax+extraMax;
+   const order=purchase(qty,tier,category),matMin=order.low,matMax=order.high,installPct=tier.installPct??r.installPct,installMin=matMin*installPct,installMax=matMax*installPct,totalMin=matMin+installMin+extraMin,totalMax=matMax+installMax+extraMax;
    if(!Number.isFinite(totalMax)||qty<=0)return null;
-   if(tier.product && qty>tier.product.stock+1e-9)return null;
-   return {qty,qtyLabel,area,detail,measurement,tier,installPct,wastage:waste*100,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax};
+   if(order.label)qtyLabel=order.label+" ("+qtyLabel+")";
+   return {order,qty,qtyLabel,area,detail,measurement,tier,installPct,wastage:waste*100,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax};
   }catch(e){return null;}
  }
 
@@ -184,12 +195,12 @@ function createAPI(RATES) {
     rows=normalized.map(x=>{const r=estimate(category,{...base,...x,qty:1,extraMin:0,extraMax:0});if(!r)throw Error('Invalid window');return {...x,area:r.area,qty:r.qty};});
     area=sum(rows,x=>x.area);qty=sum(rows,x=>x.qty);qtyLabel=round(qty)+(category==='blinds'?' billable sq.ft':' sq.ft fabric')+' ('+rows.length+' windows)';
    }else return null;
-   const matMin=qty*tier.min,matMax=qty*tier.max,installPct=tier.installPct??RATES[category].installPct,installMin=matMin*installPct,installMax=matMax*installPct;
+   const order=purchase(qty,tier,category),matMin=order.low,matMax=order.high,installPct=tier.installPct??RATES[category].installPct,installMin=matMin*installPct,installMax=matMax*installPct;
    const totalMin=matMin+installMin+extraMin,totalMax=matMax+installMax+extraMax;
    if(!Number.isFinite(totalMax)||qty<=0)return null;
    const openings=sum(normalized,x=>x.openings);
-   if(tier.product && qty>tier.product.stock+1e-9)return null;
-   return {qty,qtyLabel,area,detail,measurement,tier,installPct,wastage:waste*100,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax,surfaces:rows,openings,netArea:area-openings};
+   if(order.label)qtyLabel=order.label+" ("+qtyLabel+")";
+   return {order,qty,qtyLabel,area,detail,measurement,tier,installPct,wastage:waste*100,matMin,matMax,installMin,installMax,extraMin,extraMax,totalMin,totalMax,surfaces:rows,openings,netArea:area-openings};
   }catch(e){return null;}
  }
 

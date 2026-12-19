@@ -19,6 +19,7 @@
 {% else %}
 <form method="post">{% csrf_token %}
 <input type="hidden" name="current" value="{{ current }}"><input type="hidden" name="config" value="{{ config }}">
+<section><h2>Storefront</h2><p>{{ shop|length }} active product families. Publishing replaces the previous shop. Unlisted families are removed.</p></section>
 <section><h2>Calculator prices &amp; stock</h2>
 <p>{% if pricing %}{{ pricing.rates|length }} verified tiers and {{ pricing.products|length }} available products will be included with public SKU, price and stock count. Other tiers retain their website defaults.{% else %}Website defaults will be used. No linked products will appear.{% endif %}</p>
 <a href="{% url 'studio:commerce' %}">Review pricing and stock</a></section>

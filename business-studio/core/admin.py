@@ -4,7 +4,7 @@ from .models import Category, Page, MenuLink, MediaAsset, Product, CalculatorRat
 from django.urls import reverse, path
 from django.core.exceptions import PermissionDenied
 from .ad_manager import manager_view
-from . import cms, visual_editor, native_admin, release_admin
+from . import cms, visual_editor, native_admin, release_admin, catalogue
 from django.shortcuts import redirect
 from django.contrib.admin.models import LogEntry
 
@@ -41,6 +41,7 @@ class StudioAdmin(admin.AdminSite):
 
     def get_urls(self):
         return [
+            path("commerce/images/", self.admin_view(catalogue.images), name="site_images"),
             path("commerce/", self.admin_view(self.commerce), name="commerce"),
             path("publish/", self.admin_view(lambda request: release_admin.panel(request,self)), name="publish_site"),
             path("native-site/", self.admin_view(lambda request: native_admin.staging(request,self)), name="native_site"),
@@ -96,9 +97,9 @@ class StudioAdmin(admin.AdminSite):
         rates=CalculatorRate.objects.order_by('category','tier')
         products=Product.objects.all()
         return render(request,'studio/commerce.html',{**self.each_context(request),
-            'title':'Commerce overview','rates':rates,'verified':rates.filter(verified=True).count(),
-            'total':products.count(),'out':products.filter(stock=0).count(),
-            'low':products.filter(stock__gt=0,stock__lte=F('reorder_level')).count(),
+            'title':'Commerce overview','items':products.select_related('category').order_by('-pk')[:30],'rates':rates,'verified':rates.filter(verified=True).count(),
+            'total':products.count(),'out':products.filter(unavailable()).count(),
+            'low':products.exclude(unavailable()).filter(stock__lte=F('reorder_level')).count(),
             'moves':StockMovement.objects.select_related('product','actor')[:15]})
 
     def index(self, request, extra_context=None):
@@ -122,6 +123,12 @@ studio_admin = StudioAdmin(name="studio")
 from django.utils.html import format_html_join
 
 class VisibleActions(admin.ModelAdmin):
+    def has_delete_permission(self,request,obj=None):
+        return request.GET.get('inspect')!='1' and super().has_delete_permission(request,obj)
+
+    def has_change_permission(self,request,obj=None):
+        return request.GET.get('inspect')!='1' and super().has_change_permission(request,obj)
+
     change_list_template = 'studio/action_list.html'
     def get_list_display(self, request):
         base = super().get_list_display(request)
@@ -129,6 +136,10 @@ class VisibleActions(admin.ModelAdmin):
         def row_actions(obj):
             prefix = 'studio:core_' + self.model._meta.model_name
             links = [(reverse(prefix+'_change',args=[obj.pk]), 'Edit' if self.has_change_permission(request,obj) else 'View')]
+            if self.has_view_permission(request,obj) and self.has_change_permission(request,obj):
+                links.insert(0,(reverse(prefix+'_change',args=[obj.pk])+'?inspect=1','View'))
+            if self.model is Product and self.has_add_permission(request):
+                links.append((reverse(prefix+'_add')+f'?variant_of={obj.pk}','Add variant'))
             if self.model is Page and cms.can_read(request.user):
                 links.append((reverse('studio:cms_preview',args=[obj.pk]),'Preview'))
             if self.has_delete_permission(request,obj):
@@ -195,7 +206,7 @@ class PageAdmin(VisibleActions):
         return super().add_view(request,form_url,extra_context)
     def change_view(self,request,object_id,form_url='',extra_context=None):
         obj=self.get_object(request,object_id)
-        if obj and request.method=='GET' and request.GET.get('advanced')!='1' and '_popup' not in request.GET and cms.can_read(request.user):
+        if obj and request.method=='GET' and request.GET.get('inspect')!='1' and request.GET.get('advanced')!='1' and '_popup' not in request.GET and cms.can_read(request.user):
             return redirect('studio:cms_visual',pk=obj.pk)
         context={'cms_read':cms.can_read(request.user),'cms_approve':request.user.has_perm('core.approve_page_revision'),'cms_revision':obj.revisions.first() if obj else None}
         return super().change_view(request,object_id,form_url,{**(extra_context or {}),**context})
@@ -204,19 +215,30 @@ from django.db.models import F
 from .models import StockMovement
 
 
+def unavailable():
+    from django.db.models import Q
+    return Q(stock=0)|Q(bundles_only=True,stock__lt=F('pack_size'))
+
+
 class StockFilter(admin.SimpleListFilter):
     title = 'Stock status'
     parameter_name = 'availability'
     def lookups(self,request,model_admin):
         return [('out','Out of stock'),('low','Low stock'),('ok','Available')]
     def queryset(self,request,queryset):
-        if self.value()=='out': return queryset.filter(stock=0)
-        if self.value()=='low': return queryset.filter(stock__gt=0,stock__lte=F('reorder_level'))
-        if self.value()=='ok': return queryset.filter(stock__gt=F('reorder_level'))
+        if self.value()=='out': return queryset.filter(unavailable())
+        if self.value()=='low': return queryset.exclude(unavailable()).filter(stock__lte=F('reorder_level'))
+        if self.value()=='ok': return queryset.exclude(unavailable()).filter(stock__gt=F('reorder_level'))
         return queryset
 
 
 class ProductForm(forms.ModelForm):
+    price = forms.DecimalField(help_text='For bundle-only sales, you can leave this blank and enter a bundle price below.',required=False,max_digits=12,decimal_places=2,min_value=0,label='Unit price (PKR)')
+    pack_size = forms.IntegerField(initial=1,min_value=1,required=False,label='Units per bundle')
+    bundles_received = forms.IntegerField(required=False,label='Bundle adjustment',help_text='For example, 3 bundles of 12 adds 36 units. Use a negative number to issue bundles.')
+    def clean_pack_size(self):
+        return self.cleaned_data.get('pack_size') or 1
+
     stock_version = forms.IntegerField(widget=forms.HiddenInput,required=False)
 
     def __init__(self,*args,**kwargs):
@@ -232,7 +254,14 @@ class ProductForm(forms.ModelForm):
 
     def clean(self):
         data=super().clean()
-        delta=data.get('adjustment') or 0
+        if data.get('price') is None and 'price' not in self.errors:
+            if data.get('bundles_only') and data.get('pack_price') and data.get('pack_size'):
+                from decimal import Decimal
+                data['price']=(data['pack_price']/data['pack_size']).quantize(Decimal('0.01'))
+            else:
+                self.add_error('price','Enter a unit price or set a bundle price and choose bundles only.')
+        delta=(data.get('adjustment') or 0)+(data.get('bundles_received') or 0)*(data.get('pack_size') or 1)
+        data['adjustment']=delta
         if delta and not data.get('reason'):
             self.add_error('reason','Enter an invoice, sale or correction reference.')
         if self.instance.pk:
@@ -265,22 +294,39 @@ class ProductAdmin(VisibleActions):
     readonly_fields=('stock',)
     fieldsets=(
         ('Product',{'fields':('name','sku','slug','category','description','image')}),
-        ('Price and calculator',{'fields':('unit','price','calculator_rate','active'),
+        ('Storefront and variants',{'fields':('family','colour','specification','storefront'),
+          'description':'Use Add variant from the list for another colour or size. Give it a unique SKU and slug. The family key groups options on one shop page.'}),
+        ('Price and calculator',{'fields':('unit','price','calculator_rate','coverage','active'),
           'description':'Use PKR per roll, sq.ft or ft. Verified tiers supply installation and cutting allowances. Publishing an active linked product makes its name, SKU, description, image, price and available quantity public. Leave the calculator blank to keep it internal.'}),
-        ('Inventory',{'fields':('stock','stock_version','adjustment','reason','reorder_level'),
+        ('Bundles and boxes',{'fields':('pack_size','pack_price','bundles_only'),
+          'description':'Stock and unit price are for ONE panel, roll or other selling unit. Set 1 for singles. Use 10, 12, 15 or a custom box size.'}),
+        ('Inventory',{'fields':('stock','stock_version','bundles_received','adjustment','reason','reorder_level'),
           'description':'Enter opening stock as a positive adjustment. Estimates never deduct inventory.'}),
     )
-    list_display = ('name','sku','price','unit','stock','availability','calculator_rate','active')
-    list_filter = (StockFilter,'active','category','calculator_rate__category')
+    list_display = ('name','sku','variant','price','unit','stock','packs','availability','storefront','active')
+    @admin.display(description='Bundles + loose')
+    def packs(self,obj):
+        return '%s + %s'%divmod(obj.stock,obj.pack_size) if obj.pack_size>1 else '—'
+
+    def get_changeform_initial_data(self,request):
+        initial=super().get_changeform_initial_data(request)
+        if request.GET.get('variant_of','').isdigit() and self.has_view_permission(request):
+            source=Product.objects.filter(pk=request.GET['variant_of']).first()
+            if source:
+                initial={k:getattr(source,k) for k in ('name','description','unit','price','coverage','pack_size','pack_price','bundles_only','specification')}
+                initial.update(family=source.family or source.slug,category=source.category_id,image=source.image_id,calculator_rate=source.calculator_rate_id)
+        return initial
+
+    list_filter = (StockFilter,'active','storefront','category','calculator_rate__category')
     list_select_related=('calculator_rate',)
-    search_fields = ('name','sku','slug')
+    search_fields = ('name','sku','slug','family','colour','specification')
     prepopulated_fields = {'slug':('name',)}
     list_per_page=25
     ordering=('-pk',)
 
     @admin.display(description='Availability')
     def availability(self,obj):
-        return 'Out of stock' if not obj.stock else 'Low stock' if obj.stock<=obj.reorder_level else 'Available'
+        return 'Out of stock' if not obj.available else 'Low stock' if obj.stock<=obj.reorder_level else 'Available'
 
     def save_model(self,request,obj,form,change):
         delta=form.cleaned_data.get('adjustment') or 0
@@ -295,30 +341,39 @@ class ProductAdmin(VisibleActions):
 class RateAdmin(VisibleActions):
     list_display = ('category','tier','unit','minimum','maximum','installation_pct','wastage_pct','verified')
     list_filter = ('category','tier','verified')
+    list_editable=('minimum','maximum','installation_pct','wastage_pct','verified')
+    def delete_model(self,request,obj):
+        from .models import SiteImport
+        SiteImport.objects.get_or_create(key=f'deleted:{obj.category}:{obj.tier}')
+        super().delete_model(request,obj)
+    def save_model(self,request,obj,form,change):
+        from .models import SiteImport
+        super().save_model(request,obj,form,change)
+        SiteImport.objects.filter(key=f'deleted:{obj.category}:{obj.tier}').delete()
     ordering=('category','tier')
     def get_readonly_fields(self,request,obj=None):
         return ('category','tier') if obj else ()
-    def has_delete_permission(self,request,obj=None): return False
+    actions=None
 
 
 @admin.register(AdNetwork, site=studio_admin)
-class NetworkAdmin(admin.ModelAdmin):
+class NetworkAdmin(VisibleActions):
     list_display = ("provider","approval","enabled","provider_safety_reviewed")
     list_filter = ("approval","enabled")
 @admin.register(AdSettings, site=studio_admin)
-class SettingsAdmin(admin.ModelAdmin):
+class SettingsAdmin(VisibleActions):
     list_display = ("name","enabled","strict_family_safe","max_slots")
     def has_add_permission(self,request):
         return super().has_add_permission(request) and not AdSettings.objects.exists()
 @admin.register(AgentProfile, site=studio_admin)
-class AgentAdmin(admin.ModelAdmin):
+class AgentAdmin(VisibleActions):
     list_display = ("name","role","enabled","daily_budget_usd")
 @admin.register(AgentJob, site=studio_admin)
-class JobAdmin(admin.ModelAdmin):
+class JobAdmin(VisibleActions):
     list_display = ("agent","status","created_at")
     list_filter = ("status",)
 @admin.register(SocialDraft, site=studio_admin)
-class SocialAdmin(admin.ModelAdmin):
+class SocialAdmin(VisibleActions):
     list_display = ("channel","page","status","scheduled_at")
     list_filter = ("channel","status")
 @admin.register(MenuLink,site=studio_admin)
@@ -347,7 +402,7 @@ class MenuAdmin(VisibleActions):
     autocomplete_fields=('page',)
 
 @admin.register(MediaAsset,site=studio_admin)
-class MediaAdmin(admin.ModelAdmin):
+class MediaAdmin(VisibleActions):
     list_display=('title','local_path','rights_confirmed','ai_generated')
     list_filter=('rights_confirmed','ai_generated')
     search_fields=('title','alt_text','local_path')
@@ -359,7 +414,7 @@ studio_admin.register(get_user_model(), UserAdmin)
 studio_admin.register(Group, GroupAdmin)
 
 @admin.register(DirectCampaign, site=studio_admin)
-class DirectCampaignAdmin(admin.ModelAdmin):
+class DirectCampaignAdmin(VisibleActions):
     list_display = ("advertiser","headline","status","enabled","family_safe_reviewed","priority","monthly_fee_pkr","starts_at","ends_at")
     list_filter = ("status","enabled","family_safe_reviewed","category")
     search_fields = ("advertiser","headline")

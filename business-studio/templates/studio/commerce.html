@@ -5,6 +5,13 @@
 .wf-commerce .stats a{padding:18px;border:1px solid var(--hairline-color);color:inherit}
 .wf-commerce strong{display:block;font-size:24px}.wf-commerce .scroll{overflow:auto;margin-bottom:26px}
 .wf-commerce table{width:100%;white-space:nowrap}.wf-commerce th,.wf-commerce td{padding:10px}.wf-commerce h2{margin-top:22px}
+.wf-commerce td a{display:inline-block;padding:6px 3px;font-weight:600}
+@media(max-width:820px){
+.wf-commerce table,.wf-commerce tbody,.wf-commerce tr,.wf-commerce td{display:block;white-space:normal}
+.wf-commerce thead{display:none}.wf-commerce tr{margin-bottom:14px;border:1px solid #d9d0c5;padding:5px}
+.wf-commerce td:before{content:attr(data-title);font-size:11px;color:#67594c;margin-right:12px;text-transform:uppercase}
+.wf-commerce td{padding:7px;overflow-wrap:anywhere}
+}
 </style>
 <div class="wf-commerce">
 {% url 'studio:core_product_changelist' as products %}
@@ -18,14 +25,30 @@
 <a href="{{ products }}?availability=out"><strong>{{ out }}</strong>Out of stock</a>
 <a href="{{ tiers }}?verified__exact=1"><strong>{{ verified }} / 21</strong>Verified rates</a>
 </div>
+<h2>Products &amp; variants</h2>
+<p><a href="http://127.0.0.1:8091/shop.html" target="_blank" rel="noopener">Preview shop ↗</a> · <a href="{{ products }}">All products</a></p>
+<p>Enable Active and Storefront on the product, then save. Start the preview server on port 8091 to see the shop. The shop appears after the first listed product.</p>
+<div class="scroll"><table><thead><tr><th>Latest products</th><th>SKU / option</th><th>Price</th><th>Actions</th><th>Stock</th></tr></thead><tbody>
+{% for item in items %}<tr><td data-title="Latest products">{{ item.name }}</td><td data-title="SKU / option">{{ item.sku }} · {{ item.variant }}</td><td data-title="Price">PKR {{ item.price }} / {{ item.unit }}{% if item.pack_size > 1 %}<br>PKR {{ item.bundle_price }} / {{ item.pack_size }} units{% endif %}</td><td data-title="Actions">
+{% url 'studio:core_product_change' item.pk as edit %}
+<a href="{{ edit }}?inspect=1">View</a>
+{% if perms.core.change_product %} · <a href="{{ edit }}">Edit / stock</a>{% endif %}
+{% if perms.core.add_product %} · <a href="{% url 'studio:core_product_add' %}?variant_of={{ item.pk }}">Add variant</a>{% endif %}
+{% if item.active and item.storefront %} · <a target="_blank" rel="noopener" href="http://127.0.0.1:8091/product-{{ item.family|default:item.slug }}.html">Preview</a>{% endif %}
+{% if perms.core.delete_product %} · <a href="{% url 'studio:core_product_delete' item.pk %}">Delete</a>{% endif %}</td><td data-title="Stock">{{ item.stock }} {{ item.unit }}</td></tr>
+{% empty %}<tr><td colspan="5">Use Add product to enter your first SKU and opening stock.</td></tr>{% endfor %}</tbody></table></div>
 <h2>Calculator rates · PKR</h2>
+<p><a href="{{ tiers }}">Filter / edit multiple rates</a>{% if perms.core.add_calculatorrate %} · <a href="{% url 'studio:core_calculatorrate_add' %}">Add rate</a>{% endif %}</p>
 <p>Open a tier to confirm prices, installation and wastage. Unverified tiers use website defaults. Link active products to a verified tier and add stock. Preview and publish again after changes.</p>
-<div class="scroll"><table><thead><tr><th>Calculator</th><th>Tier</th><th>PKR per unit</th><th>Installation</th><th>Wastage</th><th>Source on next release</th></tr></thead>
-<tbody>{% for r in rates %}<tr><td>{{ r.category|capfirst }}</td><td><a href="{% url 'studio:core_calculatorrate_change' r.pk %}">{{ r.tier|capfirst }}</a></td><td>{{ r.minimum }} – {{ r.maximum }} / {{ r.unit }}</td><td>{{ r.installation_pct }}%</td><td>{{ r.wastage_pct }}%</td><td>{% if r.verified %}Verified rate{% else %}Website default{% endif %}</td></tr>
+<div class="scroll"><table><thead><tr><th>Calculator</th><th>Tier</th><th>PKR per unit</th><th>Installation</th><th>Wastage</th><th>Source on next release</th><th>Actions</th></tr></thead>
+<tbody>{% for r in rates %}<tr><td data-title="Calculator">{{ r.category|capfirst }}</td><td data-title="Tier"><a href="{% url 'studio:core_calculatorrate_change' r.pk %}">{{ r.tier|capfirst }}</a></td><td data-title="PKR per unit">{{ r.minimum }} – {{ r.maximum }} / {{ r.unit }}</td><td data-title="Installation">{{ r.installation_pct }}%</td><td data-title="Wastage">{{ r.wastage_pct }}%</td><td data-title="Source on next release">{% if r.verified %}Verified rate{% else %}Website default{% endif %}</td><td data-title="Actions">{% url 'studio:core_calculatorrate_change' r.pk as rate %}
+<a href="{{ rate }}?inspect=1">View</a>
+{% if perms.core.change_calculatorrate %} · <a href="{{ rate }}">Edit</a>{% endif %}
+{% if perms.core.delete_calculatorrate %} · <a href="{% url 'studio:core_calculatorrate_delete' r.pk %}">Delete</a>{% endif %}</td></tr>
 {% empty %}<tr><td colspan="6">Run bootstrap_studio to load starter rates.</td></tr>{% endfor %}</tbody></table></div>
 <h2>Latest stock movements</h2>
 <div class="scroll"><table><thead><tr><th>Date · PKT</th><th>SKU</th><th>Change</th><th>Balance</th><th>Reason</th><th>By</th></tr></thead>
-<tbody>{% for m in moves %}<tr><td>{{ m.created_at|date:"d M Y H:i" }}</td><td><a href="{% url 'studio:core_product_change' m.product.pk %}">{{ m.product.sku }}</a></td><td>{{ m.change }}</td><td>{{ m.balance }} {{ m.product.unit }}</td><td>{{ m.reason }}</td><td>{{ m.actor|default:"Former user" }}</td></tr>
+<tbody>{% for m in moves %}<tr><td data-title="Date · PKT">{{ m.created_at|date:"d M Y H:i" }}</td><td data-title="SKU"><a href="{% url 'studio:core_product_change' m.product.pk %}">{{ m.product.sku }}</a></td><td data-title="Change">{{ m.change }}</td><td data-title="Balance">{{ m.balance }} {{ m.product.unit }}</td><td data-title="Reason">{{ m.reason }}</td><td data-title="By">{{ m.actor|default:"Former user" }}</td></tr>
 {% empty %}<tr><td colspan="6">No stock adjustments yet.</td></tr>{% endfor %}</tbody></table></div>
 </div>
 {% endblock %}

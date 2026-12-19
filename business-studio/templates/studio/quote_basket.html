@@ -1,0 +1,57 @@
+<section id="basket" hidden style="border-top:1px solid #bfb5aa;margin-top:40px;padding-top:15px">
+<h2>Your quote list</h2><p>Adjust quantities before requesting a quote. Stock is confirmed by our team.</p>
+<div id="basket-lines"></div><strong id="basket-total" aria-live="polite"></strong>
+<a class="cta" id="basket-link" target="_blank" rel="noopener">Request combined quote</a>
+</section>
+{{ catalogue|json_script:"basket-data" }}
+<style>
+#basket-lines>div{display:grid;grid-template-columns:2fr 90px 1fr auto;align-items:center;gap:14px;border-bottom:1px solid #ddd5cc;padding:12px 0}
+#basket-lines button,#basket-lines input{margin:0;padding:6px}#basket-lines button{background:transparent;color:#92121a}
+#basket-total{display:block;margin-top:22px;font-size:20px}#basket-lines span{overflow-wrap:anywhere}
+@media(max-width:640px){#basket-lines>div{grid-template-columns:1fr 90px}}
+</style>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),key='wallnfloor-quote-v1',data=new Map(JSON.parse(get('basket-data').textContent).map(p=>[p.sku,p]));
+let cart=new Map();
+try{for(const [sku,n] of JSON.parse(localStorage.getItem(key)||'[]'))if(Number.isSafeInteger(n)&&n>0)cart.set(sku,n)}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify([...cart]))}catch{}}
+const format=n=>'PKR '+n.toLocaleString('en-PK',{maximumFractionDigits:2});
+function draw(){
+ get('basket').hidden=!cart.size;
+ get('basket-nav').textContent='Quote list ('+cart.size+')';
+ get('basket-nav').hidden=!cart.size;
+ const lines=get('basket-lines'),summary=[],link=get('basket-link');
+ let total=0,ok=true;
+ lines.replaceChildren();
+ for(const [sku,n] of cart){
+  const item=data.get(sku),row=document.createElement('div'),name=document.createElement('span'),amount=document.createElement('input'),result=document.createElement('span'),remove=document.createElement('button');
+  const units=item?.only?n*item.size:n;
+  name.textContent=item?[item.name,item.variant,sku,item.only?'Bundle × '+item.size:item.unit].join(' · '):sku+' · Unavailable';
+  amount.type='number';amount.min='1';amount.step='1';amount.value=n;amount.setAttribute('aria-label','Quantity '+sku);
+  amount.oninput=()=>{link.removeAttribute('href');link.setAttribute('aria-disabled','true');get('basket-total').textContent='Confirm quantity to update.'};
+  amount.onchange=()=>{const value=amount.valueAsNumber;if(Number.isSafeInteger(value)&&value>0)cart.set(sku,value);persist();draw()};
+  if(!item||units>item.stock){result.textContent='Check stock';ok=false}
+  else{
+   const bundles=item.size>1?Math.floor(units/item.size):0;
+   const price=bundles*item.packPrice+(units-bundles*item.size)*item.price;
+   total+=price;result.textContent=format(price);
+   summary.push(name.textContent+' × '+n+' — '+result.textContent)
+  }
+  remove.textContent='Remove';remove.type='button';remove.onclick=()=>{cart.delete(sku);persist();draw()};
+  row.append(name,amount,result,remove);lines.append(row)
+ }
+ link.setAttribute('aria-disabled',String(!ok));
+ get('basket-total').textContent=ok?'Material total · '+format(total):'Reduce or remove unavailable items.';
+ if(ok)link.href='https://wa.me/923002444460?text='+encodeURIComponent(['Please quote these materials',...summary,format(total)].join('\n'));
+ else link.removeAttribute('href')
+}
+if(get('basket-add'))get('basket-add').onclick=()=>{
+ const v=JSON.parse(get('choices').textContent)[get('variant').selectedIndex],n=get('quantity').valueAsNumber;
+ if(get('quote').getAttribute('aria-disabled')!=='false'||!Number.isSafeInteger(n)||n<1)return;
+ cart.set(v.sku,n);persist();draw();get('basket').scrollIntoView({block:'start'})
+};
+window.addEventListener('pageshow',()=>{try{const saved=JSON.parse(localStorage.getItem(key)||'[]');cart=new Map(saved.filter(([k,v])=>typeof k==='string'&&Number.isSafeInteger(v)&&v>0))}catch{}draw()});
+draw()
+})();
+</script>

@@ -28,6 +28,7 @@ function refresh(){
  menu.disabled=!copy;preview.hidden=!menu.value;
  preview.href="{% url 'studio:cms_preview' 999999 %}".replace('/999999/','/'+menu.value+'/');
 }
+form.addEventListener('wf-restore',refresh);
 form.addEventListener('change',e=>{
  if(e.target.name==='layout')form.elements.kind.value=({collection:'category',detail:'product',journal:'blog'})[e.target.value]||form.elements.kind.value;
  refresh();

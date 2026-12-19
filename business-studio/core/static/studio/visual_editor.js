@@ -13,7 +13,8 @@ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className
 function btn(text,fn,cls="",label=""){const b=el("button",cls,text);b.type="button";b.addEventListener("click",fn);if(label)b.setAttribute("aria-label",label);b.disabled=!editable&&cls!=="ve-view";return b}
 function setStatus(message,error=false){const n=$("ve-status");n.textContent=message;n.dataset.error=String(error)}
 function isDirty(){return JSON.stringify(doc)!==saved}
-function updateStatus(){if(busy)return;setStatus(!editable?"Read only":isDirty()?"Unsaved changes":state.status==="approved"?"Approved • saved":state.status==="review"?"In review • saved":"All changes saved");if($("ve-save"))$("ve-save").disabled=!isDirty();if($("ve-undo"))$("ve-undo").disabled=hist===0;if($("ve-redo"))$("ve-redo").disabled=hist===history.length-1}
+let hadLocalEdit=false;
+function updateStatus(){if(busy)return;if(editable&&isDirty()){hadLocalEdit=true;window.wfDraft?.put({token,doc,media:[...mediaMap.values()]})}else if(hadLocalEdit){window.wfDraft?.clear();hadLocalEdit=false}setStatus(!editable?"Read only":isDirty()?"Unsaved changes":state.status==="approved"?"Approved • saved":state.status==="review"?"In review • saved":"All changes saved");if($("ve-save"))$("ve-save").disabled=!isDirty();if($("ve-undo"))$("ve-undo").disabled=hist===0;if($("ve-redo"))$("ve-redo").disabled=hist===history.length-1}
 function record(){clearTimeout(historyTimer);const s=JSON.stringify(doc);if(s!==history[hist]){history=history.slice(0,hist+1);history.push(s);if(history.length>60)history.shift();hist=history.length-1}updateStatus()}
 function changed(){clearTimeout(historyTimer);historyTimer=setTimeout(record,350);updateStatus();$("ve-title").textContent=doc.title}
 function commit(fn,rerender=true){record();fn();record();if(rerender)renderAll();else{applyDesign();renderOutline()}}
@@ -112,7 +113,7 @@ let searchTimer;$("ve-media-search").oninput=()=>{clearTimeout(searchTimer);sear
 const csrf=$("editor-csrf").querySelector("input").value;
 if($("ve-upload-toggle"))$("ve-upload-toggle").onclick=()=>{$("ve-upload-form").hidden=!$("ve-upload-form").hidden};
 if($("ve-upload-form"))$("ve-upload-form").onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const submit=form.querySelector("button");submit.disabled=true;$("ve-media-error").textContent="Uploading…";try{const r=await fetch(state.uploadUrl,{method:"POST",headers:{"X-CSRFToken":csrf},body:new FormData(form),credentials:"same-origin"});const data=await r.json();if(!r.ok)throw Error(data.error||"Upload failed.");form.reset();applyImage(data.item)}catch(err){$("ve-media-error").textContent=err.message}finally{submit.disabled=false}};
-async function save(){if(!editable||busy)return;record();if(!isDirty())return;busy=true;document.activeElement.blur();workspace.inert=true;$("ve-save").disabled=true;setStatus("Saving draft…");try{const res=await fetch(state.saveUrl,{method:"POST",headers:{"Content-Type":"application/json","X-CSRFToken":csrf},body:JSON.stringify({token,document:doc}),credentials:"same-origin"});const data=await res.json();if(!res.ok)throw Error(data.error||"Save failed.");doc=data.document;token=data.token;saved=JSON.stringify(doc);state.status=data.status;history=[saved];hist=0;renderAll();setStatus("Draft saved") }catch(e){setStatus(e.message,true);$("ve-save").disabled=false}finally{busy=false;workspace.inert=false;if(!isDirty())updateStatus()}}
+async function save(){if(!editable||busy)return;record();if(!isDirty())return;busy=true;document.activeElement.blur();workspace.inert=true;$("ve-save").disabled=true;setStatus("Saving draft…");try{const res=await fetch(state.saveUrl,{method:"POST",headers:{"Content-Type":"application/json","X-CSRFToken":csrf},body:JSON.stringify({token,document:doc}),credentials:"same-origin"});const data=await res.json();if(!res.ok)throw Error(data.error||"Save failed.");window.wfDraft?.clear();doc=data.document;token=data.token;saved=JSON.stringify(doc);state.status=data.status;history=[saved];hist=0;renderAll();setStatus("Draft saved") }catch(e){setStatus(e.message,true);$("ve-save").disabled=false}finally{busy=false;workspace.inert=false;if(!isDirty())updateStatus()}}
 if($("ve-save"))$("ve-save").onclick=save;
 if($("ve-add"))$("ve-add").onclick=()=>openInsert(typeof selected==="number"?selected+1:0);
 if($("ve-undo"))$("ve-undo").onclick=undo;if($("ve-redo"))$("ve-redo").onclick=redo;
@@ -128,10 +129,18 @@ if($("ve-workflow"))$("ve-workflow").onsubmit=e=>{if(isDirty()){e.preventDefault
 let leaving=false;
 $("ve-exit").onclick=e=>{if(busy||isDirty()){e.preventDefault();if(!busy)$("exit-confirm").showModal()}};
 $("save-exit").onclick=async()=>{$("exit-confirm").close();await save();if(!isDirty()&&!busy)location.assign($("ve-exit").href)};
-$("discard-exit").onclick=()=>{leaving=true;location.assign($("ve-exit").href)};
+$("keep-local").onclick=()=>{if(window.wfDraft?.put({token,doc,media:[...mediaMap.values()]})){leaving=true;location.assign($("ve-exit").href)}else alert("Local storage is unavailable. Use Save and exit.")};
+$("discard-exit").onclick=()=>{window.wfDraft?.clear();leaving=true;location.assign($("ve-exit").href)};
 window.addEventListener("beforeunload",e=>{if(!leaving&&isDirty()){e.preventDefault();e.returnValue=""}});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save()}});
 if(!editable)workspace.classList.add("ve-readonly");
 if(window.innerWidth<=800){workspace.classList.add("no-outline");$("ve-toggle-outline").setAttribute("aria-expanded","false")}
+const pending=window.wfDraft?.get();
+if(editable&&pending?.doc&&pending.token===token&&JSON.stringify(pending.doc)!==saved){
+ if(confirm("Restore your unsaved browser draft for this page?")){
+  doc=pending.doc;for(const item of pending.media||[])mediaMap.set(item.id,item);
+  history.push(JSON.stringify(doc));hist=1
+ }else window.wfDraft.clear()
+}
 renderAll();
 })();

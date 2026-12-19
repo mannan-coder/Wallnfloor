@@ -20,7 +20,7 @@ from django.core.exceptions import ValidationError
 from .models import MenuLink, Page, SiteImport
 from .navigation import DEFAULTS, Options, current
 from .cms_assets import asset_bytes
-from . import cms, commerce
+from . import cms, commerce, catalogue
 
 
 HERO_TARGETS = {
@@ -163,7 +163,10 @@ def load_config(root=None,strict=False, included=()):
             if sha!=ref['sha256']: raise ValidationError('Logo changed while reading.')
             assets[ref['name']]=data
             config['logos'][area]={'path':ref['name'],'alt':media.alt_text or media.title}
-    pricing=commerce.snapshot(root,assets)
+    shop=catalogue.snapshot(assets,strict=strict)
+    if shop:
+        config['shop']=shop
+    pricing=commerce.snapshot(root,assets,strict=strict)
     if pricing:
         config['commerce']=pricing
     return config,assets,warnings
@@ -360,6 +363,8 @@ class NativePage:
         socials=right.find('div',recursive=False)
         if not socials:raise ValidationError(f'{self.name}: social footer group not recognized.')
         self.replace_group(nav,nav.find_all('a',recursive=False),self.items('footer','main'),'footer-main',before=nav.find('button'))
+        if self.config.get('shop') and not nav.select_one('a[href="shop.html"]'):
+            self.insert_end(nav,'<a href="shop.html">Shop</a>')
         self.replace_group(socials,socials.find_all('a',recursive=False),self.items('footer','social'),'footer-social')
         self.logo('footer',self.one('.wf-footer-container .wf-footer-brand'))
         opts=self.config['options']
@@ -508,6 +513,13 @@ def build_bundle(root=None, revision_ids=(), *, published=False):
             entries.append(dict(path=path,revision=revision.pk,approval_sha256=revision.digest,
                                 source_sha256=revision.content['source_digest'] or None,
                                 staged_sha256=hashlib.sha256(html).hexdigest(),changed=True))
+        occupied={p['path'] for p in entries}
+        for path,html in catalogue.pages(config,published).items():
+            if path in occupied or (root/path).exists():
+                raise ValidationError('Shop URL already in use: '+path)
+            raw=html.encode('utf8')
+            archive.writestr(path,raw)
+            entries.append(dict(path=path,source_sha256=None,staged_sha256=hashlib.sha256(raw).hexdigest(),changed=True,storefront=True))
         for name,data in assets.items():archive.writestr(name,data)
         manifest={'kind':'original-navigation-staging','live_published':False,'page_count':len(entries),'pages':entries,
                   'assets':[{'path':k,'sha256':hashlib.sha256(v).hexdigest()} for k,v in assets.items()],

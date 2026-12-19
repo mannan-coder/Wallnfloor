@@ -5,12 +5,12 @@ import json
 import re
 from django.core.exceptions import ValidationError
 
-from . import cms
+from . import cms, catalogue
 from .cms_assets import asset_bytes
 from .models import CalculatorRate, Product, UNITS
 
 
-def snapshot(root, assets):
+def snapshot(root, assets,strict=True):
     rates=[]
     for rate in CalculatorRate.objects.filter(verified=True).order_by('category','tier'):
         rate.full_clean()
@@ -25,18 +25,21 @@ def snapshot(root, assets):
     for item in records:
         if item.category and not item.category.active:
             continue
+        if not item.available: continue
         item.full_clean()
         rate=item.calculator_rate
         image=None
         if item.image:
-            ref=cms.media_snapshot(item.image,strict=True)
+            ref=cms.media_snapshot(item.image,strict=strict)
+            if ref.get('unavailable'):
+                raise ValidationError('Unavailable image for '+item.sku)
             data,_,_,digest=asset_bytes(item.image)
             if ref['sha256']!=digest:
                 raise ValidationError('Product image changed during export.')
             assets[ref['name']]=data
             image=dict(name=ref['name'],alt=ref['alt'])
         products.append(dict(category=rate.category,tier=rate.tier,key=f'sku-{item.pk}',
-                             price=float(item.price),name=item.name,sku=item.sku,
+                             price=float(item.price),name=item.name+(' · '+item.variant if item.colour or item.specification else ''),sku=item.sku,**catalogue.package(item),
                              description=item.description,stock=item.stock,image=image))
     scripts={}
     for script in ('cost-calculator','calculator-report'):
@@ -83,7 +86,10 @@ def render(path,html,config):
     options=''
     for item in products:
         label=escape(item['name']+' · '+item['sku'])
-        options+=f'<option value="{item["key"]}">{label} — PKR {money(item["price"])} / {UNITS[category]}</option>'
+        if item['only']:
+            options+=f'<option value="{item["key"]}">{label} — PKR {money(item["packPrice"])} / bundle of {item["size"]}</option>'
+            continue
+        options+=f'<option value="{item["key"]}">{label} — PKR {money(item["price"])} / {escape(item["unit"])}</option>'
     if options:
         options='<optgroup label="Available products">'+options+'</optgroup>'
     html,count=re.subn(r'(<select id="c-tier">.*?)(</select>)',lambda m:m[1]+options+m[2]+

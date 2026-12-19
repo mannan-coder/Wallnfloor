@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
-from core.models import Page, AdSettings, AdNetwork, CalculatorRate, AgentProfile
+from core.models import SiteImport, Page, AdSettings, AdNetwork, CalculatorRate, AgentProfile
 
 class Metadata(HTMLParser):
     def __init__(self):
@@ -64,6 +64,8 @@ class Command(BaseCommand):
         ]
         for category,unit,install,waste,tiers in data:
             for tier,(low,high) in zip(("economy","standard","premium"),tiers):
+                if SiteImport.objects.filter(key=f'deleted:{category}:{tier}').exists():
+                    continue
                 CalculatorRate.objects.get_or_create(category=category,tier=tier,defaults={"unit":unit,"minimum":low,"maximum":high,"installation_pct":install,"wastage_pct":waste,"verified":False})
         for role in ("research","writing","design","seo","publishing","social","revenue","support"):
             AgentProfile.objects.get_or_create(name=role.title()+" Agent",defaults={"role":role,"enabled":False})

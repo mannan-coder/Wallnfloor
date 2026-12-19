@@ -12,7 +12,7 @@ const group=k=>state.links.filter(x=>x.location===k);
 const pageBy=id=>data.pages.find(x=>x.id===id);
 const assetBy=id=>data.media.find(x=>x.id===id);
 function notice(text,error=false){$("notice").textContent=text;$("notice").className=error?"error":""}
-function changed(full=true){dirty=true;notice("Unsaved changes");$("save-nav").disabled=$("reset-nav").disabled=false;if(full)render();else preview()}
+function changed(full=true){dirty=true;const kept=window.wfDraft?.put({token:data.token,state});notice(kept?"Browser draft saved · Apply with Save navigation":"Unsaved changes");$("save-nav").disabled=$("reset-nav").disabled=false;if(full)render();else preview()}
 const placements={
  header:[["auto","Automatic"],["left","Left of logo"],["right","Right of logo"],["actions","Action buttons"]],
  drawer:[["auto","Automatic"],["main","Main links"],["categories","Category grid"],["actions","Action buttons"]],
@@ -244,7 +244,7 @@ $("add-link").hidden=!data.canAdd;$("add-link").onclick=()=>edit(null);
 document.querySelectorAll("#nb [data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 $("tabs").onclick=e=>{if(e.target.dataset.area){area=e.target.dataset.area;render()}};
 $("devices").onclick=e=>{if(e.target.dataset.width){width=e.target.dataset.width;preview()}};
-$("reset-nav").onclick=()=>{if(confirm("Discard all unsaved menu and logo changes?")){state=structuredClone(data.state);dirty=false;notice("Changes discarded");render()}};
+$("reset-nav").onclick=()=>{if(confirm("Discard all unsaved menu and logo changes?")){window.wfDraft?.clear();state=structuredClone(data.state);dirty=false;notice("Changes discarded");render()}};
 async function send(url,body,json=false){
  const headers={"X-CSRFToken":csrf};if(json)headers["Content-Type"]="application/json";
  const response=await fetch(url,{method:"POST",headers,body});
@@ -259,10 +259,19 @@ $("upload-form").onsubmit=async e=>{
 $("save-nav").onclick=async()=>{
  $("nb").inert=true;notice("Saving…");
  try{const result=await send(location.pathname,JSON.stringify({...state,token:data.token}),true);
- data.token=result.token;data.state=result.state;state=structuredClone(result.state);dirty=false;render();notice("Saved for all CMS pages")}
+ window.wfDraft?.clear();data.token=result.token;data.state=result.state;state=structuredClone(result.state);dirty=false;render();notice("Saved for all CMS pages")}
  catch(err){notice(err.message,true)}finally{$("nb").inert=false}
 };
 new ResizeObserver(()=>{const s=$("sample");s.style.zoom=Math.min(1,(s.parentElement.clientWidth-20)/parseInt(s.style.width))}).observe($("sample").parentElement);
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+const draftToolbar=document.querySelector('.wf-workbar');
+if(draftToolbar){
+ const keep=button("Save browser draft",()=>{if(window.wfDraft?.put({token:data.token,state}))notice("Browser draft saved. This does not publish changes.")});
+ draftToolbar.prepend(keep)
+}
+const recovery=window.wfDraft?.get();
+if(recovery?.state&&recovery.token===data.token){
+ if(confirm("Resume your unsaved navigation draft?")){state=recovery.state;dirty=true;notice("Recovered browser draft")}else window.wfDraft.clear()
+}
 render()
 })();

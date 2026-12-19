@@ -302,3 +302,61 @@ missing starter tiers without replacing saved settings. Open
    reserve units or process orders. A website rollback also restores its
    previous public prices and availability, leaving the inventory ledger intact.
 5. Tests: `python manage.py test core.test_commerce core.test_releases`.
+
+## Batch 5.1 · CMS recovery, packs and storefront
+
+Run the database migration before opening either server. No existing product
+is automatically opted in to the new storefront. Existing stock is retained.
+The public site changes only through a subsequent release.
+
+### Editing
+
+- Back returns to the previous local admin URL. Close leaves the editor.
+  Save draft retains ordinary field values on this browser for 30 days,
+  scoped to the signed-in user and URL. Reopen the same page and select
+  Restore draft, or use Browser drafts in Overview, Commerce or Content Studio.
+  Uploaded file bytes, secrets, passwords and destructive actions are excluded.
+  Do not rely on browser storage for backups. Clear drafts on shared devices.
+- The visual editor also retains its existing server-side Save draft action.
+  Navigation recovery includes edits applied to the preview. A changed
+  server revision blocks automatic visual and navigation draft recovery.
+- Commerce overview provides direct View, Edit and Delete links. Edit rates
+  in the filtered table and use Save. Deleting an unlinked tier returns the
+  website to its default calculation. Bootstrap skips deleted starter rows.
+  Linked rates and products with movements are protected. Unlink the tier
+  or deactivate the product instead of losing its history.
+
+### Product setup
+
+- Use a separate SKU and slug for each finish. Add variant copies the base
+  settings. Give variants the same family key to share one product page.
+  Each has its own colour, specification, description, image, price and stock.
+- Choose website image searches assets/ and the existing media library.
+  Importing a file does not assert ownership. Confirm rights, alt text and
+  licence in Media library before export. Local preview allows inspection.
+- Set unit price per roll, panel, sheet, piece, ft or sq.ft. For a bundle of
+  12 panels enter 12 as size, plus the bundle price if discounted. Enable
+  Bundles only for full packs. To receive 2 boxes and 1 loose panel enter
+  2 as bundle adjustment and 1 as unit adjustment. Stock increases by 25.
+  With loose sales enabled, 13 panels cost one bundle plus one single.
+  Stock is in whole selling units. Use separate SKUs for different box sizes.
+- Link a verified calculator tier and enter coverage when selling in another
+  unit. For example, a panel measuring 8 ft by 6 inches covers 4 sq.ft.
+  Wallpaper calculators use rolls. Verify actual dimensions and allowances.
+  The shop quotes material. Calculators also apply installation and extras.
+
+### Preview and publication
+
+Select Active and Storefront on a SKU, then save. Open the local preview
+at http://127.0.0.1:8091/shop.html or use Commerce overview → Preview.
+Customers can search, filter and sort, switch variants, change quantities
+and combine SKUs into a WhatsApp quote list. No message is sent automatically.
+This is a quotation workflow. There is no payment gateway, order reservation
+or stock deduction. The quote list is local to the browser. Prices and public
+stock counts match the most recent release, not live warehouse transactions.
+
+The staging ZIP includes shop.html and product-<family>.html for listed
+families. Release checks block path collisions. Publication adds the pages
+to the sitemap and a shop link to original footers. Review the whole shop
+before activating a release. Removing a family removes its generated page
+on the next full publication. A static rollback restores prior website files.

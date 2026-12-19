@@ -37,6 +37,15 @@ def preview(request,filename='index.html'):
     if filename=='robots.txt':
         return guarded(HttpResponse('User-agent: *\nDisallow: /\n',content_type='text/plain'))
     try:
+        if len(parts.parts)==1 and (filename=='shop.html' or filename.startswith('product-')):
+            from .catalogue import pages
+            config,_,_=load_config()
+            generated=pages(config)
+            if filename=='shop.html' and not generated:
+                from django.template.loader import render_to_string
+                return guarded(HttpResponse(render_to_string('studio/store.html',{'cards':[],'catalogue':[],'empty_store':True})))
+            if filename in generated:
+                return guarded(HttpResponse(generated[filename],content_type='text/html; charset=utf-8'))
         if len(parts.parts)==1 and filename.endswith('.html') and Page.objects.filter(source_path=filename).exists():
             config,_,_=load_config()
             return guarded(HttpResponse(render_file(filename,config),content_type='text/html; charset=utf-8'))

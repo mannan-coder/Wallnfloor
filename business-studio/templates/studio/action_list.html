@@ -1,6 +1,8 @@
 {% extends "admin/change_list.html" %}
 {% block content_title %}
 <h1>{{ opts.verbose_name_plural|capfirst }}</h1>
+{% if opts.model_name == 'calculatorrate' %}<p>Update rates directly, then use Save below the table. Verified rates apply after publishing. Deleting a rate restores the website default. Unlink any products first.</p>{% endif %}
+{% if opts.model_name == 'product' %}<p><a href="{% url 'studio:commerce' %}">Commerce overview</a> · <a href="http://127.0.0.1:8091/shop.html" target="_blank" rel="noopener">Preview shop</a> · Deactivate products with stock history to keep their ledger.</p>{% endif %}
 {% if opts.model_name == 'menulink' %}
 <nav class="wf-menu-tabs" aria-label="Menu locations"><a href="?">All menus</a><a href="?location__exact=header">Header</a><a href="?location__exact=drawer">Hamburger</a><a href="?location__exact=footer">Footer</a></nav>
 <p>Use position to set the order within each menu. Clear Active to hide a link. Save updates CMS previews and staging only.</p>
@@ -22,3 +24,4 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 {% endblock %}
+

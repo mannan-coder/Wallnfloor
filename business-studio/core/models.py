@@ -129,19 +129,45 @@ CUTTING = {'wallpaper','flooring','wall-panel','moulding'}
 
 
 class Product(models.Model):
+    family = models.SlugField(max_length=180,blank=True,help_text='Shared product URL key for all colour or size options. Leave empty for a standalone SKU.')
+    colour = models.CharField(max_length=80,blank=True)
+    specification = models.CharField(max_length=180,blank=True,help_text='Size, finish, thickness or fabric, e.g. 8 ft × 6 in · 12 mm.')
+    storefront = models.BooleanField(default=False,help_text='Include this active SKU in the shop on the next release.')
+    pack_size = models.PositiveIntegerField(default=1,validators=[MinValueValidator(1)],verbose_name='Units per bundle')
+    pack_price = models.DecimalField(max_digits=12,decimal_places=2,null=True,blank=True,validators=[MinValueValidator(0.01)],verbose_name='Bundle price (PKR)',help_text='Optional. Defaults to unit price × units per bundle.')
+    bundles_only = models.BooleanField(default=False,help_text='Round orders up to complete bundles. Otherwise, allow loose units.')
+    coverage = models.DecimalField(max_digits=10,decimal_places=4,null=True,blank=True,validators=[MinValueValidator(0.0001)],help_text='Calculator units covered by ONE item, e.g. 4 sq.ft per panel or 8 ft per trim strip.')
+
+    @property
+    def variant(self):
+        return ' · '.join(filter(None,[self.colour,self.specification])) or self.sku
+
+    @property
+    def bundle_price(self):
+        return self.pack_price if self.pack_price is not None else self.price*self.pack_size
+
+    @property
+    def available(self):
+        return self.stock>= (self.pack_size if self.bundles_only else 1)
+
     calculator_rate = models.ForeignKey('CalculatorRate', null=True, blank=True, on_delete=models.PROTECT,
         help_text='Optional. Active products appear on the linked calculator after rate verification and publication.')
     reorder_level = models.PositiveIntegerField(default=0, help_text='Low stock warning at or below this quantity.')
 
     def clean(self):
         super().clean()
+        if self.pack_size and self.pack_size==1 and (self.pack_price is not None or self.bundles_only):
+            raise ValidationError({'pack_size':'Enter at least two units for a bundle.'})
+        if self.active and self.storefront and (self.price is None or self.price<=0):
+            raise ValidationError({'price':'Enter a positive selling price.'})
         if self.calculator_rate_id:
-            if self.unit != UNITS[self.calculator_rate.category]:
+            if self.calculator_rate.category=='wallpaper' and (self.unit!='roll' or self.coverage not in (None,1)):
+                raise ValidationError({'unit':'Wallpaper stock must be in rolls with one roll per unit.'})
+            if self.unit != UNITS[self.calculator_rate.category] and not self.coverage:
                 raise ValidationError({'unit':'Use '+UNITS[self.calculator_rate.category]+' for this calculator.'})
             if self.active and (self.price is None or self.price<=0):
                 raise ValidationError({'price':'A published product needs a positive PKR price.'})
-            if self.active and not self.calculator_rate.verified:
-                raise ValidationError({'calculator_rate':'Verify this tier before activating the product.'})
+            # Unverified tiers are excluded by commerce.snapshot; standalone shop listings remain valid.
 
     name = models.CharField(max_length=180)
     sku = models.CharField(max_length=80, unique=True)
@@ -155,7 +181,7 @@ class Product(models.Model):
     active = models.BooleanField(default=False)
     def __str__(self): return self.name
     @property
-    def in_stock(self): return self.stock > 0
+    def in_stock(self): return self.available
 
 class StockMovement(models.Model):
     product = models.ForeignKey(Product,on_delete=models.PROTECT,related_name='movements')

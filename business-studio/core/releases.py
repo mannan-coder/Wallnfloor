@@ -177,7 +177,7 @@ def prepare(base,ids,user,expected,remove,config_hash):
                 target=folder/path
                 target.parent.mkdir(exist_ok=True)
                 target.write_bytes(archive.read(path))
-        if set(selected)-sources:
+        if any(not p['source_sha256'] for p in manifest['pages']):
             sitemap.write(folder/'sitemap.xml',encoding='utf-8',xml_declaration=True)
         files=inventory(folder)
         for path,digest in original['files'].items():

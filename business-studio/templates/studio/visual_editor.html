@@ -2,14 +2,15 @@
 <meta name="robots" content="noindex,nofollow"><title>Visual editor | {{ title }}</title>
 <link rel="stylesheet" href="{% static 'studio/visual_editor.css' %}?v=4">
 <style>{% include "studio/document_style.html" %}</style>
-<script src="{% static 'studio/visual_editor.js' %}?v=4" defer></script>
+<meta id="wf-session" data-user="{{ request.user.pk }}"><script defer src="{% static 'studio/workspace.js' %}?v=1"></script>
+<script src="{% static 'studio/visual_editor.js' %}?v=5" defer></script>
 </head><body>
 {{ state|json_script:"visual-state" }}
 <template id="site-header">{% include "studio/bar.html" with nav=state.nav area="header" %}</template>
 <template id="site-footer">{% include "studio/bar.html" with nav=state.nav area="footer" %}</template>
 <form hidden id="editor-csrf">{% csrf_token %}</form>
 <header class="ve-top">
-  <div class="ve-top-start"><a class="ve-back" href="{% url 'studio:cms_home' %}" id="ve-exit" aria-label="Exit editor">← Exit</a><div class="ve-brand"><b>WALL <span>&amp;</span> FLOOR</b><small>Visual editor</small></div><span class="ve-title" id="ve-title">{{ page.title }}</span></div>
+  <div class="ve-top-start"><a class="ve-back" href="{% url 'studio:cms_home' %}" id="ve-exit" aria-label="Exit editor">← Back / Exit</a><div class="ve-brand"><b>WALL <span>&amp;</span> FLOOR</b><small>Visual editor</small></div><span class="ve-title" id="ve-title">{{ page.title }}</span></div>
   <div class="ve-top-actions">
     <div class="ve-segment" aria-label="Canvas width"><button type="button" data-device="desktop" aria-label="Desktop" aria-pressed="true">Desktop</button><button type="button" data-device="tablet" aria-label="Tablet" aria-pressed="false">Tablet</button><button type="button" data-device="mobile" aria-label="Mobile" aria-pressed="false">Mobile</button></div>
     <button type="button" id="ve-preview-mode" aria-pressed="false">Preview layout</button>
@@ -48,6 +49,6 @@
 <div id="ve-media-error" role="status"></div><div id="ve-media-grid" class="ve-media-grid"></div><div class="ve-pagination"><button type="button" id="ve-media-prev">Previous</button><span id="ve-media-count"></span><button type="button" id="ve-media-next">Next</button></div></dialog>
 <dialog class="ve-dialog" id="exit-confirm"><div class="ve-dialog-head"><h2>Unsaved changes</h2></div>
 <div style="padding:18px"><p>Save your changes before leaving the editor?</p>
-<div class="ve-button-row"><button type="button" id="save-exit" class="ve-primary">Save and exit</button><button type="button" id="discard-exit">Discard and exit</button><button type="button" data-close="exit-confirm">Keep editing</button></div></div></dialog>
+<div class="ve-button-row"><button type="button" id="save-exit" class="ve-primary">Save and exit</button><button type="button" id="keep-local">Keep browser draft &amp; exit</button><button type="button" id="discard-exit">Discard and exit</button><button type="button" data-close="exit-confirm">Keep editing</button></div></div></dialog>
 <noscript>JavaScript is required for the visual editor. <a href="{% url 'studio:core_page_change' page.pk %}?advanced=1">Open the advanced form</a>.</noscript>
 </body></html>
