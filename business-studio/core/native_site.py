@@ -128,7 +128,7 @@ class SpanParser(HTMLParser):
         return self.spans[start]
 
 
-def load_config(root=None,strict=False):
+def load_config(root=None,strict=False, included=()):
     root=Path(root or settings.STUDIO_SITE_ROOT).resolve()
     if not SiteImport.objects.filter(pk='navigation-v1').exists():
         raise ValidationError('Run sync_site to initialize the navigation before native preview.')
@@ -146,8 +146,8 @@ def load_config(root=None,strict=False):
         row.full_clean()
         if row.page:
             url=cms.target_path(row.page)
-            if not row.page.source_path or not (root/url).is_file():
-                message=f'Navigation destination "{row.label}" ({url}) is a CMS draft without an original site file.'
+            if url not in included and (not row.page.source_path or not (root/url).is_file()):
+                message=f'Navigation destination "{row.label}" ({url}) has no original file. Approve and select it for combined staging or remove the link.'
                 if strict: raise ValidationError(message)
                 warnings.append(message)
         else: url=row.contact_url()
@@ -452,9 +452,38 @@ def render_file(path,config,root=None):
     return NativePage(source,path,config,_default_quote_urls(root)).render()
 
 
-def build_bundle(root=None):
+def build_bundle(root=None, revision_ids=()):
     root=Path(root or settings.STUDIO_SITE_ROOT).resolve()
-    config,assets,warnings=load_config(root,strict=True)
+    from .models import PageRevision, MediaAsset
+    selected={}
+    media={}
+    for key in revision_ids:
+        if not isinstance(key,str) or not key.isascii() or not key.isdigit() or len(key)>18:
+            raise ValidationError('Invalid revision selection.')
+        revision=PageRevision.objects.select_related('page').filter(pk=key).first()
+        if not revision:
+            raise ValidationError('Refresh the list of approved pages.')
+        page=revision.page
+        target=cms.target_path(page)
+        try:
+            payload,latest=cms.approved_archive(page)
+        except (ValidationError,MediaAsset.DoesNotExist) as exc:
+            raise ValidationError(f'{target}: {exc}') from exc
+        if latest.pk!=revision.pk or target in selected:
+            raise ValidationError(f'{target}: refresh and select the latest approval once.')
+        with zipfile.ZipFile(io.BytesIO(payload)) as package:
+            selected[target]=(package.read(target),latest)
+            for name in package.namelist():
+                if name.startswith('cms-assets/'):
+                    raw=package.read(name)
+                    if media.setdefault(name,raw)!=raw:
+                        raise ValidationError('Conflicting asset: '+name)
+        if sum(map(len,media.values()))>128*1024*1024:
+            raise ValidationError('Combined media exceeds 128 MB. Select fewer pages.')
+    config,assets,warnings=load_config(root,strict=True,included=selected)
+    for name,raw in media.items():
+        if assets.setdefault(name,raw)!=raw:
+            raise ValidationError('Conflicting logo: '+name)
     paths=list(Page.objects.exclude(source_path='').order_by('source_path').values_list('source_path',flat=True))
     if not paths:raise ValidationError('No imported source pages.')
     entries=[]
@@ -464,13 +493,25 @@ def build_bundle(root=None):
         for path in paths:
             if Path(path).name!=path or not path.endswith('.html'):raise ValidationError('Unsafe original path.')
             source=(root/path).read_bytes()
+            if path in selected:
+                if hashlib.sha256(source).hexdigest()!=selected[path][1].content['source_digest']:
+                    raise ValidationError('Source changed during export: '+path)
+                continue
             result=NativePage(source.decode('utf-8'),path,config,default_quotes).render().encode('utf-8')
             archive.writestr(path,result)
             entries.append({'path':path,'source_sha256':hashlib.sha256(source).hexdigest(),'staged_sha256':hashlib.sha256(result).hexdigest(),'changed':source!=result})
+        for path,(html,revision) in selected.items():
+            archive.writestr(path,html)
+            entries.append(dict(path=path,revision=revision.pk,approval_sha256=revision.digest,
+                                source_sha256=revision.content['source_digest'] or None,
+                                staged_sha256=hashlib.sha256(html).hexdigest(),changed=True))
         for name,data in assets.items():archive.writestr(name,data)
         manifest={'kind':'original-navigation-staging','live_published':False,'page_count':len(entries),'pages':entries,
                   'assets':[{'path':k,'sha256':hashlib.sha256(v).hexdigest()} for k,v in assets.items()],
                   'configuration_sha256':cms.digest_snapshot(config),
                   'instruction':'Overlay on a separate copy of the matching website source, including its existing assets. Staging only. CMS page body drafts are not included.'}
+        if selected:
+            manifest.update(kind='combined-staging',approved_count=len(selected),
+                            instruction='Overlay on a separate website copy. Check CMS template replacements, links and assets before deployment.')
         archive.writestr('CMS-NATIVE-STAGING.json',json.dumps(manifest,indent=2))
     return buffer.getvalue(),manifest

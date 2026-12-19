@@ -253,38 +253,44 @@ def export(site,request,pk):
     require_read(request)
     if not request.user.has_perm('core.approve_page_revision'): raise PermissionDenied
     page=get_object_or_404(Page,pk=pk)
-    revision=page.revisions.first()
-    if page.status!='approved' or not revision:
-        return HttpResponse('Approve an editorial revision before export.',status=409,content_type='text/plain')
     try:
-        data=make_snapshot(page,strict=True)
-        if digest_snapshot(data)!=revision.digest or digest_snapshot(revision.content)!=revision.digest:
-            raise ValidationError('Content, navigation or media changed since approval. Reopen and review again.')
-        if data['source_path']:
-            current=(Path(settings.STUDIO_SITE_ROOT)/data['path']).read_bytes()
-            if not data['source_digest'] or hashlib.sha256(current).hexdigest()!=data['source_digest']:
-                raise ValidationError('Original source changed or has not been imported. Re-import/review before exporting.')
-        buffer=io.BytesIO()
-        with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as archive:
-            archive.writestr(data['path'],render_to_string('studio/cms_page.html',{'content':revision.content,'preview':False,'font_base':'cms-assets/','font_suffix':''}))
-            from .visual_editor import FONT_NAMES,font_path
-            for name in FONT_NAMES:
-                try: archive.writestr('cms-assets/'+name,font_path(name).read_bytes())
-                except Http404: pass
-            written=set()
-            total=0
-            for ref in image_refs(data):
-                if not ref or ref['name'] in written: continue
-                asset=MediaAsset.objects.get(pk=ref['id'])
-                raw,ext,mime,sha=asset_bytes(asset)
-                if sha!=ref['sha256']: raise ValidationError('Image changed during export.')
-                total+=len(raw)
-                if total>64*1024*1024: raise ValidationError('Export media exceeds 64 MB.')
-                archive.writestr(ref['name'],raw)
-                written.add(ref['name'])
-            archive.writestr('CMS-STAGING.json',json.dumps({'revision':revision.pk,'sha256':revision.digest,'target':data['path'],'replace_existing':bool(data['source_path']),'source_sha256':data['source_digest'],'live_published':False,'instruction':'Staging preview only. Review design, links, SEO, functionality and source differences before any deployment. Navigation applies only to this generated page.'},indent=2))
-        response=HttpResponse(buffer.getvalue(),content_type='application/zip')
+        payload,revision=approved_archive(page)
+        response=HttpResponse(payload,content_type='application/zip')
         response['Content-Disposition']=f'attachment; filename="{page.slug}-r{revision.pk}-staging.zip"'
         return response
     except (ValidationError,OSError,MediaAsset.DoesNotExist) as exc:
         return HttpResponse(str(exc),status=409,content_type='text/plain')
+
+
+def approved_archive(page):
+    """Validate the latest approval for both single and multi-page downloads."""
+    revision=page.revisions.first()
+    if page.status!='approved' or not revision:
+        raise ValidationError('Approve an editorial revision before export.')
+    data=make_snapshot(page,strict=True)
+    if digest_snapshot(data)!=revision.digest or digest_snapshot(revision.content)!=revision.digest:
+        raise ValidationError('Content, navigation or media changed since approval. Reopen and review again.')
+    if data['source_path']:
+        current=(Path(settings.STUDIO_SITE_ROOT)/data['path']).read_bytes()
+        if not data['source_digest'] or hashlib.sha256(current).hexdigest()!=data['source_digest']:
+            raise ValidationError('Original source changed or has not been imported. Re-import/review before exporting.')
+    buffer=io.BytesIO()
+    with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(data['path'],render_to_string('studio/cms_page.html',{'content':revision.content,'preview':False,'font_base':'cms-assets/','font_suffix':''}))
+        from .visual_editor import FONT_NAMES,font_path
+        for name in FONT_NAMES:
+            try: archive.writestr('cms-assets/'+name,font_path(name).read_bytes())
+            except Http404: pass
+        written=set()
+        total=0
+        for ref in image_refs(data):
+            if not ref or ref['name'] in written: continue
+            asset=MediaAsset.objects.get(pk=ref['id'])
+            raw,ext,mime,sha=asset_bytes(asset)
+            if sha!=ref['sha256']: raise ValidationError('Image changed during export.')
+            total+=len(raw)
+            if total>64*1024*1024: raise ValidationError('Export media exceeds 64 MB.')
+            archive.writestr(ref['name'],raw)
+            written.add(ref['name'])
+        archive.writestr('CMS-STAGING.json',json.dumps({'revision':revision.pk,'sha256':revision.digest,'target':data['path'],'replace_existing':bool(data['source_path']),'source_sha256':data['source_digest'],'live_published':False,'instruction':'Staging preview only. Review design, links, SEO, functionality and source differences before any deployment. Navigation applies only to this generated page.'},indent=2))
+    return buffer.getvalue(),revision
