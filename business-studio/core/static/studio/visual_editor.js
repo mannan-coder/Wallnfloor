@@ -22,7 +22,7 @@ function restore(s){doc=JSON.parse(s);if(typeof selected==="number"&&selected>=d
 function undo(){record();if(hist>0){hist--;restore(history[hist])}}
 function redo(){record();if(hist<history.length-1){hist++;restore(history[hist])}}
 function selectedBlock(){return typeof selected==="number"?doc.blocks[selected]:null}
-function select(key,scroll=false,forceTab=true){selected=key;if(forceTab)tab=key==="product"?"product":"block";renderSelection();renderInspector();renderOutline();if(scroll){const n=root.querySelector('[data-select="'+key+'"]');if(n)n.scrollIntoView({block:"center",behavior:"smooth"})}}
+function select(key,scroll=false,forceTab=true){selected=key;if(forceTab)tab=key==="product"?"product":"block";if(key==="hero"&&doc.product&&!preview&&!root.querySelector('[data-select="hero"]'))renderCanvas();renderSelection();renderInspector();renderOutline();if(scroll){const n=root.querySelector('[data-select="'+key+'"]');if(n)n.scrollIntoView({block:"center",behavior:"smooth"})}}
 function renderSelection(){root.querySelectorAll("[data-select]").forEach(n=>n.classList.toggle("ve-selected",!preview&&String(selected)===n.dataset.select));root.querySelectorAll(".ve-insert").forEach(n=>n.classList.toggle("ve-visible",String(selected)===n.dataset.after));}
 function pageCSS(){const d=doc.design;return {"--doc-font":fontMap[d.font],"--doc-width":d.width+"px","--doc-text":d.text_size+"px","--doc-heading":d.heading_size+"px","--doc-leading":d.line_height,"--doc-gap":d.gap+"px"}}
 function blockCSS(d){const out={"--block-align":d.align,"--block-top":d.top+"px","--image-width":d.image_width+"%","--spacer-height":d.height+"px"};if(d.font!=="inherit")out["--block-font"]=fontMap[d.font];if(d.weight!=="inherit")out["--block-weight"]=d.weight;if(d.gap>=0)out["--block-gap"]=d.gap+"px";if(d.size)out["--block-size"]=d.size+"px";if(d.color)out["--block-color"]=d.color;return out}
@@ -73,35 +73,53 @@ function productPrices(v){
 }
 function productNode(){
  const v=productVariant(),d=doc.product.design;
- const n=el("section","wf-offer ve-product-block");n.dataset.select="product";n.dataset.layout=d.layout;n.dataset.gallery=String(d.gallery);n.dataset.specs=String(d.specs);n.dataset.care=String(d.care);
- const media=el("div"),art=el("div","art");const ids=[...new Set([v.image,...v.gallery].filter(Boolean))],pictures=el("div","offer-gallery");
- const show=id=>{const m=mediaMap.get(id);art.replaceChildren();if(m?.url){const img=el("img");img.src=m.url;img.alt=m.alt||m.title;art.append(img)}else art.append(el("div","ve-image-placeholder","No product image"));};
- show(ids[0]);for(const id of ids){const m=mediaMap.get(id);if(m?.url){const b=btn("",e=>{e.stopPropagation();show(id)},"ve-view","Show product image");const im=el("img");im.src=m.url;im.alt=m.alt||m.title;b.append(im);pictures.append(b)}}
- media.append(art);if(ids.length>1)media.append(pictures);
- if(productEditable&&!preview)media.append(btn("Change product image",e=>{e.stopPropagation();openMedia("product-image")}));
- const details=el("div");details.append(el("small","",v.sku+" · "+v.stock+" "+v.unit+" in stock"));
- const title=productEditable&&!preview?fieldText("h2","",v.name,"Product name","product",val=>v.name=val):el("h2","",v.name);
+ const n=el("section","wf-offer ve-product-block");n.dataset.select="product";
+ n.dataset.layout=d.layout;n.dataset.gallery=String(d.gallery);n.dataset.specs=String(d.specs);n.dataset.care=String(d.care);n.dataset.fit=d.image_fit;n.dataset.actions=d.actions;
+ for(const [key,css] of [["title_color","--offer-custom-title"],["description_color","--offer-custom-description"],["price_color","--offer-custom-price"],["button_color","--offer-button"],["button_text_color","--offer-button-text"]])if(d[key])n.style.setProperty(css,d[key]);
+ const media=el("div","offer-media"),stage=el("div","offer-stage"),art=el("div","art"),pictures=el("div","offer-gallery");
+ stage.setAttribute("role","group");pictures.setAttribute("aria-label","Product photo thumbnails");
+ const prev=btn("‹",()=>{},"offer-arrow offer-prev","Previous image"),next=btn("›",()=>{},"offer-arrow offer-next","Next image"),count=el("span","offer-count");
+ prev.disabled=next.disabled=false;count.setAttribute("aria-live","polite");stage.append(art,prev,next,count);media.append(stage,pictures);
+ const photos=[...new Set([v.image,...v.gallery].filter(Boolean))].map(id=>mediaMap.get(id)).filter(m=>m?.url).map(m=>({name:m.url,alt:m.alt||m.title}));
+ window.wfProductGallery(media,photos,d.gallery);
+ if(productEditable&&!preview){const controls=el("div","offer-edit-tools");controls.append(btn("Change main image",e=>{e.stopPropagation();openMedia("product-image")}),btn("+ Gallery image",e=>{e.stopPropagation();openMedia("product-gallery")}));media.append(controls)}
+ const details=el("div","offer-details"),meta=el("div","offer-meta");
+ const stock=el("span","offer-stock",v.stock>=(v.selling_mode==="bundles"?Number(v.pack_size):1)?v.stock+" "+v.unit+" available":"Out of stock");stock.dataset.available=String(v.stock>=(v.selling_mode==="bundles"?Number(v.pack_size):1));
+ meta.append(el("small","",(state.categories.find(c=>c.id===doc.category)?.name||"Materials")+" · "+v.sku),stock);details.append(meta);
+ const title=productEditable&&!preview?fieldText("h2","offer-name",v.name,"Product name","product",val=>{if(v.id===doc.product.anchor&&doc.title===v.name)doc.title=val;v.name=val}):el("h2","offer-name",v.name);
  details.append(title);
  const pp=productPrices(v),prices=el("div","offer-price");
- const line=(current,regular,label)=>{const r=el("div");if(current<regular){r.append(el("del","",money(regular)),el("span","sale","Sale"))}r.append(el("strong","",money(current)),document.createTextNode(" / "+label));prices.append(r)};
- if(v.selling_mode!=="bundles")line(pp.u,pp.unit,v.unit);if(pp.size>1)line(pp.b,pp.pack,"bundle of "+pp.size);
+ const line=(current,regular,label)=>{const r=el("div","offer-price-card");r.append(el("span","offer-label",label));if(current<regular)r.append(el("del","",money(regular)));r.append(el("strong","",money(current)));if(current<regular)r.append(el("span","sale","Sale"));prices.append(r)};
+ if(v.selling_mode!=="bundles")line(pp.u,pp.unit,"Per "+v.unit);if(pp.size>1)line(pp.b,pp.pack,"Bundle of "+pp.size);
  details.append(prices);
- details.append(productEditable&&!preview?fieldText("p","",v.description,"Product description","product",val=>v.description=val):el("p","",v.description));
- const selectVariant=el("select");selectVariant.setAttribute("aria-label","Product colour / specification");for(const o of doc.product.variants){const opt=el("option","",[o.colour,o.specification,o.sku].filter(Boolean).join(" · "));opt.value=o.id;selectVariant.append(opt)}selectVariant.value=v.id;selectVariant.onchange=()=>{variantId=Number(selectVariant.value);selected="product";tab="product";renderAll()};
- details.append(field("Colour / specification",selectVariant));
- const mode=el("select");mode.setAttribute("aria-label","Purchase as");for(const [k,label] of [["pieces","Single units"],["bundles","Full bundle of "+pp.size]]){const opt=el("option","",label);opt.value=k;mode.append(opt)}mode.value=v.selling_mode==="bundles"?"bundles":"pieces";
- if(v.selling_mode==="both")details.append(field("Purchase as",mode));
+ function jump(id){if(preview)return;select("product");$(id)?.scrollIntoView({block:"center",behavior:"smooth"})}
+ if(productEditable&&!preview){const tools=el("div","offer-edit-tools");tools.append(btn("Edit prices & sale",()=>jump("ve-product-pricing")),btn("Edit colour & content",()=>jump("ve-product-fields")),btn("Edit style & buttons",()=>jump("ve-product-style")));details.append(tools)}
+ const selectVariant=el("select");for(const o of doc.product.variants){const opt=el("option","",[o.colour,o.specification,o.sku].filter(Boolean).join(" · "));opt.value=o.id;selectVariant.append(opt)}selectVariant.value=v.id;selectVariant.onchange=()=>{variantId=Number(selectVariant.value);selected="product";tab="product";renderAll()};
+ const vf=el("div","offer-field"),vl=el("label","","Colour / specification");selectVariant.setAttribute("aria-label","Product colour / specification");vf.append(vl);
+ if(doc.product.variants.length>1&&doc.product.variants.length<=8){
+  const cards=el("div","offer-variants");cards.setAttribute("role","group");cards.setAttribute("aria-label","Choose colour / specification");
+  for(const o of doc.product.variants){const b=btn("",e=>{e.stopPropagation();selectVariant.value=o.id;selectVariant.onchange()},"offer-variant");b.disabled=false;b.setAttribute("aria-pressed",String(o.id===v.id));const m=mediaMap.get(o.image);if(m?.url){const i=el("img");i.src=m.url;i.alt="";b.append(i)}b.append(el("span","",[o.colour,o.specification].filter(Boolean).join(" · ")||o.sku));cards.append(b)}vf.append(cards);selectVariant.hidden=true
+ }vf.append(selectVariant);details.append(vf);
+ const mode=el("select");mode.setAttribute("aria-label","Purchase as");for(const [k,label] of [["pieces","Single units"],["bundles","Bundle of "+pp.size]]){const opt=el("option","",label);opt.value=k;mode.append(opt)}mode.value=v.selling_mode==="bundles"?"bundles":"pieces";
+ const purchase=el("div","offer-purchase"),controlField=(label,control)=>{const wrap=el("label","offer-field");wrap.append(el("span","",label),control);return wrap};
+ if(v.selling_mode==="both")purchase.append(controlField("Purchase as",mode));
  const qty=el("input");qty.type="number";qty.value="1";qty.min=1;qty.step=1;qty.setAttribute("aria-label","Quantity");
- const sum=el("div","offer-summary");
- const draw=()=>{const bundles=mode.value==="bundles",count=Number(qty.value),units=bundles?count*pp.size:count,packCount=pp.size>1?Math.floor(units/pp.size):0,loose=units-packCount*pp.size;qty.max=bundles?Math.floor(v.stock/pp.size):v.stock;sum.textContent=Number.isSafeInteger(count)&&count>0&&units<=v.stock?money(packCount*pp.b+loose*pp.u)+" · "+units+" "+v.unit:"Choose quantity within stock";};
- qty.oninput=draw;mode.onchange=()=>{qty.value=1;draw()};draw();
- details.append(field("Quantity",qty),sum,el("p","","Material only. Preview of the quotation controls."));
- const specs=el("dl","specs");for(const [k,val] of [["Brand",v.brand],["Material",v.material],["Colour",v.colour],["Specification",v.specification]])if(val)specs.append(el("dt","",k),el("dd","",val));details.append(specs);
- if(v.care)details.append(el("p","offer-care",v.care));
- n.append(media,details);n.onclick=()=>{if(!preview&&selected!=="product")select("product")};return n
+ const qtyField=controlField("Quantity",qty);purchase.append(qtyField);
+ const sum=el("div","offer-summary"),breakdown=el("div"),total=el("strong","offer-total"),savings=el("div");sum.setAttribute("aria-live","polite");sum.append(breakdown,total,savings);
+ const actions=el("div","offer-actions"),note=el("p","offer-note",d.actions==="quote"?"Preview only. Get quote opens the quotation request on the published site.":"Preview only. Shop now adds to the quote list on the published site.");
+ const action=label=>btn(label,()=>{note.textContent="Preview only — "+total.textContent+". No quote or order was sent."},label==="Shop now"?"offer-action offer-shop":"offer-action secondary offer-quote");
+ const shop=action("Shop now"),quote=action("Get quote");actions.append(shop,quote);
+ const draw=()=>{const bundles=mode.value==="bundles",count=Number(qty.value),units=bundles?count*pp.size:count,packCount=pp.size>1?Math.floor(units/pp.size):0,loose=units-packCount*pp.size;qty.max=bundles?Math.floor(v.stock/pp.size):v.stock;qtyField.firstChild.textContent=(bundles?"Bundles (of "+pp.size+")":"Quantity in "+v.unit)+" · "+qty.max+" available";const valid=Number.isSafeInteger(count)&&count>0&&units<=v.stock;const value=(packCount*Math.round(pp.b*100)+loose*Math.round(pp.u*100))/100,regular=(packCount*Math.round(pp.pack*100)+loose*Math.round(pp.unit*100))/100;breakdown.textContent=valid?units+" "+v.unit:"Choose quantity within available stock.";total.textContent=valid?money(value):"";savings.textContent=valid&&regular>value?"You save "+money(regular-value):"";shop.disabled=quote.disabled=!valid;};
+ qty.oninput=draw;mode.onchange=()=>{qty.value=1;draw()};draw();details.append(purchase,sum,actions,note);
+ const information=el("div","offer-information"),description=el("div"),specification=el("div"),specWrap=el("section","offer-specs");
+ description.append(el("h2","","Product details"),productEditable&&!preview?fieldText("p","offer-description",v.description,"Product description","product",val=>v.description=val):el("p","offer-description",v.description));
+ const specs=el("dl","specs");for(const [k,val] of [["Brand",v.brand],["Material",v.material],["Colour",v.colour],["Specification",v.specification],["Selling unit",v.unit],["Bundle size",pp.size>1?pp.size+" "+v.unit:""]])if(val)specs.append(el("dt","",k),el("dd","",val));specWrap.append(el("h2","","Specifications"),specs);specification.append(specWrap);
+ if(v.care){const care=el("section","offer-care");care.append(el("h2","","Installation & care"),el("p","",v.care));specification.append(care)}
+ information.append(description,specification);n.append(media,details,information);
+ n.onclick=()=>{if(!preview&&selected!=="product")select("product")};return n
 }
 function renderCanvas(){activeRich=null;root.replaceChildren();root.append(siteBar('header'));
- const main=el("main","doc-inner"),hero=el("section","doc-hero");hero.dataset.select="hero";hero.append(tools("hero"));const cat=state.categories.find(x=>x.id===doc.category);hero.append(el("span","doc-kicker",(cat?cat.name:"Wall & Floor")+(doc.kind==="blog"?" / The Journal":"")));hero.append(fieldText("h1","",doc.title,"Page title","hero",v=>doc.title=v));if(doc.excerpt||!preview)hero.append(fieldText("p","",doc.excerpt,"Write the page introduction…","hero",v=>doc.excerpt=v));if(doc.hero||!preview)hero.append(photo(doc.hero,"hero",""));hero.onclick=()=>{if(!preview&&selected!=="hero")select("hero")};if(!(preview&&doc.product&&!doc.hero&&!doc.excerpt&&doc.title===productVariant().name))main.append(hero);
+ const main=el("main","doc-inner"),hero=el("section","doc-hero");hero.dataset.select="hero";hero.append(tools("hero"));const cat=state.categories.find(x=>x.id===doc.category);hero.append(el("span","doc-kicker",(cat?cat.name:"Wall & Floor")+(doc.kind==="blog"?" / The Journal":"")));hero.append(fieldText("h1","",doc.title,"Page title","hero",v=>doc.title=v));if(doc.excerpt||!preview)hero.append(fieldText("p","",doc.excerpt,"Write the page introduction…","hero",v=>doc.excerpt=v));if(doc.hero||!preview)hero.append(photo(doc.hero,"hero",""));hero.onclick=()=>{if(!preview&&selected!=="hero")select("hero")};if(!(doc.product&&!doc.hero&&!doc.excerpt&&doc.title===(doc.product.variants.find(v=>v.id===doc.product.anchor)||productVariant()).name&&(preview||selected!=="hero")))main.append(hero);
  if(doc.product&&doc.product.design.placement==="before")main.append(productNode());
  const article=el("article");if(doc.body||!preview){const body=el("div","doc-block ve-body");body.dataset.select="body";body.append(fieldText("p","doc-copy",doc.body,"Opening paragraph (optional)…","body",v=>doc.body=v));body.onclick=()=>{if(!preview&&selected!=="body")select("body")};article.append(body)}
  if(editable&&!preview)article.append(insertLine(0,"body"));
@@ -124,12 +142,12 @@ function renderProductInspector(p){
  const v=productVariant(),d=doc.product.design;
  p.append(el("h3","","Linked product"),el("p","","Saved changes update the actual SKU as well as this page. Stock and SKU identity are managed in inventory."));
  const changeChoice=choice("Edit colour / specification",v.id,doc.product.variants.map(x=>[x.id,[x.colour,x.specification,x.sku].filter(Boolean).join(" · ")]),val=>{variantId=Number(val);renderAll()});changeChoice.querySelector("select").disabled=false;p.append(changeChoice);
- p.append(h("Product details"));
+ const fieldsHeading=h("Product details");fieldsHeading.id="ve-product-fields";p.append(fieldsHeading);
  const input=(label,key,type="text")=>{
   const control=el(type==="textarea"?"textarea":"input");if(type==="textarea")control.rows=4;else control.type=type;
   control.value=type==="datetime-local"?(v[key]||"").slice(0,16):(v[key]??"");control.disabled=!productEditable;
   if(type==="number"){control.min="0";control.step=key==="pack_size"?"1":"0.01"}
-  control.oninput=()=>{v[key]=type==="datetime-local"?(control.value?control.value+":00+05:00":""):key==="pack_size"?Number(control.value):control.value;changed();renderCanvas()};
+  control.oninput=()=>{if(key==="name"&&v.id===doc.product.anchor&&doc.title===v.name)doc.title=control.value;v[key]=type==="datetime-local"?(control.value?control.value+":00+05:00":""):key==="pack_size"?Number(control.value):control.value;changed();renderCanvas()};
   control.onchange=record;return field(label,control)
  };
  for(const [label,key,type] of [["Product name","name"],["Description","description","textarea"],["Colour","colour"],["Specification","specification"],["Brand","brand"],["Material","material"],["Installation & care","care","textarea"]])p.append(input(label,key,type));
@@ -138,7 +156,7 @@ function renderProductInspector(p){
  if(productEditable){thumb.append(btn("Choose main image",()=>openMedia("product-image")));if(v.image)thumb.append(btn("Remove main image",()=>commit(()=>v.image=null),"ve-danger"));
  for(const id of v.gallery){const item=mediaMap.get(id);if(item)thumb.append(el("p","",item.title),btn("Remove gallery image",()=>commit(()=>v.gallery=v.gallery.filter(x=>x!==id)),"ve-danger"))}
  thumb.append(btn("+ Add gallery image",()=>openMedia("product-gallery")))}
- p.append(thumb,h("Selling options & prices"));
+ const pricingHeading=h("Selling options & prices");pricingHeading.id="ve-product-pricing";p.append(thumb,pricingHeading);
  const modes=choice("Selling mode",v.selling_mode,[["pieces","Single units only"],["bundles","Full bundles only"],["both","Single units and bundles"]],val=>commit(()=>{
   v.selling_mode=val;v.bundles_only=val==="bundles";if(val==="pieces"){v.pack_size=1;v.pack_price="";v.sale_pack_price=""}else if(Number(v.pack_size)<2)v.pack_size=2;if(val==="bundles")v.sale_price="";
  }));modes.querySelector("select").disabled=!productEditable;p.append(modes);
@@ -149,7 +167,11 @@ function renderProductInspector(p){
  p.append(input("Sale starts (PKT)","sale_starts","datetime-local"),input("Sale ends (PKT)","sale_ends","datetime-local"));
  p.append(el("p","","Use lower sale prices than regular prices. Published prices change with a new release."));
  const manage=el("a","","Manage stock / add more colours");manage.href="/admin/core/product/"+v.id+"/change/";manage.target="_blank";manage.rel="noopener";p.append(manage);
- p.append(h("Product page layout"),choice("Product layout",d.layout,[["split","Image left / product right"],["reverse","Product left / image right"],["stacked","Stacked"]],val=>commit(()=>d.layout=val)),choice("Product placement",d.placement,[["before","Before editorial content"],["after","After editorial content"]],val=>commit(()=>d.placement=val)),checkbox("Show gallery",d.gallery,val=>{d.gallery=val;renderCanvas()}),checkbox("Show specifications",d.specs,val=>{d.specs=val;renderCanvas()}),checkbox("Show installation & care",d.care,val=>{d.care=val;renderCanvas()}),btn("Edit theme & typography",()=>{tab="page";renderInspector()},"ve-view"));
+ const styleHeading=h("Product page layout");styleHeading.id="ve-product-style";p.append(styleHeading,choice("Product layout",d.layout,[["split","Image left / product right"],["reverse","Product left / image right"],["stacked","Stacked"]],val=>commit(()=>d.layout=val)),choice("Product placement",d.placement,[["before","Before editorial content"],["after","After editorial content"]],val=>commit(()=>d.placement=val)),checkbox("Show gallery",d.gallery,val=>{d.gallery=val;renderCanvas()}),checkbox("Show specifications",d.specs,val=>{d.specs=val;renderCanvas()}),checkbox("Show installation & care",d.care,val=>{d.care=val;renderCanvas()}),choice("Image fit",d.image_fit,[["cover","Fill gallery frame"],["contain","Show complete image"]],val=>commit(()=>d.image_fit=val)),choice("Customer buttons",d.actions,[["both","Shop now + Get quote"],["shop","Shop now only"],["quote","Get quote only"]],val=>commit(()=>d.actions=val)),btn("Edit theme & typography",()=>{tab="page";renderInspector()},"ve-view"));
+ p.append(h("Product text & button colours"));
+ for(const [label,key,defaultColor] of [["Product title colour","title_color",doc.design.theme==="dark"?"#fff8ef":"#211b16"],["Description colour","description_color",doc.design.theme==="dark"?"#c7bcaf":"#50483f"],["Price colour","price_color",doc.design.theme==="dark"?"#fff8ef":"#211b16"],["Primary button colour","button_color","#c4141b"],["Primary button text colour","button_text_color","#ffffff"]]){
+  const input=el("input");input.type="color";input.value=d[key]||defaultColor;input.disabled=!editable;input.oninput=()=>{d[key]=input.value;changed();renderCanvas()};input.onchange=record;p.append(field(label,input),btn("Reset "+label.toLowerCase(),()=>commit(()=>d[key]="")))
+ }
 }
 function renderInspector(){document.querySelectorAll(".ve-tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));const p=$("ve-inspector-content");p.replaceChildren();if(tab==="product"&&doc.product){renderProductInspector(p);return}if(tab==="page"){p.append(el("h3","","Page appearance"),choice("Theme",doc.design.theme,[["dark","Wall & Floor dark"],["light","Warm light"]],v=>pageChange("theme",v)),choice("Typography",doc.design.font,fontOptions.slice(1),v=>pageChange("font",v)),num("Content width",doc.design.width,560,1200,10,v=>doc.design.width=v),num("Paragraph size",doc.design.text_size,12,28,1,v=>doc.design.text_size=v),num("Heading size",doc.design.heading_size,24,64,1,v=>doc.design.heading_size=v),num("Line height",doc.design.line_height,1.2,2.4,.1,v=>doc.design.line_height=v,""),num("Default block spacing",doc.design.gap,0,100,2,v=>doc.design.gap=v),checkbox("Section divider lines",doc.design.section_lines,v=>doc.design.section_lines=v),h("Page details"),choice("Category",doc.category,[["","Uncategorized"],...state.categories.map(x=>[x.id,x.name])],v=>commit(()=>doc.category=v?Number(v):null)),textInput("URL slug",doc.slug,v=>doc.slug=v));if(state.source)p.lastChild.querySelector("input").disabled=true;return}
  if(tab==="seo"){p.append(el("h3","","Search appearance"),textInput("SEO title",doc.seo_title,v=>doc.seo_title=v),textInput("Meta description",doc.seo_description,v=>doc.seo_description=v,true),el("p","","Canonical URL: https://www.wallnfloor.com/"+doc.slug+".html"),el("p","","Staging exports remain noindex until live publishing is connected."));return}

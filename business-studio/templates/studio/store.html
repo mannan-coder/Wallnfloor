@@ -5,31 +5,26 @@
 <meta name="description" content="{% if first %}{{ first.seoDescription|default:first.description|default:'Explore Wall & Floor materials, compare finishes and request a quotation in PKR.'|truncatechars:160 }}{% else %}Explore Wall &amp; Floor materials, compare finishes and request a quotation in PKR.{% endif %}">
 {% if schema %}<script type="application/ld+json">{{ schema|safe }}</script>{% endif %}
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#211b16;font:16px/1.55 Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#faf7f1;color:#211b16;font:16px/1.55 Jost,Arial,sans-serif}
 header,footer{background:#211b16;color:white;padding:21px 6vw;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 header b{letter-spacing:3px;font-size:17px}header span{color:#ff595e}nav{display:flex;gap:22px;flex-wrap:wrap}a{color:inherit;text-decoration:none}
 main{max-width:1380px;margin:auto;padding:48px 6vw 78px;min-height:80vh}
-h1,h2{font:normal clamp(35px,4vw,65px)/1.06 Georgia,serif;letter-spacing:-1px;margin:12px 0 24px;overflow-wrap:anywhere}
+h1,h2{font:500 clamp(35px,4vw,65px)/1.06 Jost,Arial,sans-serif;letter-spacing:-1px;margin:12px 0 24px;overflow-wrap:anywhere}
 h2{font-size:27px;margin:14px 0}small,label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
 small{color:#8c3529}input,select,button,.cta{width:100%;display:block;font:inherit;padding:12px 14px;border:1px solid #d6ccc1;background:white;color:inherit;margin:6px 0 14px;min-width:0}
 button,.cta{background:#b4141b;text-align:center;color:white;border:0;cursor:pointer}button:disabled,.cta[aria-disabled=true]{background:#82796f;pointer-events:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:25px}.card{border-bottom:1px solid #b8ab98;padding-bottom:20px}
 .art{display:grid;place-items:center;aspect-ratio:5/4;background:linear-gradient(125deg,#392f26,#aa9073);color:white;font:42px Georgia;overflow:hidden;position:relative}
 .art img{width:100%;height:100%;object-fit:cover;min-height:0;transition:transform .3s}.card:hover img{transform:scale(1.04)}
-.detail{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;margin-top:32px}.detail>*{min-width:0}.detail .art{aspect-ratio:1}.detail img{object-fit:contain}
 #price,#total{font-size:23px}#price>div{margin-bottom:8px}#price del,.card del{color:#74685c;font-size:.82em;margin-right:10px}
 .sale{background:#b4141b;color:white;padding:4px 8px;display:inline-block;font:600 11px/1.3 Arial,sans-serif;letter-spacing:.9px;text-transform:uppercase}
 .art .sale{position:absolute;left:12px;top:12px;z-index:1}
 #summary{border-top:1px solid #ccc;padding:18px 0}p{overflow-wrap:anywhere}#description,#care{white-space:pre-line}
-#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(75px,1fr));gap:7px;margin-top:9px}
-#gallery button{padding:0;aspect-ratio:1;background:white;border:1px solid #d6ccc1;margin:0}
-#gallery button[aria-pressed=true]{outline:2px solid #b4141b;outline-offset:-2px}
-#gallery img{width:100%;height:100%;object-fit:cover;display:block}
-.specs{display:grid;grid-template-columns:1fr 2fr;border-top:1px solid #d6ccc1;margin-top:20px}.specs dt,.specs dd{margin:0;padding:8px 0;border-bottom:1px solid #d6ccc1;overflow-wrap:anywhere}.specs dt{color:#726353}
 .filters{display:flex;gap:12px;margin-bottom:23px;flex-wrap:wrap}.filters input[type=search]{flex:1 1 230px}.filters select{flex:1 1 160px;max-width:240px}.filters label{display:flex;align-items:center;gap:8px}.filters input[type=checkbox]{width:auto;margin:0}
 .preview-note{padding:14px;border-left:3px solid #b4141b;background:#eee7dc;margin:0 0 22px}
 @media(max-width:740px){.detail{grid-template-columns:1fr}.filters{display:block}.filters select{max-width:none}main{padding-top:25px}nav{font-size:14px}}
 [hidden]{display:none!important}
+{% if not draft %}@font-face{font-family:Jost;font-style:normal;font-weight:100 900;font-display:swap;src:url("_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/fonts/jost-latin-wght-normal.woff2") format("woff2")}{% endif %}
 {% include "studio/product_style.html" %}
 </style></head>
 <body><header>{% if draft %}<b>WALL <span>&amp;</span> FLOOR</b><nav><a href="{{ edit_url }}">← Back to saved product</a></nav>{% else %}<a href="index.html"><b>WALL <span>&amp;</span> FLOOR</b></a><nav><a href="#basket" id="basket-nav" hidden>Quote list</a><a href="shop.html">Shop</a><a href="interior-cost-calculator.html">Quick estimate</a><a href="contact-us.html">Contact</a></nav>{% endif %}</header>

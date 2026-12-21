@@ -22,6 +22,6 @@
 </div>
 {% endfor %}
 </article>{% if linked and offer_design.placement == "after" %}{% include "studio/product_detail.html" %}{% endif %}
-{% if linked and not draft %}<a href="shop.html">All products</a> · <a href="#basket" id="basket-nav" hidden>Quote list</a>{% include "studio/quote_basket.html" %}{% endif %}</main>
+{% if linked and not draft %}<a href="shop.html">All products</a> <a href="#basket" id="basket-nav" hidden> · Quote list</a>{% include "studio/quote_basket.html" %}{% endif %}</main>
 {% include "studio/bar.html" with nav=content.nav area="footer" %}
 </div></body></html>

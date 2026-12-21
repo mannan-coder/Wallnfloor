@@ -1,20 +1,30 @@
-<div class="detail wf-offer" data-layout="{{ offer_design.layout|default:'split' }}" data-gallery="{{ offer_design.gallery|default_if_none:True|yesno:'true,false,true' }}" data-specs="{{ offer_design.specs|default_if_none:True|yesno:'true,false,true' }}" data-care="{{ offer_design.care|default_if_none:True|yesno:'true,false,true' }}"><div><div class="art" id="photo">{% if first.image %}<img src="{{ first.image.name }}" alt="{{ first.image.alt }}">{% else %}W&amp;F{% endif %}</div><div id="gallery" aria-label="More product photos"></div></div>
-<section><small id="sku">{{ first.category }} · {{ first.sku }}</small>{% if linked and content.title != first.name or linked and content.excerpt or linked and content.hero %}<h2 id="name">{{ first.name }}</h2>{% else %}<h1 id="name">{{ first.name }}</h1>{% endif %}
-<div id="price" aria-live="polite">{% if first.only %}{% if first.packSale %}<del>PKR {{ first.regularPackPrice }}</del>{% endif %}PKR {{ first.packPrice }} / bundle of {{ first.size }}{% else %}{% if first.unitSale %}<del>PKR {{ first.regularPrice }}</del>{% endif %}PKR {{ first.price }} / {{ first.unit }}{% endif %}</div><p id="description">{{ first.description }}</p>
-<label for="variant">Colour / specification</label><select id="variant">{% for v in variants %}<option value="{{ forloop.counter0 }}"{% if v.sku == first.sku %} selected{% endif %}>{{ v.variant }} · {{ v.sku }}{% if v.onSale %} · Sale{% endif %}{% if not v.available %} · Out of stock{% endif %}</option>{% endfor %}</select>
-<div id="purchase-mode-wrap" hidden><label for="purchase-mode">Purchase as</label><select id="purchase-mode"><option value="pieces">Single units</option><option value="bundles">Full bundles</option></select></div>
-<label id="quantity-label" for="quantity">Quantity</label><input id="quantity" type="number" value="1" min="1" step="1">
-<div id="summary" aria-live="polite"><div id="breakdown">{% if not first.available %}Out of stock{% endif %}</div><strong id="total"></strong><div id="savings"></div></div>
-{% if not draft %}<button type="button" id="basket-add">Add / update quote list</button><a class="cta" id="quote" rel="noopener" target="_blank">Request a WhatsApp quote</a>{% endif %}
-<p>Material only. Confirm stock, delivery and installation with our team.</p>
-<dl class="specs" id="specs">
-{% if first.brand %}<dt>Brand</dt><dd>{{ first.brand }}</dd>{% endif %}
-{% if first.material %}<dt>Material</dt><dd>{{ first.material }}</dd>{% endif %}
-{% if first.colour %}<dt>Colour</dt><dd>{{ first.colour }}</dd>{% endif %}
-{% if first.spec %}<dt>Specification</dt><dd>{{ first.spec }}</dd>{% endif %}
-</dl>
-<section id="care-wrap"{% if not first.care %} hidden{% endif %}><h2>Installation &amp; care</h2><p id="care">{{ first.care }}</p></section>
-</section></div>
+<section class="detail wf-offer" data-layout="{{ offer_design.layout|default:'split' }}" data-gallery="{{ offer_design.gallery|default_if_none:True|yesno:'true,false,true' }}" data-specs="{{ offer_design.specs|default_if_none:True|yesno:'true,false,true' }}" data-care="{{ offer_design.care|default_if_none:True|yesno:'true,false,true' }}" data-fit="{{ offer_design.image_fit|default:'cover' }}" data-actions="{{ offer_design.actions|default:'both' }}" style="{% if offer_design.title_color %}--offer-custom-title:{{ offer_design.title_color }};{% endif %}{% if offer_design.description_color %}--offer-custom-description:{{ offer_design.description_color }};{% endif %}{% if offer_design.price_color %}--offer-custom-price:{{ offer_design.price_color }};{% endif %}{% if offer_design.button_color %}--offer-button:{{ offer_design.button_color }};{% endif %}{% if offer_design.button_text_color %}--offer-button-text:{{ offer_design.button_text_color }};{% endif %}">
+<div class="offer-media">
+  <div class="offer-stage" role="group"><div class="art" id="photo">{% if first.image %}<img src="{{ first.image.name }}" alt="{{ first.image.alt }}">{% else %}No product image{% endif %}</div><button type="button" class="offer-arrow offer-prev" aria-label="Previous image" hidden>‹</button><button type="button" class="offer-arrow offer-next" aria-label="Next image" hidden>›</button><span class="offer-count" aria-live="polite" hidden></span></div>
+  <div class="offer-gallery" id="gallery" aria-label="Product photo thumbnails" hidden></div>
+</div>
+<div class="offer-details">
+  <div class="offer-meta"><small id="sku">{{ first.category }} · {{ first.sku }}</small><span id="stock" class="offer-stock" data-available="{{ first.available|yesno:'true,false' }}">{% if first.available %}In stock{% else %}Out of stock{% endif %}</span></div>
+  {% if linked and content.title != first.name or linked and content.excerpt or linked and content.hero %}<h2 class="offer-name" id="name">{{ first.name }}</h2>{% else %}<h1 class="offer-name" id="name">{{ first.name }}</h1>{% endif %}
+  <div id="price" class="offer-price" aria-live="polite">{% if not first.only %}<div class="offer-price-card"><span class="offer-label">Per {{ first.unit }}</span>{% if first.unitSale %}<del>PKR {{ first.regularPrice }}</del>{% endif %}<strong>PKR {{ first.price }}</strong>{% if first.unitSale %}<span class="sale">Sale</span>{% endif %}</div>{% endif %}{% if first.size > 1 %}<div class="offer-price-card"><span class="offer-label">Bundle of {{ first.size }}</span>{% if first.packSale %}<del>PKR {{ first.regularPackPrice }}</del>{% endif %}<strong>PKR {{ first.packPrice }}</strong>{% if first.packSale %}<span class="sale">Sale</span>{% endif %}</div>{% endif %}</div>
+  <div class="offer-field"><label for="variant">Colour / specification</label><div class="offer-variants" id="variant-cards" role="group" aria-label="Choose colour / specification" hidden></div><select id="variant">{% for v in variants %}<option value="{{ forloop.counter0 }}"{% if v.sku == first.sku %} selected{% endif %}>{{ v.variant }} · {{ v.sku }}{% if v.onSale %} · Sale{% endif %}{% if not v.available %} · Out of stock{% endif %}</option>{% endfor %}</select></div>
+  <div class="offer-purchase">
+    <div class="offer-field" id="purchase-mode-wrap" hidden><label for="purchase-mode">Purchase as</label><select id="purchase-mode"><option value="pieces">Single units</option><option value="bundles">Full bundles</option></select></div>
+    <div class="offer-field"><label id="quantity-label" for="quantity">Quantity</label><input id="quantity" type="number" value="1" min="1" step="1"></div>
+  </div>
+  <div id="summary" aria-live="polite"><div id="breakdown">{% if not first.available %}Out of stock{% endif %}</div><strong id="total"></strong><div id="savings"></div></div>
+  <div class="offer-actions">
+    {% if not draft %}<button class="offer-action offer-shop" type="button" id="basket-add">Shop now</button><a class="offer-action secondary offer-quote" id="quote" rel="noopener" target="_blank">Get quote</a>{% else %}<button class="offer-action offer-shop" type="button" id="preview-shop">Shop now</button><button class="offer-action secondary offer-quote" type="button" id="preview-quote">Get quote</button>{% endif %}
+  </div>
+  <p class="offer-note" id="action-note">{% if draft %}Preview only. No quote will be sent.{% else %}Material only. {% if offer_design.actions != "quote" %}Shop now adds to your quote list. {% endif %}Confirm stock, delivery and installation with our team.{% endif %}</p>
+</div>
+<div class="offer-information">
+  <div><h2>Product details</h2><p class="offer-description" id="description">{{ first.description }}</p></div>
+  <div><section class="offer-specs"><h2>Specifications</h2><dl class="specs" id="specs">{% if first.brand %}<dt>Brand</dt><dd>{{ first.brand }}</dd>{% endif %}{% if first.material %}<dt>Material</dt><dd>{{ first.material }}</dd>{% endif %}{% if first.colour %}<dt>Colour</dt><dd>{{ first.colour }}</dd>{% endif %}{% if first.spec %}<dt>Specification</dt><dd>{{ first.spec }}</dd>{% endif %}</dl></section>
+  <section class="offer-care" id="care-wrap"{% if not first.care %} hidden{% endif %}><h2>Installation &amp; care</h2><p id="care">{{ first.care }}</p></section></div>
+</div>
+</section>
+{% include "studio/product_gallery_script.html" %}
 {{ variants|json_script:"choices" }}
 <script{% if nonce %} nonce="{{ nonce }}"{% endif %}>
 (()=>{
@@ -26,42 +36,41 @@ function calculate(){
  const v=items[choice.selectedIndex],n=qty.valueAsNumber,a=el('quote'),units=inBundles(v)?n*v.size:n;
  const packs=v.size>1?Math.floor(units/v.size):0,loose=units-packs*v.size;
  const valid=Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(units)&&units<=v.stock;
- const line=(packs?packs+' bundle(s) × '+v.size+' + '+loose+' loose · ':'')+units+' '+v.unit;
+ const line=(packs?packs+' bundle'+(packs===1?'':'s')+' × '+v.size+(loose?' + '+loose+' loose':'')+' · ':'')+units+' '+v.unit;
  const sum=(packs*cents(v.packPrice)+loose*cents(v.price))/100;
  const regular=(packs*cents(v.regularPackPrice)+loose*cents(v.regularPrice))/100;
  el('breakdown').textContent=!v.available?'Out of stock':valid?line:'Choose a whole quantity within available stock.';
  el('total').textContent=valid?money(sum):'';
  el('savings').textContent=valid&&regular>sum?'You save '+money(regular-sum)+' against regular pricing.':'';
+ for(const id of ['preview-shop','preview-quote']){if(el(id))el(id).disabled=!valid;}
  if(a){
  el('basket-add').disabled=!valid;a.setAttribute('aria-disabled',String(!valid));a.removeAttribute('href');
  if(valid)a.href='https://wa.me/923002444460?text='+encodeURIComponent(['Please quote',v.name,v.variant,v.sku,line,money(sum)].join(' | '))}
 }
 function priceLine(amount,regular,suffix){
- const row=document.createElement('div');
+ const row=document.createElement('div');row.className='offer-price-card';const label=document.createElement('span');label.className='offer-label';label.textContent=suffix;row.append(label);
  if(amount<regular){const before=document.createElement('del');before.textContent=money(regular);row.append(before)}
- const current=document.createElement('strong');current.textContent=money(amount);row.append(current,document.createTextNode(' / '+suffix+' '));
+ const current=document.createElement('strong');current.textContent=money(amount);row.append(current);
  if(amount<regular){const badge=document.createElement('span');badge.className='sale';badge.textContent='Sale · '+Math.floor((regular-amount)*100/regular)+'% off';if(Math.floor((regular-amount)*100/regular)<1)badge.textContent='Sale';row.append(badge)}
  return row;
 }
 function update(){
- const v=items[choice.selectedIndex],picture=el('photo'),gallery=el('gallery');
- picture.textContent='W&F';gallery.replaceChildren();
- const showPhoto=(image,index)=>{const img=new Image();img.alt=image.alt;img.src=image.name;picture.replaceChildren(img);[...gallery.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))};
- if(v.gallery.length){
- v.gallery.forEach((image,i)=>{const b=document.createElement('button'),thumb=new Image();b.type='button';b.setAttribute('aria-label','View image '+(i+1));thumb.alt=image.alt;thumb.src=image.name;b.append(thumb);b.onclick=()=>showPhoto(image,i);gallery.append(b)});showPhoto(v.gallery[0],0)}
- gallery.hidden=v.gallery.length<2;
+ const v=items[choice.selectedIndex],root=el('photo').closest('.wf-offer');
+ window.wfProductGallery(root,v.gallery,root.dataset.gallery==='true');
+ const stock=el('stock');stock.dataset.available=String(v.available);stock.textContent=v.available?v.stock+' '+v.unit+' available':'Out of stock';
+ [...el('variant-cards').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===choice.selectedIndex)));
  el('name').textContent=v.name;el('description').textContent=v.description;
  el('sku').textContent=v.category+' · '+v.sku;
  const prices=el('price');prices.replaceChildren();
- if(!v.only)prices.append(priceLine(v.price,v.regularPrice,v.unit));
- if(v.size>1)prices.append(priceLine(v.packPrice,v.regularPackPrice,'bundle of '+v.size));
+ if(!v.only)prices.append(priceLine(v.price,v.regularPrice,'Per '+v.unit));
+ if(v.size>1)prices.append(priceLine(v.packPrice,v.regularPackPrice,'Bundle of '+v.size));
  const specs=el('specs');specs.replaceChildren();
  for(const [label,value] of [['Brand',v.brand],['Material',v.material],['Colour',v.colour],['Specification',v.spec],['Selling unit',v.unit],['Bundle size',v.size>1?String(v.size)+' '+v.unit:'']]){
  if(value){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;specs.append(dt,dd)}}
  el('care').textContent=v.care;el('care-wrap').hidden=!v.care;
  mode.value=v.only?'bundles':'pieces';
  el('purchase-mode-wrap').hidden=v.only||v.size<2;
- mode.options[0].textContent='Single '+v.unit+' / loose units';mode.options[1].textContent='Bundle of '+v.size+' '+v.unit;
+ mode.options[0].textContent='Single units';mode.options[1].textContent='Bundle of '+v.size;
  updateQuantity();
 }
 function updateQuantity(){
@@ -72,6 +81,12 @@ function updateQuantity(){
 }
 const params=new URL(location.href).searchParams,index=items.findIndex(v=>v.sku===params.get('sku'));
 if(index>=0)choice.selectedIndex=index;else if(params.has('option')&&items[Number(params.get('option'))])choice.selectedIndex=Number(params.get('option'));
-choice.onchange=()=>{update();if(el('quote'))history.replaceState(null,'','?'+new URLSearchParams({sku:items[choice.selectedIndex].sku}))};qty.oninput=calculate;mode.onchange=updateQuantity;update();
+choice.onchange=()=>{update();if(el('quote'))history.replaceState(null,'','?'+new URLSearchParams({sku:items[choice.selectedIndex].sku}))};
+if(items.length>1&&items.length<=8){
+ const cards=el('variant-cards');cards.hidden=false;choice.hidden=true;
+ items.forEach((v,i)=>{const b=document.createElement('button'),t=document.createElement('span');b.type='button';b.className='offer-variant';t.textContent=[v.colour,v.spec].filter(Boolean).join(' · ')||v.variant||v.sku;if(!v.available)t.textContent+=' · Out of stock';if(v.image){const img=new Image();img.src=v.image.name;img.alt='';b.append(img)}b.append(t);b.onclick=()=>{choice.selectedIndex=i;choice.onchange()};cards.append(b)});
+}
+for(const id of ['preview-shop','preview-quote'])if(el(id))el(id).onclick=()=>{el('action-note').textContent='Preview only — '+el('total').textContent+'. No quote or order was sent.'};
+qty.oninput=calculate;mode.onchange=updateQuantity;update();
 })();
 </script>

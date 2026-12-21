@@ -1,5 +1,6 @@
 """Shared validation and editing for linked pages and SKU creation."""
 from decimal import Decimal, InvalidOperation
+import re
 from django import forms
 from django.core.exceptions import ValidationError, PermissionDenied
 from django.db.models import Q
@@ -9,7 +10,9 @@ from django.utils.text import slugify
 from .models import Product, MediaAsset
 
 MODES=(('pieces','Pieces / single units only'),('bundles','Full bundles only'),('both','Pieces and full bundles'))
-DESIGN_DEFAULTS={'layout':'split','placement':'before','gallery':True,'specs':True,'care':True}
+DESIGN_DEFAULTS={'layout':'split','placement':'before','gallery':True,'specs':True,'care':True,
+    'image_fit':'cover','actions':'both','title_color':'','description_color':'','price_color':'','button_color':'','button_text_color':''}
+COLOR_KEYS=('title_color','description_color','price_color','button_color','button_text_color')
 EDIT_FIELDS=('name','colour','specification','description','brand','material','care','price','pack_size','pack_price',
              'bundles_only','sale_price','sale_pack_price','sale_starts','sale_ends','image','gallery')
 PRICE_FIELDS=('price','pack_price','sale_price','sale_pack_price')
@@ -24,7 +27,17 @@ def design(raw):
         raise ValidationError('Choose a valid product layout and placement.')
     if any(type(data[k]) is not bool for k in ('gallery','specs','care')):
         raise ValidationError('Invalid product section settings.')
+    if data['image_fit'] not in ('cover','contain') or data['actions'] not in ('both','shop','quote'):
+        raise ValidationError('Choose valid gallery and customer actions.')
+    for key in COLOR_KEYS:
+        if not isinstance(data[key],str) or (data[key] and not re.fullmatch(r'#[0-9a-fA-F]{6}',data[key])):
+            raise ValidationError('Use a valid six-digit hex colour.')
     return {k:data[k] for k in DESIGN_DEFAULTS}
+
+def snapshot_design(raw):
+    """Keep existing approved revision digests stable when new controls use defaults."""
+    data=design(raw)
+    return {key:value for key,value in data.items() if key in ("layout","placement","gallery","specs","care") or value!=DESIGN_DEFAULTS[key]}
 
 def editing_data(p):
     data={k:getattr(p,k) for k in EDIT_FIELDS if k not in ('image','gallery','sale_starts','sale_ends')}

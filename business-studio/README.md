@@ -447,3 +447,36 @@ editorial pages. Existing automatic product previews remain available.
   revision the generated automatic product page remains the fallback.
   Scheduled sale boundaries still require static republishing. No checkout,
   payment gateway, stock reservation or fulfillment has been introduced.
+
+## Batch 5.4 · Premium product design and gallery
+
+Existing linked product pages automatically use the new responsive product
+design, without a database migration. Their saved products, photos and editorial
+content are preserved. For a linked page, open Content Studio → Visual editor
+→ Product. The hero gallery and purchase panel use the Wall & Floor warm/dark
+theme, sharp corners and red accent. Long descriptions and specifications are
+separated from the purchase controls.
+
+- The gallery has previous/next controls, selectable thumbnails, a counter,
+  keyboard arrow navigation and horizontal touch gestures. It is manual (no
+  distracting auto-play). With one photo, no slider controls are shown. Choose
+  Fill gallery frame or Show complete image; disable Show gallery for main
+  image only. Change main image or Add gallery image directly on the canvas.
+- Choose a variant using the colour/specification cards (dropdown for large
+  variant families). Its photos, name, description, specification, prices,
+  promotion, buying units and stock update together. The canvas offers quick
+  links to Edit prices & sale, Edit colour & content and Edit style & buttons.
+  The Product inspector edits the selected SKU and preserves other variants.
+- Choose Shop now + Get quote, Shop now only, or Get quote only. The public
+  Shop now button adds or updates the selected SKU and quantity in the quote
+  list; Get quote opens WhatsApp with the selected quantity and estimate.
+  Private preview buttons only simulate the selected amount, never send nor
+  add an actual quote. There is no payment gateway/order checkout.
+- Set independent title, description, price, primary button background and
+  button text colours in the Product inspector. Reset to inherit the theme;
+  choose the page's light/dark theme and typography in Page. Custom colours
+  are validated before save. Choose split, reversed or stacked layouts as before.
+- Save draft and use the existing review/approval/release process. New design
+  controls use backward-compatible defaults; they do not invalidate approval
+  hashes merely by being introduced. Actual custom changes still need approval.
+  Existing live static website files are unchanged until publication.

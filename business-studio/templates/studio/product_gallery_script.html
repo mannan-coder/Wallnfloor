@@ -1,0 +1,28 @@
+<script{% if nonce %} nonce="{{ nonce }}"{% endif %}>
+// Shared between the visual editor, authenticated preview and exported storefront.
+window.wfProductGallery=function(root,images,enabled=true){
+ const stage=root.querySelector('.offer-stage'),photo=stage.querySelector('.art'),track=root.querySelector('.offer-gallery');
+ const prev=stage.querySelector('.offer-prev'),next=stage.querySelector('.offer-next'),count=stage.querySelector('.offer-count');
+ let index=0,start=null;track.replaceChildren();
+ const multiple=enabled&&images.length>1;
+ prev.hidden=next.hidden=count.hidden=track.hidden=!multiple;
+ function show(i){
+  if(!images.length){photo.textContent='No product image';return}
+  index=(i+images.length)%images.length;
+  const item=images[index],img=new Image();img.alt=item.alt||'';img.src=item.name;img.decoding='async';img.draggable=false;photo.replaceChildren(img);
+  count.textContent=(index+1)+' / '+images.length;
+  Array.from(track.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));
+  if(multiple&&track.children[index]){
+   const b=track.children[index],left=b.offsetLeft;
+   if(left<track.scrollLeft||left+b.offsetWidth>track.scrollLeft+track.clientWidth)track.scrollLeft=Math.max(0,left-track.clientWidth/2+b.offsetWidth/2);
+  }
+ }
+ if(multiple)images.forEach((item,i)=>{const b=document.createElement('button'),img=new Image();b.type='button';b.setAttribute('aria-label','View image '+(i+1));img.src=item.name;img.alt=item.alt||'';img.loading='lazy';b.append(img);b.onclick=e=>{e.stopPropagation();show(i)};track.append(b)});
+ stage.tabIndex=multiple?0:-1;stage.setAttribute('aria-label','Product image gallery');
+ prev.onclick=e=>{e.stopPropagation();show(index-1)};next.onclick=e=>{e.stopPropagation();show(index+1)};
+ stage.onkeydown=e=>{if(multiple&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))}};
+ stage.ontouchstart=e=>{start=e.touches[0]?.clientX??null};
+ stage.ontouchend=e=>{if(multiple&&start!==null){const delta=(e.changedTouches[0]?.clientX??start)-start;if(Math.abs(delta)>45)show(index+(delta<0?1:-1))}start=null};
+ show(0);
+};
+</script>

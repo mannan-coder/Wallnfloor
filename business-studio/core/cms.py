@@ -101,11 +101,11 @@ def make_snapshot(page, strict=False):
         blocks.append({'kind':b.kind,'heading':b.heading,'text':b.text,'rich':sanitize_inline(b.rich_text),'design':block_design(b.appearance),'css':block_css(b.appearance),'image':media_snapshot(b.image,strict),'url':url})
     result={'template_version':2,'design':page_design(page.appearance),'css':page_css(page.appearance),'path':path,'source_path':page.source_path,'source_digest':page.source_digest,'kind':page.kind,'title':page.title,'seo_title':page.seo_title,'seo_description':page.seo_description,'excerpt':page.excerpt,'body':page.body,'category':page.category.name if page.category_id else '', 'hero':media_snapshot(page.hero,strict),'blocks':blocks,'nav':nav,'canonical':SITE+path}
     if page.shop_product_id:
-        from .product_editor import family_members,design
+        from .product_editor import family_members,snapshot_design
         page.clean()
         if strict and not family_members(page.shop_key).filter(active=True,storefront=True).exclude(category__active=False).exists():
             raise ValidationError('Activate at least one storefront SKU in the linked family.')
-        result.update(shop_key=page.shop_key,shop_product=page.shop_product_id,shop_design=design(page.shop_design))
+        result.update(shop_key=page.shop_key,shop_product=page.shop_product_id,shop_design=snapshot_design(page.shop_design))
     return result
 
 def digest_snapshot(content):
