@@ -209,7 +209,7 @@ def preview(site,request,pk):
     return response
 
 def image_view(site,request,pk):
-    require_read(request)
+    if not request.user.has_perm('core.view_mediaasset'): raise PermissionDenied
     asset=get_object_or_404(MediaAsset,pk=pk)
     try: data,ext,mime,digest=asset_bytes(asset)
     except ValidationError: raise Http404

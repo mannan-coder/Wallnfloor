@@ -10,7 +10,7 @@ from .cms_assets import asset_bytes
 from .models import CalculatorRate, Product, UNITS
 
 
-def snapshot(root, assets,strict=True):
+def snapshot(root, assets,strict=True,at=None):
     rates=[]
     for rate in CalculatorRate.objects.filter(verified=True).order_by('category','tier'):
         rate.full_clean()
@@ -39,7 +39,7 @@ def snapshot(root, assets,strict=True):
             assets[ref['name']]=data
             image=dict(name=ref['name'],alt=ref['alt'])
         products.append(dict(category=rate.category,tier=rate.tier,key=f'sku-{item.pk}',
-                             price=float(item.price),name=item.name+(' · '+item.variant if item.colour or item.specification else ''),sku=item.sku,**catalogue.package(item),
+                             name=item.name+(' · '+item.variant if item.colour or item.specification else ''),sku=item.sku,**catalogue.package(item,at),
                              description=item.description,stock=item.stock,image=image))
     scripts={}
     for script in ('cost-calculator','calculator-report'):

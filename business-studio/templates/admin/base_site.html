@@ -1,13 +1,13 @@
 {% extends "admin/base.html" %}
 {% load static %}
 {% block title %}{{ title }} | Wall &amp; Floor{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/studio.css' %}?v=7">{% endblock %}
-{% block extrahead %}{{ block.super }}<meta id="wf-session" data-user="{{ request.user.pk }}" {% if perms.core.view_mediaasset %}data-images="{% url 'studio:site_images' %}"{% endif %}><script defer src="{% static 'studio/workspace.js' %}?v=1"></script><script src="{% static 'studio/studio.js' %}?v=2" defer></script>{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/studio.css' %}?v=8">{% endblock %}
+{% block extrahead %}{{ block.super }}<meta id="wf-session" data-user="{{ request.user.pk }}" {% if perms.core.view_mediaasset %}data-images="{% url 'studio:site_images' %}"{% endif %}><script defer src="{% static 'studio/workspace.js' %}?v=2"></script><script src="{% static 'studio/studio.js' %}?v=2" defer></script>{% endblock %}
 {% block branding %}
 <div class="wf-brand" id="site-name"><a href="{% url 'studio:index' %}"><span class="wf-mark" aria-hidden="true"><i></i><i></i></span><span class="wf-brand-text">WALL <b>&amp;</b> FLOOR<small>BUSINESS STUDIO</small></span></a></div>
 {% endblock %}
 {% block nav-global %}{% endblock %}
 {% block nav-sidebar %}{% include "studio/sidebar.html" %}{% endblock %}
 
-{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/studio.css' %}?v=7">{% endblock %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'studio/studio.css' %}?v=8">{% endblock %}
 

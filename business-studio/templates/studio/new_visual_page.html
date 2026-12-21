@@ -12,9 +12,18 @@
 #create-page input[type=text],#create-page select{max-width:100%;width:100%;box-sizing:border-box;padding:9px;height:auto}
 #create-page p label{display:block;margin-bottom:5px}
 </style>
+{% if can_product or perms.core.add_product %}
+<section class="wf-ad-box" style="max-width:980px;margin-bottom:20px">
+<h2>Shop product page</h2><p>Product pages are generated automatically from Products &amp; inventory. Name, photos, variants, pricing, offers, stock and SEO stay linked to the saved product. You do not need a second page record.</p>
+{% if can_product %}<form method="get" class="wf-ad-controls"><label for="shop-product">Select a saved product</label>
+<select id="shop-product" name="shop_product" required><option value="">Choose a product</option>{% for item in shop_products %}<option value="{{ item.pk }}">{{ item.name }} · {{ item.sku }} ({{ item.variant }})</option>{% endfor %}</select>
+<button class="button" type="submit">Preview automatic product page</button></form>{% endif %}
+{% if perms.core.add_product %}<p><a href="{% url 'studio:core_product_add' %}">+ Add new product</a></p>{% endif %}
+{% if can_product %}<p><a href="{% url 'studio:core_product_changelist' %}">Manage product pages and prices</a></p>{% endif %}
+</section>{% endif %}
 <form id="create-page" method="post" class="wf-ad-box" style="max-width:980px">{% csrf_token %}
 {{ form.non_field_errors }}{{ form.layout.errors }}
-<h2>Choose a starting layout</h2>
+<h2>Create an editorial or information page</h2>
 <div class="starters">{% for choice in form.layout %}<label><span>{{ choice.tag }} {{ choice.choice_label }}</span></label>{% endfor %}</div>
 <div id="copy-options">{{ form.source.errors }}{{ form.source }} <a id="preview-source" hidden target="_blank" rel="noopener">Preview selected page</a>
 <p>Copy content and styling into a new draft. Images are shared through the media library. The original page stays unchanged.</p></div>

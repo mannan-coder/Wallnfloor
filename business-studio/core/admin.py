@@ -6,6 +6,7 @@ from django.core.exceptions import PermissionDenied
 from .ad_manager import manager_view
 from . import cms, visual_editor, native_admin, release_admin, catalogue
 from django.shortcuts import redirect
+from django.utils.html import format_html
 from django.contrib.admin.models import LogEntry
 
 # Only expose models the current staff member is permitted to use.
@@ -41,6 +42,8 @@ class StudioAdmin(admin.AdminSite):
 
     def get_urls(self):
         return [
+            path("commerce/product/<int:pk>/preview/", self.admin_view(catalogue.product_preview), name="product_preview"),
+            path("commerce/product/<int:pk>/image/<int:asset_id>/", self.admin_view(catalogue.product_image), name="product_image"),
             path("commerce/images/", self.admin_view(catalogue.images), name="site_images"),
             path("commerce/", self.admin_view(self.commerce), name="commerce"),
             path("publish/", self.admin_view(lambda request: release_admin.panel(request,self)), name="publish_site"),
@@ -138,6 +141,8 @@ class VisibleActions(admin.ModelAdmin):
             links = [(reverse(prefix+'_change',args=[obj.pk]), 'Edit' if self.has_change_permission(request,obj) else 'View')]
             if self.has_view_permission(request,obj) and self.has_change_permission(request,obj):
                 links.insert(0,(reverse(prefix+'_change',args=[obj.pk])+'?inspect=1','View'))
+            if self.model is Product and self.has_view_or_change_permission(request,obj):
+                links.append((reverse('studio:product_preview',args=[obj.pk]),'Product page'))
             if self.model is Product and self.has_add_permission(request):
                 links.append((reverse(prefix+'_add')+f'?variant_of={obj.pk}','Add variant'))
             if self.model is Page and cms.can_read(request.user):
@@ -212,7 +217,7 @@ class PageAdmin(VisibleActions):
         return super().change_view(request,object_id,form_url,{**(extra_context or {}),**context})
 from django import forms
 from django.db.models import F
-from .models import StockMovement
+from .models import StockMovement, PRODUCT_UNITS
 
 
 def unavailable():
@@ -232,8 +237,27 @@ class StockFilter(admin.SimpleListFilter):
         return queryset
 
 
+class SaleFilter(admin.SimpleListFilter):
+    title='Promotion status'
+    parameter_name='promotion'
+    def lookups(self,request,model_admin):
+        return [('configured','Discount configured'),('now','On sale now'),('scheduled','Scheduled'),('ended','Ended')]
+    def queryset(self,request,queryset):
+        from django.db.models import Q
+        from django.utils import timezone
+        now=timezone.now()
+        configured=Q(sale_price__isnull=False)|Q(sale_pack_price__isnull=False)
+        not_ended=Q(sale_ends__isnull=True)|Q(sale_ends__gt=now)
+        if self.value()=='configured': return queryset.filter(configured)
+        if self.value()=='now': return queryset.filter(configured,not_ended,Q(sale_starts__isnull=True)|Q(sale_starts__lte=now))
+        if self.value()=='scheduled': return queryset.filter(configured,not_ended,sale_starts__gt=now)
+        if self.value()=='ended': return queryset.filter(configured,sale_ends__lte=now)
+        return queryset
+
+
 class ProductForm(forms.ModelForm):
-    price = forms.DecimalField(help_text='For bundle-only sales, you can leave this blank and enter a bundle price below.',required=False,max_digits=12,decimal_places=2,min_value=0,label='Unit price (PKR)')
+    price = forms.DecimalField(help_text='Regular retail price for one chosen unit. For bundle-only sales, leave blank and set a bundle price below.',required=False,max_digits=12,decimal_places=2,min_value=0,label='Regular price (PKR)')
+    unit = forms.ChoiceField(choices=PRODUCT_UNITS,help_text='The stock count and selling price use this unit. Quantities are whole units.')
     pack_size = forms.IntegerField(initial=1,min_value=1,required=False,label='Units per bundle')
     bundles_received = forms.IntegerField(required=False,label='Bundle adjustment',help_text='For example, 3 bundles of 12 adds 36 units. Use a negative number to issue bundles.')
     def clean_pack_size(self):
@@ -243,6 +267,11 @@ class ProductForm(forms.ModelForm):
 
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
+        # Preserve older custom units without silently changing their inventory meaning.
+        if 'pack_price' in self.fields: self.fields['pack_price'].label='Regular bundle price (PKR)'
+        existing_unit=self.instance.unit if self.instance.pk else (self.data.get('unit') if self.is_bound else self.initial.get('unit'))
+        if 'unit' in self.fields and existing_unit and existing_unit not in dict(PRODUCT_UNITS) and Product.objects.filter(unit=existing_unit).exists():
+            self.fields['unit'].choices=[*PRODUCT_UNITS,(existing_unit,existing_unit+' (existing)')]
         if self.instance.pk:
             self.initial['stock_version']=self.instance.movements.values_list('pk',flat=True).first() or 0
 
@@ -291,35 +320,68 @@ class Movements(admin.TabularInline):
 class ProductAdmin(VisibleActions):
     form=ProductForm
     inlines=[Movements]
-    readonly_fields=('stock',)
+    readonly_fields=('stock','product_page','price_summary')
     fieldsets=(
-        ('Product',{'fields':('name','sku','slug','category','description','image')}),
-        ('Storefront and variants',{'fields':('family','colour','specification','storefront'),
-          'description':'Use Add variant from the list for another colour or size. Give it a unique SKU and slug. The family key groups options on one shop page.'}),
-        ('Price and calculator',{'fields':('unit','price','calculator_rate','coverage','active'),
-          'description':'Use PKR per roll, sq.ft or ft. Verified tiers supply installation and cutting allowances. Publishing an active linked product makes its name, SKU, description, image, price and available quantity public. Leave the calculator blank to keep it internal.'}),
+        ('Product',{'fields':('name','sku','slug','category','brand','material','description','care','image','gallery')}),
+        ('Storefront and variants',{'fields':('family','colour','specification','storefront','product_page'),
+          'description':'Use Add variant from the list for another colour or size. Give it a unique SKU and slug. The family key groups options on one automatic shop page. Save the product to preview it. No Content Studio page is needed.'}),
+        ('Price and calculator',{'fields':('unit','price','cost_price','calculator_rate','coverage','active'),
+          'description':'Choose the selling unit. Calculator linkage is optional and independent of the storefront. The website uses verified calculator tiers. Active products with Storefront enabled are eligible for the next release.'}),
         ('Bundles and boxes',{'fields':('pack_size','pack_price','bundles_only'),
           'description':'Stock and unit price are for ONE panel, roll or other selling unit. Set 1 for singles. Use 10, 12, 15 or a custom box size.'}),
+        ('Sale & promotions',{'fields':('sale_price','sale_pack_price','sale_starts','sale_ends','price_summary'),
+          'description':'Optional discount per unit or per bundle. Leave dates empty for an immediate ongoing discount. Preview follows the dates in Pakistan time. Live static releases must be republished at sale start/end; no automatic live scheduling is configured.'}),
+        ('Search engine details',{'fields':('seo_title','seo_description'),'description':'Optional overrides for the automatic product page. Product description, images, SKU, availability and price are used automatically.'}),
         ('Inventory',{'fields':('stock','stock_version','bundles_received','adjustment','reason','reorder_level'),
           'description':'Enter opening stock as a positive adjustment. Estimates never deduct inventory.'}),
     )
-    list_display = ('name','sku','variant','price','unit','stock','packs','availability','storefront','active')
+    list_display = ('name','sku','variant','regular_price','current_price','sale_status','unit','stock','packs','availability','storefront','active')
+
+    @admin.display(description='Regular price (PKR)')
+    def regular_price(self,obj):
+        if obj.bundles_only: return f'{obj.bundle_price} / bundle of {obj.pack_size}'
+        return f'{obj.price} / {obj.unit}'+(f' · {obj.bundle_price} / bundle' if obj.pack_size>1 else '')
+
+    @admin.display(description='Current price (PKR)')
+    def current_price(self,obj):
+        unit,pack=obj.effective_prices()
+        if obj.bundles_only: return f'{pack} / bundle of {obj.pack_size}'
+        return f'{unit} / {obj.unit}'+(f' · {pack} / bundle' if obj.pack_size>1 else '')
+
+    @admin.display(description='Sale status')
+    def sale_status(self,obj):
+        return obj.sale_status
+
+    @admin.display(description='Automatic product page')
+    def product_page(self,obj):
+        if not obj or not obj.pk:
+            return 'Save this product first. Its product page will be generated automatically.'
+        return format_html('<a href="{}" target="_blank" rel="noopener">Preview saved product page ↗</a> · product-{}.html',reverse('studio:product_preview',args=[obj.pk]),obj.family or obj.slug)
+
+    @admin.display(description='Current offer')
+    def price_summary(self,obj):
+        if not obj or not obj.pk: return 'Save to calculate the current offer.'
+        unit,pack=obj.effective_prices()
+        if obj.bundles_only: return f'{obj.sale_status} · PKR {pack} / bundle of {obj.pack_size}'
+        return f'{obj.sale_status} · PKR {unit} / {obj.unit}' + (f' · PKR {pack} / bundle of {obj.pack_size}' if obj.pack_size>1 else '')
     @admin.display(description='Bundles + loose')
     def packs(self,obj):
         return '%s + %s'%divmod(obj.stock,obj.pack_size) if obj.pack_size>1 else '—'
 
     def get_changeform_initial_data(self,request):
         initial=super().get_changeform_initial_data(request)
-        if request.GET.get('variant_of','').isdigit() and self.has_view_permission(request):
+        initial.setdefault('storefront',True)
+        source_id=request.GET.get('variant_of','')
+        if source_id.isascii() and source_id.isdigit() and len(source_id)<19 and self.has_view_permission(request):
             source=Product.objects.filter(pk=request.GET['variant_of']).first()
             if source:
-                initial={k:getattr(source,k) for k in ('name','description','unit','price','coverage','pack_size','pack_price','bundles_only','specification')}
-                initial.update(family=source.family or source.slug,category=source.category_id,image=source.image_id,calculator_rate=source.calculator_rate_id)
+                initial={k:getattr(source,k) for k in ('name','description','brand','material','care','unit','price','cost_price','coverage','pack_size','pack_price','bundles_only','specification','seo_title','seo_description')}
+                initial.update(family=source.family or source.slug,category=source.category_id,image=source.image_id,calculator_rate=source.calculator_rate_id,storefront=source.storefront,gallery=list(source.gallery.values_list('pk',flat=True)))
         return initial
 
-    list_filter = (StockFilter,'active','storefront','category','calculator_rate__category')
+    list_filter = (StockFilter,SaleFilter,'active','storefront','category','calculator_rate__category')
     list_select_related=('calculator_rate',)
-    search_fields = ('name','sku','slug','family','colour','specification')
+    search_fields = ('name','sku','slug','family','colour','specification','brand','material')
     prepopulated_fields = {'slug':('name',)}
     list_per_page=25
     ordering=('-pk',)

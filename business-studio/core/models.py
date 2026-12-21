@@ -4,6 +4,7 @@ from django.core.validators import MinValueValidator, MaxValueValidator, FileExt
 from urllib.parse import urlsplit, quote, urlencode
 import re
 from django.conf import settings
+from django.utils import timezone
 
 class Category(models.Model):
     name = models.CharField(max_length=140, unique=True)
@@ -128,7 +129,27 @@ UNITS = {'wallpaper':'roll', 'moulding':'ft', 'flooring':'sq.ft', 'wall-panel':'
 CUTTING = {'wallpaper','flooring','wall-panel','moulding'}
 
 
+PRODUCT_UNITS = (
+    ('piece','Piece (pc)'),('panel','Panel'),('roll','Roll'),('sheet','Sheet'),('tile','Tile'),
+    ('box','Box'),('bundle','Bundle'),('pack','Pack'),('set','Set'),('pair','Pair'),
+    ('sq.ft','Square foot (sq.ft)'),('sq.m','Square metre (m²)'),('sq.yd','Square yard'),
+    ('ft','Linear foot (ft)'),('meter','Linear metre (m)'),('yard','Linear yard'),
+    ('window','Window'),('door','Door'),('kg','Kilogram'),('litre','Litre'),('job','Job / service'),
+)
+
 class Product(models.Model):
+    brand = models.CharField(max_length=120,blank=True)
+    material = models.CharField(max_length=160,blank=True,help_text='For example: PVC, MDF, vinyl or engineered wood.')
+    care = models.TextField(blank=True,verbose_name='Installation & care')
+    seo_title = models.CharField(max_length=160,blank=True,help_text='Optional. Defaults to product name.')
+    seo_description = models.CharField(max_length=320,blank=True,help_text='Optional. Defaults to product description.')
+    gallery = models.ManyToManyField('MediaAsset',blank=True,related_name='product_galleries',help_text='Additional product photos. Use the existing website image or media picker.')
+    cost_price = models.DecimalField(max_digits=12,decimal_places=2,null=True,blank=True,validators=[MinValueValidator(0)],verbose_name='Cost per stock unit (PKR)',help_text='Private purchase cost. Never included in the storefront or calculator.')
+    sale_price = models.DecimalField(max_digits=12,decimal_places=2,null=True,blank=True,validators=[MinValueValidator(0.01)],verbose_name='Sale price per unit (PKR)')
+    sale_pack_price = models.DecimalField(max_digits=12,decimal_places=2,null=True,blank=True,validators=[MinValueValidator(0.01)],verbose_name='Sale price per bundle (PKR)')
+    sale_starts = models.DateTimeField(null=True,blank=True,verbose_name='Sale starts (PKT)')
+    sale_ends = models.DateTimeField(null=True,blank=True,verbose_name='Sale ends (PKT)')
+
     family = models.SlugField(max_length=180,blank=True,help_text='Shared product URL key for all colour or size options. Leave empty for a standalone SKU.')
     colour = models.CharField(max_length=80,blank=True)
     specification = models.CharField(max_length=180,blank=True,help_text='Size, finish, thickness or fabric, e.g. 8 ft × 6 in · 12 mm.')
@@ -146,6 +167,42 @@ class Product(models.Model):
     def bundle_price(self):
         return self.pack_price if self.pack_price is not None else self.price*self.pack_size
 
+    def sale_window(self, at=None):
+        at=at or timezone.now()
+        if self.sale_price is None and self.sale_pack_price is None:
+            return 'No sale'
+        if self.sale_ends and at>=self.sale_ends:
+            return 'Ended'
+        if self.sale_starts and at<self.sale_starts:
+            return 'Scheduled'
+        return 'On sale'
+
+    def effective_prices(self, at=None):
+        unit,pack=self.price,self.bundle_price
+        if self.sale_window(at)=='On sale':
+            if not self.bundles_only and self.sale_price is not None:
+                unit=self.sale_price
+                # Loose purchases must never cost less than the automatically applied bundle.
+                if self.pack_size>1:
+                    pack=min(pack,unit*self.pack_size)
+                else:
+                    pack=unit
+            if self.sale_pack_price is not None:
+                pack=min(pack,self.sale_pack_price)
+        return unit,pack
+
+    @property
+    def effective_unit_price(self):
+        return self.effective_prices()[0]
+
+    @property
+    def effective_bundle_price(self):
+        return self.effective_prices()[1]
+
+    @property
+    def sale_status(self):
+        return self.sale_window()
+
     @property
     def available(self):
         return self.stock>= (self.pack_size if self.bundles_only else 1)
@@ -156,6 +213,23 @@ class Product(models.Model):
 
     def clean(self):
         super().clean()
+        errors={}
+        if self.sale_price is not None:
+            if self.bundles_only:
+                errors['sale_price']='For bundle-only products, enter a sale price per bundle instead.'
+            elif self.price is None or self.sale_price>=self.price:
+                errors['sale_price']='Sale price must be below the regular unit price.'
+        if self.sale_pack_price is not None:
+            if not self.pack_size or self.pack_size<2:
+                errors['sale_pack_price']='Set at least two units per bundle before discounting a bundle.'
+            elif self.price is not None and self.sale_pack_price>=self.bundle_price:
+                errors['sale_pack_price']='Sale bundle price must be below the regular bundle price.'
+        if (self.sale_starts or self.sale_ends) and self.sale_price is None and self.sale_pack_price is None:
+            errors['sale_starts']='Enter a sale price before scheduling a sale.'
+        if self.sale_starts and self.sale_ends and self.sale_ends<=self.sale_starts:
+            errors['sale_ends']='End must be after the start.'
+        if errors:
+            raise ValidationError(errors)
         if self.pack_size and self.pack_size==1 and (self.pack_price is not None or self.bundles_only):
             raise ValidationError({'pack_size':'Enter at least two units for a bundle.'})
         if self.active and self.storefront and (self.price is None or self.price<=0):

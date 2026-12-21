@@ -10,7 +10,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 from django.db.models import Q
 from . import cms
-from .models import Page, ContentBlock, Category, MediaAsset
+from .models import Page, ContentBlock, Category, MediaAsset, Product
 from .editor_design import page_design, block_design, BLOCK_DEFAULTS, sanitize_inline, plain_from_inline
 
 FONT_ROOT='_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/fonts'
@@ -172,9 +172,16 @@ def new_page(site,request):
     if not request.user.has_perm('core.add_page'): raise PermissionDenied
     from django import forms
     from django.utils.text import slugify
+    can_product=request.user.has_perm('core.view_product') or request.user.has_perm('core.change_product')
+    if request.method=='GET' and request.GET.get('shop_product'):
+        if not can_product: raise PermissionDenied
+        item=get_object_or_404(Product,pk=request.GET['shop_product']) if request.GET['shop_product'].isascii() and request.GET['shop_product'].isdigit() and len(request.GET['shop_product'])<19 else None
+        if item is None: raise Http404
+        from django.shortcuts import redirect
+        return redirect('studio:product_preview',pk=item.pk)
     candidates=Page.objects.filter(Q(blocks__isnull=False)|~Q(body='')|Q(hero__isnull=False)|~Q(excerpt='')).distinct().order_by('title')
     class NewPageForm(forms.Form):
-        layout=forms.ChoiceField(required=False,choices=[('blank','Blank'),('journal','Journal article'),('collection','Collection'),('detail','Product detail'),('copy','Use an existing page')],widget=forms.RadioSelect)
+        layout=forms.ChoiceField(required=False,choices=[('blank','Blank'),('journal','Journal article'),('collection','Collection'),('detail','Editorial product guide'),('copy','Use an existing page')],widget=forms.RadioSelect)
         source=forms.ModelChoiceField(required=False,queryset=candidates,empty_label='Choose a page to copy')
         def clean(self):
             data=super().clean()
@@ -227,4 +234,4 @@ def new_page(site,request):
             from django.shortcuts import redirect
             return redirect('studio:cms_visual',pk=page.pk)
         except ValidationError as exc: form.add_error(None,' '.join(exc.messages))
-    return render(request,'studio/new_visual_page.html',{**site.each_context(request),'title':'Create page','form':form})
+    return render(request,'studio/new_visual_page.html',{**site.each_context(request),'title':'Create page','form':form,'can_product':can_product,'shop_products':Product.objects.order_by('name','sku') if can_product else Product.objects.none()})

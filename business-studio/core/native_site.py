@@ -163,10 +163,12 @@ def load_config(root=None,strict=False, included=()):
             if sha!=ref['sha256']: raise ValidationError('Logo changed while reading.')
             assets[ref['name']]=data
             config['logos'][area]={'path':ref['name'],'alt':media.alt_text or media.title}
-    shop=catalogue.snapshot(assets,strict=strict)
+    from django.utils import timezone
+    price_at=timezone.now()
+    shop=catalogue.snapshot(assets,strict=strict,at=price_at)
     if shop:
         config['shop']=shop
-    pricing=commerce.snapshot(root,assets,strict=strict)
+    pricing=commerce.snapshot(root,assets,strict=strict,at=price_at)
     if pricing:
         config['commerce']=pricing
     return config,assets,warnings

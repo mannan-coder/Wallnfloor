@@ -27,14 +27,14 @@
 </div>
 <h2>Products &amp; variants</h2>
 <p><a href="http://127.0.0.1:8091/shop.html" target="_blank" rel="noopener">Preview shop ↗</a> · <a href="{{ products }}">All products</a></p>
-<p>Enable Active and Storefront on the product, then save. Start the preview server on port 8091 to see the shop. The shop appears after the first listed product.</p>
+<p>Save any product to preview its automatic page. Enable Active and Storefront before review and publication. Scheduled promotions follow preview dates; republish the static website at sale start/end.</p>
 <div class="scroll"><table><thead><tr><th>Latest products</th><th>SKU / option</th><th>Price</th><th>Actions</th><th>Stock</th></tr></thead><tbody>
-{% for item in items %}<tr><td data-title="Latest products">{{ item.name }}</td><td data-title="SKU / option">{{ item.sku }} · {{ item.variant }}</td><td data-title="Price">PKR {{ item.price }} / {{ item.unit }}{% if item.pack_size > 1 %}<br>PKR {{ item.bundle_price }} / {{ item.pack_size }} units{% endif %}</td><td data-title="Actions">
+{% for item in items %}<tr><td data-title="Latest products">{{ item.name }}</td><td data-title="SKU / option">{{ item.sku }} · {{ item.variant }}</td><td data-title="Price">{% if item.bundles_only %}{% if item.effective_bundle_price < item.bundle_price %}<del>PKR {{ item.bundle_price }}</del><br>{% endif %}PKR {{ item.effective_bundle_price }} / {{ item.pack_size }} units{% else %}{% if item.effective_unit_price < item.price %}<del>PKR {{ item.price }}</del><br>{% endif %}PKR {{ item.effective_unit_price }} / {{ item.unit }}{% if item.pack_size > 1 %}<br>{% if item.effective_bundle_price < item.bundle_price %}<del>PKR {{ item.bundle_price }}</del> {% endif %}PKR {{ item.effective_bundle_price }} / {{ item.pack_size }} units{% endif %}{% endif %}<br><small>{{ item.sale_status }}</small></td><td data-title="Actions">
 {% url 'studio:core_product_change' item.pk as edit %}
 <a href="{{ edit }}?inspect=1">View</a>
 {% if perms.core.change_product %} · <a href="{{ edit }}">Edit / stock</a>{% endif %}
 {% if perms.core.add_product %} · <a href="{% url 'studio:core_product_add' %}?variant_of={{ item.pk }}">Add variant</a>{% endif %}
-{% if item.active and item.storefront %} · <a target="_blank" rel="noopener" href="http://127.0.0.1:8091/product-{{ item.family|default:item.slug }}.html">Preview</a>{% endif %}
+ · <a target="_blank" rel="noopener" href="{% url 'studio:product_preview' item.pk %}">Product page</a>
 {% if perms.core.delete_product %} · <a href="{% url 'studio:core_product_delete' item.pk %}">Delete</a>{% endif %}</td><td data-title="Stock">{{ item.stock }} {{ item.unit }}</td></tr>
 {% empty %}<tr><td colspan="5">Use Add product to enter your first SKU and opening stock.</td></tr>{% endfor %}</tbody></table></div>
 <h2>Calculator rates · PKR</h2>

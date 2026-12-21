@@ -1,37 +1,48 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ first.name|default:"Material shop" }} | Wall &amp; Floor</title>
+<title>{% if first %}{{ first.seoTitle|default:first.name }}{% else %}Material shop{% endif %} | Wall &amp; Floor</title>
 {% if not published %}<meta name="robots" content="noindex,nofollow">{% endif %}
-<link rel="canonical" href="{{ canonical }}">
-<meta name="description" content="{{ first.description|default:'Explore Wall & Floor materials, compare finishes and request a quotation in PKR.'|truncatechars:155 }}">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta name="description" content="{% if first %}{{ first.seoDescription|default:first.description|default:'Explore Wall & Floor materials, compare finishes and request a quotation in PKR.'|truncatechars:160 }}{% else %}Explore Wall &amp; Floor materials, compare finishes and request a quotation in PKR.{% endif %}">
 {% if schema %}<script type="application/ld+json">{{ schema|safe }}</script>{% endif %}
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#211b16;font:16px/1.55 Arial,sans-serif}
 header,footer{background:#211b16;color:white;padding:21px 6vw;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-header b{letter-spacing:3px;font-size:17px}header span{color:#ff595e}nav{display:flex;gap:22px}a{color:inherit;text-decoration:none}
+header b{letter-spacing:3px;font-size:17px}header span{color:#ff595e}nav{display:flex;gap:22px;flex-wrap:wrap}a{color:inherit;text-decoration:none}
 main{max-width:1380px;margin:auto;padding:48px 6vw 78px;min-height:80vh}
 h1,h2{font:normal clamp(35px,4vw,65px)/1.06 Georgia,serif;letter-spacing:-1px;margin:12px 0 24px;overflow-wrap:anywhere}
 h2{font-size:27px;margin:14px 0}small,label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
 small{color:#8c3529}input,select,button,.cta{width:100%;display:block;font:inherit;padding:12px 14px;border:1px solid #d6ccc1;background:white;color:inherit;margin:6px 0 14px;min-width:0}
 button,.cta{background:#b4141b;text-align:center;color:white;border:0;cursor:pointer}button:disabled,.cta[aria-disabled=true]{background:#82796f;pointer-events:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:25px}.card{border-bottom:1px solid #b8ab98;padding-bottom:20px}
-.art{display:grid;place-items:center;aspect-ratio:5/4;background:linear-gradient(125deg,#392f26,#aa9073);color:white;font:42px Georgia;overflow:hidden}
+.art{display:grid;place-items:center;aspect-ratio:5/4;background:linear-gradient(125deg,#392f26,#aa9073);color:white;font:42px Georgia;overflow:hidden;position:relative}
 .art img{width:100%;height:100%;object-fit:cover;min-height:0;transition:transform .3s}.card:hover img{transform:scale(1.04)}
 .detail{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;margin-top:32px}.detail>*{min-width:0}.detail .art{aspect-ratio:1}.detail img{object-fit:contain}
-#price,#total{font-size:23px}#summary{border-top:1px solid #ccc;padding:18px 0}p{overflow-wrap:anywhere}#description{white-space:pre-line}
-.filters{display:flex;gap:12px;margin-bottom:23px}.filters select{max-width:240px}
+#price,#total{font-size:23px}#price>div{margin-bottom:8px}#price del,.card del{color:#74685c;font-size:.82em;margin-right:10px}
+.sale{background:#b4141b;color:white;padding:4px 8px;display:inline-block;font:600 11px/1.3 Arial,sans-serif;letter-spacing:.9px;text-transform:uppercase}
+.art .sale{position:absolute;left:12px;top:12px;z-index:1}
+#summary{border-top:1px solid #ccc;padding:18px 0}p{overflow-wrap:anywhere}#description,#care{white-space:pre-line}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(75px,1fr));gap:7px;margin-top:9px}
+#gallery button{padding:0;aspect-ratio:1;background:white;border:1px solid #d6ccc1;margin:0}
+#gallery button[aria-pressed=true]{outline:2px solid #b4141b;outline-offset:-2px}
+#gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.specs{display:grid;grid-template-columns:1fr 2fr;border-top:1px solid #d6ccc1;margin-top:20px}.specs dt,.specs dd{margin:0;padding:8px 0;border-bottom:1px solid #d6ccc1;overflow-wrap:anywhere}.specs dt{color:#726353}
+.filters{display:flex;gap:12px;margin-bottom:23px;flex-wrap:wrap}.filters input[type=search]{flex:1 1 230px}.filters select{flex:1 1 160px;max-width:240px}.filters label{display:flex;align-items:center;gap:8px}.filters input[type=checkbox]{width:auto;margin:0}
+.preview-note{padding:14px;border-left:3px solid #b4141b;background:#eee7dc;margin:0 0 22px}
 @media(max-width:740px){.detail{grid-template-columns:1fr}.filters{display:block}.filters select{max-width:none}main{padding-top:25px}nav{font-size:14px}}
+[hidden]{display:none!important}
 </style></head>
-<body><header><a href="index.html"><b>WALL <span>&amp;</span> FLOOR</b></a><nav><a href="#basket" id="basket-nav" hidden>Quote list</a><a href="shop.html">Shop</a><a href="interior-cost-calculator.html">Quick estimate</a><a href="contact-us.html">Contact</a></nav></header>
+<body><header>{% if draft %}<b>WALL <span>&amp;</span> FLOOR</b><nav><a href="{{ edit_url }}">← Back to saved product</a></nav>{% else %}<a href="index.html"><b>WALL <span>&amp;</span> FLOOR</b></a><nav><a href="#basket" id="basket-nav" hidden>Quote list</a><a href="shop.html">Shop</a><a href="interior-cost-calculator.html">Quick estimate</a><a href="contact-us.html">Contact</a></nav>{% endif %}</header>
 <main>
 {% if cards or empty_store %}
 <small>Wall &amp; Floor / Material library</small><h1>Shop by finish</h1>
 {% if empty_store %}<p>No products listed yet. In Products &amp; inventory, enable Active and Storefront on your first product.</p>{% endif %}
-<div class="filters"><input type="search" id="search" placeholder="Search products, colours or SKU" aria-label="Search products"><select id="category" aria-label="Category"><option value="">All categories</option></select><select id="sort" aria-label="Sort"><option value="">Featured</option><option value="1">Price low to high</option><option value="-1">Price high to low</option></select></div>
+<div class="filters"><input type="search" id="search" placeholder="Search products, colours, brand or SKU" aria-label="Search products"><select id="category" aria-label="Category"><option value="">All categories</option></select><select id="sort" aria-label="Sort"><option value="">Featured</option><option value="1">Price low to high</option><option value="-1">Price high to low</option></select><label><input type="checkbox" id="on-sale">On sale</label><label><input type="checkbox" id="in-stock">In stock</label></div>
 <div class="grid" id="cards">{% for card in cards %}{% with v=card.first %}
-<a class="card" href="{{ card.path }}" data-category="{{ v.category }}" data-text="{{ card.search }}" data-price="{% if v.only %}{{ v.packPrice }}{% else %}{{ v.price }}{% endif %}">
-<div class="art">{% if v.image %}<img loading="lazy" src="{{ v.image.name }}" alt="{{ v.image.alt }}">{% else %}W&amp;F{% endif %}</div>
+<a class="card" href="{{ card.path }}" data-category="{{ v.category }}" data-text="{{ card.search }}" data-price="{% if v.only %}{{ v.packPrice }}{% else %}{{ v.price }}{% endif %}" data-sale="{{ card.sale|yesno:'1,0' }}" data-stock="{{ v.available|yesno:'1,0' }}">
+<div class="art">{% if card.sale %}<span class="sale">Sale{% if not v.onSale %} options{% endif %}</span>{% endif %}{% if v.image %}<img loading="lazy" src="{{ v.image.name }}" alt="{{ v.image.alt }}">{% else %}W&amp;F{% endif %}</div>
 <h2>{{ v.name }}</h2><small>{{ v.category }} · {{ card.count }} option{{ card.count|pluralize }}</small>
-<div>{% if not v.available %}Out of stock · {% endif %}PKR {% if v.only %}{{ v.packPrice|floatformat:"-2" }} / bundle of {{ v.size }}{% else %}{{ v.price|floatformat:"-2" }} / {{ v.unit }}{% endif %}</div></a>
+{% if v.brand %}<div>{{ v.brand }}</div>{% endif %}
+<div>{% if not v.available %}Out of stock · {% endif %}{% if card.count > 1 %}From {% endif %}{% if v.only %}{% if v.packSale %}<del>PKR {{ v.regularPackPrice|floatformat:"-2" }}</del>{% endif %}PKR {{ v.packPrice|floatformat:"-2" }} / bundle of {{ v.size }}{% else %}{% if v.unitSale %}<del>PKR {{ v.regularPrice|floatformat:"-2" }}</del>{% endif %}PKR {{ v.price|floatformat:"-2" }} / {{ v.unit }}{% if v.packSale %}<br><small>Bundle offer · PKR {{ v.packPrice|floatformat:"-2" }}</small>{% endif %}{% endif %}</div></a>
 {% endwith %}{% endfor %}</div><p id="empty" hidden>No matching materials. Try another colour or category.</p>
 <script>
 const by=id=>document.getElementById(id),rows=[...by('cards').children];
@@ -39,50 +50,79 @@ for(const name of new Set(rows.map(r=>r.dataset.category)))by('category').add(ne
 function filter(){
  const group=by('category').value,term=by('search').value.trim().toLowerCase();
  for(const row of [...rows].sort((a,b)=>Number(by('sort').value)*(a.dataset.price-b.dataset.price))){
- row.hidden=!!((group&&group!==row.dataset.category)||!row.dataset.text.toLowerCase().includes(term));by('cards').append(row)}
+ row.hidden=!!((group&&group!==row.dataset.category)||!row.dataset.text.toLowerCase().includes(term)||(by('on-sale').checked&&row.dataset.sale!=='1')||(by('in-stock').checked&&row.dataset.stock!=='1'));by('cards').append(row)}
  by('empty').hidden=rows.some(row=>!row.hidden)
 }
-for(const id of ['category','sort','search'])by(id).oninput=filter;
+for(const id of ['category','sort','search','on-sale','in-stock'])by(id).oninput=filter;
 </script>
 {% else %}
-<a href="shop.html">← All products</a>
-<div class="detail"><div class="art" id="photo">{% if first.image %}<img src="{{ first.image.name }}" alt="{{ first.image.alt }}">{% else %}W&amp;F{% endif %}</div>
+{% if draft %}<div class="preview-note">Saved product preview · Not a live offer. Changes appear on the public shop after review and publication.</div>{% else %}<a href="shop.html">← All products</a>{% endif %}
+<div class="detail"><div><div class="art" id="photo">{% if first.image %}<img src="{{ first.image.name }}" alt="{{ first.image.alt }}">{% else %}W&amp;F{% endif %}</div><div id="gallery" aria-label="More product photos"></div></div>
 <section><small id="sku">{{ first.category }} · {{ first.sku }}</small><h1 id="name">{{ first.name }}</h1>
-<div id="price"></div><p id="description">{{ first.description }}</p>
-<label for="variant">Colour / specification</label><select id="variant">{% for v in variants %}<option value="{{ forloop.counter0 }}">{{ v.variant }} · {{ v.sku }}{% if not v.available %} · Out of stock{% endif %}</option>{% endfor %}</select>
+<div id="price" aria-live="polite">{% if first.only %}{% if first.packSale %}<del>PKR {{ first.regularPackPrice }}</del>{% endif %}PKR {{ first.packPrice }} / bundle of {{ first.size }}{% else %}{% if first.unitSale %}<del>PKR {{ first.regularPrice }}</del>{% endif %}PKR {{ first.price }} / {{ first.unit }}{% endif %}</div><p id="description">{{ first.description }}</p>
+<label for="variant">Colour / specification</label><select id="variant">{% for v in variants %}<option value="{{ forloop.counter0 }}"{% if v.sku == first.sku %} selected{% endif %}>{{ v.variant }} · {{ v.sku }}{% if v.onSale %} · Sale{% endif %}{% if not v.available %} · Out of stock{% endif %}</option>{% endfor %}</select>
 <label id="quantity-label" for="quantity">Quantity</label><input id="quantity" type="number" value="1" min="1" step="1">
-<div id="summary" aria-live="polite"><div id="breakdown"></div><strong id="total"></strong></div>
-<button type="button" id="basket-add">Add / update quote list</button><a class="cta" id="quote" rel="noopener" target="_blank">Request a WhatsApp quote</a>
-<p>Material only. Confirm stock, delivery and installation with our team.</p></section></div>
+<div id="summary" aria-live="polite"><div id="breakdown">{% if not first.available %}Out of stock{% endif %}</div><strong id="total"></strong><div id="savings"></div></div>
+{% if not draft %}<button type="button" id="basket-add">Add / update quote list</button><a class="cta" id="quote" rel="noopener" target="_blank">Request a WhatsApp quote</a>{% endif %}
+<p>Material only. Confirm stock, delivery and installation with our team.</p>
+<dl class="specs" id="specs">
+{% if first.brand %}<dt>Brand</dt><dd>{{ first.brand }}</dd>{% endif %}
+{% if first.material %}<dt>Material</dt><dd>{{ first.material }}</dd>{% endif %}
+{% if first.colour %}<dt>Colour</dt><dd>{{ first.colour }}</dd>{% endif %}
+{% if first.spec %}<dt>Specification</dt><dd>{{ first.spec }}</dd>{% endif %}
+</dl>
+<section id="care-wrap"{% if not first.care %} hidden{% endif %}><h2>Installation &amp; care</h2><p id="care">{{ first.care }}</p></section>
+</section></div>
 {{ variants|json_script:"choices" }}
-<script>
+<script{% if nonce %} nonce="{{ nonce }}"{% endif %}>
 const el=id=>document.getElementById(id),items=JSON.parse(el('choices').textContent),choice=el('variant'),qty=el('quantity');
 const money=x=>'PKR '+x.toLocaleString('en-PK',{maximumFractionDigits:2});
+const cents=x=>Math.round(x*100);
 function calculate(){
  const v=items[choice.selectedIndex],n=qty.valueAsNumber,a=el('quote'),units=v.only?n*v.size:n;
  const packs=v.size>1?Math.floor(units/v.size):0,loose=units-packs*v.size;
- const valid=Number.isSafeInteger(n)&&n>0&&units<=v.stock;
+ const valid=Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(units)&&units<=v.stock;
  const line=(packs?packs+' bundle(s) × '+v.size+' + '+loose+' loose · ':'')+units+' '+v.unit;
- const sum=money(packs*v.packPrice+loose*v.price);
+ const sum=(packs*cents(v.packPrice)+loose*cents(v.price))/100;
+ const regular=(packs*cents(v.regularPackPrice)+loose*cents(v.regularPrice))/100;
  el('breakdown').textContent=!v.available?'Out of stock':valid?line:'Choose a whole quantity within available stock.';
- el('total').textContent=valid?sum:'';
+ el('total').textContent=valid?money(sum):'';
+ el('savings').textContent=valid&&regular>sum?'You save '+money(regular-sum)+' against regular pricing.':'';
+ if(a){
  el('basket-add').disabled=!valid;a.setAttribute('aria-disabled',String(!valid));a.removeAttribute('href');
- if(valid)a.href='https://wa.me/923002444460?text='+encodeURIComponent(['Please quote',v.name,v.variant,v.sku,line,sum].join(' | '))
+ if(valid)a.href='https://wa.me/923002444460?text='+encodeURIComponent(['Please quote',v.name,v.variant,v.sku,line,money(sum)].join(' | '))}
+}
+function priceLine(amount,regular,suffix){
+ const row=document.createElement('div');
+ if(amount<regular){const before=document.createElement('del');before.textContent=money(regular);row.append(before)}
+ const current=document.createElement('strong');current.textContent=money(amount);row.append(current,document.createTextNode(' / '+suffix+' '));
+ if(amount<regular){const badge=document.createElement('span');badge.className='sale';badge.textContent='Sale · '+Math.floor((regular-amount)*100/regular)+'% off';if(Math.floor((regular-amount)*100/regular)<1)badge.textContent='Sale';row.append(badge)}
+ return row;
 }
 function update(){
- const v=items[choice.selectedIndex],picture=el('photo');
- picture.textContent='W&F';
- if(v.image){const img=new Image();img.alt=v.image.alt;img.src=v.image.name;picture.replaceChildren(img)}
+ const v=items[choice.selectedIndex],picture=el('photo'),gallery=el('gallery');
+ picture.textContent='W&F';gallery.replaceChildren();
+ const showPhoto=(image,index)=>{const img=new Image();img.alt=image.alt;img.src=image.name;picture.replaceChildren(img);[...gallery.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))};
+ if(v.gallery.length){
+ v.gallery.forEach((image,i)=>{const b=document.createElement('button'),thumb=new Image();b.type='button';b.setAttribute('aria-label','View image '+(i+1));thumb.alt=image.alt;thumb.src=image.name;b.append(thumb);b.onclick=()=>showPhoto(image,i);gallery.append(b)});showPhoto(v.gallery[0],0)}
+ gallery.hidden=v.gallery.length<2;
  el('name').textContent=v.name;el('description').textContent=v.description;
  el('sku').textContent=v.category+' · '+v.sku;
- el('price').textContent=(v.only?'':money(v.price)+' / '+v.unit)+(v.size>1?(v.only?'':' · ')+money(v.packPrice)+' / bundle of '+v.size:'');
+ const prices=el('price');prices.replaceChildren();
+ if(!v.only)prices.append(priceLine(v.price,v.regularPrice,v.unit));
+ if(v.size>1)prices.append(priceLine(v.packPrice,v.regularPackPrice,'bundle of '+v.size));
+ const specs=el('specs');specs.replaceChildren();
+ for(const [label,value] of [['Brand',v.brand],['Material',v.material],['Colour',v.colour],['Specification',v.spec],['Selling unit',v.unit],['Bundle size',v.size>1?String(v.size)+' '+v.unit:'']]){
+ if(value){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;specs.append(dt,dd)}}
+ el('care').textContent=v.care;el('care-wrap').hidden=!v.care;
  qty.value=1;qty.max=v.only?Math.floor(v.stock/v.size):v.stock;
  el('quantity-label').textContent=(v.only?'Bundles':'Quantity in '+v.unit)+' · '+qty.max+' available';
  calculate();
 }
-const index=Number(new URL(location.href).searchParams.get('option'));if(Number.isInteger(index)&&items[index])choice.selectedIndex=index;
-choice.onchange=()=>{update();history.replaceState(null,'','?option='+choice.selectedIndex)};qty.oninput=calculate;update();
+const params=new URL(location.href).searchParams,index=items.findIndex(v=>v.sku===params.get('sku'));
+if(index>=0)choice.selectedIndex=index;else if(params.has('option')&&items[Number(params.get('option'))])choice.selectedIndex=Number(params.get('option'));
+choice.onchange=()=>{update();if(el('quote'))history.replaceState(null,'','?'+new URLSearchParams({sku:items[choice.selectedIndex].sku}))};qty.oninput=calculate;update();
 </script>
 {% endif %}
-{% include "studio/quote_basket.html" %}
-</main><footer>Wall &amp; Floor <a href="contact-us.html">Talk to our team ↗</a></footer></body></html>
+{% if not draft %}{% include "studio/quote_basket.html" %}{% endif %}
+</main><footer>Wall &amp; Floor {% if not draft %}<a href="contact-us.html">Talk to our team ↗</a>{% endif %}</footer></body></html>

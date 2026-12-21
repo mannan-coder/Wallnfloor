@@ -78,35 +78,44 @@ try{
 }catch{}
 if(path!='/admin/')bar.append(link('× Close',path.startsWith('/admin/content/')&&path!='/admin/content/'?'/admin/content/':target));
 if(!bar.children.length)bar.remove();
+const productForm=one('#product_form');
+if(productForm){
+ const shortcuts=make('nav');shortcuts.className='wf-product-sections';shortcuts.setAttribute('aria-label','Product editor sections');
+ const groups=[...productForm.querySelectorAll('fieldset.module')].filter(f=>f.querySelector('h2'));
+ for(const [i,group] of groups.entries()){
+   group.id=group.id||'product-section-'+i;
+   shortcuts.append(link(group.querySelector('h2').textContent.trim(),'#'+group.id))
+ }
+ if(shortcuts.children.length){const submit=productForm.querySelector('.submit-row');if(submit){submit.id='product-save-controls';shortcuts.append(link('Save controls','#product-save-controls'))}groups[0].before(shortcuts)}
+}
 const unit=one('#id_unit'),price=one('#id_price');
 if(price&&unit){
- const list=make('datalist');list.id='wf-units';
- for(const name of ['piece','panel','roll','sheet','tile','box','sq.ft','ft','meter','yard','pair','set','window','door','job'])list.append(new Option(name,name));
- unit.after(list);unit.setAttribute('list',list.id);
  const amount=make('p');amount.className='wf-pack-summary';one('#id_bundles_only').closest('.form-row').after(amount);
  function totals(){
   const size=Number(one('#id_pack_size').value)||1,rate=Number(price.value),bundle=Number(one('#id_pack_price').value)||rate*size;
   const delta=Number(one('#id_bundles_received').value)*size+Number(one('#id_adjustment').value);
-  const label=one('label[for=id_price]');if(label)label.textContent='PKR per '+unit.value;
+  const label=one('label[for=id_price]');if(label)label.textContent='Regular price (PKR per '+unit.value+')';
   amount.textContent='1 '+unit.value+' = PKR '+rate.toLocaleString()+(size>1?' · '+size+' per bundle = PKR '+bundle.toLocaleString()+' · PKR '+(bundle/size).toFixed(2)+' each in a bundle':'')+' · Stock adjustment '+(delta>=0?'+':'')+delta
  }
- form.addEventListener('input',totals);form.addEventListener('wf-restore',totals);totals()
+ form.addEventListener('input',totals);form.addEventListener('change',totals);form.addEventListener('wf-restore',totals);totals()
 }
-const image=one('#id_image');
+const image=one('#id_image'),gallery=one('#id_gallery');
 if(!image||!meta.dataset.images)return;
 const api=meta.dataset.images,dialog=make('dialog');dialog.className='wf-picker';
 document.body.append(dialog);
-let source='site',page=1,serial=0;
+let source='site',page=1,serial=0,pickTarget=image;
 const grid=make('div'),msg=make('p'),search=make('input'),nav=make('div');
 search.placeholder='Search image name or folder';search.type='search';
 const preview=make('div');
+const galleryPreview=make('div');galleryPreview.className='wf-gallery-thumbs';
 function reflect(){
- preview.replaceChildren();
+ preview.replaceChildren();galleryPreview.replaceChildren();
  if(image.value){
  const img=new Image();img.src='/admin/content/image/'+Number(image.value)+'/';img.alt=image.selectedOptions[0]?.textContent||'Selected image';preview.append(img)
  }
+ if(gallery){for(const opt of gallery.selectedOptions){const img=new Image(),row=make('div');img.src='/admin/content/image/'+Number(opt.value)+'/';img.alt=opt.textContent;row.append(img,button('Remove '+opt.textContent,()=>{opt.selected=false;gallery.dispatchEvent(new Event('change',{bubbles:true}))}));galleryPreview.append(row)}}
 }
-image.addEventListener('change',reflect);form.addEventListener('wf-restore',reflect);reflect();
+image.addEventListener('change',reflect);gallery?.addEventListener('change',reflect);form.addEventListener('wf-restore',reflect);reflect();
 image.closest('.related-widget-wrapper')?.after(preview);
 async function show(){
  const id=++serial;grid.replaceChildren();nav.replaceChildren();msg.textContent='Loading images…';
@@ -125,9 +134,10 @@ async function show(){
        if(!r.ok)throw Error('Cannot import this image. Check media permissions and format.');
        item=await r.json()
      }
-     if(![...image.options].some(o=>o.value===String(item.id)))image.add(new Option(item.title,item.id));
-     image.value=item.id;image.dispatchEvent(new Event('change',{bubbles:true}));
-     preview.replaceChildren(pic.cloneNode(),make('p',item.rights?'Selected image':'Confirm rights, alt text and licence in Media library before release.'));
+     if(![...pickTarget.options].some(o=>o.value===String(item.id)))pickTarget.add(new Option(item.title,item.id));
+     if(pickTarget.multiple){[...pickTarget.options].find(o=>o.value===String(item.id)).selected=true;}else pickTarget.value=item.id;
+     pickTarget.dispatchEvent(new Event('change',{bubbles:true}));
+     (pickTarget===image?preview:galleryPreview).append(make('p',item.rights?'Selected image':'Confirm rights, alt text and licence in Media library before release.'));
      dialog.close()
     }catch(e){msg.textContent=e.message}
    });b.append(pic,make('span',row.title));grid.append(b)
@@ -141,5 +151,6 @@ function open(s){source=s;page=1;show()}
 grid.className='wf-pics';preview.className='wf-thumb';
 dialog.append(button('× Close',()=>dialog.close()),button('Website images',()=>open('site')),button('Media library',()=>open('library')),search,msg,grid,nav);
 let timer;search.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>open(source),250)};
-preview.before(button('Choose website image',()=>{dialog.showModal();open('site')}));
+preview.before(button('Choose website image',()=>{pickTarget=image;dialog.showModal();open('site')}));
+if(gallery){gallery.closest('.related-widget-wrapper')?.after(galleryPreview);if(!galleryPreview.isConnected)gallery.after(galleryPreview);galleryPreview.before(button('Add gallery photo from website / library',()=>{pickTarget=gallery;dialog.showModal();open('site')}));}
 })();

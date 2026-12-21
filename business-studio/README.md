@@ -360,3 +360,47 @@ families. Release checks block path collisions. Publication adds the pages
 to the sitemap and a shop link to original footers. Review the whole shop
 before activating a release. Removing a family removes its generated page
 on the next full publication. A static rollback restores prior website files.
+
+## Batch 5.2 · Automatic product pages and retail promotions
+
+Apply migration `0013_product_sales_gallery` (`python manage.py migrate`).
+This adds optional fields and a product gallery relation without changing
+existing SKU prices, stock, saved pages or storefront eligibility.
+
+- Products & inventory → Add product: the selling unit is a 21-option
+  dropdown (piece, panel, roll, sheet, tile, box, bundle, square foot,
+  square metre, linear foot, metre and others). Existing custom units can be
+  retained when editing old records. Stock continues to use whole units.
+- Save the product, then use **Product page** on its inventory row, Commerce
+  overview, or **Preview saved product page** in its editor. The authenticated
+  preview works for inactive products and cannot submit a quote. New products
+  default to Storefront selected and Active unchecked. Only active,
+  storefront-enabled products in active categories enter a public release.
+- Content Studio → Create page → Shop product page selects an existing saved
+  SKU, opening its automatic page. No duplicate Page record is created.
+  Editorial product guides remain available separately for custom articles.
+- Product information includes a main image, additional gallery photos from
+  website assets or Media library, brand, material, colour, specification,
+  installation/care and optional SEO metadata. The store page, variant
+  options, availability, photos and structured Product/Offer data are generated
+  from the product records. All exportable images require verified rights,
+  licence and alt text. Purchase cost is private and omitted from site output.
+- Set the regular unit price and optional sale price per unit. Enter regular
+  and sale bundle prices separately. A bundle-only SKU uses bundle sale price,
+  not a separate loose-unit sale price. Discounts must be positive and below
+  the regular price. When a unit discount makes an otherwise offered bundle
+  more expensive than the same loose units, the lower total is used.
+- Start and end times are optional, interpreted in Asia/Karachi. Preview shows
+  scheduled, active or ended promotions using the current time. Shop cards,
+  variant prices, quotation basket, Google structured data and verified
+  calculators use the same effective prices at release snapshot time.
+  Customers can filter the shop by sale or stock availability. Duplicate
+  price blocks and fake sale badges are not needed.
+- A **static** published release does not change itself when a sale starts
+  or ends. Review and publish again at the sale boundary to change the public
+  offer. Previously scheduled general releases will refuse activation if the
+  price snapshot changes after review. There is no automatic live sale
+  scheduler, payment processing, checkout, stock reservation or order
+  fulfillment service in this batch.
+- Verification: `python manage.py test core.test_catalogue core.test_commerce
+  core.test_releases core.test_native_site core.test_combined core.tests`.

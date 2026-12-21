@@ -175,3 +175,11 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
 .wf-browser-drafts{border:1px solid #d5c9bc;background:#fff;padding:12px 16px;margin-bottom:18px;color:#211b16}
 .wf-browser-drafts summary{cursor:pointer;font-weight:600}.wf-browser-drafts p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .wf-browser-drafts button{color:#981922;background:#fff;border:0;cursor:pointer}
+
+/* Product sections and compact media previews. */
+.wf-product-sections{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:10px;border:1px solid var(--hairline-color);background:#fffdf9}
+.wf-product-sections a{font-size:12px;padding:7px 10px;border:1px solid #d9d0c5}
+.wf-product-sections a:hover{border-color:#b4141b;color:#b4141b}
+.wf-gallery-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,150px));gap:10px;max-width:100%;margin:8px 0}
+.wf-gallery-thumbs img{width:100%;height:96px;object-fit:cover;display:block}
+#product_form .wf-gallery-thumbs button{width:100%;font-size:11px;overflow-wrap:anywhere;padding:6px}

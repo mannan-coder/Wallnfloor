@@ -22,7 +22,7 @@ function draw(){
  get('basket-nav').textContent='Quote list ('+cart.size+')';
  get('basket-nav').hidden=!cart.size;
  const lines=get('basket-lines'),summary=[],link=get('basket-link');
- let total=0,ok=true;
+ let total=0,regular=0,ok=true;
  lines.replaceChildren();
  for(const [sku,n] of cart){
   const item=data.get(sku),row=document.createElement('div'),name=document.createElement('span'),amount=document.createElement('input'),result=document.createElement('span'),remove=document.createElement('button');
@@ -34,7 +34,9 @@ function draw(){
   if(!item||units>item.stock){result.textContent='Check stock';ok=false}
   else{
    const bundles=item.size>1?Math.floor(units/item.size):0;
-   const price=bundles*item.packPrice+(units-bundles*item.size)*item.price;
+   const loose=units-bundles*item.size;
+   const price=(bundles*Math.round(item.packPrice*100)+loose*Math.round(item.price*100))/100;
+   regular+=(bundles*Math.round(item.regularPackPrice*100)+loose*Math.round(item.regularPrice*100))/100;
    total+=price;result.textContent=format(price);
    summary.push(name.textContent+' × '+n+' — '+result.textContent)
   }
@@ -42,7 +44,7 @@ function draw(){
   row.append(name,amount,result,remove);lines.append(row)
  }
  link.setAttribute('aria-disabled',String(!ok));
- get('basket-total').textContent=ok?'Material total · '+format(total):'Reduce or remove unavailable items.';
+ get('basket-total').textContent=ok?'Material total · '+format(total)+(regular>total?' · Savings '+format(regular-total):''):'Reduce or remove unavailable items.';
  if(ok)link.href='https://wa.me/923002444460?text='+encodeURIComponent(['Please quote these materials',...summary,format(total)].join('\n'));
  else link.removeAttribute('href')
 }
