@@ -686,7 +686,7 @@
       " "
     )
   );
-  var NOT_INLINE_SELECTOR = ":not(" + [...INLINE_TEXT_TAGS].join(",") + ")";
+  var NOT_INLINE_SELECTOR = ":not(" + [...INLINE_TEXT_TAGS].join("):not(") + ")";
   function walkElement(el, host) {
     const realTag = RAW_UNWRAP[el.localName] || el.localName;
     const tplId = el.getAttribute("data-dc-tpl");

@@ -107,7 +107,7 @@ document.addEventListener('click',e=>{
  if(map){
   const host=map.closest('.wf-map-preview');if(!host)return;
   const frame=document.createElement('iframe');frame.src='https://maps.google.com/maps?q=Wallnfloor%20Interiors,%20Rawalpindi&t=&z=17&ie=UTF8&iwloc=&output=embed';frame.title='Wall & Floor showroom map';frame.loading='lazy';frame.referrerPolicy='no-referrer';frame.allowFullscreen=true;frame.className='wf-map-frame';
-  host.replaceChildren(frame);window.WFTrack('maps_open');return;
+  host.textContent='';host.appendChild(frame);window.WFTrack('maps_open');return;
  }
  const link=el.closest('a[href]');if(!link)return;
  const raw=link.getAttribute('href')||'';

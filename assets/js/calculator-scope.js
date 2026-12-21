@@ -33,7 +33,7 @@ function mount(anchor,cat,prefix,onChange){
  const cache=new Map();let activeRows=[];
  function redraw(){
   for(const r of activeRows)cache.set(r.index,Object.fromEntries(Object.entries(r.fields).map(([k,n])=>[k,n.value])));
-  rows.replaceChildren();activeRows=[];
+  rows.textContent='';activeRows=[];
   const independent=mode==='custom'&&(wallRoom||cat==='blinds'),first=independent?0:1,total=Number(count.value);
   note.textContent=independent?'Enter each '+unit+' separately; room dimensions above are not used for this coverage.':'The measurements above apply to '+unit+' 1. Add dimensions for any additional '+unit+'s below.';
   for(let i=first;i<total;i++){

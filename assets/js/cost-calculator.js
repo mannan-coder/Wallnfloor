@@ -79,7 +79,7 @@ function createAPI(RATES) {
  const read=(o,k,d,min,max)=>{const raw=o[k]??d;const n=(typeof raw==="number"||(typeof raw==="string"&&raw.trim()))?Number(raw):NaN;if(!Number.isFinite(n)||n<min||n>max)throw Error("Invalid "+k);return n;};
  const ceil=n=>Math.ceil(n-1e-9);
  function estimate(category,inputs) {
-  if(inputs&&Object.hasOwn(inputs,"surfaces"))return estimateSurfaces(category,inputs);
+  if(inputs&&Object.prototype.hasOwnProperty.call(inputs,"surfaces"))return estimateSurfaces(category,inputs);
   try {
    if(!Object.prototype.hasOwnProperty.call(RATES,category))return null;
    const r=RATES[category], key=inputs.tier??"standard";
@@ -135,7 +135,7 @@ function createAPI(RATES) {
  function estimateSurfaces(category,inputs){
   try{
    const surfaces=inputs.surfaces;
-   if(!Array.isArray(surfaces)||!surfaces.length||surfaces.length>20||!Object.hasOwn(RATES,category))return null;
+   if(!Array.isArray(surfaces)||!surfaces.length||surfaces.length>20||!Object.prototype.hasOwnProperty.call(RATES,category))return null;
    const base={...inputs};delete base.surfaces;
    const normalized=surfaces.map(x=>{
     if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Invalid surface');
@@ -146,7 +146,7 @@ function createAPI(RATES) {
     return {length,width,height,openings,...(typeof x.label==='string'?{label:x.label.slice(0,40)}:{})};
    });
    const tier=RATES[category].tiers[base.tier??'standard'];
-   if(!tier||!Object.hasOwn(RATES[category].tiers,base.tier??'standard'))return null;
+   if(!tier||!Object.prototype.hasOwnProperty.call(RATES[category].tiers,base.tier??'standard'))return null;
    const waste=read(base,'wastage',10,0,100)/100,extraMin=read(base,'extraMin',0,0,1e9),extraMax=read(base,'extraMax',extraMin,extraMin,1e9);
    const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
    let area=0,qty=0,qtyLabel='',measurement={},detail='',rows=[];

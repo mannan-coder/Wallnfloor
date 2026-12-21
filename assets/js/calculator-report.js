@@ -4,7 +4,7 @@ function clear(){box.hidden=true;error.hidden=true;error.textContent="";quote.re
 function fail(msg){error.textContent=msg;error.hidden=false;}
 const scope=window.WFScope?.mount(document.querySelector("#estimate .wf-fixed-allowance"),cat,"c",clear);
 for(const id of [...Object.values(cfg.fields),"tier","extra-min","extra-max"]){const e=get("c-"+id);e.addEventListener("input",clear);e.addEventListener("change",clear);}
-function render(id,rows){const list=get(id);list.replaceChildren();for(const [label,value] of rows){const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;row.append(dt,dd);list.appendChild(row);}}
+function render(id,rows){const list=get(id);list.textContent='';for(const [label,value] of rows){const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;row.append(dt,dd);list.appendChild(row);}}
 get("c-calc-btn").addEventListener("click",()=>{clear();if(!window.WFCalc||typeof WFCalc.estimate!=="function"){fail("Refresh the page to load the calculator.");return;}
 const optional=new Set(["repeat","pack-area","panel-width","panel-height","minimum-area","fabric-width","hem","stock-length","extra-length"]);
 const n=(id,blank)=>{const el=get("c-"+id);if(!el||el.validity.badInput)return NaN;return el.value.trim()===""?blank:WFCalc.num("c-"+id);};
