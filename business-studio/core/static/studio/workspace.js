@@ -88,16 +88,45 @@ if(productForm){
  }
  if(shortcuts.children.length){const submit=productForm.querySelector('.submit-row');if(submit){submit.id='product-save-controls';shortcuts.append(link('Save controls','#product-save-controls'))}groups[0].before(shortcuts)}
 }
-const unit=one('#id_unit'),price=one('#id_price');
-if(price&&unit){
- const amount=make('p');amount.className='wf-pack-summary';one('#id_bundles_only').closest('.form-row').after(amount);
+const unit=one('#id_unit'),price=one('#id_price'),mode=one('#id_selling_mode');
+if(price&&unit&&mode){
+ const amount=make('p');amount.className='wf-pack-summary';mode.closest('.form-row').after(amount);
+ const fields={size:one('#id_pack_size'),pack:one('#id_pack_price'),sale:one('#id_sale_price'),salePack:one('#id_sale_pack_price'),received:one('#id_bundles_received')};
+ function active(field,show){if(!field)return;field.closest('.form-row').hidden=!show;field.disabled=!show}
  function totals(){
-  const size=Number(one('#id_pack_size').value)||1,rate=Number(price.value),bundle=Number(one('#id_pack_price').value)||rate*size;
-  const delta=Number(one('#id_bundles_received').value)*size+Number(one('#id_adjustment').value);
-  const label=one('label[for=id_price]');if(label)label.textContent='Regular price (PKR per '+unit.value+')';
-  amount.textContent='1 '+unit.value+' = PKR '+rate.toLocaleString()+(size>1?' · '+size+' per bundle = PKR '+bundle.toLocaleString()+' · PKR '+(bundle/size).toFixed(2)+' each in a bundle':'')+' · Stock adjustment '+(delta>=0?'+':'')+delta
+  const selected=mode.value||'pieces',packs=selected!=='pieces',loose=selected!=='bundles';
+  active(fields.size,packs);active(fields.pack,packs);active(fields.salePack,packs);active(fields.sale,loose);active(fields.received,packs);
+  if(one('#id_bundles_only'))one('#id_bundles_only').value=selected==='bundles'?'True':'False';
+  const size=packs?Number(fields.size.value)||1:1,rate=Number(price.value),bundle=Number(fields.pack.value)||rate*size;
+  const delta=(packs?Number(fields.received.value)*size:0)+Number(one('#id_adjustment').value);
+  const label=one('label[for=id_price]');if(label)label.textContent='Regular price (PKR per '+unit.value+')'+(!loose?' · optional internal reference':'');
+  amount.textContent=(loose?'1 '+unit.value+' = PKR '+rate.toLocaleString():'Full bundles only')+(packs?' · '+size+' per bundle = PKR '+bundle.toLocaleString()+' · PKR '+(bundle/size).toFixed(2)+' each in a bundle':'')+' · Stock adjustment '+(delta>=0?'+':'')+delta
  }
+ mode.addEventListener('change',()=>{if(mode.value!=='pieces'&&Number(fields.size.value)<2)fields.size.value='10';totals()});
  form.addEventListener('input',totals);form.addEventListener('change',totals);form.addEventListener('wf-restore',totals);totals()
+}
+const extra=one('#id_extra_colours');
+if(extra&&!extra.disabled){
+ const box=make('div');box.className='wf-colour-builder';extra.hidden=true;
+ extra.after(box);
+ let rows=[];
+ function sync(){extra.value=JSON.stringify(rows);extra.dispatchEvent(new Event('change',{bubbles:true}))}
+ function load(){try{const value=JSON.parse(extra.value||'[]');rows=Array.isArray(value)?value.slice(0,30):[]}catch{rows=[]}render()}
+ function render(){
+  box.replaceChildren();
+  for(const [i,row] of rows.entries()){
+   const group=make('div');group.className='wf-colour-row';
+   const head=make('div');head.className='wf-colour-head';head.append(make('strong','Colour option '+(i+1)),button('Remove',()=>{rows.splice(i,1);sync();render()}));group.append(head);
+   const inputs=make('div');inputs.className='wf-colour-inputs';
+   for(const [key,label,placeholder,type] of [['colour','Colour','e.g. Walnut','text'],['specification','Specification','Same as main if blank','text'],['sku','SKU','Auto if blank','text'],['price','Regular unit price (PKR)','Use main price','number'],['pack_price','Regular bundle price (PKR)','Use main price','number'],['stock','Opening stock (units)','0','number']]){
+    if(key==='pack_price'&&mode?.value==='pieces')continue;
+    const wrap=make('label',label),input=make('input');input.type=type;input.placeholder=placeholder;input.value=row[key]||'';input.setAttribute('aria-label','Colour '+(i+1)+' '+label);if(type==='number'){input.min='0';input.step=key==='stock'?'1':'0.01'}input.oninput=()=>{row[key]=input.value;sync()};wrap.append(input);inputs.append(wrap)
+   }
+   group.append(inputs);box.append(group)
+  }
+  if(rows.length<30)box.append(button('+ Add another colour',()=>{rows.push({colour:'',specification:'',sku:'',price:'',pack_price:'',stock:''});sync();render();box.querySelector('.wf-colour-row:last-of-type input')?.focus()}))
+ }
+ mode?.addEventListener('change',render);form.addEventListener('wf-restore',load);load()
 }
 const image=one('#id_image'),gallery=one('#id_gallery');
 if(!image||!meta.dataset.images)return;
@@ -152,5 +181,5 @@ grid.className='wf-pics';preview.className='wf-thumb';
 dialog.append(button('× Close',()=>dialog.close()),button('Website images',()=>open('site')),button('Media library',()=>open('library')),search,msg,grid,nav);
 let timer;search.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>open(source),250)};
 preview.before(button('Choose website image',()=>{pickTarget=image;dialog.showModal();open('site')}));
-if(gallery){gallery.closest('.related-widget-wrapper')?.after(galleryPreview);if(!galleryPreview.isConnected)gallery.after(galleryPreview);galleryPreview.before(button('Add gallery photo from website / library',()=>{pickTarget=gallery;dialog.showModal();open('site')}));}
+if(gallery){const controls=make('div');controls.className='wf-gallery-controls';controls.append(button('Add gallery photo from website / library',()=>{pickTarget=gallery;dialog.showModal();open('site')}),galleryPreview);gallery.closest('.form-row').append(controls);}
 })();

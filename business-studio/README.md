@@ -404,3 +404,46 @@ existing SKU prices, stock, saved pages or storefront eligibility.
   fulfillment service in this batch.
 - Verification: `python manage.py test core.test_catalogue core.test_commerce
   core.test_releases core.test_native_site core.test_combined core.tests`.
+
+## Batch 5.3 · Product-linked visual pages and colour options
+
+Apply migration `0014_linked_product_pages` using `python manage.py migrate`.
+The migration preserves existing products, inventory, promotional prices and
+editorial pages. Existing automatic product previews remain available.
+
+- Content Studio → Create page → **Shop product page** → select an existing
+  product. The form pre-fills its title, category and storefront slug.
+  Create and open editor creates a linked draft page; a family with an
+  existing linked page opens that page rather than creating a duplicate.
+  Alternatively click **Design page** in the product list or overview.
+- In the visual editor, select **Product** in the inspector. Edit the selected
+  colour/specification's name, description, price, sale prices/dates, images,
+  gallery, material, brand and care. Select split, reversed or stacked product
+  layout; toggle gallery/specifications/care or place the product before or
+  after editorial blocks. Edit Page/SEO/theme and add regular content blocks.
+  Save draft validates and saves the page **and the linked SKU changes** as
+  one transaction. Stock changes remain in inventory. Current live static
+  files do not change until a new publication.
+- Choose Pieces/loose units only, Full bundles only, or Both in the product
+  form or editor. Bundle modes use a pack size of at least two. Only relevant
+  sale fields are displayed; a bundle-only product must use a bundle sale,
+  not a loose-unit sale. The shop lets customers explicitly choose pieces
+  or bundles when both are sold, and displays quantities and prices accordingly.
+  Bundle quote quantities are converted to base units for stock checks.
+- For example: PKR 600 per piece, 10 pieces per bundle, PKR 5,500 regular
+  bundle, PKR 5,300 sale bundle. In bundle-only mode leave unit sale blank.
+  For both modes, a unit sale price must be less than PKR 600.
+- Use **Add another colour** within the same Add/Edit product form (up to 30
+  extra options in a save). Enter each colour, optional specification, unique
+  SKU (or auto-generated SKU), prices and opening stock. Options initially
+  inherit the parent product's selling mode, images and other attributes;
+  edit each SKU separately, or select it in the linked visual editor for
+  per-option pricing, gallery and selling mode. Opening stock is recorded
+  in the stock ledger. Duplicate SKU/colour-and-specification is rejected.
+- Preview the saved linked page in Content Studio. To publish its design,
+  review and approve the linked page and select its approved revision in
+  the combined staging/release workflow. The new shop card points to that
+  page instead of duplicating the automatic page. Without a selected linked
+  revision the generated automatic product page remains the fallback.
+  Scheduled sale boundaries still require static republishing. No checkout,
+  payment gateway, stock reservation or fulfillment has been introduced.

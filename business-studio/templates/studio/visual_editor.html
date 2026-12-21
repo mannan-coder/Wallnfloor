@@ -1,9 +1,9 @@
 {% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Visual editor | {{ title }}</title>
-<link rel="stylesheet" href="{% static 'studio/visual_editor.css' %}?v=4">
-<style>{% include "studio/document_style.html" %}</style>
+<link rel="stylesheet" href="{% static 'studio/visual_editor.css' %}?v=6">
+<style>{% include "studio/document_style.html" %}{% if page.shop_product_id %}{% include "studio/product_style.html" %}{% endif %}</style>
 <meta id="wf-session" data-user="{{ request.user.pk }}"><script defer src="{% static 'studio/workspace.js' %}?v=1"></script>
-<script src="{% static 'studio/visual_editor.js' %}?v=5" defer></script>
+<script src="{% static 'studio/visual_editor.js' %}?v=6" defer></script>
 </head><body>
 {{ state|json_script:"visual-state" }}
 <template id="site-header">{% include "studio/bar.html" with nav=state.nav area="header" %}</template>
@@ -38,9 +38,9 @@
   </div></div><div class="ve-work-end"><span id="ve-status" role="status" aria-live="polite">Saved draft</span><button type="button" id="ve-toggle-inspector" aria-expanded="true">Settings</button></div>
 </div>
 <div class="ve-workspace" id="ve-workspace">
-<aside class="ve-outline" id="ve-outline"><div class="ve-panel-heading"><h2>Document</h2><small>Drag to reorder</small></div><button class="ve-outline-top" type="button" id="ve-hero-outline">Title &amp; hero</button><button class="ve-outline-top" type="button" id="ve-body-outline">Introduction</button><div id="ve-outline-list" class="ve-outline-list"></div></aside>
+<aside class="ve-outline" id="ve-outline"><div class="ve-panel-heading"><h2>Document</h2><small>Drag to reorder</small></div><button class="ve-outline-top" type="button" id="ve-hero-outline">Title &amp; hero</button>{% if page.shop_product_id %}<button class="ve-outline-top" type="button" id="ve-product-outline">Product details &amp; offers</button>{% endif %}<button class="ve-outline-top" type="button" id="ve-body-outline">Introduction</button><div id="ve-outline-list" class="ve-outline-list"></div></aside>
 <main class="ve-canvas-zone" id="ve-canvas-zone"><div class="ve-canvas" id="ve-canvas" data-device="desktop"><div id="ve-document" class="wf-document"></div></div></main>
-<aside class="ve-inspector" id="ve-inspector"><div class="ve-tabs"><button type="button" data-tab="block" aria-selected="true">Block</button><button type="button" data-tab="page" aria-selected="false">Page</button><button type="button" data-tab="seo" aria-selected="false">SEO</button></div><div id="ve-inspector-content" class="ve-inspector-content"></div></aside>
+<aside class="ve-inspector" id="ve-inspector"><div class="ve-tabs{% if page.shop_product_id %} ve-product-tabs{% endif %}">{% if page.shop_product_id %}<button type="button" data-tab="product" aria-selected="false">Product</button>{% endif %}<button type="button" data-tab="block" aria-selected="true">Block</button><button type="button" data-tab="page" aria-selected="false">Page</button><button type="button" data-tab="seo" aria-selected="false">SEO</button></div><div id="ve-inspector-content" class="ve-inspector-content"></div></aside>
 </div>
 <dialog id="ve-inserter" class="ve-dialog"><div class="ve-dialog-head"><h2>Add a block</h2><button type="button" data-close="ve-inserter" aria-label="Close">×</button></div><div id="ve-block-options" class="ve-block-options"></div></dialog>
 <dialog id="ve-media" class="ve-dialog ve-media"><div class="ve-dialog-head"><div><h2>Media library</h2><small>Choose an existing image or upload a new one</small></div><button type="button" data-close="ve-media" aria-label="Close">×</button></div>

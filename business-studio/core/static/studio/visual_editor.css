@@ -7,3 +7,5 @@
 .ve-top .ve-back,.ve-delete-page{display:inline-block;font:600 13px system-ui;color:white;border:1px solid #796c61;border-radius:4px;padding:8px 10px;white-space:nowrap;text-decoration:none}.ve-delete-page{color:#ffc2be;border-color:#a75350}.ve-top .ve-back:hover,.ve-delete-page:hover{background:#653936}
 @media(max-width:1000px){.ve-brand{display:none}.ve-top,.ve-workbar{position:static}.ve-top{flex-wrap:wrap}}
 @media(max-width:800px){.ve-brand{display:grid}.ve-top-actions{width:100%}.ve-more{margin-left:auto}}
+
+.ve-tabs.ve-product-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.ve-product-tabs button{font-size:12px;white-space:normal}

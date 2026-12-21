@@ -23,6 +23,9 @@ class Category(models.Model):
             seen.add(p.pk); p = p.parent
 
 class Page(models.Model):
+    shop_product = models.ForeignKey('Product',null=True,blank=True,on_delete=models.PROTECT,related_name='linked_pages',editable=False)
+    shop_key = models.SlugField(max_length=180,null=True,blank=True,unique=True,editable=False)
+    shop_design = models.JSONField(default=dict,blank=True,editable=False)
     title = models.CharField(max_length=220)
     slug = models.SlugField(max_length=180, unique=True)
     kind = models.CharField(max_length=24, choices=[('home','Home'),('blog','Blog'),('category','Category'),('product','Product'),('calculator','Calculator'),('standard','Standard')], default='standard')
@@ -41,6 +44,13 @@ class Page(models.Model):
     class Meta:
         permissions = [('approve_page_revision', 'Can approve CMS revisions for staging export')]
     def __str__(self): return self.title
+    def clean(self):
+        super().clean()
+        if self.shop_product_id:
+            if self.kind!='product' or self.source_path or self.shop_key!=(self.shop_product.family or self.shop_product.slug):
+                raise ValidationError('A linked shop page must keep its product family and product page type.')
+        elif self.shop_key:
+            raise ValidationError('Select a linked product.')
 
 class MenuLink(models.Model):
     label = models.CharField(max_length=100)
@@ -160,6 +170,10 @@ class Product(models.Model):
     coverage = models.DecimalField(max_digits=10,decimal_places=4,null=True,blank=True,validators=[MinValueValidator(0.0001)],help_text='Calculator units covered by ONE item, e.g. 4 sq.ft per panel or 8 ft per trim strip.')
 
     @property
+    def selling_mode(self):
+        return 'bundles' if self.bundles_only else 'both' if self.pack_size>1 else 'pieces'
+
+    @property
     def variant(self):
         return ' · '.join(filter(None,[self.colour,self.specification])) or self.sku
 
@@ -214,6 +228,8 @@ class Product(models.Model):
     def clean(self):
         super().clean()
         errors={}
+        if self.pk and self.linked_pages.exclude(shop_key=self.family or self.slug).exists():
+            errors['family']='This SKU anchors a linked product page. Keep the family key unchanged.'
         if self.sale_price is not None:
             if self.bundles_only:
                 errors['sale_price']='For bundle-only products, enter a sale price per bundle instead.'

@@ -2,8 +2,8 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const state=JSON.parse($("visual-state").textContent);
-let doc=state.document, token=state.token, saved=JSON.stringify(doc), selected="hero", tab="block", preview=false, busy=false;
-const editable=state.editable, root=$("ve-document"), workspace=$("ve-workspace");
+let doc=state.document, token=state.token, saved=JSON.stringify(doc), selected=state.document.product?"product":"hero", tab=state.document.product?"product":"block", preview=false, busy=false;
+const editable=state.editable, productEditable=state.canEditProduct, root=$("ve-document"), workspace=$("ve-workspace");
 const mediaMap=new Map(state.media.map(x=>[x.id,x]));
 const typeNames={text:"Text section",heading:"Heading",image:"Image",faq:"FAQ",card:"Collection card",link:"Related link",table:"Table (text)",separator:"Separator",spacer:"Spacer"};
 const fontMap={site:"Jost, Arial, sans-serif",system:"system-ui, sans-serif",serif:"Georgia, serif",arial:"Arial, sans-serif",inherit:"inherit"};
@@ -22,7 +22,7 @@ function restore(s){doc=JSON.parse(s);if(typeof selected==="number"&&selected>=d
 function undo(){record();if(hist>0){hist--;restore(history[hist])}}
 function redo(){record();if(hist<history.length-1){hist++;restore(history[hist])}}
 function selectedBlock(){return typeof selected==="number"?doc.blocks[selected]:null}
-function select(key,scroll=false,forceTab=true){selected=key;if(forceTab)tab="block";renderSelection();renderInspector();renderOutline();if(scroll){const n=root.querySelector('[data-select="'+key+'"]');if(n)n.scrollIntoView({block:"center",behavior:"smooth"})}}
+function select(key,scroll=false,forceTab=true){selected=key;if(forceTab)tab=key==="product"?"product":"block";renderSelection();renderInspector();renderOutline();if(scroll){const n=root.querySelector('[data-select="'+key+'"]');if(n)n.scrollIntoView({block:"center",behavior:"smooth"})}}
 function renderSelection(){root.querySelectorAll("[data-select]").forEach(n=>n.classList.toggle("ve-selected",!preview&&String(selected)===n.dataset.select));root.querySelectorAll(".ve-insert").forEach(n=>n.classList.toggle("ve-visible",String(selected)===n.dataset.after));}
 function pageCSS(){const d=doc.design;return {"--doc-font":fontMap[d.font],"--doc-width":d.width+"px","--doc-text":d.text_size+"px","--doc-heading":d.heading_size+"px","--doc-leading":d.line_height,"--doc-gap":d.gap+"px"}}
 function blockCSS(d){const out={"--block-align":d.align,"--block-top":d.top+"px","--image-width":d.image_width+"%","--spacer-height":d.height+"px"};if(d.font!=="inherit")out["--block-font"]=fontMap[d.font];if(d.weight!=="inherit")out["--block-weight"]=d.weight;if(d.gap>=0)out["--block-gap"]=d.gap+"px";if(d.size)out["--block-size"]=d.size+"px";if(d.color)out["--block-color"]=d.color;return out}
@@ -60,16 +60,57 @@ function siteBar(area){
  bar.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
  return bar;
 }
+let variantId=doc.product?.anchor||null;
+const productVariant=()=>doc.product?.variants.find(v=>v.id===variantId)||doc.product?.variants[0];
+const money=n=>"PKR "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});
+function productPrices(v){
+ let unit=Number(v.price)||0,size=v.selling_mode==="pieces"?1:(Number(v.pack_size)||1),pack=v.pack_price===""||v.pack_price===null?unit*size:Number(v.pack_price);
+ let u=unit,b=pack;
+ const now=Date.now(),on=(!v.sale_starts||Date.parse(v.sale_starts)<=now)&&(!v.sale_ends||Date.parse(v.sale_ends)>now);
+ if(on&&v.selling_mode!=="bundles"&&v.sale_price!==""&&Number(v.sale_price)>0&&Number(v.sale_price)<unit){u=Number(v.sale_price);b=Math.min(b,u*size)}
+ if(on&&size>1&&v.sale_pack_price!==""&&Number(v.sale_pack_price)>0&&Number(v.sale_pack_price)<pack)b=Math.min(b,Number(v.sale_pack_price));
+ return {unit,pack,u,b,size};
+}
+function productNode(){
+ const v=productVariant(),d=doc.product.design;
+ const n=el("section","wf-offer ve-product-block");n.dataset.select="product";n.dataset.layout=d.layout;n.dataset.gallery=String(d.gallery);n.dataset.specs=String(d.specs);n.dataset.care=String(d.care);
+ const media=el("div"),art=el("div","art");const ids=[...new Set([v.image,...v.gallery].filter(Boolean))],pictures=el("div","offer-gallery");
+ const show=id=>{const m=mediaMap.get(id);art.replaceChildren();if(m?.url){const img=el("img");img.src=m.url;img.alt=m.alt||m.title;art.append(img)}else art.append(el("div","ve-image-placeholder","No product image"));};
+ show(ids[0]);for(const id of ids){const m=mediaMap.get(id);if(m?.url){const b=btn("",e=>{e.stopPropagation();show(id)},"ve-view","Show product image");const im=el("img");im.src=m.url;im.alt=m.alt||m.title;b.append(im);pictures.append(b)}}
+ media.append(art);if(ids.length>1)media.append(pictures);
+ if(productEditable&&!preview)media.append(btn("Change product image",e=>{e.stopPropagation();openMedia("product-image")}));
+ const details=el("div");details.append(el("small","",v.sku+" · "+v.stock+" "+v.unit+" in stock"));
+ const title=productEditable&&!preview?fieldText("h2","",v.name,"Product name","product",val=>v.name=val):el("h2","",v.name);
+ details.append(title);
+ const pp=productPrices(v),prices=el("div","offer-price");
+ const line=(current,regular,label)=>{const r=el("div");if(current<regular){r.append(el("del","",money(regular)),el("span","sale","Sale"))}r.append(el("strong","",money(current)),document.createTextNode(" / "+label));prices.append(r)};
+ if(v.selling_mode!=="bundles")line(pp.u,pp.unit,v.unit);if(pp.size>1)line(pp.b,pp.pack,"bundle of "+pp.size);
+ details.append(prices);
+ details.append(productEditable&&!preview?fieldText("p","",v.description,"Product description","product",val=>v.description=val):el("p","",v.description));
+ const selectVariant=el("select");selectVariant.setAttribute("aria-label","Product colour / specification");for(const o of doc.product.variants){const opt=el("option","",[o.colour,o.specification,o.sku].filter(Boolean).join(" · "));opt.value=o.id;selectVariant.append(opt)}selectVariant.value=v.id;selectVariant.onchange=()=>{variantId=Number(selectVariant.value);selected="product";tab="product";renderAll()};
+ details.append(field("Colour / specification",selectVariant));
+ const mode=el("select");mode.setAttribute("aria-label","Purchase as");for(const [k,label] of [["pieces","Single units"],["bundles","Full bundle of "+pp.size]]){const opt=el("option","",label);opt.value=k;mode.append(opt)}mode.value=v.selling_mode==="bundles"?"bundles":"pieces";
+ if(v.selling_mode==="both")details.append(field("Purchase as",mode));
+ const qty=el("input");qty.type="number";qty.value="1";qty.min=1;qty.step=1;qty.setAttribute("aria-label","Quantity");
+ const sum=el("div","offer-summary");
+ const draw=()=>{const bundles=mode.value==="bundles",count=Number(qty.value),units=bundles?count*pp.size:count,packCount=pp.size>1?Math.floor(units/pp.size):0,loose=units-packCount*pp.size;qty.max=bundles?Math.floor(v.stock/pp.size):v.stock;sum.textContent=Number.isSafeInteger(count)&&count>0&&units<=v.stock?money(packCount*pp.b+loose*pp.u)+" · "+units+" "+v.unit:"Choose quantity within stock";};
+ qty.oninput=draw;mode.onchange=()=>{qty.value=1;draw()};draw();
+ details.append(field("Quantity",qty),sum,el("p","","Material only. Preview of the quotation controls."));
+ const specs=el("dl","specs");for(const [k,val] of [["Brand",v.brand],["Material",v.material],["Colour",v.colour],["Specification",v.specification]])if(val)specs.append(el("dt","",k),el("dd","",val));details.append(specs);
+ if(v.care)details.append(el("p","offer-care",v.care));
+ n.append(media,details);n.onclick=()=>{if(!preview&&selected!=="product")select("product")};return n
+}
 function renderCanvas(){activeRich=null;root.replaceChildren();root.append(siteBar('header'));
- const main=el("main","doc-inner"),hero=el("section","doc-hero");hero.dataset.select="hero";hero.append(tools("hero"));const cat=state.categories.find(x=>x.id===doc.category);hero.append(el("span","doc-kicker",(cat?cat.name:"Wall & Floor")+(doc.kind==="blog"?" / The Journal":"")));hero.append(fieldText("h1","",doc.title,"Page title","hero",v=>doc.title=v));if(doc.excerpt||!preview)hero.append(fieldText("p","",doc.excerpt,"Write the page introduction…","hero",v=>doc.excerpt=v));if(doc.hero||!preview)hero.append(photo(doc.hero,"hero",""));hero.onclick=()=>{if(!preview&&selected!=="hero")select("hero")};main.append(hero);
+ const main=el("main","doc-inner"),hero=el("section","doc-hero");hero.dataset.select="hero";hero.append(tools("hero"));const cat=state.categories.find(x=>x.id===doc.category);hero.append(el("span","doc-kicker",(cat?cat.name:"Wall & Floor")+(doc.kind==="blog"?" / The Journal":"")));hero.append(fieldText("h1","",doc.title,"Page title","hero",v=>doc.title=v));if(doc.excerpt||!preview)hero.append(fieldText("p","",doc.excerpt,"Write the page introduction…","hero",v=>doc.excerpt=v));if(doc.hero||!preview)hero.append(photo(doc.hero,"hero",""));hero.onclick=()=>{if(!preview&&selected!=="hero")select("hero")};if(!(preview&&doc.product&&!doc.hero&&!doc.excerpt&&doc.title===productVariant().name))main.append(hero);
+ if(doc.product&&doc.product.design.placement==="before")main.append(productNode());
  const article=el("article");if(doc.body||!preview){const body=el("div","doc-block ve-body");body.dataset.select="body";body.append(fieldText("p","doc-copy",doc.body,"Opening paragraph (optional)…","body",v=>doc.body=v));body.onclick=()=>{if(!preview&&selected!=="body")select("body")};article.append(body)}
  if(editable&&!preview)article.append(insertLine(0,"body"));
  doc.blocks.forEach((b,i)=>{article.append(blockNode(b,i));if(editable&&!preview)article.append(insertLine(i+1,i))});
  if(!doc.blocks.length&&!preview&&editable){const p=el("div","doc-missing");p.append(btn("＋ Add your first block",()=>openInsert(0)));article.append(p)}
- main.append(article);root.append(main);root.append(siteBar('footer'));applyDesign();renderSelection()
+ main.append(article);if(doc.product&&doc.product.design.placement==="after")main.append(productNode());root.append(main);root.append(siteBar('footer'));applyDesign();renderSelection()
 }
 function outlineText(b){return b.heading||b.text.split("\n")[0].slice(0,58)||typeNames[b.kind]}
-function renderOutline(){const list=$("ve-outline-list");list.replaceChildren();$("ve-hero-outline").setAttribute("aria-current",String(selected==="hero"));$("ve-body-outline").setAttribute("aria-current",String(selected==="body"));doc.blocks.forEach((b,i)=>{const n=btn("",()=>select(i,true),"ve-view");n.append(el("span","ve-grip",editable?"⋮⋮":"·"),el("span","",outlineText(b)));n.title=typeNames[b.kind]+": "+outlineText(b);n.setAttribute("aria-current",String(selected===i));if(editable){n.draggable=true;n.ondragstart=e=>{dragFrom=i;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(i))};n.ondragover=e=>{if(dragFrom!==null){e.preventDefault();n.classList.add("ve-drop")}};n.ondragleave=()=>n.classList.remove("ve-drop");n.ondragend=()=>{dragFrom=null;n.classList.remove("ve-drop")};n.ondrop=e=>{e.preventDefault();n.classList.remove("ve-drop");if(dragFrom!==null)move(dragFrom,i);dragFrom=null}}list.append(n)})}
+function renderOutline(){if($("ve-product-outline"))$("ve-product-outline").setAttribute("aria-current",String(selected==="product"));const list=$("ve-outline-list");list.replaceChildren();$("ve-hero-outline").setAttribute("aria-current",String(selected==="hero"));$("ve-body-outline").setAttribute("aria-current",String(selected==="body"));doc.blocks.forEach((b,i)=>{const n=btn("",()=>select(i,true),"ve-view");n.append(el("span","ve-grip",editable?"⋮⋮":"·"),el("span","",outlineText(b)));n.title=typeNames[b.kind]+": "+outlineText(b);n.setAttribute("aria-current",String(selected===i));if(editable){n.draggable=true;n.ondragstart=e=>{dragFrom=i;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(i))};n.ondragover=e=>{if(dragFrom!==null){e.preventDefault();n.classList.add("ve-drop")}};n.ondragleave=()=>n.classList.remove("ve-drop");n.ondragend=()=>{dragFrom=null;n.classList.remove("ve-drop")};n.ondrop=e=>{e.preventDefault();n.classList.remove("ve-drop");if(dragFrom!==null)move(dragFrom,i);dragFrom=null}}list.append(n)})}
 function h(text){return el("h4","",text)}
 function field(label,control,output){control.setAttribute("aria-label",label);const l=el("label","ve-field");const row=el("span","ve-field-row");row.append(el("span","",label));if(output)row.append(output);l.append(row,control);return l}
 function choice(label,value,options,change){const s=el("select");options.forEach(([v,t])=>{const o=el("option","",t);o.value=String(v);s.append(o)});s.value=value===null?"":String(value);s.disabled=!editable;s.onchange=()=>change(s.value);return field(label,s)}
@@ -79,9 +120,40 @@ function checkbox(label,v,change){const l=el("label","ve-field ve-check"),input=
 function blockChange(key,value){const b=selectedBlock();if(b)commit(()=>b.design[key]=value,false)}
 function pageChange(key,value){commit(()=>doc.design[key]=value,false)}
 function imageSettings(id,key){const group=el("div","ve-image-settings"),m=mediaMap.get(id);if(m&&m.url){const img=el("img","ve-inspector-thumb");img.src=m.url;img.alt=m.alt;group.append(img,el("p","",m.title+(m.rights?" · Rights reviewed":" · Rights need review")));if(editable){const edit=el("a","","Edit alt text and usage rights");edit.href=m.edit_url;edit.target="_blank";edit.rel="noopener";group.append(edit)}}else group.append(el("p","","No image selected."));if(editable){const row=el("div","ve-button-row");row.append(btn(id?"Replace image":"Choose image",()=>openMedia(key)));if(id)row.append(btn("Remove",()=>commit(()=>{if(key==="hero")doc.hero=null;else doc.blocks[key].image=null}),"ve-danger"));group.append(row)}return group}
-function renderInspector(){document.querySelectorAll(".ve-tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));const p=$("ve-inspector-content");p.replaceChildren();if(tab==="page"){p.append(el("h3","","Page appearance"),choice("Theme",doc.design.theme,[["dark","Wall & Floor dark"],["light","Warm light"]],v=>pageChange("theme",v)),choice("Typography",doc.design.font,fontOptions.slice(1),v=>pageChange("font",v)),num("Content width",doc.design.width,560,1200,10,v=>doc.design.width=v),num("Paragraph size",doc.design.text_size,12,28,1,v=>doc.design.text_size=v),num("Heading size",doc.design.heading_size,24,64,1,v=>doc.design.heading_size=v),num("Line height",doc.design.line_height,1.2,2.4,.1,v=>doc.design.line_height=v,""),num("Default block spacing",doc.design.gap,0,100,2,v=>doc.design.gap=v),checkbox("Section divider lines",doc.design.section_lines,v=>doc.design.section_lines=v),h("Page details"),choice("Category",doc.category,[["","Uncategorized"],...state.categories.map(x=>[x.id,x.name])],v=>commit(()=>doc.category=v?Number(v):null)),textInput("URL slug",doc.slug,v=>doc.slug=v));if(state.source)p.lastChild.querySelector("input").disabled=true;return}
+function renderProductInspector(p){
+ const v=productVariant(),d=doc.product.design;
+ p.append(el("h3","","Linked product"),el("p","","Saved changes update the actual SKU as well as this page. Stock and SKU identity are managed in inventory."));
+ const changeChoice=choice("Edit colour / specification",v.id,doc.product.variants.map(x=>[x.id,[x.colour,x.specification,x.sku].filter(Boolean).join(" · ")]),val=>{variantId=Number(val);renderAll()});changeChoice.querySelector("select").disabled=false;p.append(changeChoice);
+ p.append(h("Product details"));
+ const input=(label,key,type="text")=>{
+  const control=el(type==="textarea"?"textarea":"input");if(type==="textarea")control.rows=4;else control.type=type;
+  control.value=type==="datetime-local"?(v[key]||"").slice(0,16):(v[key]??"");control.disabled=!productEditable;
+  if(type==="number"){control.min="0";control.step=key==="pack_size"?"1":"0.01"}
+  control.oninput=()=>{v[key]=type==="datetime-local"?(control.value?control.value+":00+05:00":""):key==="pack_size"?Number(control.value):control.value;changed();renderCanvas()};
+  control.onchange=record;return field(label,control)
+ };
+ for(const [label,key,type] of [["Product name","name"],["Description","description","textarea"],["Colour","colour"],["Specification","specification"],["Brand","brand"],["Material","material"],["Installation & care","care","textarea"]])p.append(input(label,key,type));
+ p.append(h("Product images"));const thumb=el("div","ve-image-settings");const m=mediaMap.get(v.image);
+ if(m?.url){const im=el("img","ve-inspector-thumb");im.src=m.url;im.alt=m.alt||m.title;thumb.append(im)}
+ if(productEditable){thumb.append(btn("Choose main image",()=>openMedia("product-image")));if(v.image)thumb.append(btn("Remove main image",()=>commit(()=>v.image=null),"ve-danger"));
+ for(const id of v.gallery){const item=mediaMap.get(id);if(item)thumb.append(el("p","",item.title),btn("Remove gallery image",()=>commit(()=>v.gallery=v.gallery.filter(x=>x!==id)),"ve-danger"))}
+ thumb.append(btn("+ Add gallery image",()=>openMedia("product-gallery")))}
+ p.append(thumb,h("Selling options & prices"));
+ const modes=choice("Selling mode",v.selling_mode,[["pieces","Single units only"],["bundles","Full bundles only"],["both","Single units and bundles"]],val=>commit(()=>{
+  v.selling_mode=val;v.bundles_only=val==="bundles";if(val==="pieces"){v.pack_size=1;v.pack_price="";v.sale_pack_price=""}else if(Number(v.pack_size)<2)v.pack_size=2;if(val==="bundles")v.sale_price="";
+ }));modes.querySelector("select").disabled=!productEditable;p.append(modes);
+ p.append(input(v.selling_mode==="bundles"?"Reference unit price (PKR, optional)":"Regular unit price (PKR)","price","number"));
+ if(v.selling_mode!=="pieces")p.append(input("Units per bundle","pack_size","number"),input("Regular bundle price (PKR)","pack_price","number"));
+ if(v.selling_mode!=="bundles")p.append(input("Sale unit price (PKR)","sale_price","number"));
+ if(v.selling_mode!=="pieces")p.append(input("Sale bundle price (PKR)","sale_pack_price","number"));
+ p.append(input("Sale starts (PKT)","sale_starts","datetime-local"),input("Sale ends (PKT)","sale_ends","datetime-local"));
+ p.append(el("p","","Use lower sale prices than regular prices. Published prices change with a new release."));
+ const manage=el("a","","Manage stock / add more colours");manage.href="/admin/core/product/"+v.id+"/change/";manage.target="_blank";manage.rel="noopener";p.append(manage);
+ p.append(h("Product page layout"),choice("Product layout",d.layout,[["split","Image left / product right"],["reverse","Product left / image right"],["stacked","Stacked"]],val=>commit(()=>d.layout=val)),choice("Product placement",d.placement,[["before","Before editorial content"],["after","After editorial content"]],val=>commit(()=>d.placement=val)),checkbox("Show gallery",d.gallery,val=>{d.gallery=val;renderCanvas()}),checkbox("Show specifications",d.specs,val=>{d.specs=val;renderCanvas()}),checkbox("Show installation & care",d.care,val=>{d.care=val;renderCanvas()}),btn("Edit theme & typography",()=>{tab="page";renderInspector()},"ve-view"));
+}
+function renderInspector(){document.querySelectorAll(".ve-tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));const p=$("ve-inspector-content");p.replaceChildren();if(tab==="product"&&doc.product){renderProductInspector(p);return}if(tab==="page"){p.append(el("h3","","Page appearance"),choice("Theme",doc.design.theme,[["dark","Wall & Floor dark"],["light","Warm light"]],v=>pageChange("theme",v)),choice("Typography",doc.design.font,fontOptions.slice(1),v=>pageChange("font",v)),num("Content width",doc.design.width,560,1200,10,v=>doc.design.width=v),num("Paragraph size",doc.design.text_size,12,28,1,v=>doc.design.text_size=v),num("Heading size",doc.design.heading_size,24,64,1,v=>doc.design.heading_size=v),num("Line height",doc.design.line_height,1.2,2.4,.1,v=>doc.design.line_height=v,""),num("Default block spacing",doc.design.gap,0,100,2,v=>doc.design.gap=v),checkbox("Section divider lines",doc.design.section_lines,v=>doc.design.section_lines=v),h("Page details"),choice("Category",doc.category,[["","Uncategorized"],...state.categories.map(x=>[x.id,x.name])],v=>commit(()=>doc.category=v?Number(v):null)),textInput("URL slug",doc.slug,v=>doc.slug=v));if(state.source)p.lastChild.querySelector("input").disabled=true;return}
  if(tab==="seo"){p.append(el("h3","","Search appearance"),textInput("SEO title",doc.seo_title,v=>doc.seo_title=v),textInput("Meta description",doc.seo_description,v=>doc.seo_description=v,true),el("p","","Canonical URL: https://www.wallnfloor.com/"+doc.slug+".html"),el("p","","Staging exports remain noindex until live publishing is connected."));return}
- if(selected==="hero"){p.append(el("h3","","Title & hero"),el("p","","Click the title or introduction directly on the page to edit it."),imageSettings(doc.hero,"hero"),h("Page style"),btn("Edit theme & typography",()=>{tab="page";renderInspector()},"ve-view"));return}
+ if(selected==="product"&&doc.product){renderProductInspector(p);return}if(selected==="hero"){p.append(el("h3","","Title & hero"),el("p","","Click the title or introduction directly on the page to edit it."),imageSettings(doc.hero,"hero"),h("Page style"),btn("Edit theme & typography",()=>{tab="page";renderInspector()},"ve-view"));return}
  if(selected==="body"){p.append(el("h3","","Opening paragraph"),el("p","","Click directly in the canvas to edit the introduction. Page typography and spacing apply."),btn("Page appearance",()=>{tab="page";renderInspector()},"ve-view"));return}
  const b=selectedBlock();if(!b){p.append(el("p","","Select a block."));return}const i=selected;
  p.append(el("h3","",typeNames[b.kind]),el("p","","Edit text directly on the canvas. Changes below update the layout immediately."));
@@ -106,9 +178,9 @@ function openInsert(at){if(!editable||preview)return;insertAt=at;$("ve-inserter"
 function add(kind,headingOnly=false){const index=insertAt;commit(()=>{doc.blocks.splice(index,0,{id:null,kind,heading:"",text:"",rich:"",image:null,target:null,design:{...state.blockDefaults}});selected=index});$("ve-inserter").close();select(index,true);if(kind==="image"||kind==="card")openMedia(index);else{const node=root.querySelector('[data-select="'+index+'"]');const field=node&&node.querySelector(headingOnly?"h2[contenteditable]":"[contenteditable].doc-copy");if(field)field.focus()}}
 const blocks=[["text","T","Paragraph",false],["heading","H","Heading",true],["image","▧","Image",false],["separator","━","Separator",false],["spacer","↕","Spacer",false],["faq","?","FAQ",false],["card","▣","Collection card",false],["link","↗","Related link",false],["table","▤","Table text",false]];
 blocks.forEach(([type,icon,label,headingOnly])=>{const b=btn("",()=>add(type,headingOnly));b.append(el("b","",icon),el("span","",label));$("ve-block-options").append(b)});
-function applyImage(item){mediaMap.set(item.id,item);const target=mediaTarget;commit(()=>{if(target==="hero")doc.hero=item.id;else if(doc.blocks[target])doc.blocks[target].image=item.id});$("ve-media").close();select(target,true)}
+function applyImage(item){mediaMap.set(item.id,item);const target=mediaTarget;commit(()=>{if(target==="hero")doc.hero=item.id;else if(target==="product-image")productVariant().image=item.id;else if(target==="product-gallery"){const v=productVariant();if(!v.gallery.includes(item.id))v.gallery.push(item.id)}else if(doc.blocks[target])doc.blocks[target].image=item.id});$("ve-media").close();select(String(target).startsWith("product-")?"product":target,true)}
 async function loadMedia(){const seq=++mediaRequest;const grid=$("ve-media-grid");grid.replaceChildren(el("p","","Loading images…"));try{const r=await fetch(state.mediaUrl+"?q="+encodeURIComponent($("ve-media-search").value)+"&p="+mediaPage,{credentials:"same-origin"});if(!r.ok)throw Error("Could not load media library.");const data=await r.json();if(seq!==mediaRequest)return;grid.replaceChildren();mediaPages=data.pages;mediaPage=data.page;$("ve-media-count").textContent="Page "+mediaPage+" of "+mediaPages;$("ve-media-prev").disabled=mediaPage<=1;$("ve-media-next").disabled=mediaPage>=mediaPages;data.items.forEach(item=>{const b=btn("",()=>applyImage(item));if(item.url){const img=el("img");img.src=item.url;img.alt=item.alt||item.title;img.loading="lazy";img.onerror=()=>{img.hidden=true};b.append(img)}else b.append(el("div","ve-media-thumb-empty","Reference only"));b.append(el("span","",item.title),el("small","",item.rights?"Rights confirmed":"Needs review"));b.disabled=!item.url;grid.append(b)});if(!data.items.length)grid.append(el("p","","No matching images. Upload an image to get started."))}catch(e){grid.replaceChildren(el("p","",e.message))}}
-function openMedia(target){if(!editable||preview)return;mediaTarget=target;mediaPage=1;$("ve-media-search").value="";$("ve-media-error").textContent="";if($("ve-upload-form"))$("ve-upload-form").hidden=true;$("ve-media").showModal();loadMedia()}
+function openMedia(target){if(!editable||preview||(String(target).startsWith("product-")&&!productEditable))return;mediaTarget=target;mediaPage=1;$("ve-media-search").value="";$("ve-media-error").textContent="";if($("ve-upload-form"))$("ve-upload-form").hidden=true;$("ve-media").showModal();loadMedia()}
 let searchTimer;$("ve-media-search").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{mediaPage=1;loadMedia()},250)};$("ve-media-prev").onclick=()=>{if(mediaPage>1){mediaPage--;loadMedia()}};$("ve-media-next").onclick=()=>{if(mediaPage<mediaPages){mediaPage++;loadMedia()}};
 const csrf=$("editor-csrf").querySelector("input").value;
 if($("ve-upload-toggle"))$("ve-upload-toggle").onclick=()=>{$("ve-upload-form").hidden=!$("ve-upload-form").hidden};
@@ -117,7 +189,7 @@ async function save(){if(!editable||busy)return;record();if(!isDirty())return;bu
 if($("ve-save"))$("ve-save").onclick=save;
 if($("ve-add"))$("ve-add").onclick=()=>openInsert(typeof selected==="number"?selected+1:0);
 if($("ve-undo"))$("ve-undo").onclick=undo;if($("ve-redo"))$("ve-redo").onclick=redo;
-$("ve-hero-outline").onclick=()=>select("hero",true);$("ve-body-outline").onclick=()=>select("body",true);
+$("ve-hero-outline").onclick=()=>select("hero",true);if($("ve-product-outline"))$("ve-product-outline").onclick=()=>select("product",true);$("ve-body-outline").onclick=()=>select("body",true);
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderInspector()});
 document.querySelectorAll("[data-device]").forEach(b=>b.onclick=()=>{$("ve-canvas").dataset.device=b.dataset.device;document.querySelectorAll("[data-device]").forEach(x=>{if(x.tagName==="BUTTON")x.setAttribute("aria-pressed",String(x===b))})});
 $("ve-preview-mode").onclick=()=>{preview=!preview;workspace.classList.toggle("is-preview",preview);$("ve-preview-mode").textContent=preview?"Return to editing":"Preview layout";$("ve-preview-mode").setAttribute("aria-pressed",String(preview));renderCanvas()};

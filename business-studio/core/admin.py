@@ -2,9 +2,9 @@ from django.contrib import admin
 from .models import Category, Page, MenuLink, MediaAsset, Product, CalculatorRate, AdSettings, AdNetwork, AgentProfile, AgentJob, SocialDraft, DirectCampaign, ContentBlock, PageRevision
 
 from django.urls import reverse, path
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import PermissionDenied, ValidationError
 from .ad_manager import manager_view
-from . import cms, visual_editor, native_admin, release_admin, catalogue
+from . import cms, visual_editor, native_admin, release_admin, catalogue, product_editor
 from django.shortcuts import redirect
 from django.utils.html import format_html
 from django.contrib.admin.models import LogEntry
@@ -142,7 +142,9 @@ class VisibleActions(admin.ModelAdmin):
             if self.has_view_permission(request,obj) and self.has_change_permission(request,obj):
                 links.insert(0,(reverse(prefix+'_change',args=[obj.pk])+'?inspect=1','View'))
             if self.model is Product and self.has_view_or_change_permission(request,obj):
-                links.append((reverse('studio:product_preview',args=[obj.pk]),'Product page'))
+                links.append((reverse('studio:product_preview',args=[obj.pk]),'Product preview'))
+                if cms.can_read(request.user) and request.user.has_perm('core.add_page'):
+                    links.append((reverse('studio:cms_visual_new')+f'?product={obj.pk}','Design product page'))
             if self.model is Product and self.has_add_permission(request):
                 links.append((reverse(prefix+'_add')+f'?variant_of={obj.pk}','Add variant'))
             if self.model is Page and cms.can_read(request.user):
@@ -256,6 +258,10 @@ class SaleFilter(admin.SimpleListFilter):
 
 
 class ProductForm(forms.ModelForm):
+    selling_mode=forms.ChoiceField(choices=product_editor.MODES,required=False,label='Selling options',help_text='Choose single units, full bundles, or offer both.')
+    extra_colours=forms.JSONField(required=False,widget=forms.Textarea(attrs={'rows':2}),label='Additional colours / variants',
+        help_text='Create multiple colour options together. Each has its own SKU, prices and opening stock. Other details are inherited.')
+    allow_extra_variants=True
     price = forms.DecimalField(help_text='Regular retail price for one chosen unit. For bundle-only sales, leave blank and set a bundle price below.',required=False,max_digits=12,decimal_places=2,min_value=0,label='Regular price (PKR)')
     unit = forms.ChoiceField(choices=PRODUCT_UNITS,help_text='The stock count and selling price use this unit. Quantities are whole units.')
     pack_size = forms.IntegerField(initial=1,min_value=1,required=False,label='Units per bundle')
@@ -269,6 +275,14 @@ class ProductForm(forms.ModelForm):
         super().__init__(*args,**kwargs)
         # Preserve older custom units without silently changing their inventory meaning.
         if 'pack_price' in self.fields: self.fields['pack_price'].label='Regular bundle price (PKR)'
+        if 'selling_mode' in self.fields:
+            try: size=int(self.initial.get('pack_size',self.instance.pack_size))
+            except (TypeError,ValueError): size=1
+            only=self.initial.get('bundles_only',self.instance.bundles_only)
+            self.initial['selling_mode']='bundles' if only else 'both' if size>1 else 'pieces'
+        if not self.allow_extra_variants and 'extra_colours' in self.fields:
+            self.fields['extra_colours'].widget.attrs['disabled']=True
+            self.fields['extra_colours'].help_text='Adding variants requires Add product permission.'
         existing_unit=self.instance.unit if self.instance.pk else (self.data.get('unit') if self.is_bound else self.initial.get('unit'))
         if 'unit' in self.fields and existing_unit and existing_unit not in dict(PRODUCT_UNITS) and Product.objects.filter(unit=existing_unit).exists():
             self.fields['unit'].choices=[*PRODUCT_UNITS,(existing_unit,existing_unit+' (existing)')]
@@ -280,9 +294,14 @@ class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
         fields = '__all__'
+        widgets={'bundles_only':forms.HiddenInput()}
 
     def clean(self):
         data=super().clean()
+        mode=data.get('selling_mode')
+        if mode:
+            try: product_editor.normalize_mode(data,mode)
+            except ValidationError as exc: self.add_error('selling_mode',exc)
         if data.get('price') is None and 'price' not in self.errors:
             if data.get('bundles_only') and data.get('pack_price') and data.get('pack_size'):
                 from decimal import Decimal
@@ -305,6 +324,18 @@ class ProductForm(forms.ModelForm):
             self.add_error('adjustment','The resulting stock must be between 0 and 2,147,483,647.')
         return data
 
+    def _post_clean(self):
+        super()._post_clean()
+        self.colour_objects=[]
+        if self.errors: return
+        rows=self.cleaned_data.get('extra_colours')
+        if rows:
+            if not self.allow_extra_variants:
+                self.add_error('extra_colours','You do not have permission to add SKUs.')
+                return
+            try: self.colour_objects=product_editor.new_colours(self.instance,rows)
+            except ValidationError as exc: self.add_error('extra_colours',exc)
+
 
 class Movements(admin.TabularInline):
     model=StockMovement
@@ -323,12 +354,12 @@ class ProductAdmin(VisibleActions):
     readonly_fields=('stock','product_page','price_summary')
     fieldsets=(
         ('Product',{'fields':('name','sku','slug','category','brand','material','description','care','image','gallery')}),
-        ('Storefront and variants',{'fields':('family','colour','specification','storefront','product_page'),
-          'description':'Use Add variant from the list for another colour or size. Give it a unique SKU and slug. The family key groups options on one automatic shop page. Save the product to preview it. No Content Studio page is needed.'}),
+        ('Storefront and variants',{'fields':('family','colour','specification','extra_colours','storefront','product_page'),
+          'description':'Add several colours below, each with its own SKU and stock. The family key groups options on one product page. Saved products can be linked in Content Studio and designed in the visual editor.'}),
         ('Price and calculator',{'fields':('unit','price','cost_price','calculator_rate','coverage','active'),
           'description':'Choose the selling unit. Calculator linkage is optional and independent of the storefront. The website uses verified calculator tiers. Active products with Storefront enabled are eligible for the next release.'}),
-        ('Bundles and boxes',{'fields':('pack_size','pack_price','bundles_only'),
-          'description':'Stock and unit price are for ONE panel, roll or other selling unit. Set 1 for singles. Use 10, 12, 15 or a custom box size.'}),
+        ('Bundles and boxes',{'fields':('selling_mode','pack_size','pack_price','bundles_only'),
+          'description':'Stock and unit price are for ONE panel, roll or selling unit. Choose single units, full bundles or both.'}),
         ('Sale & promotions',{'fields':('sale_price','sale_pack_price','sale_starts','sale_ends','price_summary'),
           'description':'Optional discount per unit or per bundle. Leave dates empty for an immediate ongoing discount. Preview follows the dates in Pakistan time. Live static releases must be republished at sale start/end; no automatic live scheduling is configured.'}),
         ('Search engine details',{'fields':('seo_title','seo_description'),'description':'Optional overrides for the automatic product page. Product description, images, SKU, availability and price are used automatically.'}),
@@ -352,11 +383,11 @@ class ProductAdmin(VisibleActions):
     def sale_status(self,obj):
         return obj.sale_status
 
-    @admin.display(description='Automatic product page')
+    @admin.display(description='Product page')
     def product_page(self,obj):
         if not obj or not obj.pk:
-            return 'Save this product first. Its product page will be generated automatically.'
-        return format_html('<a href="{}" target="_blank" rel="noopener">Preview saved product page ↗</a> · product-{}.html',reverse('studio:product_preview',args=[obj.pk]),obj.family or obj.slug)
+            return 'Save this product, then design its linked page in Content Studio.'
+        return format_html('<a href="{}?product={}">Design linked page in Content Studio</a> · <a href="{}" target="_blank" rel="noopener">Quick preview ↗</a>',reverse('studio:cms_visual_new'),obj.pk,reverse('studio:product_preview',args=[obj.pk]))
 
     @admin.display(description='Current offer')
     def price_summary(self,obj):
@@ -389,6 +420,21 @@ class ProductAdmin(VisibleActions):
     @admin.display(description='Availability')
     def availability(self,obj):
         return 'Out of stock' if not obj.available else 'Low stock' if obj.stock<=obj.reorder_level else 'Available'
+
+    def get_form(self,request,obj=None,**kwargs):
+        form=super().get_form(request,obj,**kwargs)
+        form.allow_extra_variants=self.has_add_permission(request)
+        return form
+
+    def save_related(self,request,form,formsets,change):
+        super().save_related(request,form,formsets,change)
+        for child in form.colour_objects:
+            child.save()
+            child.gallery.set(form.instance.gallery.all())
+            if child.stock:
+                StockMovement.objects.create(product=child,actor=request.user,change=child.stock,balance=child.stock,reason='Opening stock for colour variant')
+            from django.contrib.admin.models import ADDITION
+            LogEntry.objects.log_actions(user_id=request.user.pk,queryset=Product.objects.filter(pk=child.pk),action_flag=ADDITION,change_message='Created colour variant with product.')
 
     def save_model(self,request,obj,form,change):
         delta=form.cleaned_data.get('adjustment') or 0

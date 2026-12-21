@@ -16,7 +16,7 @@ from urllib.parse import urlencode
 import secrets
 from .models import Product,MediaAsset
 from .cms_assets import asset_bytes,local_asset_path
-from . import cms
+from . import cms, product_editor
 
 
 @require_http_methods(['GET','POST'])
@@ -141,23 +141,37 @@ def product_schema(key,variants,first,path):
     return schema
 
 
+def basket_data(groups):
+    return [{k:v[k] for k in ('name','variant','sku','price','unit','size','packPrice','stock','only','regularPrice','regularPackPrice')}
+            for rows in groups.values() for v in rows]
+
+def linked_context(page,groups,*,draft=False,nonce=None):
+    variants=sorted(groups.get(page.shop_key,[]),key=product_order)
+    if not variants:
+        raise ValidationError('Activate at least one storefront SKU in this product family before publication.')
+    first=next((v for v in variants if v['sku']==page.shop_product.sku),variants[0])
+    return dict(first=first,variants=variants,catalogue=basket_data(groups),
+                offer_design=product_editor.design(page.shop_design),linked=True,draft=draft,nonce=nonce,
+                schema='' if draft else json.dumps(product_schema(page.shop_key,variants,first,cms.target_path(page))).replace('<',r'\u003c'))
+
 def pages(config,published=False):
     groups=config.get('shop',{})
     if not groups:
         return {}
-    basket=[{k:v[k] for k in ('name','variant','sku','price','unit','size','packPrice','stock','only','regularPrice','regularPackPrice')}
-            for rows in groups.values() for v in rows]
+    basket=basket_data(groups)
     cards=[]
     result={}
     for key,variants in groups.items():
         variants=sorted(variants,key=product_order)
-        path='product-'+key+'.html'
+        custom=config.get('shop_pages',{}).get(key)
+        path=custom or 'product-'+key+'.html'
         first=variants[0]
         cards.append(dict(path=path,first=first,count=len(variants),
             sale=any(v['onSale'] for v in variants),search=" ".join(" ".join((v['name'],v['variant'],v['sku'],v['brand'],v['material'])) for v in variants)))
+        if custom: continue
         schema=product_schema(key,variants,first,path)
         result[path]=render_to_string('studio/store.html',dict(first=first,variants=variants,catalogue=basket,
-            schema=json.dumps(schema).replace('<',r'\u003c'),canonical=cms.SITE+path,published=published))
+            schema=json.dumps(schema).replace('<',r'\u003c'),canonical=cms.SITE+path,published=published,offer_design=product_editor.DESIGN_DEFAULTS))
     result['shop.html']=render_to_string('studio/store.html',dict(cards=cards,catalogue=basket,published=published,canonical=cms.SITE+'shop.html'))
     return result
 
@@ -167,13 +181,8 @@ def require_product(request):
         raise PermissionDenied
 
 
-@require_GET
-def product_preview(request,pk):
-    """Authenticated preview of saved products, even before storefront activation."""
-    require_product(request)
-    item=get_object_or_404(Product,pk=pk)
-    key=item.family or item.slug
-    records=Product.objects.filter(Q(family=key)|Q(family='',slug=key)).select_related('image','category').prefetch_related('gallery')
+def draft_variants(key):
+    records=product_editor.family_members(key)
     variants=[]
     at=timezone.now()
     for p in records:
@@ -186,10 +195,19 @@ def product_preview(request,pk):
             except ValidationError: continue
             photos.append(dict(name=reverse('studio:product_image',args=[p.pk,media.pk]),alt=media.alt_text or media.title))
         variants.append(product_data(p,photos,at))
+    return variants
+
+@require_GET
+def product_preview(request,pk):
+    """Authenticated preview of saved products, even before storefront activation."""
+    require_product(request)
+    item=get_object_or_404(Product,pk=pk)
+    key=item.family or item.slug
+    variants=draft_variants(key)
     first=next(v for v in variants if v['sku']==item.sku)
     nonce=secrets.token_urlsafe(24)
     response=HttpResponse(render_to_string('studio/store.html',dict(first=first,variants=sorted(variants,key=product_order),
-        draft=True,published=False,nonce=nonce,edit_url=reverse('studio:core_product_change',args=[pk]))))
+        draft=True,published=False,nonce=nonce,offer_design=product_editor.DESIGN_DEFAULTS,edit_url=reverse('studio:core_product_change',args=[pk]))))
     response['X-Robots-Tag']='noindex, nofollow'
     response['Cache-Control']='no-store'
     response['Content-Security-Policy']=f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-ancestors 'none'"

@@ -8,38 +8,38 @@
 .starters label:first-child:before{background:#f6f4f1}
 .starters label:nth-child(3):before{background:linear-gradient(90deg,#66523c 47%,#211b16 47% 53%,#90795f 53%) center/84% 70% no-repeat,#211b16}
 .starters label:nth-child(4):before{background:linear-gradient(90deg,#74624e 42%,transparent 42%),repeating-linear-gradient(#b79976 0 2px,transparent 2px 9px) right center/48% 60% no-repeat,#211b16}
+.starters label:nth-child(5):before{background:linear-gradient(90deg,#74624e 40%,#211b16 40% 100%) center/90% 85% no-repeat,#211b16}
 .starters label:last-child:before{background:linear-gradient(#eee6d9,#eee6d9) 60% 60%/40% 58% no-repeat,linear-gradient(#aa8e6e,#aa8e6e) 44% 40%/40% 58% no-repeat,#211b16}
 #create-page input[type=text],#create-page select{max-width:100%;width:100%;box-sizing:border-box;padding:9px;height:auto}
 #create-page p label{display:block;margin-bottom:5px}
 </style>
-{% if can_product or perms.core.add_product %}
-<section class="wf-ad-box" style="max-width:980px;margin-bottom:20px">
-<h2>Shop product page</h2><p>Product pages are generated automatically from Products &amp; inventory. Name, photos, variants, pricing, offers, stock and SEO stay linked to the saved product. You do not need a second page record.</p>
-{% if can_product %}<form method="get" class="wf-ad-controls"><label for="shop-product">Select a saved product</label>
-<select id="shop-product" name="shop_product" required><option value="">Choose a product</option>{% for item in shop_products %}<option value="{{ item.pk }}">{{ item.name }} · {{ item.sku }} ({{ item.variant }})</option>{% endfor %}</select>
-<button class="button" type="submit">Preview automatic product page</button></form>{% endif %}
-{% if perms.core.add_product %}<p><a href="{% url 'studio:core_product_add' %}">+ Add new product</a></p>{% endif %}
-{% if can_product %}<p><a href="{% url 'studio:core_product_changelist' %}">Manage product pages and prices</a></p>{% endif %}
-</section>{% endif %}
 <form id="create-page" method="post" class="wf-ad-box" style="max-width:980px">{% csrf_token %}
 {{ form.non_field_errors }}{{ form.layout.errors }}
-<h2>Create an editorial or information page</h2>
+<h2>Choose a starting layout</h2>
 <div class="starters">{% for choice in form.layout %}<label><span>{{ choice.tag }} {{ choice.choice_label }}</span></label>{% endfor %}</div>
+<div id="product-options" hidden>
+<p>{{ form.product.errors }}<label for="id_product">Link an existing product</label>{{ form.product }}</p>
+<p>The visual editor will use this product’s images, description, prices, stock and all its colour variants. You can edit product information and page design together. {% if perms.core.add_product %}<a href="{% url 'studio:core_product_add' %}">Add a product first</a>{% endif %}</p></div>
+{{ product_options|json_script:"product-options-data" }}
 <div id="copy-options">{{ form.source.errors }}{{ form.source }} <a id="preview-source" hidden target="_blank" rel="noopener">Preview selected page</a>
 <p>Copy content and styling into a new draft. Images are shared through the media library. The original page stays unchanged.</p></div>
-{% for field in form %}{% if field.name != 'layout' and field.name != 'source' %}<p>{{ field.errors }}{{ field.label_tag }}{{ field }} <small>{{ field.help_text }}</small></p>{% endif %}{% endfor %}
+{% for field in form %}{% if field.name != 'layout' and field.name != 'source' and field.name != 'product' %}<p>{{ field.errors }}{{ field.label_tag }}{{ field }} <small>{{ field.help_text }}</small></p>{% endif %}{% endfor %}
 <div class="wf-ad-controls"><button class="button" type="submit">Create and open editor</button><a href="{% url 'studio:cms_home' %}">Cancel</a></div></form>
 <script>
-const form=document.getElementById('create-page'), menu=form.elements.source, preview=document.getElementById('preview-source');
+const form=document.getElementById('create-page'), menu=form.elements.source, preview=document.getElementById('preview-source'), products=JSON.parse(document.getElementById('product-options-data').textContent);
+const product=form.elements.product;for(const opt of product.options){const item=products.find(p=>String(p.id)===opt.value);if(item)opt.textContent=item.name+' · '+item.sku+' ('+item.variant+')'}
 function refresh(){
- const copy=form.elements.layout.value==='copy';
+ const copy=form.elements.layout.value==='copy',shop=form.elements.layout.value==='shop';
+ document.getElementById('product-options').hidden=!shop;product.disabled=!shop;product.required=shop;form.elements.kind.closest('p').hidden=shop;form.elements.title.required=!shop;
+ if(shop)form.elements.kind.value='product';
  document.getElementById('copy-options').hidden=!copy;
  menu.disabled=!copy;preview.hidden=!menu.value;
  preview.href="{% url 'studio:cms_preview' 999999 %}".replace('/999999/','/'+menu.value+'/');
 }
 form.addEventListener('wf-restore',refresh);
 form.addEventListener('change',e=>{
- if(e.target.name==='layout')form.elements.kind.value=({collection:'category',detail:'product',journal:'blog'})[e.target.value]||form.elements.kind.value;
+ if(e.target.name==='layout')form.elements.kind.value=({collection:'category',shop:'product',detail:'product',journal:'blog'})[e.target.value]||form.elements.kind.value;
+ if(e.target===product){const item=products.find(p=>String(p.id)===product.value);if(item){form.elements.title.value=item.name;form.elements.slug.value=item.slug;form.elements.category.value=item.category||'';}}
  refresh();
 });refresh();
 </script>

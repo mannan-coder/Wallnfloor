@@ -467,6 +467,7 @@ def build_bundle(root=None, revision_ids=(), *, published=False):
     from .models import PageRevision, MediaAsset
     selected={}
     media={}
+    to_render={}
     for key in revision_ids:
         if not isinstance(key,str) or not key.isascii() or not key.isdigit() or len(key)>18:
             raise ValidationError('Invalid revision selection.')
@@ -475,12 +476,21 @@ def build_bundle(root=None, revision_ids=(), *, published=False):
             raise ValidationError('Refresh the list of approved pages.')
         page=revision.page
         target=cms.target_path(page)
+        if target in to_render: raise ValidationError('Select each approved page only once.')
+        to_render[target]=revision
+    config,assets,warnings=load_config(root,strict=True,included=to_render)
+    shop_pages={}
+    for target,revision in to_render.items():
+        page=revision.page
         try:
-            payload,latest=cms.approved_archive(page,published=published)
+            payload,latest=cms.approved_archive(page,published=published,shop_groups=config.get('shop',{}))
         except (ValidationError,MediaAsset.DoesNotExist) as exc:
             raise ValidationError(f'{target}: {exc}') from exc
         if latest.pk!=revision.pk or target in selected:
             raise ValidationError(f'{target}: refresh and select the latest approval once.')
+        if page.shop_product_id:
+            if page.shop_key in shop_pages: raise ValidationError('Select only one designed page per product family.')
+            shop_pages[page.shop_key]=target
         with zipfile.ZipFile(io.BytesIO(payload)) as package:
             selected[target]=(package.read(target),latest)
             for name in package.namelist():
@@ -490,7 +500,6 @@ def build_bundle(root=None, revision_ids=(), *, published=False):
                         raise ValidationError('Conflicting asset: '+name)
         if sum(map(len,media.values()))>128*1024*1024:
             raise ValidationError('Combined media exceeds 128 MB. Select fewer pages.')
-    config,assets,warnings=load_config(root,strict=True,included=selected)
     for name,raw in media.items():
         if assets.setdefault(name,raw)!=raw:
             raise ValidationError('Conflicting logo: '+name)
@@ -516,7 +525,7 @@ def build_bundle(root=None, revision_ids=(), *, published=False):
                                 source_sha256=revision.content['source_digest'] or None,
                                 staged_sha256=hashlib.sha256(html).hexdigest(),changed=True))
         occupied={p['path'] for p in entries}
-        for path,html in catalogue.pages(config,published).items():
+        for path,html in catalogue.pages(dict(config,shop_pages=shop_pages),published).items():
             if path in occupied or (root/path).exists():
                 raise ValidationError('Shop URL already in use: '+path)
             raw=html.encode('utf8')

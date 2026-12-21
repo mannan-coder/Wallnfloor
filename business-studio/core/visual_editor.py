@@ -9,7 +9,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 from django.db.models import Q
-from . import cms
+from . import cms, product_editor, catalogue
 from .models import Page, ContentBlock, Category, MediaAsset, Product
 from .editor_design import page_design, block_design, BLOCK_DEFAULTS, sanitize_inline, plain_from_inline
 
@@ -38,8 +38,10 @@ def document(page):
     blocks=[]
     for b in page.blocks.select_related('image','target'):
         blocks.append({'id':b.pk,'kind':b.kind,'heading':b.heading,'text':b.text,'rich':sanitize_inline(b.rich_text),'image':b.image_id,'target':b.target_id,'design':block_design(b.appearance)})
-    return {'title':page.title,'slug':page.slug,'kind':page.kind,'category':page.category_id,'excerpt':page.excerpt,'hero':page.hero_id,'body':page.body,
+    data={'title':page.title,'slug':page.slug,'kind':page.kind,'category':page.category_id,'excerpt':page.excerpt,'hero':page.hero_id,'body':page.body,
         'seo_title':page.seo_title,'seo_description':page.seo_description,'design':page_design(page.appearance),'blocks':blocks}
+    if page.shop_product_id: data['product']=product_editor.document(page)
+    return data
 
 def token(page):
     return cms.digest_snapshot({'page':document(page),'updated':page.updated_at.isoformat(),'status':page.status})
@@ -50,16 +52,21 @@ def may_edit(user):
 def visual(site,request,pk):
     cms.require_read(request)
     page=get_object_or_404(Page,pk=pk)
+    if page.shop_product_id: catalogue.require_product(request)
     doc=document(page)
     ids={b['image'] for b in doc['blocks'] if b['image']}
     if page.hero_id: ids.add(page.hero_id)
+    if page.shop_product_id:
+        for variant in doc['product']['variants']:
+            if variant['image']: ids.add(variant['image'])
+            ids.update(variant['gallery'])
     media=[media_item(a) for a in MediaAsset.objects.filter(pk__in=ids)]
     state={'document':doc,'blockDefaults':BLOCK_DEFAULTS,'token':token(page),'status':page.status,'media':media,'editable':may_edit(request.user),
            'categories':list(Category.objects.filter(Q(active=True)|Q(pk=page.category_id)).order_by('name').values('id','name')),
            'targets':list(Page.objects.order_by('title').values('id','title','slug')),
            'source':bool(page.source_path),'nav':cms.preview_context({'hero':None,'blocks':[],'nav':cms.navigation_snapshot(page)})['nav'],'canApprove':request.user.has_perm('core.approve_page_revision'),'canUpload':request.user.has_perm('core.add_mediaasset'),
            'saveUrl':reverse('studio:cms_visual_save',args=[pk]),'mediaUrl':reverse('studio:cms_visual_media'),
-           'uploadUrl':reverse('studio:cms_visual_upload'),'previewUrl':reverse('studio:cms_preview',args=[pk])}
+           'canEditProduct':may_edit(request.user) and request.user.has_perm('core.change_product'),'uploadUrl':reverse('studio:cms_visual_upload'),'previewUrl':reverse('studio:cms_preview',args=[pk])}
     return render(request,'studio/visual_editor.html',{'title':page.title,'page':page,'state':state,'editable':state['editable'],
         'can_approve':request.user.has_perm('core.approve_page_revision'),'approved':page.status=='approved' and page.revisions.exists(),
         'kind_choices':Page._meta.get_field('kind').choices,'font_suffix':'/','font_base':reverse('studio:cms_font',args=['jost-latin-wght-normal.woff2']).removesuffix('jost-latin-wght-normal.woff2/')})
@@ -84,6 +91,7 @@ def validate_document(page,doc):
     else:
         page.slug=value(doc,'slug',180)
         page.kind=value(doc,'kind',24)
+        if page.shop_product_id and page.kind!='product': raise ValidationError('Linked product pages must remain product pages.')
         if page.kind not in cms.SUPPORTED: raise ValidationError('Choose an editorial page type.')
     page.title=title
     for key,limit in [('excerpt',12000),('body',100000),('seo_title',220),('seo_description',5000)]:
@@ -133,9 +141,14 @@ def save(request,pk):
         if not isinstance(payload,dict): raise ValidationError('Invalid request.')
         with transaction.atomic():
             page=get_object_or_404(Page.objects.select_for_update(),pk=pk)
+            if page.shop_product_id:
+                catalogue.require_product(request)
+                list(Product.objects.filter(pk__in=product_editor.family_members(page.shop_key).values('pk')).select_for_update())
             if payload.get('token')!=token(page):
                 return JsonResponse({'error':'This page changed in another tab. Keep your edits, copy any unsaved changes, then reload the saved page.'},status=409)
-            blocks,seen=validate_document(page,payload.get('document'))
+            doc=payload.get('document')
+            blocks,seen=validate_document(page,doc)
+            if page.shop_product_id: product_editor.save_document(page,doc.get('product'),request.user)
             page.save()
             page.blocks.exclude(pk__in=seen).delete()
             for b in blocks: b.save()
@@ -181,18 +194,38 @@ def new_page(site,request):
         return redirect('studio:product_preview',pk=item.pk)
     candidates=Page.objects.filter(Q(blocks__isnull=False)|~Q(body='')|Q(hero__isnull=False)|~Q(excerpt='')).distinct().order_by('title')
     class NewPageForm(forms.Form):
-        layout=forms.ChoiceField(required=False,choices=[('blank','Blank'),('journal','Journal article'),('collection','Collection'),('detail','Editorial product guide'),('copy','Use an existing page')],widget=forms.RadioSelect)
+        layout=forms.ChoiceField(required=False,choices=[('blank','Blank'),('journal','Journal article'),('collection','Collection'),('shop','Shop product page'),('detail','Editorial product guide'),('copy','Use an existing page')],widget=forms.RadioSelect)
+        product=forms.ModelChoiceField(queryset=Product.objects.order_by('name','sku') if can_product else Product.objects.none(),required=False,empty_label='Select an existing product',label='Link product')
         source=forms.ModelChoiceField(required=False,queryset=candidates,empty_label='Choose a page to copy')
         def clean(self):
             data=super().clean()
+            if data.get('layout')=='shop':
+                item=data.get('product')
+                if not can_product: raise PermissionDenied
+                if not item: self.add_error('product','Select the product supplying this page.')
+                else:
+                    data['title']=data.get('title') or item.name
+                    data['kind']='product'
+                    data['category']=data.get('category') or item.category
+            elif not data.get('title'):
+                self.add_error('title','Enter a title.')
             if data.get('layout')=='copy' and not data.get('source'):
                 self.add_error('source','Choose a source page.')
             return data
-        title=forms.CharField(max_length=220)
+        title=forms.CharField(max_length=220,required=False)
         kind=forms.ChoiceField(choices=[('blog','Blog post'),('standard','Standard page'),('category','Category page'),('product','Product information page')])
         slug=forms.SlugField(max_length=180,required=False,help_text='Optional. Leave blank to generate it from the title.')
         category=forms.ModelChoiceField(queryset=Category.objects.filter(active=True).order_by('name'),required=False)
-    initial={'layout':'blank'}
+    initial={'layout':'blank','kind':'standard'}
+    pid=request.GET.get('product','')
+    if request.method=='GET' and can_product and pid.isascii() and pid.isdigit() and len(pid)<19:
+        item=get_object_or_404(Product,pk=pid)
+        existing=Page.objects.filter(shop_key=item.family or item.slug).first()
+        if existing:
+            from django.shortcuts import redirect
+            return redirect('studio:cms_visual',pk=existing.pk)
+        initial.update(layout='shop',product=item.pk,title=item.name,kind='product',category=item.category_id,
+                       slug=('product-'+slugify(item.family or item.slug))[:180])
     source_id=request.GET.get('copy','')
     if request.method=='GET' and source_id.isascii() and source_id.isdigit() and len(source_id)<19:
         source=get_object_or_404(candidates,pk=int(source_id))
@@ -201,9 +234,22 @@ def new_page(site,request):
     form=NewPageForm(request.POST or None,initial=initial)
     if request.method=='POST' and form.is_valid():
         data=form.cleaned_data
-        slug=data['slug'] or slugify(data['title'])[:174]
+        linked=data.get('product') if data['layout']=='shop' else None
+        key=(linked.family or linked.slug) if linked else None
+        if linked:
+            existing=Page.objects.filter(shop_key=key).first()
+            if existing:
+                from django.shortcuts import redirect
+                return redirect('studio:cms_visual',pk=existing.pk)
+        slug=data['slug'] or (('product-'+slugify(key))[:180] if linked else slugify(data['title'])[:174])
         if data['kind']=='blog' and not data['slug'] and not slug.startswith('blog-'): slug='blog-'+slug
         page=Page(title=data['title'],slug=slug,kind=data['kind'],category=data['category'],seo_title=data['title'])
+        if linked:
+            page.shop_product=linked;page.shop_key=key
+            page.seo_title=linked.seo_title or data['title']
+            page.seo_description=linked.seo_description or linked.description[:160]
+            page.appearance={'theme':'light','width':1100}
+            page.shop_design=product_editor.DESIGN_DEFAULTS.copy()
         try:
             with transaction.atomic():
                 layout=data['layout']
@@ -227,6 +273,7 @@ def new_page(site,request):
                     presets={
                         'journal':[('heading','Introduction'),('text',''),('image',''),('heading','Key considerations'),('text',''),('separator',''),('faq','Frequently asked question')],
                         'collection':[('heading','Explore the collection'),('card','First design'),('card','Second design'),('separator',''),('heading','Planning your installation'),('text',''),('faq','Frequently asked question')],
+                        'shop':[],
                         'detail':[('heading','Overview'),('text',''),('image',''),('heading','Features and benefits'),('text',''),('heading','Specifications'),('table',''),('separator',''),('faq','Frequently asked question')]}
                     ContentBlock.objects.bulk_create([ContentBlock(page=page,position=i*10,kind=k,heading=h) for i,(k,h) in enumerate(presets.get(layout,[]))])
                 from django.contrib.admin.models import ADDITION,LogEntry
@@ -234,4 +281,5 @@ def new_page(site,request):
             from django.shortcuts import redirect
             return redirect('studio:cms_visual',pk=page.pk)
         except ValidationError as exc: form.add_error(None,' '.join(exc.messages))
-    return render(request,'studio/new_visual_page.html',{**site.each_context(request),'title':'Create page','form':form,'can_product':can_product,'shop_products':Product.objects.order_by('name','sku') if can_product else Product.objects.none()})
+    return render(request,'studio/new_visual_page.html',{**site.each_context(request),'title':'Create page','form':form,'can_product':can_product,'shop_products':Product.objects.order_by('name','sku') if can_product else Product.objects.none(),
+        'product_options':[{ 'id':p.pk,'name':p.name,'sku':p.sku,'variant':p.variant,'category':p.category_id,'slug':('product-'+slugify(p.family or p.slug))[:180]} for p in Product.objects.order_by('name','sku')] if can_product else []})

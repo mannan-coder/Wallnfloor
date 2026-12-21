@@ -85,7 +85,7 @@ def make_snapshot(page, strict=False):
                 raise ValidationError('Original website source changed after import; resolve differences before approval.')
         if not page.title.strip() or not page.seo_title.strip() or not page.seo_description.strip():
             raise ValidationError('Title, SEO title and SEO description are required.')
-        if not page.body.strip() and not page.blocks.exists():
+        if not page.shop_product_id and not page.body.strip() and not page.blocks.exists():
             raise ValidationError('Add opening content or content blocks.')
         if page.category_id and not page.category.active:
             raise ValidationError('The assigned category is inactive.')
@@ -99,7 +99,14 @@ def make_snapshot(page, strict=False):
             except ValidationError:
                 if strict: raise
         blocks.append({'kind':b.kind,'heading':b.heading,'text':b.text,'rich':sanitize_inline(b.rich_text),'design':block_design(b.appearance),'css':block_css(b.appearance),'image':media_snapshot(b.image,strict),'url':url})
-    return {'template_version':2,'design':page_design(page.appearance),'css':page_css(page.appearance),'path':path,'source_path':page.source_path,'source_digest':page.source_digest,'kind':page.kind,'title':page.title,'seo_title':page.seo_title,'seo_description':page.seo_description,'excerpt':page.excerpt,'body':page.body,'category':page.category.name if page.category_id else '', 'hero':media_snapshot(page.hero,strict),'blocks':blocks,'nav':nav,'canonical':SITE+path}
+    result={'template_version':2,'design':page_design(page.appearance),'css':page_css(page.appearance),'path':path,'source_path':page.source_path,'source_digest':page.source_digest,'kind':page.kind,'title':page.title,'seo_title':page.seo_title,'seo_description':page.seo_description,'excerpt':page.excerpt,'body':page.body,'category':page.category.name if page.category_id else '', 'hero':media_snapshot(page.hero,strict),'blocks':blocks,'nav':nav,'canonical':SITE+path}
+    if page.shop_product_id:
+        from .product_editor import family_members,design
+        page.clean()
+        if strict and not family_members(page.shop_key).filter(active=True,storefront=True).exclude(category__active=False).exists():
+            raise ValidationError('Activate at least one storefront SKU in the linked family.')
+        result.update(shop_key=page.shop_key,shop_product=page.shop_product_id,shop_design=design(page.shop_design))
+    return result
 
 def digest_snapshot(content):
     return hashlib.sha256(json.dumps(content,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
@@ -181,7 +188,7 @@ def checks(site,request,pk):
         issues.append("Protected page. Home, journal index and calculators require their original runtime.")
     if not page.seo_title.strip(): issues.append('Add an SEO title.')
     if not page.seo_description.strip(): issues.append('Add an SEO description.')
-    if not page.body.strip() and not page.blocks.exists(): issues.append('Add page content.')
+    if not page.shop_product_id and not page.body.strip() and not page.blocks.exists(): issues.append('Add page content.')
     if page.category_id and not page.category.active: issues.append('Choose an active category.')
     for asset in MediaAsset.objects.filter(pk__in=page.blocks.values('image_id')) | MediaAsset.objects.filter(pk=page.hero_id):
         if not (asset.rights_confirmed and asset.license_note.strip() and asset.alt_text.strip()):
@@ -201,11 +208,21 @@ def checks(site,request,pk):
 def preview(site,request,pk):
     require_read(request)
     page=get_object_or_404(Page,pk=pk)
-    try: content=preview_context(make_snapshot(page))
+    context={}
+    nonce=None
+    try:
+        content=preview_context(make_snapshot(page))
+        if page.shop_product_id:
+            import secrets
+            from . import catalogue
+            catalogue.require_product(request)
+            nonce=secrets.token_urlsafe(24)
+            context=catalogue.linked_context(page,{page.shop_key:catalogue.draft_variants(page.shop_key)},draft=True,nonce=nonce)
     except ValidationError as exc: return HttpResponse('; '.join(exc.messages),status=400,content_type='text/plain')
-    response=render(request,'studio/cms_page.html',{'content':content,'preview':True,'edit_url':reverse('studio:cms_visual',args=[pk]),'font_base':reverse('studio:cms_font',args=['jost-latin-wght-normal.woff2']).removesuffix('jost-latin-wght-normal.woff2/'),'font_suffix':'/'})
+    response=render(request,'studio/cms_page.html',dict(context,content=content,preview=True,edit_url=reverse('studio:cms_visual',args=[pk]),font_base=reverse('studio:cms_font',args=['jost-latin-wght-normal.woff2']).removesuffix('jost-latin-wght-normal.woff2/'),font_suffix='/'))
     response['X-Robots-Tag']='noindex, nofollow'
-    response['Content-Security-Policy']="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    response['Cache-Control']='no-store'
+    response['Content-Security-Policy']="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"+(f"; script-src 'nonce-{nonce}'" if nonce else '')
     return response
 
 def image_view(site,request,pk):
@@ -223,6 +240,9 @@ def workflow(site,request,pk):
     if request.method!='POST': return HttpResponse('POST required',status=405)
     if not request.user.has_perm('core.change_page'): raise PermissionDenied
     page=get_object_or_404(Page.objects.select_for_update(),pk=pk)
+    if page.shop_product_id:
+        from .catalogue import require_product
+        require_product(request)
     action=request.POST.get('action')
     url=reverse('studio:core_page_change',args=[pk])
     try:
@@ -253,6 +273,9 @@ def export(site,request,pk):
     require_read(request)
     if not request.user.has_perm('core.approve_page_revision'): raise PermissionDenied
     page=get_object_or_404(Page,pk=pk)
+    if page.shop_product_id:
+        from .catalogue import require_product
+        require_product(request)
     try:
         payload,revision=approved_archive(page)
         response=HttpResponse(payload,content_type='application/zip')
@@ -262,7 +285,7 @@ def export(site,request,pk):
         return HttpResponse(str(exc),status=409,content_type='text/plain')
 
 
-def approved_archive(page, *, published=False):
+def approved_archive(page, *, published=False, shop_groups=None):
     """Validate the latest approval for both single and multi-page downloads."""
     revision=page.revisions.first()
     if page.status!='approved' or not revision:
@@ -274,9 +297,18 @@ def approved_archive(page, *, published=False):
         current=(Path(settings.STUDIO_SITE_ROOT)/data['path']).read_bytes()
         if not data['source_digest'] or hashlib.sha256(current).hexdigest()!=data['source_digest']:
             raise ValidationError('Original source changed or has not been imported. Re-import/review before exporting.')
+    context={}
+    product_media={}
+    if page.shop_product_id:
+        from . import catalogue
+        if shop_groups is None:
+            shop_groups=catalogue.snapshot(product_media,strict=True)
+            wanted={photo['name'] for v in shop_groups.get(page.shop_key,[]) for photo in v['gallery']}
+            product_media={name:raw for name,raw in product_media.items() if name in wanted}
+        context=catalogue.linked_context(page,shop_groups)
     buffer=io.BytesIO()
     with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr(data['path'],render_to_string('studio/cms_page.html',{'content':revision.content,'preview':False,'published':published,'font_base':'cms-assets/','font_suffix':''}))
+        archive.writestr(data['path'],render_to_string('studio/cms_page.html',dict(context,content=revision.content,preview=False,published=published,font_base='cms-assets/',font_suffix='')))
         from .visual_editor import FONT_NAMES,font_path
         for name in FONT_NAMES:
             try: archive.writestr('cms-assets/'+name,font_path(name).read_bytes())
@@ -292,5 +324,7 @@ def approved_archive(page, *, published=False):
             if total>64*1024*1024: raise ValidationError('Export media exceeds 64 MB.')
             archive.writestr(ref['name'],raw)
             written.add(ref['name'])
+        for name,raw in product_media.items():
+            if name not in written: archive.writestr(name,raw)
         archive.writestr('CMS-STAGING.json',json.dumps({'revision':revision.pk,'sha256':revision.digest,'target':data['path'],'replace_existing':bool(data['source_path']),'source_sha256':data['source_digest'],'live_published':False,'instruction':'Staging preview only. Review design, links, SEO, functionality and source differences before any deployment. Navigation applies only to this generated page.'},indent=2))
     return buffer.getvalue(),revision
