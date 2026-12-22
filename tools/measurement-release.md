@@ -16,14 +16,12 @@ After opt-in, use a GTM custom event trigger matching this regex with one GA4 ev
 
 Require analytics_storage granted. Pass only wf_page_path and wf_page_type from data layer variables. Do not forward wf_whatsapp_click while a GA4 click-based whatsapp_click rule exists. Do not sum quote intent and WhatsApp as unique leads. If disabling outbound clicks, first replace the derived WhatsApp event with a single tested GTM mapping. Do not send generate_lead without confirmed inquiry receipt.
 
-## Global rollout
+## Google CMP rollout
 
-No country lookup, edge marker or PHP endpoint is used. Check applicable privacy requirements before sending limited signals. Preview the container and inspect outbound URLs for personal data before publishing. Verify a single container load with storage denied on first visit. Dismissal does not grant consent. Test Allow analytics, Essential only, reload and withdrawal. Clear hosting cache for gtm-config.js?v=5. Check a returning browser as well as a fresh profile. Roll back the JS and policies together if needed.
+Staging only. Keep Auto ads off until advertising is approved and separately enabled. Before deployment configure a European message for wallnfloor.com in AdSense Privacy & messaging, with consent, decline and manage options. Enable both advertising and analytics consent mode support. Review account-wide effects first. The website loads the publisher script. Do not add a second copy in GTM. Never deploy while the message is unconfigured. Test the published message and footer control on the target site.
 
-## Advertising
-
-No ads are enabled. After approval use AdSense Privacy & messaging, configure the applicable certified CMP, coordinate analytics and ad choices so prompts do not overlap, and update both policies before launch. Exclude errors and non-content pages. Test the consent optimization option if offered. Compare earnings, coverage, viewability and Page RPM by device and country over comparable weeks. Avoid placements near WhatsApp, quote or calculator buttons.
-
+The site waits for Google's consent result. No response or unconfigured analytics keeps GTM off. An inapplicable European message is not a grant. It routes to the site banner. Script load failure uses that same fallback. Prior site refusals prevent automatic startup. No regional auto-grants. Verify Google consent and withdrawal in Tag Assistant, check opt-out persistence, check a single page_view per navigation, confirm no customer information in outbound events, and test non-European fallback and GPC. Roll back the three public files together to ff49bb5 if consent messaging fails.
+ 
 ## Offline diagnosis
 
 Open tools/traffic.html locally in Chrome. Use uncompressed Apache combined logs or CSV with ISO dates and full GET request lines. Validate parsed totals against the original export. Exclude partial days, overlap, bot requests and development visits. Google referrals are a subset, not Search Console clicks. Do not share raw IP or query logs.

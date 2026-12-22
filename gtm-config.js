@@ -43,7 +43,7 @@ function campaignLocation(){
 function apply(value){
  choice=value;
  const granted=production&&value==='analytics';
- if(value!==null||loaded)window.gtag('consent','update',{...denied,analytics_storage:granted?'granted':'denied'});
+ if(value!==null||loaded)window.gtag('consent','update',{...(owner==='google'?{}:denied),analytics_storage:granted?'granted':'denied'});
  const limited=advanced && value===null;
  if(granted||limited){
   window.gtag('set',{page_location:campaignLocation(),page_referrer:granted?referringOrigin():''});
@@ -66,7 +66,61 @@ window.WFTrack=function(event){
  window.dataLayer.push({event:'wf_'+event,wf_page_path:cleanPath,wf_page_type:pageType});
  return true;
 };
-choice=location.hash==='#essential-only'?'essential':readChoice();if(choice||advanced)apply(choice);
+// Google Privacy & messaging owns consent where its message applies.
+// A missing or unconfigured message is never evidence of a grant.
+let owner='pending',settingsRequested=false;
+function localControls(){
+ if(owner!=='pending')return;
+ owner='site';
+ choice=location.hash==='#essential-only'?'essential':readChoice();
+ if(choice||advanced)apply(choice);
+ if(document.body){
+  if(settingsRequested||!choice)openBanner(settingsRequested);
+  productView();
+ }
+}
+function checkGoogleChoice(){
+ const fc=window.googlefc;
+ let value;
+ try{value=fc.getGoogleConsentModeValues().analyticsStoragePurposeConsentStatus;}catch{return;}
+ const status=fc.ConsentModePurposeStatusEnum||{};
+ const matches=name=>Number.isInteger(value)&&value===(status[name]??status['CONSENT_MODE_PURPOSE_STATUS_'+name]);
+ if(matches('NOT_APPLICABLE')){localControls();return;}
+ if(!matches('GRANTED')&&!matches('DENIED')){if(loaded){apply('essential');clearAnalytics();}return;}
+ owner='google';
+ document.getElementById('wf-cookie-banner')?.dispatchEvent(new Event('wf-close'));
+ settingsRequested=false;
+ const granted=matches('GRANTED')&&navigator.globalPrivacyControl!==true;
+ if(!granted)clearAnalytics();
+ apply(granted?'analytics':'essential');
+ if(granted)productView();
+}
+function startGoogle(){
+ const fc=window.googlefc=window.googlefc||{};
+ fc.callbackQueue=fc.callbackQueue||[];
+ fc.callbackQueue.push({CONSENT_MODE_DATA_READY:checkGoogleChoice});
+ fc.callbackQueue.push({CONSENT_API_READY:()=>{
+  if(typeof window.__tcfapi!=='function')return;
+  window.__tcfapi('addEventListener',2,(data,ok)=>{
+   if(!ok||!data?.gdprApplies)return;
+   owner='google';
+   document.getElementById('wf-cookie-banner')?.dispatchEvent(new Event('wf-close'));
+   if(data.eventStatus==='useractioncomplete')fc.callbackQueue.push({CONSENT_MODE_DATA_READY:checkGoogleChoice});
+  });
+ }});
+ if(document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'))return;
+ const script=document.createElement('script');
+ script.async=true;script.crossOrigin='anonymous';
+ script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8770030989673919';
+ script.onerror=localControls;
+ document.head.appendChild(script);
+}
+function startConsent(){
+ if(!production||readChoice()==='essential'||location.hash==='#essential-only'||navigator.globalPrivacyControl===true){
+  localControls();return;
+ }
+ startGoogle();
+}
 const limitedNotice='Limited signals go to Google. Allow analytics cookies?';
 let started=false,productSent=false;
 function productView(){
@@ -76,14 +130,26 @@ document.addEventListener('input',e=>{
  if(!started && e.isTrusted && e.target instanceof Element && e.target.closest('.wf-estimator'))started=window.WFTrack('calculator_start');
 },true);
 window.addEventListener('pageshow',e=>{
+ if(e.persisted && owner!=='site'){location.reload();return;}
  if(e.persisted && readChoice()!==choice)location.reload();
 });
-window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(next===choice)return;const reload=loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else if(!next)openBanner(false);else document.getElementById('wf-cookie-banner')?.dispatchEvent(new Event('wf-close'));});
+window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(owner!=='site'){if(next==='essential'){clearAnalytics();location.reload();}return;}if(next===choice)return;const reload=loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else if(!next)openBanner(false);else document.getElementById('wf-cookie-banner')?.dispatchEvent(new Event('wf-close'));});
 /* Optional analytics. Dismissing the prompt leaves consent unchanged. */
 function getSettings(){return [...document.querySelectorAll('[data-wf-cookie-settings],.wf-consent-footer-link')].find(n=>!n.closest('x-dc'));}
 function make(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
 const dismissedKey='wf_banner_hidden';
 function openBanner(manual){
+ if(owner!=='site'){
+  if(!manual)return;
+  settingsRequested=true;
+  if(owner==='google'&&typeof window.googlefc?.showRevocationMessage==='function'){
+   apply('essential');clearAnalytics();
+   window.googlefc.showRevocationMessage();
+  }else{
+   window.alert('Google privacy controls are unavailable or still loading. Optional analytics is off. Please retry or reload the page.');
+  }
+  return;
+ }
  if(!manual){try{if(sessionStorage.getItem(dismissedKey)==='1')return;}catch{}}
  const existing=document.getElementById('wf-cookie-banner');
  if(existing){if(manual)existing.querySelector('.wf-cookie-choice')?.focus();return;}
@@ -97,7 +163,19 @@ function openBanner(manual){
  const actions=make('div','','wf-cookie-actions');
  function finish(value){
    const reload=loaded&&value==='essential';
-   save(value);if(value==='essential')clearAnalytics();apply(value);removeBar();productView();
+   const recheck=production&&choice==='essential'&&value==='analytics'&&navigator.globalPrivacyControl!==true;
+   save(value);
+   if(recheck){
+    if(readChoice()==='analytics'){
+     if(location.hash==='#essential-only')history.replaceState(null,'',location.pathname+location.search);
+     location.reload();
+    }else{
+     removeBar();owner='pending';startGoogle();
+    }
+    return;
+   }
+   if(value==='essential')clearAnalytics();
+   apply(value);removeBar();productView();
    if(manual)getSettings()?.focus();if(reload){
     if(readChoice()!==value)location.replace(location.pathname+'#essential-only');
     else location.reload();
@@ -159,7 +237,7 @@ function init(){
   if(getSettings()?.closest('footer'))footerObserver.disconnect();
  });
  if(!getSettings()?.closest('footer'))footerObserver.observe(document.body,{childList:true,subtree:true});
- place();productView();if(!choice)openBanner(false);
+ place();startConsent();
 }
 document.addEventListener('click',e=>{
  const target=e.target instanceof Element?e.target.closest('[data-wf-cookie-settings],.wf-consent-footer-link'):null;
