@@ -1,63 +1,16 @@
-/* Neutral, equal-weight consent controls; no ad placeholders visible before activation. */
-.wf-cookie-banner{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:min(650px,calc(100% - 2rem));z-index:99990;background:#171310;color:#f3eee4;border:1px solid #a88b57;border-radius:12px;padding:clamp(1rem,3vw,1.4rem);box-sizing:border-box;box-shadow:0 8px 30px #0008;font-family:var(--font-body,Arial,sans-serif)}
-.wf-cookie-banner h2{font-size:1.15rem!important;line-height:1.3;margin:0 0 .5rem!important;color:#f3eee4}
-.wf-cookie-banner p{font-size:.9rem!important;line-height:1.6;margin:0 0 .6rem;color:#eee5d7}
-.wf-cookie-banner a{color:#e4ba72;text-decoration:underline;text-underline-offset:3px;font-size:.85rem}
-.wf-cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.wf-cookie-choice,.wf-cookie-settings,.wf-map-preview button{border:1px solid #a88b57;background:#30271d;color:#fff;border-radius:6px;padding:.7rem .85rem;min-height:44px;cursor:pointer;font:500 .85rem/1.35 var(--font-body,Arial,sans-serif)}
-.wf-cookie-choice:focus-visible,.wf-cookie-settings:focus-visible,.wf-map-preview button:focus-visible{outline:2px solid #e4ba72;outline-offset:3px}
-.wf-cookie-footer{background:var(--bg,#100d0b);text-align:center;padding:.7rem 0 1rem}.wf-cookie-settings{background:transparent;color:#e8e2d5}
+.wf-map-preview button{border:1px solid #a88b57;background:#30271d;color:#fff;border-radius:6px;padding:.7rem .85rem;min-height:44px;cursor:pointer;font:500 .85rem/1.35 var(--font-body,Arial,sans-serif)}
+.wf-map-preview button:focus-visible{outline:2px solid #e4ba72;outline-offset:3px}
 .wf-map-preview{min-height:400px;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box;padding:1.4rem;background:radial-gradient(ellipse at 70% 0%,#372b1d,#171310 65%);text-align:center;color:#e8e2d5}
 .wf-map-preview>div{max-width:360px}.wf-map-preview p{font-size:.86rem;line-height:1.6;margin:.7rem 0}
 .wf-map-preview:has(.wf-map-frame){padding:0}
 .wf-map-frame{width:100%;min-height:400px;aspect-ratio:21/9;display:block;border:0}
 .wf-ad-slot[hidden]{display:none!important}.wf-ad-slot:not([hidden]){margin:2rem auto;max-width:100%;min-height:300px;padding:1rem 0;text-align:center;border-block:1px solid rgba(212,163,74,.18);box-sizing:border-box}
 .wf-ad-slot>p{font-size:.7rem;letter-spacing:.08em;color:var(--text-dim,#b9ad9c);text-transform:uppercase}
-@media(max-width:360px){.wf-cookie-actions{grid-template-columns:1fr}.wf-map-preview{min-height:460px}}
+@media(max-width:360px){.wf-map-preview{min-height:460px}}
 
-.wf-cookie-footer.wf-cookie-fallback{position:fixed;bottom:1rem;left:1rem;z-index:99980;padding:0;background:transparent}.wf-cookie-fallback .wf-cookie-settings{background:#171310}
 
 /* Inactive inventory is never displayed, including legacy React boolean-attribute loss. */
 .wf-ad-slot[data-wf-ad-position]{display:none!important}
-
-/* Full-width premium consent bar, independent of footer layout. */
-html body .wf-cookie-banner{
- position:fixed!important;left:0!important;right:0!important;bottom:0!important;inset:auto 0 0!important;transform:none!important;width:100%!important;max-width:none!important;
- box-sizing:border-box;padding:18px max(24px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-right))!important;
- background:#211B16!important;color:#fffaf3!important;border:0!important;border-top:1px solid rgba(217,178,127,.36)!important;
- border-radius:0!important;box-shadow:0 -8px 32px #0005!important;font-family:var(--wf-modern-font,"Jost",Arial,sans-serif)!important;
- z-index:99990;max-height:90vh;max-height:90dvh;overflow:auto;
-}
-html body .wf-consent-inner{width:min(1240px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 36px}
-html body .wf-cookie-banner h2{font:500 1.3rem/1.25 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;color:#fffaf3!important;letter-spacing:0!important;text-transform:none!important;margin:0 0 5px!important}
-html body .wf-cookie-banner h2::after{content:none!important}
-html body .wf-cookie-banner p{font:400 .9rem/1.55 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;color:#e5dacf!important;margin:0 0 6px!important;max-width:720px}
-html body .wf-consent-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-html body .wf-cookie-banner a,html body .wf-cookie-banner .wf-consent-text{color:#e2c39a!important;font:400 .82rem/1.4 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;text-decoration:underline;text-underline-offset:3px;background:none!important;border:0!important;padding:4px 0!important;cursor:pointer}
-html body .wf-cookie-banner .wf-cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0!important}
-html body .wf-cookie-banner .wf-cookie-choice{font:500 .9rem/1.25 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;min-width:140px;min-height:44px;padding:10px 16px!important;background:#302820!important;color:#fffaf3!important;border:1px solid rgba(217,178,127,.55)!important;border-radius:5px!important;cursor:pointer;text-transform:none!important;letter-spacing:.015em!important}
-html body .wf-cookie-banner .wf-cookie-choice:is(:hover,:active){background:#C4141B!important;border-color:#C4141B!important}
-html body .wf-cookie-banner :is(button,a,input):focus-visible,html body .wf-footer .wf-consent-footer-link:focus-visible{outline:2px solid #e4ba72!important;outline-offset:3px}
-html body .wf-consent-preferences[hidden]{display:none!important}
-html body .wf-consent-preferences{grid-column:1/-1;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #d9b27f40}
-html body .wf-consent-option{display:flex;gap:12px;align-items:center;font-size:.86rem;color:#fffaf3}
-html body .wf-consent-option strong{font-weight:500}
-html body .wf-consent-option span{color:#e5dacf}
-html body .wf-consent-option input{width:18px;height:18px;accent-color:#C4141B}
-html body .wf-cookie-banner .wf-consent-save{margin-left:auto}
-html body .wf-footer .wf-consent-footer-link{display:inline!important;min-height:0!important;min-width:0!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:inherit!important;color:var(--text-dim,#e5dacf)!important;cursor:pointer;text-transform:none!important;white-space:nowrap}
-html body .wf-footer .wf-consent-footer-link:hover{color:#e2c39a!important;text-decoration:underline}
-@media(max-width:767px){
- html body .wf-cookie-banner{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))!important}
- html body .wf-consent-inner{grid-template-columns:minmax(0,1fr);gap:12px}
- html body .wf-cookie-banner h2{font-size:1.15rem!important}
- html body .wf-cookie-banner p{font-size:.85rem!important;line-height:1.45!important}
- html body .wf-cookie-banner .wf-cookie-choice{min-width:0;font-size:.85rem!important;padding:8px!important}
- html body .wf-consent-preferences{flex-direction:column;align-items:stretch;gap:10px}
- html body .wf-consent-option{justify-content:space-between}
- html body .wf-cookie-banner .wf-consent-save{margin:0;width:100%}
-}
-@media(max-width:320px){html body .wf-cookie-banner .wf-cookie-actions{grid-template-columns:1fr}}
 
 
 /* Shared user preferences and navigation utilities; this stylesheet revalidates on every navigation. */
@@ -215,33 +168,8 @@ html body .wf-mobile-drawer .wf-drawer-categories-grid>a:focus-visible{outline:2
  .wf-collection-hero-image,.wf-collection-hero:after,.wf-info-gallery .wf-gallery-open{top:0;right:0;bottom:0;left:0}
  .wf-collection-nav .wf-collection-wrap>a+a{margin-left:20px}
  .wf-detail-flow .wf-collection-wrap>section+section,.wf-info-flow .wf-collection-wrap>section+section{margin-top:36px}
- .wf-consent-links>*+*,.wf-nav-left>a+a,.wf-nav-right>a+a,.wf-nav-right+.wf-header-actions,.wf-q-buttons>button+button{margin-left:12px}
+ .wf-nav-left>a+a,.wf-nav-right>a+a,.wf-nav-right+.wf-header-actions,.wf-q-buttons>button+button{margin-left:12px}
  .wf-header-actions>*+*,.wf-collection-breadcrumb>*+*,.wf-detail-hero-actions>a+a{margin-left:6px}
  @media(max-width:380px){.wf-header-actions>*+*{margin-left:2px}}
 }
 
-/* Compact, dismissible consent bar. Keep end-of-page controls reachable. */
-html {scroll-padding-bottom:var(--wf-banner-height,0px)}
-body::after {content:"";display:block;height:var(--wf-banner-height,0px);flex-shrink:0}
-html body #wf-cookie-banner.wf-compact {padding:9px 48px calc(9px + env(safe-area-inset-bottom,0px)) 16px!important;max-height:75vh}
-#wf-cookie-banner .wf-consent-inner {width:100%;max-width:1120px;gap:8px 16px}
-#wf-cookie-banner .wf-consent-copy {display:flex;align-items:center;flex-wrap:wrap;gap:2px 16px}
-#wf-cookie-banner .wf-consent-copy h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-html body #wf-cookie-banner .wf-consent-copy p {font-size:14px!important;line-height:1.35!important;margin:0!important}
-#wf-cookie-banner .wf-consent-links {gap:12px}
-html body #wf-cookie-banner .wf-cookie-actions button {min-height:40px!important;padding:6px 10px!important;font-size:14px!important;white-space:normal!important}
-html body #wf-cookie-banner button.wf-dismiss {position:absolute;right:4px;top:4px;background:transparent!important;border:none!important;color:#fff!important;font:24px/1 sans-serif!important;width:40px;height:40px;min-width:0!important;padding:0!important;cursor:pointer}
-@media(max-width:767px){
- html body #wf-cookie-banner.wf-compact {padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))!important}
- #wf-cookie-banner .wf-consent-copy {padding-right:32px}
- html body #wf-cookie-banner .wf-cookie-actions {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
-}
-
-/* Keep both choices in reach on narrow screens. */
-html body #wf-cookie-banner.wf-compact button.wf-cookie-choice {border-radius:0!important;min-width:0!important}
-html body #wf-cookie-banner.wf-compact .wf-dismiss {display:flex;align-items:center;justify-content:center}
-@media(max-width:767px){
- #wf-cookie-banner.wf-compact .wf-consent-inner {display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
- html body #wf-cookie-banner.wf-compact .wf-consent-copy p {font-size:13px!important}
- #wf-cookie-banner.wf-compact .wf-consent-links > * {margin-right:12px}
-}

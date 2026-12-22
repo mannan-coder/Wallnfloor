@@ -18,23 +18,9 @@ const site=path.resolve(__dirname,'..');
    return r.abort();
   });
   await page.goto('https://www.wallnfloor.com/?text=secret');
-  const banner=page.locator('#wf-cookie-banner');
-  assert.equal(await banner.count(),0);
-  const settings=page.locator('button.wf-consent-footer-link').first();
-  await settings.click({timeout:3000});
-  await banner.waitFor({timeout:3000});
-  assert.equal(loads,1);
-  assert.ok(await banner.evaluate(b=>b.scrollWidth<=b.clientWidth+1));
-  assert.ok(await page.evaluate(()=>!JSON.stringify(window.dataLayer).includes('secret')&&!window.WFTrack('get_quote_click')));
-  await banner.locator('.wf-dismiss').click();
-  await settings.click({timeout:3000});
-  await banner.getByText('Allow analytics',{exact:true}).click();
-  assert.equal(loads,1);
-  assert.ok(await page.evaluate(()=>window.WFTrack('get_quote_click')));
-  await settings.click();
-  await Promise.all([page.waitForNavigation(),banner.getByText('Essential only',{exact:true}).click()]);
-  assert.equal(loads,1);
-  assert.ok(await page.evaluate(()=>!window.WFTrack('get_quote_click')));
+  assert.equal(await page.locator('#wf-cookie-banner,[data-wf-cookie-settings]').count(),0)
+  assert.equal(loads,1)
+  assert.ok(await page.evaluate(()=>!JSON.stringify(window.dataLayer).includes('secret')&&window.WFTrack('get_quote_click')))
   assert.deepEqual(errors,[]);
   await page.close();
   console.log(width,'passed');

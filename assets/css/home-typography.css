@@ -1450,44 +1450,6 @@ html body .wf-cat-section .wf-cat-content .wf-cat-btn-grid > .wf-btn--primary::a
   content:none!important;display:none!important;
 }
 
-/* Full-width premium consent bar, independent of footer layout. */
-html body .wf-cookie-banner{
- position:fixed!important;inset:auto 0 0!important;transform:none!important;width:100%!important;max-width:none!important;
- box-sizing:border-box;padding:18px max(24px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-right))!important;
- background:#211B16!important;color:#fffaf3!important;border:0!important;border-top:1px solid rgba(217,178,127,.36)!important;
- border-radius:0!important;box-shadow:0 -8px 32px #0005!important;font-family:var(--wf-modern-font,"Jost",Arial,sans-serif)!important;
- z-index:99990;max-height:90vh;max-height:90dvh;overflow:auto;
-}
-html body .wf-consent-inner{width:min(1240px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 36px}
-html body .wf-cookie-banner h2{font:500 1.3rem/1.25 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;color:#fffaf3!important;letter-spacing:0!important;text-transform:none!important;margin:0 0 5px!important}
-html body .wf-cookie-banner h2::after{content:none!important}
-html body .wf-cookie-banner p{font:400 .9rem/1.55 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;color:#e5dacf!important;margin:0 0 6px!important;max-width:720px}
-html body .wf-consent-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-html body .wf-cookie-banner a,html body .wf-cookie-banner .wf-consent-text{color:#e2c39a!important;font:400 .82rem/1.4 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;text-decoration:underline;text-underline-offset:3px;background:none!important;border:0!important;padding:4px 0!important;cursor:pointer}
-html body .wf-cookie-banner .wf-cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0!important}
-html body .wf-cookie-banner .wf-cookie-choice{font:500 .9rem/1.25 var(--wf-modern-font,"Jost",Arial,sans-serif)!important;min-width:140px;min-height:44px;padding:10px 16px!important;background:#302820!important;color:#fffaf3!important;border:1px solid rgba(217,178,127,.55)!important;border-radius:5px!important;cursor:pointer;text-transform:none!important;letter-spacing:.015em!important}
-html body .wf-cookie-banner .wf-cookie-choice:is(:hover,:active){background:#C4141B!important;border-color:#C4141B!important}
-html body .wf-cookie-banner :is(button,a,input):focus-visible,html body .wf-footer .wf-consent-footer-link:focus-visible{outline:2px solid #e4ba72!important;outline-offset:3px}
-html body .wf-consent-preferences[hidden]{display:none!important}
-html body .wf-consent-preferences{grid-column:1/-1;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #d9b27f40}
-html body .wf-consent-option{display:flex;gap:12px;align-items:center;font-size:.86rem;color:#fffaf3}
-html body .wf-consent-option strong{font-weight:500}
-html body .wf-consent-option span{color:#e5dacf}
-html body .wf-consent-option input{width:18px;height:18px;accent-color:#C4141B}
-html body .wf-cookie-banner .wf-consent-save{margin-left:auto}
-html body .wf-footer .wf-consent-footer-link{display:inline!important;min-height:0!important;min-width:0!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;font:inherit!important;color:var(--text-dim,#e5dacf)!important;cursor:pointer;text-transform:none!important;white-space:nowrap}
-html body .wf-footer .wf-consent-footer-link:hover{color:#e2c39a!important;text-decoration:underline}
-@media(max-width:767px){
- html body .wf-cookie-banner{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))!important}
- html body .wf-consent-inner{grid-template-columns:minmax(0,1fr);gap:12px}
- html body .wf-cookie-banner h2{font-size:1.15rem!important}
- html body .wf-cookie-banner p{font-size:.85rem!important;line-height:1.45!important}
- html body .wf-cookie-banner .wf-cookie-choice{min-width:0;font-size:.85rem!important;padding:8px!important}
- html body .wf-consent-preferences{flex-direction:column;align-items:stretch;gap:10px}
- html body .wf-consent-option{justify-content:space-between}
- html body .wf-cookie-banner .wf-consent-save{margin:0;width:100%}
-}
-@media(max-width:320px){html body .wf-cookie-banner .wf-cookie-actions{grid-template-columns:1fr}}
 
 /* Fully square collection corners — exact selectors match panoramic card rules. */
 html body #top .wf-editorial-overlay .wf-hero-grid,
