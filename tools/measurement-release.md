@@ -23,3 +23,9 @@ Only after reviewing the region's permitted measurement, consent notices, publis
 ## Advertising
 
 No ads are enabled. After approval use AdSense Privacy & messaging, configure the applicable certified CMP, coordinate analytics and ad choices so prompts do not overlap, and update both policies before launch. Exclude errors and non-content pages. Test the consent optimization option if offered. Compare earnings, coverage, viewability and Page RPM by device and country over comparable weeks. Avoid placements near WhatsApp, quote or calculator buttons.
+
+## Offline diagnosis
+
+Open tools/traffic.html locally in Chrome. Use uncompressed Apache combined logs or CSV with ISO dates and full GET request lines. Validate parsed totals against the original export. Exclude partial days, overlap, bot requests and development visits. Google referrals are a subset, not Search Console clicks. Do not share raw IP or query logs.
+
+Run py tools/gtm_review.py container.json against a local export of the published container. This reports review candidates, not a conclusive duplicate count. Keep both the export and this tool off the public server.

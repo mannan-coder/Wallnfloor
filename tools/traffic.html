@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Wall &amp; Floor | Traffic review</title>
+<style>
+body{background:#161310;color:#fff9ef;font:16px/1.5 system-ui;margin:5% auto;padding:0 5%;max-width:1020px}header{color:#dbb580;letter-spacing:.2em;font-size:13px}h1{font-weight:500;font-size:clamp(28px,5vw,46px);margin:12px 0}p{color:#d1c6ba;max-width:78ch}section{background:#241e19;padding:20px;border-left:3px solid #bc3135}input{max-width:100%}input::file-selector-button{background:#ad1a24;color:white;padding:12px;border:0;margin-right:12px;cursor:pointer}table{width:100%;border-collapse:collapse;margin-bottom:26px}th,td{text-align:right;border-bottom:1px solid #564738;padding:9px 3px}th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}strong{color:#ecc089}output{display:block;margin:12px 0}h2{font-size:19px}div{overflow:auto}
+</style>
+<header>WALL &amp; FLOOR</header><h1>Traffic review</h1>
+<p>Open an uncompressed access log for wallnfloor.com. Files stay in this browser. Select non-overlapping Apache combined logs or CSV exports with time, request, status and visitor or user agent.</p>
+<section><input id="logs" type="file" multiple aria-label="Open access logs"><output id="summary" aria-live="polite">Choose files to begin.</output></section>
+<div id="report"></div>
+<p>Page requests are successful GETs for the 155 published URLs, including reloads. Obvious bots are excluded. Cached visits can be absent and automated traffic can remain. Counts do not represent unique people or ad impressions. Dates follow the log. * Google referrals cover selected Google domains and use the referring domain when supplied.</p>
+<script>
+const pages=new Set(["/", "/3d-ceiling-designs.html", "/3d-wall-panel.html", "/about-us.html", "/apartment-interior.html", "/app-controlled-curtains.html", "/artificial-grass.html", "/bamboo-charcoal-sheets.html", "/bedroom-curtains.html", "/bedroom-interior.html", "/blackout-blinds.html", "/blackout.html", "/blinds-calculator.html", "/blog-3d-moulding-led.html", "/blog-apartment-renovation-dha-bahria-islamabad.html", "/blog-bedroom-villa-tv.html", "/blog-best-interior-designer-islamabad-rawalpindi.html", "/blog-border-skirting-interior.html", "/blog-brick-silk-customized.html", "/blog-commercial-office-interior-fitouts.html", "/blog-curtain-styles-sheer.html", "/blog-customized-3d-wallpapers-living-room-bedroom.html", "/blog-flooring-guide.html", "/blog-floral-office-geometric.html", "/blog-gypsum-false-pvc.html", "/blog-hotel-bedroom-curtains.html", "/blog-interior-trends.html", "/blog-kids-suede-vinyl.html", "/blog-modern-false-ceiling-led-cove-lighting.html", "/blog-motorized-vertical-zebra.html", "/blog-office-complete-commercial.html", "/blog-office-gym-laminate.html", "/blog-office-outdoor-wooden.html", "/blog-pu-moulding-classic-wall-frames-wainscoting.html", "/blog-pvc-wpc-ps-fluted-wall-panel-cost-guide.html", "/blog-remote-living-curtains.html", "/blog-smart-motorized-curtains-home-automation.html", "/blog-spc-herringbone-carpet.html", "/blog-spc-vs-laminate-vs-vinyl-flooring.html", "/blog-trims-classic-modern.html", "/blog-tv-fluted-pu-panels.html", "/blog-vinyl-pvc-outdoor.html", "/blog-voice-app-curtains.html", "/blog-wallpapers-buying-guide-islamabad.html", "/blog-waterproof-pvc-wpc-marble.html", "/blog-wooden-ps-charcoal-panels.html", "/blog-zebra-roller-motorized-office-blinds.html", "/blog.html", "/border-strips.html", "/brick-stone-look.html", "/carpet-flooring.html", "/ceiling-borders.html", "/ceiling-calculator.html", "/ceiling-moulding.html", "/ceiling-panels.html", "/ceiling.html", "/charcoal-panels.html", "/classic-wall-frames.html", "/commercial-interior.html", "/compare-interior-quotes.html", "/complete-home-interior.html", "/composite-cladding.html", "/contact-us.html", "/cookie-policy.html", "/corner-moulding.html", "/cove-lighting.html", "/curtains-calculator.html", "/customized-pictures.html", "/decorative-trims.html", "/disclaimer.html", "/fabric-wallpaper.html", "/false-ceiling.html", "/faq.html", "/flooring-calculator.html", "/flooring.html", "/floral-wallpapers.html", "/fluted-wall-panels.html", "/full-renovation.html", "/gallery.html", "/geometric-wallpapers.html", "/gold-accent-trims.html", "/grass-cloth-jute.html", "/guide-standards.html", "/gym-rubber-flooring.html", "/gypsum-ceiling.html", "/herringbone-flooring.html", "/hotel-curtains.html", "/installation-services.html", "/interior-consultation.html", "/interior-cost-calculator.html", "/kids-wallpapers.html", "/kitchen-finishing.html", "/laminate-flooring.html", "/led-ceiling-designs.html", "/living-room-curtains.html", "/living-room-interior.html", "/marble-sheet.html", "/modern-concepts.html", "/modern-wall-frames.html", "/motorized-blinds.html", "/motorized-curtains.html", "/moulding-calculator.html", "/moulding.html", "/non-woven.html", "/office-blinds.html", "/office-flooring.html", "/office-interior.html", "/office-wallpapers.html", "/outdoor-blinds.html", "/outdoor-flooring.html", "/panel-moulding.html", "/pleated.html", "/premium-metallic.html", "/printed-blinds.html", "/privacy-policy.html", "/ps-solid-panel.html", "/pu-panel.html", "/pvc-ceiling-panels.html", "/pvc-flooring.html", "/pvc-panel.html", "/remote-control-curtains.html", "/ripple-fold.html", "/roller-blinds.html", "/roman.html", "/room-measurement-guide.html", "/sheer.html", "/silk-texture.html", "/skirting.html", "/smart-tracks.html", "/spc-flooring.html", "/suede-paper.html", "/terms-conditions.html", "/turnkey-interior-works.html", "/tv-lounge-interior.html", "/tv-wall-panels.html", "/vertical-blinds.html", "/villa-interior.html", "/vinyl-flooring.html", "/vinyl-paper.html", "/voice-controlled-curtains.html", "/wall-blinds.html", "/wall-moulding.html", "/wall-murals.html", "/wall-panel-calculator.html", "/wall-panels.html", "/wallpaper-calculator.html", "/wallpapers.html", "/waterproof-flooring.html", "/waterproof-panels.html", "/wooden-blinds.html", "/wooden-ceiling.html", "/wooden-flooring.html", "/wooden-wall-panels.html", "/wpc-panel.html", "/zebra-blinds.html"]);
+function csv(line,sep){
+ let out=[],field='',quoted=false;
+ for(let i=0;i<line.length;i++){
+  const c=line[i];
+  if(c==='"'){if(quoted&&line[i+1]==='"'){field+='"';i++}else quoted=!quoted}
+  else if(!quoted&&c===sep){out.push(field.trim());field=''}else field+=c
+ }
+ return [...out,field.trim()]
+}
+function analyze(files){
+ const days=new Map(),top=new Map();let skipped=0,parsed=0,views=0;
+ for(const file of files){
+ let cols,sep;
+ for(const line of file.split(/\r?\n/)){
+ if(!line.trim())continue;
+ let time,request,status,agent,ref;
+ const m=line.match(/\[([^\]]+)\] "([^"]*)" (\d{3}) \S+ "([^"]*)" "([^"]*)"/);
+ if(m)[,time,request,status,ref,agent]=m;
+ else{
+ if(!cols){
+ sep=['\t',';',','].sort((a,b)=>line.split(b).length-line.split(a).length)[0];
+ const header=csv(line,sep).map(x=>x.toLowerCase().replace(/[^a-z]/g,''));
+ cols=['^(time|datetime|date|timestamp|timeutc)$','^(request|requesturi|requesturl)$','^(status|statuscode|httpstatus)$','^(visitor|useragent|browser)$','^referr?er$','^method$'].map(x=>header.findIndex(y=>new RegExp(x).test(y)));
+ if(cols.slice(0,4).includes(-1))throw Error('Unsupported format. Use plain combined logs or a CSV with the listed headers.');
+ continue
+ }
+ const row=csv(line,sep);let method;
+ [time,request,status,agent,ref,method]=cols.map(i=>row[i]);
+ if(method&&request?.startsWith('/'))request=method+' '+request
+ }
+ if(!time||!request||!agent||!/^\d{3}$/.test(status)){skipped++;continue}
+ const a=time.match(/^(\d{2})\/([A-Za-z]{3})\/(\d{4})/);
+ const month=a&&'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(a[2]);
+ const day=a&&month>=0?a[3]+'-'+String(month/3+1).padStart(2,'0')+'-'+a[1]:time.match(/^\d{4}-\d\d-\d\d/)?.[0];
+ if(!day){skipped++;continue}
+ parsed++;
+ const d=days.get(day)||[0,0,0,0,0];days.set(day,d);d[0]++;
+ if(/bot|crawler|spider|headless|curl\/|wget\/|preview|python-requests/i.test(agent)){d[2]++;continue}
+ if(+status>=400){d[3]++;continue}
+ const get=request.match(/^GET (\S+)/);
+ if(!get||!['200','304'].includes(status))continue;
+ const path=get[1].split('?')[0].replace(/^\/index\.html$/,'/');
+ if(!pages.has(path))continue;
+ views++;d[1]++;top.set(path,1+(top.get(path)||0));
+ if(/^https?:\/\/(www\.)?google\.(com|com\.pk|co\.uk|com\.au|de|ca|co\.in)\//i.test(ref||''))d[4]++;
+ }}
+ if(!parsed)throw Error('No supported rows found. Check the date format and file type.');
+ return {days,top,views,parsed,skipped}
+}
+function table(title,headers,rows){
+ const h=document.createElement('h2');h.textContent=title;
+ const t=document.createElement('table');
+ for(const [i,row] of [headers,...rows].entries()){
+ const tr=t.insertRow();for(const v of row){const cell=document.createElement(i?'td':'th');cell.textContent=v;tr.append(cell)}
+ }
+ document.getElementById('report').append(h,t)
+}
+document.getElementById('logs').onchange=async e=>{
+ const summary=document.getElementById('summary');document.getElementById('report').textContent='';
+ try{
+ const files=Array.from(e.target.files);
+ if(files.reduce((s,f)=>s+f.size,0)>50000000)throw Error('Open less than 50 MB at a time.');
+ const data=analyze(await Promise.all(files.map(f=>f.text())));
+ summary.textContent=data.views+' page requests · '+data.parsed+' parsed rows · '+data.skipped+' unrecognised rows';
+ table('Daily activity',['Date','All','Pages','Bot hits','Other 4xx/5xx','Google referrals*'],[...data.days].sort().map(([day,d])=>[day,...d]));
+ table('Top pages',['Path','Requests'],[...data.top].sort((a,b)=>b[1]-a[1]).slice(0,30))
+ }catch(err){summary.textContent=err.message}
+}
+</script></html>
