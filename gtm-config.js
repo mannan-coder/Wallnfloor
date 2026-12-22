@@ -1,4 +1,4 @@
-/* Wall & Floor | Analytics only, single GTM container. */
+/* Wall & Floor | Regional Google privacy message, single GTM container. */
 (function(){
 'use strict';
 if(window.__wfMeasurementInstalled)return;
@@ -26,25 +26,86 @@ function campaignLocation(){
  }
  return page.href;
 }
-if(enabled){
+// Load a single container after Google resolves the European message.
+// Do not treat an incomplete CMP configuration or a network failure as permission.
+let measuring=false,loaded=false,euApplies=false,approvedAnalytics=false;
+const adsOff={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+function stopMeasurement(){
+ measuring=false;
+ approvedAnalytics=false;
+ if(!loaded)return;
+ window.gtag('consent','update',{analytics_storage:'denied'});
+ for(const part of document.cookie.split(';')){
+  const name=part.split('=')[0].trim();
+  if(!/^_ga(?:_|$)/.test(name))continue;
+  for(const domain of ['',location.hostname,'.wallnfloor.com'])
+   document.cookie=name+'=; Max-Age=0; path=/; SameSite=Lax'+(domain?'; domain='+domain:'');
+ }
+}
+function startMeasurement(approved){
+ if(!enabled||navigator.globalPrivacyControl===true)return;
+ approvedAnalytics=approved;
+ if(approved)window.gtag('consent','update',{analytics_storage:'granted'});
+ measuring=true;
+ if(!loaded){
+  loaded=true;
+  window.gtag('set',{page_location:campaignLocation(),page_referrer:referringOrigin()});
+  window.dataLayer.push({wf_page_path:cleanPath,wf_page_type:pageType,'gtm.start':Date.now(),event:'gtm.js'});
+  const script=document.createElement('script');
+  script.async=true;
+  script.referrerPolicy='no-referrer';
+  script.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;
+  document.head.appendChild(script);
+ }
+ if(document.readyState!=='loading')productView();
+}
+function resolveChoice(){
+ const fc=window.googlefc;
+ let status;
+ try{status=fc.getGoogleConsentModeValues().analyticsStoragePurposeConsentStatus;}
+ catch{return stopMeasurement();}
+ const values=fc.ConsentModePurposeStatusEnum||{};
+ const is=name=>Number.isInteger(status)&&status===(values[name]??values['CONSENT_MODE_PURPOSE_STATUS_'+name]);
+ if(is('GRANTED'))return startMeasurement(true);
+ if(is('NOT_APPLICABLE')&&!euApplies)return startMeasurement(false);
+ stopMeasurement();
+}
+function startMessaging(){
  window.dataLayer=window.dataLayer||[];
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
- // No advertising, no region lookup service and no synthetic user grant.
- const adsOff={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+ const restricted=['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+ window.gtag('consent','default',{...adsOff,region:restricted,analytics_storage:'denied'});
  window.gtag('consent','default',adsOff);
  window.gtag('set','ads_data_redaction',true);
  window.gtag('set','allow_google_signals',false);
  window.gtag('set','allow_ad_personalization_signals',false);
- window.gtag('set',{page_location:campaignLocation(),page_referrer:referringOrigin()});
- window.dataLayer.push({wf_page_path:cleanPath,wf_page_type:pageType,'gtm.start':Date.now(),event:'gtm.js'});
+ const fc=window.googlefc=window.googlefc||{};
+ fc.callbackQueue=fc.callbackQueue||[];
+ fc.callbackQueue.push({CONSENT_MODE_DATA_READY:resolveChoice});
+ fc.callbackQueue.push({CONSENT_API_READY:()=>{
+  if(typeof window.__tcfapi!=='function')return;
+  window.__tcfapi('addEventListener',2,(data,ok)=>{
+   if(!ok||data?.gdprApplies!==true)return;
+   euApplies=true;
+   if(measuring&&!approvedAnalytics)stopMeasurement();
+   if(data.eventStatus==='useractioncomplete')fc.callbackQueue.push({CONSENT_MODE_DATA_READY:resolveChoice});
+   const link=document.getElementById('wf-change-privacy');
+   if(link&&!link.onclick){
+    link.hidden=false;
+    link.onclick=()=>{stopMeasurement();fc.showRevocationMessage();};
+   }
+  });
+ }});
+ if(document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'))return;
  const script=document.createElement('script');
  script.async=true;
- script.referrerPolicy='no-referrer';
- script.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;
+ script.crossOrigin='anonymous';
+ script.referrerPolicy='strict-origin-when-cross-origin';
+ script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8770030989673919';
  document.head.appendChild(script);
 }
 window.WFTrack=function(event){
- if(!enabled||!allowedEvents.has(event))return false;
+ if(!measuring||!allowedEvents.has(event))return false;
  window.dataLayer.push({event:'wf_'+event,wf_page_path:cleanPath,wf_page_type:pageType});
  return true;
 };
@@ -86,4 +147,5 @@ document.addEventListener('click',e=>{
   }
  }else if(['maps.google.com','www.google.com','maps.app.goo.gl'].includes(url.hostname)&&/map/.test(url.pathname))window.WFTrack('maps_open');
 },true);
+if(enabled)startMessaging();
 })();
