@@ -5,13 +5,7 @@ if(window.__wfMeasurementInstalled)return;
 window.__wfMeasurementInstalled=true;
 const production=location.protocol==='https:'&&['www.wallnfloor.com','wallnfloor.com'].includes(location.hostname);
 const GTM_ID='GTM-MC8M8FPG';
-// Read existing refusals without creating a new consent record.
-function optedOut(){
- if(navigator.globalPrivacyControl===true||location.hash==='#essential-only')return true;
- try{return JSON.parse(localStorage.getItem('wf_consent_v3')||'null')?.choice==='essential';}
- catch{return true;}
-}
-const enabled=production&&!optedOut();
+const enabled=production&&navigator.globalPrivacyControl!==true;
 const allowedEvents=new Set(['motion_enable_click','calculator_start','gallery_open','get_quote_click','product_view','whatsapp_click','phone_click','email_click','consultation_whatsapp_open','calculator_estimate_generated','calculator_quote_click','maps_open']);
 const cleanPath=/^\/[a-z0-9-]+\.html$/i.test(location.pathname)?location.pathname:'/';
 const pageType=cleanPath.endsWith('-calculator.html')?'calculator':cleanPath.startsWith('/blog-')?'article':cleanPath==='/blog.html'?'journal':cleanPath==='/contact-us.html'?'contact':cleanPath==='/'||cleanPath==='/index.html'?'home':'other';
@@ -37,8 +31,6 @@ if(enabled){
  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
  // No advertising, no region lookup service and no synthetic user grant.
  const adsOff={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
- const restricted=['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
- window.gtag('consent','default',{...adsOff,region:restricted,analytics_storage:'denied'});
  window.gtag('consent','default',adsOff);
  window.gtag('set','ads_data_redaction',true);
  window.gtag('set','allow_google_signals',false);
@@ -51,10 +43,8 @@ if(enabled){
  script.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;
  document.head.appendChild(script);
 }
-window.addEventListener('storage',e=>{if(enabled&&(e.key==='wf_consent_v3'||e.key===null)&&optedOut())location.reload();});
-window.addEventListener('pageshow',e=>{if(e.persisted&&enabled&&optedOut())location.reload();});
 window.WFTrack=function(event){
- if(!enabled||optedOut()||!allowedEvents.has(event))return false;
+ if(!enabled||!allowedEvents.has(event))return false;
  window.dataLayer.push({event:'wf_'+event,wf_page_path:cleanPath,wf_page_type:pageType});
  return true;
 };
