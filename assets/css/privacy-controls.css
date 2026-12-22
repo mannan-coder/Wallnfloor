@@ -219,3 +219,20 @@ html body .wf-mobile-drawer .wf-drawer-categories-grid>a:focus-visible{outline:2
  .wf-header-actions>*+*,.wf-collection-breadcrumb>*+*,.wf-detail-hero-actions>a+a{margin-left:6px}
  @media(max-width:380px){.wf-header-actions>*+*{margin-left:2px}}
 }
+
+/* Compact, dismissible consent bar. Keep end-of-page controls reachable. */
+html {scroll-padding-bottom:var(--wf-banner-height,0px)}
+body::after {content:"";display:block;height:var(--wf-banner-height,0px);flex-shrink:0}
+html body #wf-cookie-banner.wf-compact {padding:9px 48px calc(9px + env(safe-area-inset-bottom,0px)) 16px!important;max-height:75vh}
+#wf-cookie-banner .wf-consent-inner {width:100%;max-width:1120px;gap:8px 16px}
+#wf-cookie-banner .wf-consent-copy {display:flex;align-items:center;flex-wrap:wrap;gap:2px 16px}
+#wf-cookie-banner .wf-consent-copy h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+html body #wf-cookie-banner .wf-consent-copy p {font-size:14px!important;line-height:1.35!important;margin:0!important}
+#wf-cookie-banner .wf-consent-links {gap:12px}
+html body #wf-cookie-banner .wf-cookie-actions button {min-height:40px!important;padding:6px 10px!important;font-size:14px!important;white-space:normal!important}
+html body #wf-cookie-banner button.wf-dismiss {position:absolute;right:4px;top:4px;background:transparent!important;border:none!important;color:#fff!important;font:24px/1 sans-serif!important;width:40px;height:40px;min-width:0!important;padding:0!important;cursor:pointer}
+@media(max-width:767px){
+ html body #wf-cookie-banner.wf-compact {padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))!important}
+ #wf-cookie-banner .wf-consent-copy {padding-right:32px}
+ html body #wf-cookie-banner .wf-cookie-actions {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+}

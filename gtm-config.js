@@ -39,27 +39,29 @@ window.WFTrack=function(event){
  return true;
 };
 choice=readChoice();if(choice)apply(choice);
-window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(next===choice)return;const reload=loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else if(!next)openBanner(false);else document.getElementById('wf-cookie-banner')?.remove();});
+window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(next===choice)return;const reload=loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else if(!next)openBanner(false);else document.getElementById('wf-cookie-banner')?.dispatchEvent(new Event('wf-close'));});
 /* Shared consent UI: approved full-width banner; storage and analytics permissions unchanged. */
 function getSettings(){return [...document.querySelectorAll('[data-wf-cookie-settings],.wf-consent-footer-link')].find(n=>!n.closest('x-dc'));}
 function make(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
+const dismissedKey='wf_banner_hidden';
 function openBanner(manual){
+ if(!manual){try{if(sessionStorage.getItem(dismissedKey)==='1')return;}catch{}}
  const existing=document.getElementById('wf-cookie-banner');
  if(existing){if(manual)existing.querySelector('.wf-cookie-choice')?.focus();return;}
- const box=make('section','','wf-cookie-banner');box.id='wf-cookie-banner';box.setAttribute('aria-labelledby','wf-cookie-title');box.setAttribute('role','region');
+ const box=make('section','','wf-cookie-banner');box.id='wf-cookie-banner';box.classList.add('wf-compact');box.setAttribute('aria-labelledby','wf-cookie-title');box.setAttribute('role','region');
  const inner=make('div','','wf-consent-inner'),copy=make('div','','wf-consent-copy');
  const title=make('h2','Your privacy matters');title.id='wf-cookie-title';copy.append(title);
- copy.append(make('p','We use essential storage to remember your choices and optional analytics to improve your experience. Advertising is currently inactive.'));
- const policy=make('a','Privacy policy');policy.href='privacy-policy.html';
- const customize=make('button','Cookie preferences','wf-consent-text');customize.type='button';customize.setAttribute('aria-expanded','false');customize.setAttribute('aria-controls','wf-consent-preferences');
+ copy.append(make('p','Allow Google Analytics cookies to help us improve the site?'));
+ const policy=make('a','Privacy policy');policy.href='/privacy-policy.html';
+ const customize=make('button','Preferences','wf-consent-text');customize.type='button';customize.setAttribute('aria-expanded','false');customize.setAttribute('aria-controls','wf-consent-preferences');
  const links=make('div','','wf-consent-links');links.append(policy,customize);copy.append(links);
  const actions=make('div','','wf-cookie-actions');
  function finish(value){
    const reload=loaded&&value==='essential';
-   save(value);if(value==='essential')clearAnalytics();apply(value);box.remove();
+   save(value);if(value==='essential')clearAnalytics();apply(value);removeBar();
    if(manual)getSettings()?.focus();if(reload)location.reload();
  }
- for(const [label,value] of [['Essential only','essential'],['Accept all','analytics']]){
+ for(const [label,value] of [['Essential only','essential'],['Allow analytics','analytics']]){
   const btn=make('button',label,'wf-cookie-choice');btn.type='button';btn.addEventListener('click',()=>finish(value));actions.append(btn);
  }
  const prefs=make('div','','wf-consent-preferences');prefs.id='wf-consent-preferences';prefs.hidden=true;
@@ -71,7 +73,23 @@ function openBanner(manual){
  saveBtn.addEventListener('click',()=>finish(checkbox.checked?'analytics':'essential'));
  prefs.append(essential,optional,saveBtn);
  customize.addEventListener('click',()=>{prefs.hidden=!prefs.hidden;customize.setAttribute('aria-expanded',String(!prefs.hidden));});
- inner.append(copy,actions,prefs);box.append(inner);document.body.append(box);
+ const close=make('button','×','wf-dismiss');
+ close.type='button';close.setAttribute('aria-label','Close without changing settings');
+ function removeBar(){
+   observer?.disconnect();box.remove();
+   document.documentElement.style.removeProperty('--wf-banner-height');
+ }
+ function dismiss(){
+   try{sessionStorage.setItem(dismissedKey,'1');}catch{}
+   removeBar();if(manual)getSettings()?.focus();
+ }
+ close.addEventListener('click',dismiss);
+ box.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss();});
+ inner.append(copy,actions,prefs);box.append(inner,close);document.body.append(box);
+ const resize=()=>document.documentElement.style.setProperty('--wf-banner-height',box.offsetHeight+'px');
+ const observer=window.ResizeObserver?new ResizeObserver(resize):null;
+ observer?.observe(box);resize();
+ box.addEventListener('wf-close',removeBar);
  if(manual)actions.querySelector('button')?.focus();
 }
 function init(){
