@@ -30,13 +30,23 @@ function referringOrigin(){
   return url.origin+'/';
  }catch{return '';}
 }
+// Only public campaign labels belong in UTM fields. Drop click IDs, form data and fragments.
+function campaignLocation(){
+ const page=new URL(location.origin+cleanPath);
+ const input=new URL(location.href).searchParams;
+ for(const key of ['utm_source','utm_medium','utm_campaign']){
+  const value=input.get(key);
+  if(value && /^[a-z][a-z0-9_-]{0,63}$/i.test(value) && !/\d{7}/.test(value))page.searchParams.set(key,value);
+ }
+ return page.href;
+}
 function apply(value){
  choice=value;
  const granted=production&&value==='analytics';
  if(value!==null||loaded)window.gtag('consent','update',{...denied,analytics_storage:granted?'granted':'denied'});
  const limited=advanced && value===null;
  if(granted||limited){
-  window.gtag('set',{page_location:location.origin+cleanPath,page_referrer:granted?referringOrigin():''});
+  window.gtag('set',{page_location:campaignLocation(),page_referrer:granted?referringOrigin():''});
  }
  if((granted||limited)&&!loaded){
   loaded=true;

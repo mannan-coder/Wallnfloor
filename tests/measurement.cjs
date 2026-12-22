@@ -46,13 +46,15 @@ console.log(tests,'consent, privacy and duplicate-load cases passed')
 for(const host of ['www.wallnfloor.com','wallnfloor.com']){
  for(const path of ['/','/blog.html','/interior-cost-calculator.html']){
   const scripts=[]
-  const ctx={navigator:{},URL,location:new URL('https://'+host+path+'?text=secret#fragment'),
+  const ctx={navigator:{},URL,location:new URL('https://'+host+path+'?text=secret&utm_source=facebook&utm_medium=paid_social&utm_campaign=interior_design&fbclid=secret&utm_term=secret#fragment'),
    localStorage:{getItem:()=>null},addEventListener(){},
    document:{querySelector:()=>null,readyState:'loading',addEventListener(){},createElement:()=>({}),head:{appendChild:s=>scripts.push(s.src)}}}
   ctx.window=ctx
   vm.runInNewContext(source.replace('function apply(value){','window.change=apply;function apply(value){'),ctx)
   assert.equal(scripts.length,1)
   assert.equal(ctx.WFTrack('get_quote_click'),false)
+  const expected='https://'+host+path+'?utm_source=facebook&utm_medium=paid_social&utm_campaign=interior_design'
+  assert.equal(ctx.dataLayer.find(x=>x[1]?.page_location)[1].page_location,expected)
   ctx.change('analytics')
   assert.equal(ctx.WFTrack('get_quote_click'),true)
   ctx.change('essential')
