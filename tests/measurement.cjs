@@ -72,7 +72,7 @@ function managed(saved,gpc=false){
  const scripts=[]
  const ctx={URL,location:new URL('https://www.wallnfloor.com/blog.html'),navigator:{globalPrivacyControl:gpc},addEventListener(){},
  localStorage:{getItem:()=>JSON.stringify({at:Date.now(),choice:saved})},
- document:{cookie:'',readyState:'loading',addEventListener(){},getElementById(){},querySelector(){return null},head:{appendChild:s=>scripts.push(s)},createElement:()=>({})}}
+ document:{body:{},cookie:'',readyState:'loading',addEventListener(){},getElementById(){return null},querySelector(){return null},head:{appendChild:s=>scripts.push(s)},createElement:()=>({})}}
  ctx.window=ctx
  vm.runInNewContext(raw.replace('let started=false,productSent=false;', 'let started=false,productSent=false;startConsent();'),ctx)
  const signal=value=>{
@@ -102,3 +102,11 @@ const blocked=managed(null)
 blocked.scripts[0].onerror()
 assert.equal(blocked.ctx.WFTrack('email_click'),false)
 console.log('Managed consent callbacks, refusal, withdrawal, GPC, fallback and saved preference passed')
+
+assert.equal(blocked.scripts.length,1)
+assert.ok(!raw.includes('openBanner(false)'))
+const refused=managed('analytics')
+refused.signal(2)
+assert.equal(refused.scripts.length,1)
+assert.equal(refused.ctx.WFTrack('email_click'),false)
+console.log('No automatic local popup, script failure and previous-choice override passed')

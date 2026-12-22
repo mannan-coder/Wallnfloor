@@ -4,7 +4,7 @@ Publish the changed public HTML, JS and CSS files only. Keep tools, logs, tests 
 
 ## Baseline
 
-Google Tag Manager starts with denied storage on first visits worldwide unless Global Privacy Control is on. A saved Essential only choice prevents loading. No action or dismissal leaves analytics storage denied. Check existing hosting reports independently. For Apache combined logs from this host only, run python tools/count_page_requests.py access.log > daily.csv locally. Compare equal complete weeks in the same timezone. Counts include repeat requests and can include unrecognised bots. Never add them to GA4 users.
+Google Tag Manager waits for the Google CMP result. Storage defaults to denied. A saved Essential only choice prevents loading. No action or dismissal leaves analytics storage denied. Check existing hosting reports independently. For Apache combined logs from this host only, run python tools/count_page_requests.py access.log > daily.csv locally. Compare equal complete weeks in the same timezone. Counts include repeat requests and can include unrecognised bots. Never add them to GA4 users.
 
 ## GTM-MC8M8FPG
 
@@ -20,7 +20,7 @@ Require analytics_storage granted. Pass only wf_page_path and wf_page_type from 
 
 Staging only. Keep Auto ads off until advertising is approved and separately enabled. Before deployment configure a European message for wallnfloor.com in AdSense Privacy & messaging, with consent, decline and manage options. Enable both advertising and analytics consent mode support. Review account-wide effects first. The website loads the publisher script. Do not add a second copy in GTM. Never deploy while the message is unconfigured. Test the published message and footer control on the target site.
 
-The site waits for Google's consent result. No response or unconfigured analytics keeps GTM off. An inapplicable European message is not a grant. It routes to the site banner. Script load failure uses that same fallback. Prior site refusals prevent automatic startup. No regional auto-grants. Verify Google consent and withdrawal in Tag Assistant, check opt-out persistence, check a single page_view per navigation, confirm no customer information in outbound events, and test non-European fallback and GPC. Roll back the three public files together to ff49bb5 if consent messaging fails.
+The site waits for Google's consent result. No response or unconfigured analytics keeps GTM off. An inapplicable European message is not a grant. It allows limited measurement and manual footer controls only, unless the visitor has already opted in. A script load failure does not start automatic measurement. Prior site refusals prevent automatic startup. No regional auto-grants. Verify Google consent and withdrawal in Tag Assistant, check opt-out persistence, check a single page_view per navigation, confirm no customer information in outbound events, and test non-European fallback and GPC. Roll back the three public files together to ff49bb5 if consent messaging fails.
  
 ## Offline diagnosis
 

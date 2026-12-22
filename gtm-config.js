@@ -75,7 +75,7 @@ function localControls(){
  choice=location.hash==='#essential-only'?'essential':readChoice();
  if(choice||advanced)apply(choice);
  if(document.body){
-  if(settingsRequested||!choice)openBanner(settingsRequested);
+  if(settingsRequested)openBanner(true);
   productView();
  }
 }
@@ -112,7 +112,13 @@ function startGoogle(){
  const script=document.createElement('script');
  script.async=true;script.crossOrigin='anonymous';
  script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8770030989673919';
- script.onerror=localControls;
+ script.onerror=()=>{
+  // A blocked provider cannot establish which region applies. Don't start
+  // measurement on the basis of an error or an old regional choice.
+  if(owner!=='pending')return;
+  owner='site';
+  if(settingsRequested)openBanner(true);
+ };
  document.head.appendChild(script);
 }
 function startConsent(){
@@ -133,14 +139,14 @@ window.addEventListener('pageshow',e=>{
  if(e.persisted && owner!=='site'){location.reload();return;}
  if(e.persisted && readChoice()!==choice)location.reload();
 });
-window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(owner!=='site'){if(next==='essential'){clearAnalytics();location.reload();}return;}if(next===choice)return;const reload=loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else if(!next)openBanner(false);else document.getElementById('wf-cookie-banner')?.dispatchEvent(new Event('wf-close'));});
+window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(owner!=='site'){if(next==='essential'){clearAnalytics();location.reload();}return;}if(next===choice)return;const reload=loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else document.getElementById('wf-cookie-banner')?.dispatchEvent(new Event('wf-close'));});
 /* Optional analytics. Dismissing the prompt leaves consent unchanged. */
 function getSettings(){return [...document.querySelectorAll('[data-wf-cookie-settings],.wf-consent-footer-link')].find(n=>!n.closest('x-dc'));}
 function make(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
-const dismissedKey='wf_banner_hidden';
+// Local controls open only from the visitor's Cookie settings action.
 function openBanner(manual){
+ if(!manual)return;
  if(owner!=='site'){
-  if(!manual)return;
   settingsRequested=true;
   if(owner==='google'&&typeof window.googlefc?.showRevocationMessage==='function'){
    apply('essential');clearAnalytics();
@@ -150,13 +156,12 @@ function openBanner(manual){
   }
   return;
  }
- if(!manual){try{if(sessionStorage.getItem(dismissedKey)==='1')return;}catch{}}
  const existing=document.getElementById('wf-cookie-banner');
  if(existing){if(manual)existing.querySelector('.wf-cookie-choice')?.focus();return;}
  const box=make('section','','wf-cookie-banner');box.id='wf-cookie-banner';box.classList.add('wf-compact');box.setAttribute('aria-labelledby','wf-cookie-title');box.setAttribute('role','region');
  const inner=make('div','','wf-consent-inner'),copy=make('div','','wf-consent-copy');
  const title=make('h2','Your privacy matters');title.id='wf-cookie-title';copy.append(title);
- copy.append(make('p',advanced&&choice===null?limitedNotice:'Use Google Analytics cookies to measure visits?'));
+ copy.append(make('p',loaded&&choice===null?limitedNotice:'Use Google Analytics cookies to measure visits?'));
  const policy=make('a','Privacy policy');policy.href='/privacy-policy.html';
  const customize=make('button','Preferences','wf-consent-text');customize.type='button';customize.setAttribute('aria-expanded','false');customize.setAttribute('aria-controls','wf-consent-preferences');
  const links=make('div','','wf-consent-links');links.append(policy,customize);copy.append(links);
@@ -200,7 +205,6 @@ function openBanner(manual){
    document.documentElement.style.removeProperty('--wf-banner-height');
  }
  function dismiss(){
-   try{sessionStorage.setItem(dismissedKey,'1');}catch{}
    removeBar();if(manual)getSettings()?.focus();
  }
  close.addEventListener('click',dismiss);
