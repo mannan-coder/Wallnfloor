@@ -3,15 +3,13 @@
 'use strict';
 if(window.__wfMeasurementInstalled)return;
 window.__wfMeasurementInstalled=true;
-const production=location.protocol==='https:'&&location.hostname==='www.wallnfloor.com';
+const production=location.protocol==='https:'&&['www.wallnfloor.com','wallnfloor.com'].includes(location.hostname);
 const key='wf_consent_v3', lifetime=180*86400000, GTM_ID='GTM-MC8M8FPG';
 const denied={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'};
-// Trusted edge may mark eligible responses after a region and container review.
-// Never derive consent from language, timezone or a URL parameter.
-let advanced=production && navigator.globalPrivacyControl!==true &&
- document.querySelector('meta[name="wf-measurement"]')?.content==='advanced-reviewed';
+// Same consent defaults worldwide. Never infer a grant from a visit.
+const advanced=production && navigator.globalPrivacyControl!==true;
 const allowedEvents=new Set(['motion_enable_click','calculator_start','gallery_open','get_quote_click','product_view','whatsapp_click','phone_click','email_click','consultation_whatsapp_open','calculator_estimate_generated','calculator_quote_click','maps_open']);
-const cleanPath=location.pathname==='/'?'/':location.pathname.replace(/[^a-zA-Z0-9/_.-]/g,'').slice(0,160);
+const cleanPath=/^\/[a-z0-9-]+\.html$/i.test(location.pathname)?location.pathname:'/';
 const pageType=cleanPath.endsWith('-calculator.html')?'calculator':cleanPath.startsWith('/blog-')?'article':cleanPath==='/blog.html'?'journal':cleanPath==='/contact-us.html'?'contact':cleanPath==='/'||cleanPath==='/index.html'?'home':'other';
 let choice=null,loaded=false;
 window.dataLayer=window.dataLayer||[];
@@ -35,7 +33,7 @@ function referringOrigin(){
 function apply(value){
  choice=value;
  const granted=production&&value==='analytics';
- window.gtag('consent','update',{...denied,analytics_storage:granted?'granted':'denied'});
+ if(value!==null||loaded)window.gtag('consent','update',{...denied,analytics_storage:granted?'granted':'denied'});
  const limited=advanced && value===null;
  if(granted||limited){
   window.gtag('set',{page_location:location.origin+cleanPath,page_referrer:granted?referringOrigin():''});
@@ -59,26 +57,7 @@ window.WFTrack=function(event){
  return true;
 };
 choice=location.hash==='#essential-only'?'essential':readChoice();if(choice||advanced)apply(choice);
-const limitedNotice='Limited measurement is on without analytics cookies. Allow Google Analytics cookies?';
-async function checkRegion(){
- if(!production||choice!==null||advanced||navigator.globalPrivacyControl===true||typeof fetch!=='function')return;
- try{
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),2000);
-  let result;
-  try{
-   const response=await fetch('/wf-region.php',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal});
-   if(!response.ok||!response.headers.get('content-type')?.startsWith('application/json'))return;
-   result=await response.json();
-  }finally{clearTimeout(timer);}
-  if(result?.limited!==true||choice!==null||readChoice()||loaded||navigator.globalPrivacyControl===true)return;
-  const notice=document.querySelector('#wf-cookie-banner .wf-consent-copy p');
-  if(!notice)return;
-  notice.textContent=limitedNotice;
-  advanced=true;
-  apply(null);
- }catch{/* Unavailable region service keeps the opt-in default. */}
-}
+const limitedNotice='Limited signals go to Google. Allow analytics cookies?';
 let started=false,productSent=false;
 function productView(){
  if(!productSent && document.querySelector('.wf-detail-flow'))productSent=window.WFTrack('product_view');
@@ -109,7 +88,10 @@ function openBanner(manual){
  function finish(value){
    const reload=loaded&&value==='essential';
    save(value);if(value==='essential')clearAnalytics();apply(value);removeBar();productView();
-   if(manual)getSettings()?.focus();if(reload){if(readChoice()!==value)location.replace(location.pathname+"#essential-only");else location.reload();}
+   if(manual)getSettings()?.focus();if(reload){
+    if(readChoice()!==value)location.replace(location.pathname+'#essential-only');
+    else location.reload();
+   }
  }
  for(const [label,value] of [['Essential only','essential'],['Allow analytics','analytics']]){
   const btn=make('button',label,'wf-cookie-choice');btn.type='button';btn.addEventListener('click',()=>finish(value));actions.append(btn);
@@ -138,7 +120,7 @@ function openBanner(manual){
  inner.append(copy,actions,prefs);box.append(inner,close);document.body.append(box);
  const resize=()=>document.documentElement.style.setProperty('--wf-banner-height',box.offsetHeight+'px');
  const observer=window.ResizeObserver?new ResizeObserver(resize):null;
- observer?.observe(box);resize();checkRegion();
+ observer?.observe(box);resize();
  box.addEventListener('wf-close',removeBar);
  if(manual)actions.querySelector('button')?.focus();
 }

@@ -2,15 +2,15 @@
 const vm=require('node:vm'),assert=require('node:assert/strict'),fs=require('node:fs')
 const source=fs.readFileSync(require('node:path').join(__dirname,'../gtm-config.js'),'utf8')
 let tests=0
-for(const state of ['default','reviewed','gpc','local']){
+for(const state of ['default','bare','gpc','local']){
  for(const choice of [null,'essential','analytics','expired']){
   for(const referrer of ['https://www.google.com/search?q=private','', 'javascript:void(0)']){
    const scripts=[]
-   const origin=state==='local'?'http://127.0.0.1':'https://www.wallnfloor.com'
+   const origin=state==='local'?'http://127.0.0.1':state==='bare'?'https://wallnfloor.com':'https://www.wallnfloor.com'
    const ctx={
     navigator:{globalPrivacyControl:state==='gpc'},location:new URL(origin+'/blog.html?private=yes'),URL,
     document:{
-     querySelector(){return state==='default'?null:{content:'advanced-reviewed'}},
+     querySelector(){return null},
      referrer,readyState:'loading',addEventListener(){},createElement(){return {}},
      head:{appendChild(el){scripts.push(el.src)}}
     },
@@ -21,8 +21,13 @@ for(const state of ['default','reviewed','gpc','local']){
    vm.runInNewContext(source,ctx)
    vm.runInNewContext(source,ctx)
    const permitted=choice==='analytics'&&state!=='local'
-   assert.equal(scripts.length,Number(permitted||(state==='reviewed'&&choice!=='essential')))
+   assert.equal(scripts.length,Number(permitted||(['default','bare'].includes(state)&&choice!=='essential')))
    assert.equal(ctx.dataLayer[0][2].analytics_storage,'denied')
+   assert.equal(ctx.dataLayer[0][0],'consent')
+   for(const command of ctx.dataLayer.filter(x=>x[0]==='consent')){
+    for(const key of ['ad_storage','ad_user_data','ad_personalization'])assert.equal(command[2][key],'denied')
+    if(!permitted)assert.equal(command[2].analytics_storage,'denied')
+   }
    assert.equal(ctx.WFTrack('calculator_start'),permitted)
    assert.equal(ctx.WFTrack('anything_else'),false)
    if(scripts.length){
@@ -37,35 +42,24 @@ for(const state of ['default','reviewed','gpc','local']){
  }
 }
 console.log(tests,'consent, privacy and duplicate-load cases passed')
-async function region(mode){
- const scripts=[],notice={},requests=[]
- const ctx={URL,AbortController,setTimeout,clearTimeout,navigator:{globalPrivacyControl:mode==='gpc'},
- location:new URL('https://www.wallnfloor.com/?phone=secret'),
- localStorage:{getItem:()=>null},addEventListener(){},
- document:{readyState:'loading',addEventListener(){},querySelector:s=>s.startsWith('#')&&mode!=='closed'?notice:null,
- createElement:()=>({}),head:{appendChild:s=>scripts.push(s.src)}},
- fetch:async(url,opts)=>{
-  requests.push(url)
-  assert.equal(opts.credentials,'omit')
-  if(mode==='failure')throw Error()
-  return {ok:mode!=='404',headers:{get:()=>mode==='html'?'text/html':'application/json'},json:async()=>({limited:mode!=='unknown'})}
- }}
- ctx.window=ctx
- vm.createContext(ctx)
- vm.runInContext(source.replace('async function checkRegion(){','window.run=checkRegion;window.choose=apply;async function checkRegion(){'),ctx)
- const pending=ctx.run()
- if(mode==='reject')ctx.choose('essential')
- if(mode==='accept')ctx.choose('analytics')
- await pending
- assert.equal(requests.length,mode==='gpc'?0:1)
- assert.equal(scripts.length,Number(['pk','accept'].includes(mode)))
- if(mode==='pk'){
-  assert.match(notice.textContent,/Limited measurement/)
-  assert.equal(ctx.WFTrack('phone_click'),false)
-  assert.equal(ctx.dataLayer.some(x=>x[2]?.analytics_storage==='granted'),false)
-  ctx.choose('analytics')
+// Exercise the same consent transitions used by the live controls, without Google.
+for(const host of ['www.wallnfloor.com','wallnfloor.com']){
+ for(const path of ['/','/blog.html','/interior-cost-calculator.html']){
+  const scripts=[]
+  const ctx={navigator:{},URL,location:new URL('https://'+host+path+'?text=secret#fragment'),
+   localStorage:{getItem:()=>null},addEventListener(){},
+   document:{querySelector:()=>null,readyState:'loading',addEventListener(){},createElement:()=>({}),head:{appendChild:s=>scripts.push(s.src)}}}
+  ctx.window=ctx
+  vm.runInNewContext(source.replace('function apply(value){','window.change=apply;function apply(value){'),ctx)
   assert.equal(scripts.length,1)
+  assert.equal(ctx.WFTrack('get_quote_click'),false)
+  ctx.change('analytics')
+  assert.equal(ctx.WFTrack('get_quote_click'),true)
+  ctx.change('essential')
+  assert.equal(ctx.WFTrack('get_quote_click'),false)
+  assert.equal(scripts.length,1)
+  assert.equal(ctx.dataLayer.filter(x=>x[0]==='consent').map(x=>x[2].analytics_storage).join(','),'denied,granted,denied')
+  assert.ok(!JSON.stringify(ctx.dataLayer).includes('secret'))
  }
- assert.ok(!JSON.stringify(ctx.dataLayer).includes('secret'))
 }
-Promise.all(['pk','accept','reject','unknown','closed','html','404','failure','gpc'].map(region)).then(()=>console.log('9 region cases passed'))
+console.log('6 consent transition cases passed')
