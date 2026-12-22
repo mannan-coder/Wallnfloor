@@ -29,3 +29,7 @@ No ads are enabled. After approval use AdSense Privacy & messaging, configure th
 Open tools/traffic.html locally in Chrome. Use uncompressed Apache combined logs or CSV with ISO dates and full GET request lines. Validate parsed totals against the original export. Exclude partial days, overlap, bot requests and development visits. Google referrals are a subset, not Search Console clicks. Do not share raw IP or query logs.
 
 Run py tools/gtm_review.py container.json against a local export of the published container. This reports review candidates, not a conclusive duplicate count. Keep both the export and this tool off the public server.
+
+## Hostinger regional option
+
+Before rollout preview the reviewed GTM workspace, disable automatic form and outbound URL capture if it sends personal data, and confirm the published version has only the intended tags. Confirm that limited measurement is appropriate for the audience. Upload the two policy pages and gtm-config.js, then wf-region.php last. Use HTTPS www only. Purge CDN and LiteSpeed caches and exclude /wf-region.php from all caching. The PHP endpoint accepts only server GeoIP variables GEOIP_COUNTRY_CODE or GEOIP2_COUNTRY_CODE for Pakistan. It does not accept browser country hints, query parameters or proxy country headers. If PHP or GeoIP is unavailable, keep basic mode. Test /wf-region.php in Pakistan for {"limited":true} and outside Pakistan for false. Never hardcode true. Remove the PHP endpoint to disable regional rollout. Do not enable the separate edge marker at the same time.
