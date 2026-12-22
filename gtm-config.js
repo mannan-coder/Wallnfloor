@@ -1,16 +1,25 @@
-/* Wall & Floor: basic analytics consent; advertising deliberately disabled. */
+/* Wall & Floor: consent-aware measurement; advertising deliberately disabled. */
 (function(){
 'use strict';
+if(window.__wfMeasurementInstalled)return;
+window.__wfMeasurementInstalled=true;
 const production=location.protocol==='https:'&&location.hostname==='www.wallnfloor.com';
 const key='wf_consent_v3', lifetime=180*86400000, GTM_ID='GTM-MC8M8FPG';
 const denied={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'};
-const allowedEvents=new Set(['whatsapp_click','phone_click','email_click','consultation_whatsapp_open','calculator_estimate_generated','calculator_quote_click','maps_open']);
+// Trusted edge may mark eligible responses after a region and container review.
+// Never derive consent from language, timezone or a URL parameter.
+const advanced=production && navigator.globalPrivacyControl!==true &&
+ document.querySelector('meta[name="wf-measurement"]')?.content==='advanced-reviewed';
+const allowedEvents=new Set(['motion_enable_click','calculator_start','gallery_open','get_quote_click','product_view','whatsapp_click','phone_click','email_click','consultation_whatsapp_open','calculator_estimate_generated','calculator_quote_click','maps_open']);
 const cleanPath=location.pathname==='/'?'/':location.pathname.replace(/[^a-zA-Z0-9/_.-]/g,'').slice(0,160);
 const pageType=cleanPath.endsWith('-calculator.html')?'calculator':cleanPath.startsWith('/blog-')?'article':cleanPath==='/blog.html'?'journal':cleanPath==='/contact-us.html'?'contact':cleanPath==='/'||cleanPath==='/index.html'?'home':'other';
 let choice=null,loaded=false;
 window.dataLayer=window.dataLayer||[];
 window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
 window.gtag('consent','default',denied);
+window.gtag('set','ads_data_redaction',true);
+window.gtag('set','allow_google_signals',false);
+window.gtag('set','allow_ad_personalization_signals',false);
 function readChoice(){
  try{const x=JSON.parse(localStorage.getItem(key)||'null');return x&&['essential','analytics'].includes(x.choice)&&Number.isFinite(x.at)&&x.at<=Date.now()&&Date.now()-x.at<lifetime?x.choice:null;}catch{return null;}
 }
@@ -27,11 +36,13 @@ function apply(value){
  choice=value;
  const granted=production&&value==='analytics';
  window.gtag('consent','update',{...denied,analytics_storage:granted?'granted':'denied'});
- if(granted&&!loaded){
+ if(granted||advanced){
+  window.gtag('set',{page_location:location.origin+cleanPath,page_referrer:granted?referringOrigin():''});
+ }
+ if((granted||advanced)&&!loaded){
   loaded=true;
-  window.gtag('set',{page_location:location.origin+cleanPath,page_referrer:referringOrigin()});
   window.dataLayer.push({wf_page_path:cleanPath,wf_page_type:pageType,'gtm.start':Date.now(),event:'gtm.js'});
-  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.appendChild(s);
+  const s=document.createElement('script');s.async=true;s.referrerPolicy='no-referrer';s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.appendChild(s);
  }
 }
 function clearAnalytics(){
@@ -46,8 +57,18 @@ window.WFTrack=function(event){
  window.dataLayer.push({event:'wf_'+event,wf_page_path:cleanPath,wf_page_type:pageType});
  return true;
 };
-choice=readChoice();if(choice)apply(choice);
-window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(next===choice)return;const reload=loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else if(!next)openBanner(false);else document.getElementById('wf-cookie-banner')?.dispatchEvent(new Event('wf-close'));});
+choice=readChoice();if(choice||advanced)apply(choice);
+let started=false,productSent=false;
+function productView(){
+ if(!productSent && document.querySelector('.wf-detail-flow'))productSent=window.WFTrack('product_view');
+}
+document.addEventListener('input',e=>{
+ if(!started && e.isTrusted && e.target instanceof Element && e.target.closest('.wf-estimator'))started=window.WFTrack('calculator_start');
+},true);
+window.addEventListener('pageshow',e=>{
+ if(e.persisted && readChoice()!==choice)location.reload();
+});
+window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;const next=readChoice();if(next===choice)return;const reload=choice==='analytics'&&loaded&&next!=='analytics';if(next==='essential'||!next)clearAnalytics();apply(next);if(reload)location.reload();else if(!next)openBanner(false);else document.getElementById('wf-cookie-banner')?.dispatchEvent(new Event('wf-close'));});
 /* Optional analytics. Dismissing the prompt leaves consent unchanged. */
 function getSettings(){return [...document.querySelectorAll('[data-wf-cookie-settings],.wf-consent-footer-link')].find(n=>!n.closest('x-dc'));}
 function make(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
@@ -59,14 +80,14 @@ function openBanner(manual){
  const box=make('section','','wf-cookie-banner');box.id='wf-cookie-banner';box.classList.add('wf-compact');box.setAttribute('aria-labelledby','wf-cookie-title');box.setAttribute('role','region');
  const inner=make('div','','wf-consent-inner'),copy=make('div','','wf-consent-copy');
  const title=make('h2','Your privacy matters');title.id='wf-cookie-title';copy.append(title);
- copy.append(make('p','Use Google Analytics cookies to measure visits?'));
+ copy.append(make('p',advanced?'Limited measurement is on without analytics cookies. Allow Google Analytics cookies?':'Use Google Analytics cookies to measure visits?'));
  const policy=make('a','Privacy policy');policy.href='/privacy-policy.html';
  const customize=make('button','Preferences','wf-consent-text');customize.type='button';customize.setAttribute('aria-expanded','false');customize.setAttribute('aria-controls','wf-consent-preferences');
  const links=make('div','','wf-consent-links');links.append(policy,customize);copy.append(links);
  const actions=make('div','','wf-cookie-actions');
  function finish(value){
-   const reload=loaded&&value==='essential';
-   save(value);if(value==='essential')clearAnalytics();apply(value);removeBar();
+   const reload=choice==='analytics'&&loaded&&value==='essential';
+   save(value);if(value==='essential')clearAnalytics();apply(value);removeBar();productView();
    if(manual)getSettings()?.focus();if(reload)location.reload();
  }
  for(const [label,value] of [['Essential only','essential'],['Allow analytics','analytics']]){
@@ -119,8 +140,13 @@ function init(){
    if(!fallback.isConnected)document.body.append(fallback);
   }
  }
- new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
- place();if(!choice)openBanner(false);
+ // Observe only until the rendered footer is available.
+ const footerObserver=new MutationObserver(()=>{
+  place();
+  if(getSettings()?.closest('footer'))footerObserver.disconnect();
+ });
+ if(!getSettings()?.closest('footer'))footerObserver.observe(document.body,{childList:true,subtree:true});
+ place();productView();if(!choice)openBanner(false);
 }
 document.addEventListener('click',e=>{
  const target=e.target instanceof Element?e.target.closest('[data-wf-cookie-settings],.wf-consent-footer-link'):null;
@@ -129,6 +155,8 @@ document.addEventListener('click',e=>{
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 document.addEventListener('click',e=>{
  const el=e.target instanceof Element?e.target:null;if(!el)return;
+ if(el.closest('#wf-motion-toggle[aria-pressed=false]'))window.WFTrack('motion_enable_click');
+ if(el.closest('.wf-info-gallery button,.wf-info-gallery a,.wf-gallery-open'))window.WFTrack('gallery_open');
  const map=el.closest('[data-wf-load-map]');
  if(map){
   const host=map.closest('.wf-map-preview');if(!host)return;
@@ -142,7 +170,9 @@ document.addEventListener('click',e=>{
  let url;try{url=new URL(raw,location.href);}catch{return;}
  if(url.protocol!=='https:')return;
  if(url.hostname==='wa.me'&&url.pathname==='/923002444460'){
-  window.WFTrack(pageType==='calculator'&&link.classList.contains('calc-wa-btn')?'calculator_quote_click':'whatsapp_click');
+  if(link.classList.contains('wf-get-quote-btn'))window.WFTrack('get_quote_click');
+  else if(pageType==='calculator'&&link.classList.contains('calc-wa-btn'))window.WFTrack('calculator_quote_click');
+  else window.WFTrack('whatsapp_click');
   if(pageType!=='calculator'&&url.searchParams.has('text')&&!link.dataset.waUpdated){
    const h=[...document.querySelectorAll('h1')].find(n=>n.getClientRects().length&&!n.closest('x-dc'));
    const topic=(h?.textContent||'').replace(/\s+/g,' ').trim().slice(0,120);
