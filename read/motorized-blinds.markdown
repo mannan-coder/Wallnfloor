@@ -42,7 +42,7 @@ For three windows, request an itemized quote for three suitable motors, power su
 
 - Drop Height · Up to 300 cm standard
 
-Confirm the selected Motorized Blinds specification with Wall & Floor before ordering.
+For three adjacent windows, request separate motor and control specifications for each blind, even if all three will operate as a group. Confirm the motor model, power source, load limit, control compatibility, warranty and behaviour after a power interruption. Listed fabric and size ranges are indicative and must be checked against the selected drive system.
 
 ## Where to consider it
 
