@@ -108,7 +108,7 @@ Use usable width, stock length, wall dimensions and the cutting layout, not area
 
 No. Water can reach the wall through joints, penetrations or the rear face; address the underlying cause.
 
-Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business . Guide standards and corrections .
+Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business. Guide standards and corrections.
 
 ## Keep exploring
 
