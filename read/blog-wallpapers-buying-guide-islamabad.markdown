@@ -92,8 +92,6 @@ Request the collection name or product code, roll dimensions, batch information,
 
 Imagine a narrow drawing room in an apartment with one window. A small, low-contrast repeat can make the wall feel calmer, while a dark oversized pattern becomes a deliberate focal point. In a bright room, take samples to the window and then look at them after sunset under your own lamps. If you want a single uninterrupted artwork rather than a repeating motif, compare custom 3D wall murals before ordering. A mural is measured and produced differently from a roll.
 
-Advertisement
-
 ## A sample test worth doing before you order
 
 Place two samples next to the actual curtain, upholstery and flooring. Look at the seams and the backing, ask how the face can be cleaned, and find out whether the seller can supply a replacement from the same batch. For rooms with children or frequent contact, use the family-friendly wallpaper finish guide to narrow your options. A contractor should assess peeling paint or dampness before quoting; paper is a decorative finish, not a repair for the wall.
@@ -110,15 +108,27 @@ Before paying a deposit, confirm roll dimensions, batch numbers, pattern repeat 
 
 ### What is the price of wallpaper per roll in Islamabad and Rawalpindi?
 
+The price depends on roll dimensions, backing, finish, brand and collection. Ask for the current PKR price per roll, the roll width and length, and an itemised installation quote. A cheaper roll may cover less usable wall area.
+
 ### Can wallpaper be installed on damp walls?
+
+No. Fix leaks, condensation or rising damp, remove damaged finishes and allow the wall to dry before installing wallpaper. A non-woven backing or moisture-resistant surface is not a substitute for repairing the underlying problem.
 
 ### Is non-woven wallpaper better than vinyl?
 
+They describe different properties. Non-woven refers to the backing; vinyl usually describes the surface. A wallpaper can have both. Select a suitable combination of backing, cleanability and finish for the room.
+
 ### How many wallpaper rolls do I need for one wall?
+
+Measure the wall width and height, calculate how many full-width drops are needed, then divide by the number of usable drops from each roll. Allow for trimming and the pattern repeat. Round up and order the same batch.
 
 ### Can I clean wallpaper with water?
 
+Only if the manufacturer permits it. Washable vinyl can often be wiped with a lightly damp cloth, while delicate textile or metallic finishes may require a different method. Avoid scrubbing or soaking seams.
+
 ### Is one feature wall enough for a bedroom or children’s room?
+
+Often, yes. A single wall behind the bed or play area gives a clear focal point and leaves the other walls easy to repaint. Choose a pattern scale and colour that suit the furniture and lighting.
 
 ## Choose a wallpaper you will enjoy living with
 
