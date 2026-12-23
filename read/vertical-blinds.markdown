@@ -42,7 +42,7 @@ For a 2.4 m opening, measure the spare wall beside the door before selecting a o
 
 - Max Span Width · Up to 450 cm single continuous track
 
-Confirm the selected Vertical Blinds specification with Wall & Floor before ordering.
+Check the vane width, track length, stacking direction and clearance from the window or door handle. For sliding doors, choose a stack position that keeps the opening usable. Confirm replacement vane availability and the cleaning instructions for the selected fabric.
 
 ## Where to consider it
 
