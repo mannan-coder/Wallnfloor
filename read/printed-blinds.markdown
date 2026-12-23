@@ -42,7 +42,7 @@ Request a scaled proof with the visible fabric area marked, confirm image rights
 
 - Width Range · 40 cm – 280 cm single panel (seamless up to 240 cm)
 
-Confirm the selected Printed Blinds specification with Wall & Floor before ordering.
+Approve the artwork crop against the finished fabric dimensions, not just the window opening. Request a print sample to check colour and detail under daylight. Confirm image resolution, orientation and whether the printed face is intended to be viewed from inside or outside.
 
 ## Where to consider it
 
