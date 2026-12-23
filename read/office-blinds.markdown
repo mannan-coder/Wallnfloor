@@ -40,7 +40,7 @@ Test a sample beside a workstation at the brightest time of day. For ten identic
 
 - Drop Height · Up to 300 cm standard
 
-Confirm the selected Office Blinds specification with Wall & Floor before ordering.
+Survey screen positions and window orientation before selecting fabric openness. Compare glare control, daytime privacy and access to window handles. For shared offices, specify which windows need independent controls and request a quotation that includes fitting and maintenance access.
 
 ## Where to consider it
 
