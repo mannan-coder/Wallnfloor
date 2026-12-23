@@ -42,7 +42,7 @@ Place a sample beside a socket and door casing to check projection. Request pric
 
 - Thickness · 12 mm – 20 mm solid-core architectural depth
 
-Confirm the selected PS Solid Panels specification with Wall & Floor before ordering.
+Compare effective coverage, profile depth and the recommended fixing method. Inspect a cut sample to understand how exposed edges will be finished. Confirm temperature and moisture limitations for the intended room.
 
 ## Where to consider it
 
