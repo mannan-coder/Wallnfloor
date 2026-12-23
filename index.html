@@ -294,7 +294,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   position:absolute;content:"";width:7px;height:7px;right:0;top:-3.5px;
   border-top:1px solid #f1d3ac;border-right:1px solid #f1d3ac;transform:rotate(45deg);
 }
-#top .wf-hero-note a.wf-hero-estimate:is(:hover,:focus-visible){background:#932027;border-color:#f8dabc}
+#top .wf-hero-note a.wf-hero-estimate{transition:all .25s cubic-bezier(.22,1,.36,1)}
+#top .wf-hero-note a.wf-hero-estimate:is(:hover,:focus-visible){
+  background:#a81018;border-color:#ef5b60;color:#fff;box-shadow:none;transform:translateY(-2px)
+}
+#top .wf-hero-note a.wf-hero-estimate:active{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  #top .wf-hero-note a.wf-hero-estimate{transition:none;transform:none!important}
+}
 #top .wf-hero-note a.wf-hero-estimate:focus-visible{outline:2px solid white;outline-offset:4px}
 @media(max-width:480px){
   #top .wf-hero-note .wf-room-detail {
