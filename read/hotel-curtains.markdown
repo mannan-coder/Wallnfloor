@@ -38,7 +38,7 @@ Request documented fire performance where required, spare carriers, cleaning pro
 
 - Heading Style · Uniform S-Wave Ripple Fold or reinforced Pinch Pleat
 
-Confirm the selected Hotel Curtains specification with Wall & Floor before ordering.
+Specify privacy, light control and ease of operation for each room type. Check the track fixing, lining and cleaning arrangements, and request relevant fire-performance documentation for commercial use. Approve a sample room before repeating the specification.
 
 ## Where to consider it
 
