@@ -42,7 +42,7 @@ Check usable panel width, supporting framework and approved clearances around li
 
 - Finish Options · Matte white, Teak/Walnut woodgrain, Marble, & Metallic grooves
 
-Confirm the selected PVC Ceiling Panels specification with Wall & Floor before ordering.
+Check panel span, supporting framework, expansion requirements and suitability near heat sources. Plan light fittings and access to services independently of decorative panels. Request the actual panel coverage and compatible perimeter trim before calculating quantities.
 
 ## Where to consider it
 
