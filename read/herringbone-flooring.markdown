@@ -42,7 +42,7 @@ For a 150 sq.ft room, a hypothetical 15% allowance gives 172.5 sq.ft before pack
 
 - Locking / Joinery · A+B Left/Right angled click-lock or Tongue-and-Groove (T&G)
 
-Confirm the selected Herringbone Flooring specification with Wall & Floor before ordering.
+Confirm whether the chosen system uses separate left and right planks or a universal locking profile. Establish a centreline and dry-fit the pattern before finalizing the cutting allowance. Calculate pack quantities from the actual layout rather than applying the waste allowance for straight planks.
 
 ## Where to consider it
 
