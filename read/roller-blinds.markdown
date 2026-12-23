@@ -42,7 +42,7 @@ For a 4 × 6 ft opening, start with 24 sq.ft and ask whether brackets increase t
 
 - Drop Height · Up to 300 cm standard
 
-Confirm the selected Roller Blinds specification with Wall & Floor before ordering.
+Compare fabric opacity, openness and the finished blind width, including brackets. For an inside mount, measure the recess at three points and check handle clearance. Ask for the actual fabric sample and operating mechanism before approving the order.
 
 ## Where to consider it
 
