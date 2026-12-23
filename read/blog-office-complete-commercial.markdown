@@ -42,37 +42,37 @@ Walk through the floor with the people who use it. Identify quiet areas, meeting
 
 Office design inspiration: agree separate scopes for finishes, partitions, services and furniture.
 
-For the material or planning details, see commercial interior .
+When comparing commercial interior, request a layout that separates visitor circulation from staff work areas and identifies service access.
 
 ## Sequence work around home life
 
 For an occupied house, decide which rooms must remain usable and where furniture can be stored. Agree how workers will access the site, how dust will be contained and when water or power may be interrupted. Complete hidden repairs and service work before installing sensitive finishes, subject to product instructions.
 
-For the material or planning details, see complete home interior .
+For complete home interior, agree which rooms must remain usable during the renovation and sequence the work accordingly.
 
 ## Agree the bill of quantities
 
 A useful BOQ lists measured quantities, product specifications, units and prices. Separate removal, disposal, preparation, installation and supply. Identify which items are estimates and which are fixed. Set a written process for variations so that unexpected conditions do not become disputed verbal promises.
 
-For the material or planning details, see turnkey interior works .
+Before awarding turnkey interior works, request a written scope identifying exclusions, approval stages and responsibility for defects.
 
 ## Choose material standards for each zone
 
 A reception floor needs suitable traffic and slip performance; a home bedroom may prioritize comfort and maintenance. For wall panels, check cleaning requirements and applicable fire documentation. Where sound control is needed, distinguish absorption within a room from isolation between rooms. Avoid treating a decorative finish as a tested technical assembly.
 
-For the material or planning details, see wall panels .
+Specify wall panels by substrate compatibility, cleaning requirements and documented fire performance where required.
 
 ## Budget for the work that is not visible
 
 Allow for surface preparation, access, electrical changes, transport and temporary protection as appropriate. Ask which materials are in stock and which require lead time. A room-area calculator helps establish a starting range, but it does not replace a site-specific quotation or professional review of service work.
 
-For the material or planning details, see prepare a combined interior budget .
+Use the calculator to prepare a combined interior budget, then separate provisional allowances from measured quotations.
 
 ## Make handover measurable
 
 Prepare a snag list with photographs. Check doors, floor transitions, switches, window controls and access to service components. Obtain maintenance instructions and any applicable written warranty. Agree when corrections must be completed and what documentation will be provided.
 
-For the material or planning details, see contact the interior team .
+Prepare room dimensions, occupancy requirements and a list of retained fixtures before you contact the interior team.
 
 ## Separate measurable work from provisional sums
 
