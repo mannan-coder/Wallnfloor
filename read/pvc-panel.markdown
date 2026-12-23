@@ -46,7 +46,7 @@ On a damp wall, resolve the moisture source before cladding. For a 10 × 8 ft wa
 
 - Surface Finish · Wood grain, Marble, Solid color, Fabric texture
 
-Confirm the selected PVC Panels specification with Wall & Floor before ordering.
+For a 3 m wide wall using a panel with 250 mm effective coverage, the starting quantity is 12 full-width panels before cuts and waste. Check the actual exposed width after interlocking, available lengths, trim allowances and the supplier’s installation requirements. Listed dimensions are indicative, not a confirmed stock specification.
 
 ## Where to consider it
 
