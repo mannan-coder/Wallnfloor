@@ -42,7 +42,7 @@ For a bedroom facing the morning sun, compare the same fabric with and without s
 
 - Drop Height · Up to 300 cm standard
 
-Confirm the selected Blackout Blinds specification with Wall & Floor before ordering.
+A blackout fabric can still leave a bright outline around the window. Plan the edges as well as the cloth.
 
 ## Where to consider it
 
