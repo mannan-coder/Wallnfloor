@@ -40,7 +40,7 @@ For a west-facing terrace, identify the afternoon sun angle and exposed edges. R
 
 - Details · Guide type, fastener material and drainage at sill
 
-Confirm the selected Outdoor Blinds specification with Wall & Floor before ordering.
+Check the manufacturer’s permitted wind exposure, fixing substrate and weather limitations for the selected system. Confirm whether the blind must be retracted during strong winds or rain. Include access for cleaning and servicing in the installation plan.
 
 ## Where to consider it
 
