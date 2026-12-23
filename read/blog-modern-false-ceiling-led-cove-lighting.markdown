@@ -100,7 +100,7 @@ A narrow perimeter cove can create a calm outline without making a low ceiling l
 
 ## A beautiful ceiling must remain serviceable
 
-Plan the driver location, access panels, ventilation and existing services with the ceiling installer and electrician before closing the structure. Do not hide components that require maintenance in an inaccessible recess. Make a small lighting mock-up and look for visible dots or uneven reflections from normal seating positions. For more sculpted geometry, see 3D ceiling design and moulding ideas .
+Plan the driver location, access panels, ventilation and existing services with the ceiling installer and electrician before closing the structure. Do not hide components that require maintenance in an inaccessible recess. Make a small lighting mock-up and look for visible dots or uneven reflections from normal seating positions. For more sculpted geometry, see 3D ceiling design and moulding ideas.
 
 ## Compare two lighting routes on the same plan
 
@@ -138,9 +138,9 @@ Yes, when the strip, driver and controller are compatible. Dimmable white, tunab
 
 ## Bring your ceiling design together
 
-A ceiling that works well is one you enjoy using every day, not simply one that looks dramatic in a photograph. Start with the room height, choose a finish that suits the space and decide how you want the lighting to feel. If you are planning a renovation in Islamabad or Rawalpindi, share a room photograph, approximate dimensions and a few inspiration images with Wall & Floor Home Interior . These details make it easier to discuss a design and prepare a relevant quotation.
+A ceiling that works well is one you enjoy using every day, not simply one that looks dramatic in a photograph. Start with the room height, choose a finish that suits the space and decide how you want the lighting to feel. If you are planning a renovation in Islamabad or Rawalpindi, share a room photograph, approximate dimensions and a few inspiration images with Wall & Floor Home Interior. These details make it easier to discuss a design and prepare a relevant quotation.
 
-Interior design guidance from Wall & Floor Home Interior, covering ceiling finishes, lighting, wall treatments and home renovation in Rawalpindi and Islamabad. Guide standards and corrections .
+Interior design guidance from Wall & Floor Home Interior, covering ceiling finishes, lighting, wall treatments and home renovation in Rawalpindi and Islamabad. Guide standards and corrections.
 
 ## Keep exploring
 
