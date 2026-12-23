@@ -74,11 +74,11 @@ A family lounge sees dropped toys, spills and furniture movement. A dry bedroom 
 
 ## Consider what happens beneath the finish
 
-Uneven tiles, loose screed or moisture can undermine a premium floor. A floating system needs the specified substrate flatness and expansion allowance; glued vinyl needs compatible preparation and adhesive. Check door clearance before adding height, and decide how transitions at bathrooms and balconies will be handled. Ask whether the quotation includes removal, levelling, skirting, trims and furniture movement. Do not choose extra underlay simply to compensate for an uneven surface. To explore patterns and other surfaces, read the herringbone, carpet and wood flooring article .
+Uneven tiles, loose screed or moisture can undermine a premium floor. A floating system needs the specified substrate flatness and expansion allowance; glued vinyl needs compatible preparation and adhesive. Check door clearance before adding height, and decide how transitions at bathrooms and balconies will be handled. Ask whether the quotation includes removal, levelling, skirting, trims and furniture movement. Do not choose extra underlay simply to compensate for an uneven surface. To explore patterns and other surfaces, read the herringbone, carpet and wood flooring article.
 
 ## Compare installed costs in the same room
 
-For a hypothetical 240 sq.ft lounge, a provisional 8% allowance gives 259.2 sq.ft before pack rounding. If one system covers 20 sq.ft per pack, it requires 13 packs (260 sq.ft); another pack size produces a different purchasing total. Multiply the rounded quantities by each actual quoted rate, then add the corresponding preparation, labour, trims and transport. A wet or exposed outdoor zone needs a different assessment; see vinyl, outdoor flooring and artificial grass .
+For a hypothetical 240 sq.ft lounge, a provisional 8% allowance gives 259.2 sq.ft before pack rounding. If one system covers 20 sq.ft per pack, it requires 13 packs (260 sq.ft); another pack size produces a different purchasing total. Multiply the rounded quantities by each actual quoted rate, then add the corresponding preparation, labour, trims and transport. A wet or exposed outdoor zone needs a different assessment; see vinyl, outdoor flooring and artificial grass.
 
 ## What the nine packs leave out
 
@@ -116,7 +116,7 @@ The substrate must meet the product's flatness and preparation requirements.
 
 Compare identical intended-use requirements, documented performance and installed costs rather than judging by thickness or appearance alone.
 
-Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business . Guide standards and corrections .
+Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business. Guide standards and corrections.
 
 ## Keep exploring
 
