@@ -42,7 +42,7 @@ For a hypothetical 3 m wide wall, three nominal 1.22 m sheets span the width bef
 
 - Bending Capability · Can heat-bend around curved columns & 90° edges (V-groove)
 
-Confirm the selected Bamboo Charcoal Sheets specification with Wall & Floor before ordering.
+Request the actual sheet construction and surface finish rather than relying on the product name. Check joint details, substrate preparation and compatible adhesives. Ask for documented performance before relying on any environmental or air-quality claims.
 
 ## Where to consider it
 
