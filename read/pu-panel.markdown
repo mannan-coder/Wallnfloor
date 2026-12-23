@@ -42,7 +42,7 @@ A hypothetical 3 × 2.4 m wall has 7.2 square metres of face area. A nominal 0.6
 
 - Finish · Natural Sandstone, Slate Charcoal, Travertine, & Concrete Grey
 
-Confirm the selected PU Stone Panels specification with Wall & Floor before ordering.
+Check the profile depth, joint treatment and recommended adhesive for the selected polyurethane panel. Plan socket cutouts and corner details before ordering. Confirm paint compatibility and any limitations near heat sources.
 
 ## Where to consider it
 
