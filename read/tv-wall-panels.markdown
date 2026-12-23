@@ -40,7 +40,7 @@ Mark the bracket, cable routes, sockets and ventilation before ordering. Request
 
 - Lighting Integration · 24V warm 3000K aluminum LED profiles built into side reveals
 
-Confirm the selected TV Wall Panels specification with Wall & Floor before ordering.
+Locate the structural television fixing, cable routes and ventilation before installing decorative panels. Measure the screen and furniture together to establish the panel layout. Keep service connections accessible and confirm the finish under the intended lighting.
 
 ## Where to consider it
 
