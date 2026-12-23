@@ -44,7 +44,7 @@ For a 12 ft wall interrupted by a 3 ft doorway, the remaining horizontal run is 
 
 - Paint Compatibility · Accepts water-based acrylic, matte emulsion, or PU lacquer
 
-Confirm the selected Border Strips specification with Wall & Floor before ordering.
+Plan the strip position on a measured wall elevation before cutting. Check the actual face width, corner joints and compatibility with adjoining finishes. Request a sample to compare colour and sheen under the room lighting.
 
 ## Where to consider it
 
