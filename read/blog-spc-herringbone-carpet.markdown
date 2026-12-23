@@ -4,12 +4,6 @@
 
 See how pattern, texture and maintenance shape a room, from a quiet bedroom to a busy family lounge.
 
-- — SPC as a practical everyday finish
-
-- — Herringbone is a pattern, not a material
-
-- — Carpet for quiet, comfortable rooms
-
 - SPC as a practical everyday finish
 
 - Herringbone is a pattern, not a material
@@ -114,7 +108,7 @@ Use compatible transition details and a coherent colour palette.
 
 Check suitable rug backing and the floor manufacturer's care guidance, especially on heated or sun-exposed surfaces.
 
-Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business . Guide standards and corrections .
+Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business. Guide standards and corrections.
 
 ## Keep exploring
 
