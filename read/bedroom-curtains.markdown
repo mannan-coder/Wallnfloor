@@ -40,7 +40,7 @@ Measure beyond the window where space permits and check access to handles. Compa
 
 - Fullness Ratio · 2.0× – 2.5× tailored gather for rich, continuous vertical folds
 
-Confirm the selected Bedroom Curtains specification with Wall & Floor before ordering.
+Measure the track width and finished drop, then decide how much fabric should stack beside the window. Compare lining options for privacy and light control, and check the clearance above radiators or furniture. Ask for a quotation that includes stitching and fitting.
 
 ## Where to consider it
 
