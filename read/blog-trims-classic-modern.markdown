@@ -108,17 +108,31 @@ Modern Wall Frames
 
 Before approving a profile, hold a full-length sample against the wall and inspect its shadow under the intended lighting. Check corner treatment, paint compatibility and stock lengths. Prepare a preliminary estimate with the moulding calculator , then confirm the individual cuts.
 
-### What is the difference between classic and modern wall trims? +
+## Frequently asked questions
 
-### Which material is best for wall moulding in Pakistan? +
+### What is the difference between classic and modern wall trims?
 
-### How much does wall moulding cost in Islamabad or Rawalpindi? +
+Classic trims tend to have curved, layered or ornamental profiles. Modern trims generally use flat or lightly stepped profiles with simpler rectangular layouts. Choose the profile that suits your room and furniture.
 
-### Can wall trims be painted the same colour as the wall? +
+### Which material is best for wall moulding in Pakistan?
 
-### Can moulding be installed on a damp wall? +
+PU and PS are lightweight decorative options; wood provides a natural finish. The right choice depends on the product specification, wall condition, exposure to moisture, paint compatibility and budget. Fix active dampness before installing any trim.
 
-### How do I choose a wall frame layout for a small room? +
+### How much does wall moulding cost in Islamabad or Rawalpindi?
+
+The installed cost depends on the total running feet, material, profile size, number of corners, wall preparation, paint and labour. Ask for an itemised quotation after measuring the space rather than comparing material-only rates.
+
+### Can wall trims be painted the same colour as the wall?
+
+Yes, many paintable profiles can be finished in the same colour as the wall for a subtle effect. Follow the manufacturer’s instructions for primer and compatible paint.
+
+### Can moulding be installed on a damp wall?
+
+Do not install decorative trim over active dampness or loose paint. Identify and repair the moisture source, allow the surface to dry, then prepare it according to the adhesive and trim specifications.
+
+### How do I choose a wall frame layout for a small room?
+
+Use fewer, larger frames with consistent gaps. Mark the design with painter’s tape, then check the proportions from the doorway and against furniture, sockets and lights before installation.
 
 ## Choosing the right design for your home
 
