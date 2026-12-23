@@ -64,7 +64,7 @@ Ask for the actual substrate, bend radius, coating and approved adhesive. Do not
 
 ## Use grain and shadow as design tools
 
-A vertical wood-look pattern draws the eye upwards and can feel natural beside linen upholstery. A charcoal finish creates a quiet backdrop for a television or lighter artwork, but a whole dark wall may feel heavy in a room without much daylight. Consider framing a central section with a plain finish instead of wrapping every surface. Align the panel rhythm with the furniture width; a thin strip at one end can spoil the balance. For the practical differences between panel cores and profiles, see the PVC, WPC, PS and PU material comparison .
+A vertical wood-look pattern draws the eye upwards and can feel natural beside linen upholstery. A charcoal finish creates a quiet backdrop for a television or lighter artwork, but a whole dark wall may feel heavy in a room without much daylight. Consider framing a central section with a plain finish instead of wrapping every surface. Align the panel rhythm with the furniture width; a thin strip at one end can spoil the balance. For the practical differences between panel cores and profiles, see the PVC, WPC, PS and PU material comparison.
 
 ## The joints are what your eye notices first
 
@@ -72,7 +72,7 @@ Ask to see two pieces placed together with the actual connector or groove. A sam
 
 ## Choose a finish that will still look good after cleaning
 
-In a busy passage, a deeply grooved finish may collect dust and take longer to maintain. In a dry drawing room, its shadow detail may be worth that trade-off. Ask the supplier to identify the coating and compatible cleaning method; a wood-look polymer surface is not automatically solid wood, and some coatings can scratch. Keep the product reference and a spare length so a repair can be planned later. If there is a history of dampness, investigate the wall first using the moisture and cladding guide .
+In a busy passage, a deeply grooved finish may collect dust and take longer to maintain. In a dry drawing room, its shadow detail may be worth that trade-off. Ask the supplier to identify the coating and compatible cleaning method; a wood-look polymer surface is not automatically solid wood, and some coatings can scratch. Keep the product reference and a spare length so a repair can be planned later. If there is a history of dampness, investigate the wall first using the moisture and cladding guide.
 
 ## Look at the edge of the sample
 
@@ -80,7 +80,7 @@ Turn the sample sideways and identify the face, core and backing. Ask for a seco
 
 Wooden Wall Panels
 
-Request a labelled sample showing the actual substrate and surface finish. Compare fixing methods, cleaning instructions and documented fire performance where relevant. Estimate effective installed coverage with the wall panel calculator , including edge trims and unusable offcuts separately.
+Request a labelled sample showing the actual substrate and surface finish. Compare fixing methods, cleaning instructions and documented fire performance where relevant. Estimate effective installed coverage with the wall panel calculator, including edge trims and unusable offcuts separately.
 
 ## Frequently asked questions
 
@@ -108,7 +108,7 @@ Follow the finish-specific care guide and test a hidden area first.
 
 Keep product references, care instructions, a spare sample and the written quotation for future repairs.
 
-Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business . Guide standards and corrections .
+Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business. Guide standards and corrections.
 
 ## Keep exploring
 
