@@ -42,7 +42,7 @@ Request the repeat length and match type before calculating rolls. View two adja
 
 - Pattern Repeat · Varies by design (32 cm – 64 cm typical)
 
-Confirm the selected Floral Wallpapers specification with Wall & Floor before ordering.
+Check the pattern repeat and match type before calculating roll quantities. View a full pattern sample against furniture and lighting, and allow for matching waste at corners. Confirm the wall preparation and cleaning instructions for the selected covering.
 
 ## Where to consider it
 
