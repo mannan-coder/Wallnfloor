@@ -3,31 +3,28 @@
   <url>
     <loc>https://www.wallnfloor.com/</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/Hero-2-poster.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-wallpapers-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-wallpanels-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/cat_panels.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-blinds-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wf-blinds.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-moulding-poster.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-flooring-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/flooring_showcase.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-curtains-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/cat_curtains.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-turnkey-poster.webp</image:loc>
@@ -35,9 +32,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/3d-ceiling-designs.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-ceiling.webp</image:loc>
     </image:image>
@@ -57,9 +51,6 @@
   <url>
     <loc>https://www.wallnfloor.com/3d-wall-panel.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_panels.webp</image:loc>
     </image:image>
     <image:image>
@@ -77,9 +68,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/about-us.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/lux_living_room.webp</image:loc>
     </image:image>
@@ -114,9 +102,6 @@
   <url>
     <loc>https://www.wallnfloor.com/apartment-interior.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
     </image:image>
     <image:image>
@@ -137,9 +122,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/app-controlled-curtains.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/smart-curtains-app-control.webp</image:loc>
     </image:image>
@@ -162,9 +144,6 @@
   <url>
     <loc>https://www.wallnfloor.com/artificial-grass.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-artificial-grass-terrace.webp</image:loc>
     </image:image>
     <image:image>
@@ -183,9 +162,6 @@
   <url>
     <loc>https://www.wallnfloor.com/bamboo-charcoal-sheets.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase_2.webp</image:loc>
     </image:image>
     <image:image>
@@ -200,9 +176,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/bedroom-curtains.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/smart-curtains-bedroom.webp</image:loc>
     </image:image>
@@ -225,9 +198,6 @@
   <url>
     <loc>https://www.wallnfloor.com/bedroom-interior.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/modern_bedroom.webp</image:loc>
     </image:image>
     <image:image>
@@ -246,9 +216,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blackout-blinds.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blinds_showcase_2.webp</image:loc>
     </image:image>
     <image:image>
@@ -266,9 +233,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blackout.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/smart-curtains-bedroom.webp</image:loc>
     </image:image>
@@ -290,9 +254,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blinds-calculator.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_blinds.webp</image:loc>
     </image:image>
@@ -321,9 +282,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-3d-moulding-led.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/ceiling_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -345,9 +303,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-apartment-renovation-dha-bahria-islamabad.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
     </image:image>
     <image:image>
@@ -366,9 +321,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-bedroom-villa-tv.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/modern_bedroom.webp</image:loc>
     </image:image>
     <image:image>
@@ -383,9 +335,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-best-interior-designer-islamabad-rawalpindi.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_best_interior_designer_islamabad.webp</image:loc>
     </image:image>
@@ -402,9 +351,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-border-skirting-interior.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_moulding.webp</image:loc>
     </image:image>
     <image:image>
@@ -419,9 +365,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-brick-silk-customized.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_3.webp</image:loc>
     </image:image>
@@ -441,9 +384,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-commercial-office-interior-fitouts.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_commercial_office_fitout.webp</image:loc>
     </image:image>
     <image:image>
@@ -461,9 +401,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-curtain-styles-sheer.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-curtains.webp</image:loc>
     </image:image>
@@ -483,9 +420,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-customized-3d-wallpapers-living-room-bedroom.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-custom-wall-mural.webp</image:loc>
     </image:image>
     <image:image>
@@ -503,9 +437,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-flooring-guide.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_flooring.webp</image:loc>
     </image:image>
@@ -525,9 +456,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-floral-office-geometric.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -545,9 +473,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-gypsum-false-pvc.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_ceiling.webp</image:loc>
     </image:image>
@@ -567,9 +492,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-hotel-bedroom-curtains.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_curtains.webp</image:loc>
     </image:image>
     <image:image>
@@ -587,9 +509,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-interior-trends.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/interior_trends.webp</image:loc>
     </image:image>
@@ -609,9 +528,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-kids-suede-vinyl.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-childrens-wall-design.webp</image:loc>
     </image:image>
     <image:image>
@@ -630,9 +546,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-modern-false-ceiling-led-cove-lighting.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_modern_false_ceiling.webp</image:loc>
     </image:image>
     <image:image>
@@ -647,9 +560,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-motorized-vertical-zebra.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blinds_showcase.webp</image:loc>
     </image:image>
@@ -672,9 +582,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-office-complete-commercial.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-turnkey.webp</image:loc>
     </image:image>
     <image:image>
@@ -689,9 +596,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-office-gym-laminate.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-gym-rubber-floor.webp</image:loc>
     </image:image>
@@ -714,9 +618,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-office-outdoor-wooden.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-blinds.webp</image:loc>
     </image:image>
     <image:image>
@@ -734,9 +635,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-pu-moulding-classic-wall-frames-wainscoting.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/pu-moulding-classic-drawing-room.webp</image:loc>
     </image:image>
@@ -762,9 +660,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-pvc-wpc-ps-fluted-wall-panel-cost-guide.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_pvc_wpc_wall_panels.webp</image:loc>
     </image:image>
     <image:image>
@@ -785,9 +680,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-remote-living-curtains.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/lux_living_room.webp</image:loc>
     </image:image>
@@ -810,9 +702,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-smart-motorized-curtains-home-automation.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_smart_motorized_curtains.webp</image:loc>
     </image:image>
     <image:image>
@@ -828,9 +717,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-spc-herringbone-carpet.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/flooring_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -845,9 +731,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-spc-vs-laminate-vs-vinyl-flooring.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_spc_flooring_comparison.webp</image:loc>
     </image:image>
@@ -870,9 +753,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-trims-classic-modern.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wall-moulding-classic-living-room.webp</image:loc>
     </image:image>
     <image:image>
@@ -894,9 +774,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-tv-fluted-pu-panels.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -915,9 +792,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-vinyl-pvc-outdoor.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-artificial-grass-terrace.webp</image:loc>
     </image:image>
     <image:image>
@@ -935,9 +809,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-voice-app-curtains.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-living-room-drapery.webp</image:loc>
     </image:image>
@@ -960,9 +831,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-wallpapers-buying-guide-islamabad.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_wallpapers.webp</image:loc>
     </image:image>
     <image:image>
@@ -984,9 +852,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-waterproof-pvc-wpc-marble.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-panels-crop.webp</image:loc>
     </image:image>
     <image:image>
@@ -1004,9 +869,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog-wooden-ps-charcoal-panels.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase_2.webp</image:loc>
     </image:image>
@@ -1026,9 +888,6 @@
   <url>
     <loc>https://www.wallnfloor.com/blog-zebra-roller-motorized-office-blinds.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_zebra_roller_blinds.webp</image:loc>
     </image:image>
     <image:image>
@@ -1043,9 +902,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/blog.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/interior_trends.webp</image:loc>
     </image:image>
@@ -1167,9 +1023,6 @@
   <url>
     <loc>https://www.wallnfloor.com/border-strips.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wall-trims-4x3.webp</image:loc>
     </image:image>
     <image:image>
@@ -1190,9 +1043,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/brick-stone-look.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_4.webp</image:loc>
     </image:image>
@@ -1215,9 +1065,6 @@
   <url>
     <loc>https://www.wallnfloor.com/carpet-flooring.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/room-rug.webp</image:loc>
     </image:image>
     <image:image>
@@ -1239,13 +1086,10 @@
   <url>
     <loc>https://www.wallnfloor.com/ceiling-borders.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/ceiling_showcase_2.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_modern_false_ceiling.webp</image:loc>
@@ -1262,9 +1106,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/ceiling-calculator.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_ceiling.webp</image:loc>
     </image:image>
@@ -1293,9 +1134,6 @@
   <url>
     <loc>https://www.wallnfloor.com/ceiling-moulding.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/pu-moulding-classic-drawing-room.webp</image:loc>
     </image:image>
     <image:image>
@@ -1317,10 +1155,7 @@
   <url>
     <loc>https://www.wallnfloor.com/ceiling-panels.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/plans/ceiling-panels.svg</image:loc>
@@ -1341,10 +1176,7 @@
   <url>
     <loc>https://www.wallnfloor.com/ceiling.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/ceiling_showcase.webp</image:loc>
@@ -1358,15 +1190,9 @@
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_ceiling.webp</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://www.wallnfloor.com/charcoal-panels.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase_2.webp</image:loc>
     </image:image>
@@ -1382,9 +1208,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/classic-wall-frames.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/classic-wall-frame-design.webp</image:loc>
     </image:image>
@@ -1407,9 +1230,6 @@
   <url>
     <loc>https://www.wallnfloor.com/commercial-interior.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_commercial_office_fitout.webp</image:loc>
     </image:image>
     <image:image>
@@ -1431,9 +1251,6 @@
   <url>
     <loc>https://www.wallnfloor.com/compare-interior-quotes.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/modern_dining_room.webp</image:loc>
     </image:image>
     <image:image>
@@ -1448,9 +1265,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/complete-home-interior.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-turnkey.webp</image:loc>
     </image:image>
@@ -1470,10 +1284,7 @@
   <url>
     <loc>https://www.wallnfloor.com/composite-cladding.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-wallpanels-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/batch02-exterior-roller-shutters.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-panels-crop.webp</image:loc>
@@ -1488,17 +1299,11 @@
   <url>
     <loc>https://www.wallnfloor.com/contact-us.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_best_interior_designer_islamabad.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.wallnfloor.com/cookie-policy.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
     </image:image>
@@ -1511,9 +1316,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/corner-moulding.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/pu-moulding-corner-detail.webp</image:loc>
     </image:image>
@@ -1536,9 +1338,6 @@
   <url>
     <loc>https://www.wallnfloor.com/cove-lighting.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_modern_false_ceiling.webp</image:loc>
     </image:image>
     <image:image>
@@ -1559,9 +1358,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/curtains-calculator.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_curtains.webp</image:loc>
     </image:image>
@@ -1590,9 +1386,6 @@
   <url>
     <loc>https://www.wallnfloor.com/customized-pictures.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_custom_3d_wallpapers.webp</image:loc>
     </image:image>
     <image:image>
@@ -1607,9 +1400,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/decorative-trims.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wall-trims-16x9.webp</image:loc>
     </image:image>
@@ -1632,9 +1422,6 @@
   <url>
     <loc>https://www.wallnfloor.com/disclaimer.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
     </image:image>
     <image:image>
@@ -1646,9 +1433,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/fabric-wallpaper.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_5.webp</image:loc>
     </image:image>
@@ -1671,9 +1455,6 @@
   <url>
     <loc>https://www.wallnfloor.com/false-ceiling.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_modern_false_ceiling.webp</image:loc>
     </image:image>
     <image:image>
@@ -1692,9 +1473,6 @@
   <url>
     <loc>https://www.wallnfloor.com/faq.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
     </image:image>
     <image:image>
@@ -1706,9 +1484,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/flooring-calculator.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_flooring.webp</image:loc>
     </image:image>
@@ -1737,12 +1512,6 @@
   <url>
     <loc>https://www.wallnfloor.com/flooring.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-flooring-poster.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/flooring_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -1770,9 +1539,6 @@
   <url>
     <loc>https://www.wallnfloor.com/floral-wallpapers.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -1791,9 +1557,6 @@
   <url>
     <loc>https://www.wallnfloor.com/fluted-wall-panels.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-panels-crop.webp</image:loc>
     </image:image>
     <image:image>
@@ -1808,9 +1571,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/full-renovation.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-turnkey-poster.webp</image:loc>
     </image:image>
@@ -1833,12 +1593,6 @@
   <url>
     <loc>https://www.wallnfloor.com/gallery.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -1857,6 +1611,9 @@
       <image:loc>https://www.wallnfloor.com/assets/plans/gym-rubber-flooring.svg</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/modern_dining_room.webp</image:loc>
     </image:image>
     <image:image>
@@ -1865,9 +1622,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/geometric-wallpapers.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_2.webp</image:loc>
     </image:image>
@@ -1890,9 +1644,6 @@
   <url>
     <loc>https://www.wallnfloor.com/gold-accent-trims.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/gold-accent-wall-trim.webp</image:loc>
     </image:image>
     <image:image>
@@ -1914,10 +1665,7 @@
   <url>
     <loc>https://www.wallnfloor.com/grass-cloth-jute.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_4.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wallpaper-design-neutral-lounge.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-custom-wall-mural.webp</image:loc>
@@ -1938,9 +1686,6 @@
   <url>
     <loc>https://www.wallnfloor.com/guide-standards.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_best_interior_designer_islamabad.webp</image:loc>
     </image:image>
     <image:image>
@@ -1955,9 +1700,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/gym-rubber-flooring.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-gym-rubber-floor.webp</image:loc>
     </image:image>
@@ -1977,9 +1719,6 @@
   <url>
     <loc>https://www.wallnfloor.com/gypsum-ceiling.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_ceiling.webp</image:loc>
     </image:image>
     <image:image>
@@ -1995,9 +1734,6 @@
   <url>
     <loc>https://www.wallnfloor.com/herringbone-flooring.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/flooring_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -2012,9 +1748,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/hotel-curtains.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/hotel-curtains-layered-drapery.webp</image:loc>
     </image:image>
@@ -2034,9 +1767,6 @@
   <url>
     <loc>https://www.wallnfloor.com/installation-services.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
     </image:image>
     <image:image>
@@ -2055,9 +1785,6 @@
   <url>
     <loc>https://www.wallnfloor.com/interior-consultation.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/modern_dining_room.webp</image:loc>
     </image:image>
     <image:image>
@@ -2075,9 +1802,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/interior-cost-calculator.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/room-classic.webp</image:loc>
     </image:image>
@@ -2106,9 +1830,6 @@
   <url>
     <loc>https://www.wallnfloor.com/kids-wallpapers.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-childrens-wall-design.webp</image:loc>
     </image:image>
     <image:image>
@@ -2123,9 +1844,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/kitchen-finishing.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
     </image:image>
@@ -2148,9 +1866,6 @@
   <url>
     <loc>https://www.wallnfloor.com/laminate-flooring.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-flooring.webp</image:loc>
     </image:image>
     <image:image>
@@ -2169,16 +1884,13 @@
   <url>
     <loc>https://www.wallnfloor.com/led-ceiling-designs.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/ceiling_showcase.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/ceiling_showcase_2.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wf-ceiling.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_ceiling.webp</image:loc>
@@ -2189,9 +1901,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/living-room-curtains.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/smart-curtains-living-room.webp</image:loc>
     </image:image>
@@ -2214,9 +1923,6 @@
   <url>
     <loc>https://www.wallnfloor.com/living-room-interior.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/room-lounge.webp</image:loc>
     </image:image>
     <image:image>
@@ -2238,9 +1944,6 @@
   <url>
     <loc>https://www.wallnfloor.com/marble-sheet.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_pvc_wpc_wall_panels.webp</image:loc>
     </image:image>
     <image:image>
@@ -2259,9 +1962,6 @@
   <url>
     <loc>https://www.wallnfloor.com/modern-concepts.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-ceiling.webp</image:loc>
     </image:image>
     <image:image>
@@ -2279,9 +1979,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/modern-wall-frames.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/modern-wall-frame-design.webp</image:loc>
     </image:image>
@@ -2304,9 +2001,6 @@
   <url>
     <loc>https://www.wallnfloor.com/motorized-blinds.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_zebra_roller_blinds.webp</image:loc>
     </image:image>
     <image:image>
@@ -2325,10 +2019,7 @@
   <url>
     <loc>https://www.wallnfloor.com/motorized-curtains.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-curtains-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/cat_curtains.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/remote-curtain-sheer-lined-fabric.webp</image:loc>
@@ -2364,9 +2055,6 @@
       <image:loc>https://www.wallnfloor.com/assets/wf-curtains.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/cat_curtains.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/lux_living_room.webp</image:loc>
     </image:image>
     <image:image>
@@ -2375,9 +2063,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/moulding-calculator.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_moulding.webp</image:loc>
     </image:image>
@@ -2405,9 +2090,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/moulding.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-moulding-poster.webp</image:loc>
     </image:image>
@@ -2454,9 +2136,6 @@
   <url>
     <loc>https://www.wallnfloor.com/non-woven.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper-design-neutral-lounge.webp</image:loc>
     </image:image>
     <image:image>
@@ -2475,9 +2154,6 @@
   <url>
     <loc>https://www.wallnfloor.com/office-blinds.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_blinds.webp</image:loc>
     </image:image>
     <image:image>
@@ -2495,9 +2171,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/office-flooring.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_flooring.webp</image:loc>
     </image:image>
@@ -2520,9 +2193,6 @@
   <url>
     <loc>https://www.wallnfloor.com/office-interior.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_commercial_office_fitout.webp</image:loc>
     </image:image>
     <image:image>
@@ -2543,9 +2213,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/office-wallpapers.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_wallpapers.webp</image:loc>
     </image:image>
@@ -2568,9 +2235,6 @@
   <url>
     <loc>https://www.wallnfloor.com/outdoor-blinds.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-exterior-roller-shutters.webp</image:loc>
     </image:image>
     <image:image>
@@ -2592,9 +2256,6 @@
   <url>
     <loc>https://www.wallnfloor.com/outdoor-flooring.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-artificial-grass-terrace.webp</image:loc>
     </image:image>
     <image:image>
@@ -2612,9 +2273,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/panel-moulding.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/pu-wainscoting-dining-room.webp</image:loc>
     </image:image>
@@ -2637,9 +2295,6 @@
   <url>
     <loc>https://www.wallnfloor.com/pleated.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/curtain-styles-classic-lounge.webp</image:loc>
     </image:image>
     <image:image>
@@ -2660,9 +2315,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/premium-metallic.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper-design-bronze-accent.webp</image:loc>
     </image:image>
@@ -2685,9 +2337,6 @@
   <url>
     <loc>https://www.wallnfloor.com/printed-blinds.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blinds_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -2701,16 +2350,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.wallnfloor.com/privacy-policy.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.wallnfloor.com/ps-solid-panel.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase_2.webp</image:loc>
     </image:image>
@@ -2727,9 +2367,6 @@
   <url>
     <loc>https://www.wallnfloor.com/pu-panel.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-panels-crop.webp</image:loc>
     </image:image>
     <image:image>
@@ -2744,9 +2381,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/pvc-ceiling-panels.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/ceiling_showcase.webp</image:loc>
     </image:image>
@@ -2766,9 +2400,6 @@
   <url>
     <loc>https://www.wallnfloor.com/pvc-flooring.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_flooring.webp</image:loc>
     </image:image>
     <image:image>
@@ -2787,9 +2418,6 @@
   <url>
     <loc>https://www.wallnfloor.com/pvc-panel.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -2801,9 +2429,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/remote-control-curtains.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_smart_motorized_curtains.webp</image:loc>
     </image:image>
@@ -2826,9 +2451,6 @@
   <url>
     <loc>https://www.wallnfloor.com/ripple-fold.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/curtain-styles-modern-drapery.webp</image:loc>
     </image:image>
     <image:image>
@@ -2850,9 +2472,6 @@
   <url>
     <loc>https://www.wallnfloor.com/roller-blinds.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_zebra_roller_blinds.webp</image:loc>
     </image:image>
     <image:image>
@@ -2870,9 +2489,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/roman.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blinds_showcase_2.webp</image:loc>
     </image:image>
@@ -2895,16 +2511,13 @@
   <url>
     <loc>https://www.wallnfloor.com/room-measurement-guide.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/plans/spc-flooring.svg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/plans/roller-blinds.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/blog_apartment_renovation_dha.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/modern_dining_room.webp</image:loc>
@@ -2918,9 +2531,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/sheer.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/remote-curtain-sheer-lined-fabric.webp</image:loc>
     </image:image>
@@ -2943,9 +2553,6 @@
   <url>
     <loc>https://www.wallnfloor.com/silk-texture.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper-design-bronze-accent.webp</image:loc>
     </image:image>
     <image:image>
@@ -2966,9 +2573,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/skirting.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wainscoting-hallway-design.webp</image:loc>
     </image:image>
@@ -2991,9 +2595,6 @@
   <url>
     <loc>https://www.wallnfloor.com/smart-tracks.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/remote-curtain-track-operation.webp</image:loc>
     </image:image>
     <image:image>
@@ -3014,9 +2615,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/spc-flooring.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_spc_flooring_comparison.webp</image:loc>
     </image:image>
@@ -3039,9 +2637,6 @@
   <url>
     <loc>https://www.wallnfloor.com/suede-paper.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_3.webp</image:loc>
     </image:image>
     <image:image>
@@ -3058,16 +2653,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.wallnfloor.com/terms-conditions.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.wallnfloor.com/turnkey-interior-works.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-turnkey-poster.webp</image:loc>
     </image:image>
@@ -3099,9 +2685,6 @@
   <url>
     <loc>https://www.wallnfloor.com/tv-lounge-interior.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/room-tvwall.webp</image:loc>
     </image:image>
     <image:image>
@@ -3123,9 +2706,6 @@
   <url>
     <loc>https://www.wallnfloor.com/tv-wall-panels.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -3143,9 +2723,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/vertical-blinds.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_blinds.webp</image:loc>
     </image:image>
@@ -3168,9 +2745,6 @@
   <url>
     <loc>https://www.wallnfloor.com/villa-interior.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_best_interior_designer_islamabad.webp</image:loc>
     </image:image>
     <image:image>
@@ -3188,9 +2762,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/vinyl-flooring.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/flooring_blog.webp</image:loc>
     </image:image>
@@ -3213,9 +2784,6 @@
   <url>
     <loc>https://www.wallnfloor.com/vinyl-paper.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_2.webp</image:loc>
     </image:image>
     <image:image>
@@ -3233,9 +2801,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/voice-controlled-curtains.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/smart-curtains-wide-window-lounge.webp</image:loc>
     </image:image>
@@ -3258,19 +2823,13 @@
   <url>
     <loc>https://www.wallnfloor.com/wall-blinds.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-blinds-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wf-blinds.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_zebra_roller_blinds.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blinds_showcase.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-blinds.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_blinds.webp</image:loc>
@@ -3287,9 +2846,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/wall-moulding.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wall-moulding-classic-living-room.webp</image:loc>
     </image:image>
@@ -3312,9 +2868,6 @@
   <url>
     <loc>https://www.wallnfloor.com/wall-murals.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-custom-wall-mural.webp</image:loc>
     </image:image>
     <image:image>
@@ -3335,9 +2888,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/wall-panel-calculator.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_panels.webp</image:loc>
     </image:image>
@@ -3366,10 +2916,7 @@
   <url>
     <loc>https://www.wallnfloor.com/wall-panels.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-wallpanels-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/cat_panels.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase.webp</image:loc>
@@ -3381,9 +2928,6 @@
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase_2.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/cat_panels.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_pvc_wpc_wall_panels.webp</image:loc>
     </image:image>
     <image:image>
@@ -3392,9 +2936,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/wallpaper-calculator.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_wallpapers.webp</image:loc>
     </image:image>
@@ -3423,10 +2964,7 @@
   <url>
     <loc>https://www.wallnfloor.com/wallpapers.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-wallpapers-poster.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper-design-bronze-accent.webp</image:loc>
@@ -3456,9 +2994,6 @@
       <image:loc>https://www.wallnfloor.com/assets/batch02-childrens-wall-design.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_wallpapers.webp</image:loc>
     </image:image>
     <image:image>
@@ -3467,9 +3002,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/waterproof-flooring.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_spc_flooring_comparison.webp</image:loc>
     </image:image>
@@ -3489,9 +3021,6 @@
   <url>
     <loc>https://www.wallnfloor.com/waterproof-panels.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blog_pvc_wpc_wall_panels.webp</image:loc>
     </image:image>
     <image:image>
@@ -3509,9 +3038,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/wooden-blinds.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-blinds.webp</image:loc>
     </image:image>
@@ -3531,9 +3057,6 @@
   <url>
     <loc>https://www.wallnfloor.com/wooden-ceiling.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/ceiling_showcase_2.webp</image:loc>
     </image:image>
     <image:image>
@@ -3548,9 +3071,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/wooden-flooring.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/flooring_showcase.webp</image:loc>
     </image:image>
@@ -3570,9 +3090,6 @@
   <url>
     <loc>https://www.wallnfloor.com/wooden-wall-panels.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase.webp</image:loc>
     </image:image>
     <image:image>
@@ -3588,9 +3105,6 @@
   <url>
     <loc>https://www.wallnfloor.com/wpc-panel.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-panels-crop.webp</image:loc>
     </image:image>
     <image:image>
@@ -3605,9 +3119,6 @@
   </url>
   <url>
     <loc>https://www.wallnfloor.com/zebra-blinds.html</loc>
-    <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/mark-dark.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blinds_showcase.webp</image:loc>
     </image:image>

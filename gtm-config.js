@@ -11,7 +11,40 @@ function optedOut(){
  try{return JSON.parse(localStorage.getItem('wf_consent_v3')||'null')?.choice==='essential';}
  catch{return true;}
 }
-const enabled=production&&!optedOut();
+const settingsPage=location.pathname==='/cookie-policy.html';
+const enabled=production&&!settingsPage&&!optedOut();
+function mountPreferences(){
+ const panel=document.getElementById('wf-measurement');
+ if(!panel)return;
+ const status=panel.querySelector('[role="status"]');
+ const button=panel.querySelector('button');
+ const key='wf_consent_v3';
+ function render(){
+  const locked=navigator.globalPrivacyControl===true||location.hash==='#essential-only';
+  const off=optedOut();
+  status.textContent=locked?'Analytics is off because of your browser or link preference.':off?'Analytics is off in this browser.':'Default measurement settings are active.';
+  button.hidden=locked;
+  button.textContent=off?'Restore default measurement':'Turn off analytics';
+  panel.hidden=false;
+ }
+ button.addEventListener('click',()=>{
+  try{
+   if(optedOut())localStorage.removeItem(key);
+   else localStorage.setItem(key,JSON.stringify({choice:'essential'}));
+   render();
+  }catch{
+   status.textContent='Your browser blocked this setting. Enable Global Privacy Control to stop analytics.';
+  }
+ });
+ window.addEventListener('storage',render);
+ window.addEventListener('pageshow',render);
+ window.addEventListener('hashchange',render);
+ render();
+}
+if(settingsPage){
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountPreferences,{once:true});
+ else mountPreferences();
+}
 const allowedEvents=new Set(['motion_enable_click','calculator_start','gallery_open','get_quote_click','product_view','whatsapp_click','phone_click','email_click','consultation_whatsapp_open','calculator_estimate_generated','calculator_quote_click','maps_open']);
 const cleanPath=/^\/[a-z0-9-]+\.html$/i.test(location.pathname)?location.pathname:'/';
 const pageType=cleanPath.endsWith('-calculator.html')?'calculator':cleanPath.startsWith('/blog-')?'article':cleanPath==='/blog.html'?'journal':cleanPath==='/contact-us.html'?'contact':cleanPath==='/'||cleanPath==='/index.html'?'home':'other';
