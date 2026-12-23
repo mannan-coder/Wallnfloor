@@ -38,7 +38,7 @@ A 120 sq.ft room with 10% planning allowance requires 132 sq.ft before pack roun
 
 - Wear Layer · 0.3 mm (residential) or 0.5 mm (heavy commercial) UV-cured PU
 
-Confirm the selected SPC Flooring specification with Wall & Floor before ordering.
+Request the exact plank dimensions, pack coverage, wear-layer specification and installation instructions. Check subfloor flatness, moisture limits and expansion clearances before ordering. Calculate pack quantities from the measured area and layout, and confirm whether underlay is integrated or separately approved.
 
 ## Where to consider it
 
