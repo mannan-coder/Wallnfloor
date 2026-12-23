@@ -42,7 +42,7 @@ Ask whether marks can be removed without damaging the print and whether the pape
 
 - Themes · Animals, Space, Nature, Fairytale, Sports, Maps, Educational
 
-Confirm the selected Kids Wallpapers specification with Wall & Floor before ordering.
+Choose a washable finish only where the manufacturer documents the cleaning method. Check the pattern scale at bed height and plan joins away from prominent focal points. Request product safety documentation and allow the installation to dry as directed before using the room.
 
 ## Where to consider it
 
