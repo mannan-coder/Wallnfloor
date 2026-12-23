@@ -96,8 +96,6 @@ Before ordering, bring a window photo, approximate dimensions and a sample of yo
 
 A west-facing lounge may feel comfortable in the morning and too bright later in the day. A sheer layer can soften light while a separately operated lined curtain adds privacy when required. In the bedroom, pay attention to edge gaps as well as the fabric if darkness matters. Choose fabric samples beside the wall and upholstery, then view them with light behind the sample. For a layered look that feels like a hotel, the bedroom curtain design guide provides a useful companion.
 
-Advertisement
-
 ## Make curtains look part of the architecture
 
 A track placed high and extended beyond the window can visually frame the wall, provided the support and stacking space are suitable. Choose a heading after considering how much room the folded fabric needs at each side. A window with a desk directly in front may be better suited to a Roman blind or another compact covering. If a wide window is difficult to reach, consider remote-operated living room curtains before choosing a track.
@@ -114,15 +112,27 @@ Test fabric samples against the window during daylight and with room lights on a
 
 ### Can sheer curtains provide privacy at night?
 
+Usually not on their own. When indoor lights are brighter than the outside, people may be able to see through the fabric. Pair sheers with lined drapes or a separate blind if evening privacy matters.
+
 ### What is the difference between blackout and room-darkening curtains?
+
+Blackout fabrics are designed to block most or nearly all light passing through the material, depending on the product rating. Room-darkening fabrics reduce light but may transmit more. Gaps at the top, sides and centre can still let daylight enter, even with blackout fabric.
 
 ### Which curtain heading is best for a modern living room?
 
+Ripple fold is a good choice for an even, continuous wave on a compatible track. Pinch pleats offer a more tailored look, while eyelets work well on a visible pole. Choose according to the room, fabric and available stacking space.
+
 ### How much fabric do I need for a curtain?
+
+Multiply the finished track width by the fullness ratio specified for your heading. Then calculate the number of fabric widths, the cut drop, hems, pattern matching and any lining separately. A tailor should confirm the final quantity.
 
 ### What is the price of sheer curtains in Pakistan?
 
+There is no single price for every window. Fabric width, price per metre, fullness, drop, stitching and hardware affect the installed cost. Ask a local supplier for a measured, itemised quote in PKR.
+
 ### Can existing curtains be motorized?
+
+Some existing curtains can be adapted to a motorized track, depending on the heading, fabric weight, fixing points and space for the motor. Ask the installer to check compatibility and available power before buying.
 
 Wall & Floor Home Interior provides interior design products and installation services in Rawalpindi and Islamabad. Visit the about page or contact the team to discuss curtain fabrics, tracks and measurements. Guide standards and corrections .
 
