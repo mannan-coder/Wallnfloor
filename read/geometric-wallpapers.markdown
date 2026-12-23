@@ -46,7 +46,7 @@ Mark a vertical reference line and plan the pattern around the focal point. Ask 
 
 - 3D Effect Options · Available in select collections
 
-Confirm the selected Geometric Wallpapers specification with Wall & Floor before ordering.
+Mark a reference line and consider how the pattern will meet corners, doors and the main focal point. Confirm the roll dimensions and repeat before estimating quantities. Small alignment errors can become noticeable across a large geometric wall.
 
 ## Where to consider it
 
