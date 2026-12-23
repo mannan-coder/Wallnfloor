@@ -42,7 +42,7 @@ Check panel module dimensions, support grid, fixture loads and documented fire p
 
 - Access & Service · Demountable lift-out panels for easy HVAC & wiring access
 
-Confirm the selected Ceiling Panels specification with Wall & Floor before ordering.
+Confirm the ceiling height, supporting framework and the selected panel’s installation requirements. Plan access to electrical connections and other services before closing the ceiling. Ask for documented fire and moisture performance where relevant to the room.
 
 ## Where to consider it
 
