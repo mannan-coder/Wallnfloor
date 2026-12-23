@@ -42,7 +42,7 @@ Children’s room design inspiration: a mural can create a focal wall; confirm t
 
 Pick a design that works with the furniture the family already owns. A neutral background and a smaller motif can last through changing interests. Where hands reach the wall frequently, check the product's washability and request information on emissions or other relevant safety characteristics. Avoid relying on generic claims that all vinyl or all non-woven wallpaper is safe or washable.
 
-For the material or planning details, see kids wallpapers .
+When comparing kids wallpapers, check the manufacturer’s cleaning instructions and documented emissions information rather than relying on a child-friendly label.
 
 ## Use delicate textures in quiet spaces
 
@@ -50,31 +50,31 @@ Suede-effect and grass-cloth finishes bring visible texture to a wall, but natur
 
 Adult bedroom botanical wallpaper reference: deeper tones and delicate finishes can suit a lower-contact room; select a documented washable finish for children.
 
-For the material or planning details, see suede paper .
+Inspect suede paper under side lighting and ask whether marks can be removed without damaging the textured finish.
 
 ## Compare vinyl and metallic surfaces
 
 Coated vinyl products often offer more cleaning options than uncoated paper, but performance varies by construction. Metallic finishes reflect light and can highlight wall imperfections. Check a large sample beside the room's window and lighting, and distinguish the face material from its backing and adhesive requirements.
 
-For the material or planning details, see vinyl paper .
+Compare the washable grades of vinyl paper and check whether the backing is suitable for the existing wall.
 
 ## Clean without damaging the finish
 
 Dust with a soft tool first. If the supplier permits damp cleaning, use a lightly damp cloth and test an inconspicuous area. Avoid solvent cleaners, abrasive pads and soaking the seams unless the instructions specifically permit them. A mark that cannot be cleaned may require a patch from the original batch.
 
-For the material or planning details, see grass-cloth and jute wallcoverings .
+Reserve delicate grass-cloth and jute wallcoverings for low-contact areas if the supplier does not recommend frequent wiping.
 
 ## Compare the actual cost of each option
 
 Record roll width, length, repeat and the number of usable drops. A cheaper roll with a large repeat may need more material than a plain finish. Add adhesive, preparation and installation, and ask how corners or damaged plaster are handled. Request current prices rather than relying on old catalogue estimates.
 
-For the material or planning details, see estimate wallpaper rolls and installation costs .
+Record wall dimensions and pattern repeat before using the calculator to estimate wallpaper rolls and installation costs.
 
 ## Prepare the wall before decorating
 
 Wallpaper cannot repair leaks or loose plaster. Deal with the moisture source, allow the wall to dry and follow the chosen system's preparation instructions. For a children's room, agree ventilation and safe access during installation. Keep the supplier's care guide after handover.
 
-For the material or planning details, see installation and preparation services .
+Discuss damp patches, loose paint and adhesive compatibility with installation and preparation services before covering the wall.
 
 ## Choose a finish by the kind of marks it will receive
 
