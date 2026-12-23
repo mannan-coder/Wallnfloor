@@ -98,7 +98,7 @@ Start with the sofa, bed or console rather than drawing equal boxes across an em
 
 ## Choose details that will not fight one another
 
-If the ceiling already has a decorative border, a quieter wall frame can create balance. Decide where skirting ends and where a wall panel begins, especially around door frames. Use a physical corner sample before purchasing matching trims, since different profiles create different shadow lines. For floor-level edges and proportions, see skirting and wall border design .
+If the ceiling already has a decorative border, a quieter wall frame can create balance. Decide where skirting ends and where a wall panel begins, especially around door frames. Use a physical corner sample before purchasing matching trims, since different profiles create different shadow lines. For floor-level edges and proportions, see skirting and wall border design.
 
 ## Compare the opening inside two frames
 
@@ -106,7 +106,7 @@ Keep the outside rectangle at 1,000 by 1,500 mm. A 20 mm face leaves a 960 by 1,
 
 Modern Wall Frames
 
-Before approving a profile, hold a full-length sample against the wall and inspect its shadow under the intended lighting. Check corner treatment, paint compatibility and stock lengths. Prepare a preliminary estimate with the moulding calculator , then confirm the individual cuts.
+Before approving a profile, hold a full-length sample against the wall and inspect its shadow under the intended lighting. Check corner treatment, paint compatibility and stock lengths. Prepare a preliminary estimate with the moulding calculator, then confirm the individual cuts.
 
 ## Frequently asked questions
 
@@ -138,7 +138,7 @@ Use fewer, larger frames with consistent gaps. Mark the design with painter’s 
 
 There is no need to use every type of trim in one room. Start with what suits your space: Mouldings & Trims for architectural definition, Classic Wall Frames for traditional character, Modern Wall Frames for a simpler look, Panel Moulding for depth, Corner Moulding for neat transitions, Decorative Trims for selected details and Gold Accent Trims for a touch of warmth. Decide on a layout, compare physical samples and work out the full installed cost before committing. If you live in Rawalpindi or Islamabad and are unsure where to begin, bring a few room photos and approximate measurements to the Wall & Floor showroom on Adyala Road. Seeing the profiles in person can make it much easier to choose a design you will enjoy living with, rather than one that only looks good in a photograph.
 
-The Wall & Floor Interior Team shares practical advice on wall finishes, flooring, curtains and interior design. Visit our Adyala Road showroom in Rawalpindi to compare materials and discuss your project. Guide standards and corrections .
+The Wall & Floor Interior Team shares practical advice on wall finishes, flooring, curtains and interior design. Visit our Adyala Road showroom in Rawalpindi to compare materials and discuss your project. Guide standards and corrections.
 
 ## Keep exploring
 
