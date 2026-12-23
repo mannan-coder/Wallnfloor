@@ -40,7 +40,7 @@ For a busy entrance, request slip and wear performance documentation for the int
 
 - Wear Layer · 0.3 mm – 0.7 mm polyurethane-reinforced (PUR) top coat
 
-Confirm the selected PVC Flooring specification with Wall & Floor before ordering.
+Identify whether the selected product is sheet vinyl, tile or plank, because seam treatment and installation methods differ. Check subfloor smoothness, adhesive compatibility and moisture limits. Request the actual wear-layer specification and include any required preparation in the quotation.
 
 ## Where to consider it
 
