@@ -21,16 +21,16 @@ for p in sorted(P().glob('*.html')):
  alt=base+'read/'+name+'.markdown'
  assert d.xpath('//link[@type="text/markdown"]/@href')==[alt],p
  catalog.append(dict(title=title,url=url,description=desc,markdown=alt))
- for node in d.xpath('//noscript|//script|//style|//nav|//footer|//header[not(.//h2)]|//template|//button|//svg|//section[@id="c-box"]|//dialog|//*[@aria-hidden="true"]'):
+ for node in d.xpath('//noscript|//script|//style|//nav|//footer|//header[not(.//h2)]|//template|//button|//svg|//section[@id="c-box"]|//dialog|//*[@aria-hidden="true"]|//*[@hidden]|//*[contains(concat(" ",normalize-space(@class)," ")," wf-ad-slot ")]'):
   node.drop_tree()
  out=['# '+title,'[View the full page]('+url+')',desc];seen={title,desc}
- for el in d.xpath('//h2|//h3|//h4|//p|//li|//summary|//tr|//figcaption|//blockquote|//a[@class="wf-collection-link"]'):
+ for el in d.xpath('//h2|//h3|//h4|//p|//li|//summary|//tr|//figcaption|//blockquote|//div[contains(concat(" ",normalize-space(@class)," ")," wf-faq-answer ")]|//a[@class="wf-collection-link"]'):
   t=text(el)
-  if not t or t in seen or '{{' in t or '}}' in t or len(t)>2600:continue
+  if not t or (t in seen and el.tag not in ('h2','h3','h4','summary')) or '{{' in t or '}}' in t or len(t)>2600:continue
   if el.tag=='tr':t=' · '.join(text(z) for z in el.xpath('./td|./th'))
   if el.tag=='a':
    out.append('- ['+t+']('+urljoin(url,el.get('href'))+')');seen.update(text(z) for z in el.iter());continue
-  if el.xpath('ancestor::li|ancestor::tr|ancestor::blockquote'):continue
+  if el.xpath('ancestor::li|ancestor::tr|ancestor::blockquote|ancestor::div[contains(concat(" ",normalize-space(@class)," ")," wf-faq-answer ")]'):continue
   if el.tag=='p' and t in ['Get Quote','View all','Read more']:continue
   seen.add(t)
   out.append({'h2':'## ','h3':'### ','h4':'#### ','summary':'### ','li':'- ','tr':'- ','blockquote':'> '}.get(el.tag,'')+t)
@@ -38,7 +38,7 @@ for p in sorted(P().glob('*.html')):
   out+=['## Explore collections']+['- ['+text(a)+']('+urljoin(url,a.get('href'))+')' for a in d.xpath('//h2/a[@href]')]
  if name.endswith('calculator'):out+=['[Enter measurements for an interactive estimate]('+url+'). Prices are indicative. Confirm material, fitting and delivery costs before ordering.']
  out+=['[All guides and tools]('+base+'llms.txt)']
- (md/(name+'.markdown')).write_text('\n\n'.join(out)+'\n')
+ (md/(name+'.markdown')).write_text('\n\n'.join(out)+'\n',encoding='utf-8')
 save('assets/wf-pages.json',catalog)
 groups={'Start here':[],'Calculators':[],'Articles':[],'Products and services':[]}
 for a in catalog:
