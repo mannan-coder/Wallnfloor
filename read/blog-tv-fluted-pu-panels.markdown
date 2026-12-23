@@ -72,7 +72,7 @@ Mark power, signal and data points, ventilation needs and the route for future c
 
 ## A realistic brief for a 12-foot media wall
 
-A 12 ft wide by 9 ft high wall has a gross area of 108 sq.ft, but a 6 ft central feature and two fluted wings may need separate quantities and different fixing systems. Draw the central panel, sides, console and lighting separately. Ask for the exact panel format, edge profile, backing, electrical scope and installation details in the quotation. Compare the actual product and finish with the wall panel material and cost article . If marble-look cladding is specified, check moisture and surface preparation before covering the wall.
+A 12 ft wide by 9 ft high wall has a gross area of 108 sq.ft, but a 6 ft central feature and two fluted wings may need separate quantities and different fixing systems. Draw the central panel, sides, console and lighting separately. Ask for the exact panel format, edge profile, backing, electrical scope and installation details in the quotation. Compare the actual product and finish with the wall panel material and cost article. If marble-look cladding is specified, check moisture and surface preparation before covering the wall.
 
 ## Keep the service route on the drawing
 
@@ -110,7 +110,7 @@ Measure each finish area and include hardware, electrical work, preparation and 
 
 Coordinate the recess, panel layout and electrical access together, and approve a lighting mock-up before closing the wall.
 
-Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business . Guide standards and corrections .
+Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business. Guide standards and corrections.
 
 ## Keep exploring
 
