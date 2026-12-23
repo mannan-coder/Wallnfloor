@@ -1,0 +1,111 @@
+# Skirting Boards & Floor Borders
+
+[View the full page](https://www.wallnfloor.com/skirting.html)
+
+Compare skirting profiles by room proportions, floor junction, door casing and cleaning. Estimate length and fitting. Available for projects in Islamabad and Rawalpindi.
+
+A skirting board has to cover the floor junction while leaving the door casing and any movement space clear.
+
+## Choosing skirting boards
+
+Take a floor offcut and the proposed skirting to a doorway. Compare the projection of the casing and the height of any existing socket. A taller board may hide an old paint line but can make an awkward step beside a shallow trim.
+
+## Questions about Skirting Boards
+
+- How high is the old paint mark?
+
+- Does the casing project beyond the board?
+
+- Where should a long length be joined?
+
+## Planning for Skirting Boards
+
+A 12 × 14 ft room has 52 ft of perimeter. Two clear openings of 3 ft each leave 46 ft before returns and cutting. Record each wall length as well, because a supplier sells full sticks.
+
+Record your measurements · Buyer’s Guide
+
+## Match skirting to floor movement
+
+Skirting conceals the perimeter junction but must not restrict movement of a floating laminate floor . Moisture suitability depends on the skirting material.
+
+A 10 × 12 ft room with a 3 ft doorway needs 41 linear ft before cuts, assuming no other interruptions. Include corner joints, end returns and fitting in the quote.
+
+## Details to confirm in writing
+
+- Material · High-Impact PS, Rigid PVC, or PU Polymer
+
+- Heights Available · 6 cm, 8 cm, 10 cm, 12 cm, & 15 cm architectural baseboards
+
+- Thickness · 12 mm – 18 mm (covers standard 10 mm SPC/laminate expansion gaps)
+
+- Length · 2.4 m per rigid length
+
+- Cable Management · Concealed rear wire channel available on select profiles
+
+- Finish Options · Pre-finished Wood/Stone/Matte Black or paintable primed White
+
+Confirm the selected Skirting Boards specification with Wall & Floor before ordering.
+
+## Where to consider it
+
+## Skirting Boards fitting checks
+
+- Measure between door casings and mark exposed ends.
+
+- Confirm how the board covers the floor edge without restraining any required movement.
+
+- Check door clearance and corner returns after fitting.
+
+## Looking after the finish
+
+- Remove dust from the upper lip before wiping.
+
+- Investigate swelling or stains near wet cleaning routes and exterior walls.
+
+## Design inspiration
+
+Illustrative images. Look at the end detail where skirting meets a door casing.
+
+Warm taupe rectangular wainscoting panels and chair rail in a hallway
+
+Wall trim and corner detailing
+
+Thin gold borders on charcoal and beige accent walls with warm lighting
+
+## Plan your selection
+
+Subtract door openings from the room perimeter and count external returns separately.
+
+### wall moulding length & cost calculator
+
+### Wainscoting and PU Moulding: Design Elegant Wall Frames That Look Intentional
+
+### Discuss samples and installation in Islamabad or Rawalpindi
+
+## Frequently asked questions
+
+### Does skirting sit over a floating floor?
+
+### Can new skirting cover an old paint mark?
+
+## Related design guides
+
+Explore practical material advice and inspiration.
+
+### Skirting Boards and Wall Borders: The Small Details That Make an Interior Look Finished
+
+Explore how height, colour, joints and corner details affect the connection between walls, floors and doors.
+
+### Planning a Complete Home or Office Interior: Where to Spend, Save and Start
+
+Learn how to break a turnkey interior into manageable decisions, coordinate trades and compare quotations without hidden scope gaps.
+
+### Bedroom, Villa and TV Lounge Ideas: Create Rooms That Feel Like Home
+
+Explore comfortable layouts, thoughtful lighting and materials that complement daily routines rather than chasing a showroom look.
+
+## Discuss skirting boards
+
+Send the door widths and longest straight run to estimate lengths and joining pieces.
+
+[All guides and tools](https://www.wallnfloor.com/llms.txt)

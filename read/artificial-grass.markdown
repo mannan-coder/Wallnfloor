@@ -1,0 +1,111 @@
+# Artificial Grass for Balconies & Gardens
+
+[View the full page](https://www.wallnfloor.com/artificial-grass.html)
+
+Explore artificial turf for terraces, gardens and balconies. Compare backing, drainage, edge fitting and maintenance. Available for projects in Islamabad and Rawalpindi.
+
+A terrace lawn needs somewhere for rainwater to go. Start at the drain and work back to the balcony door.
+
+## Choosing artificial grass
+
+Lift a sample and look at the backing. Perforations let water pass through the turf, but any dip beneath it can still hold water. On a roof, ask the building manager about permitted fixings, loads and access to inspection points before agreeing to a layout.
+
+## Questions about Artificial Grass
+
+- Which way does the pile lean in the main view?
+
+- Can you lift the drain cover without cutting the lawn?
+
+- How many full roll widths and joins will the terrace need?
+
+## Planning for Artificial Grass
+
+A 3 × 5 m terrace needs 15 m² of cover. A 4 m wide roll cut to 5 m costs you 20 m² of stock. Ask whether the spare metre-wide strip can serve another area without reversing the direction of the pile.
+
+Record your measurements · Buyer’s Guide
+
+## Compare drainage and pile recovery
+
+Artificial grass varies in pile, backing and drainage. Unlike hard outdoor flooring , it may require brushing and debris removal.
+
+For a 12 × 10 ft area, start with 120 sq.ft and plan cuts against the available roll width. Include base preparation, seams, drainage and edge fixing.
+
+## Details to confirm in writing
+
+- Surface · Landscape turf or purpose-rated sports turf
+
+- Sample pile heights · 20 to 40 mm on selected landscape products
+
+- Backing · Ask for drainage data for the chosen backing and base
+
+- Stock dimensions · Cut length and usable roll width
+
+- Edges · Seam layout, perimeter finish and drain access
+
+Confirm the selected Artificial Grass specification with Wall & Floor before ordering.
+
+## Where to consider it
+
+## Artificial Grass fitting checks
+
+- Mark outlets and low spots after rain. Get standing water investigated first.
+
+- Compare two pieces outdoors with the blades facing the same way. Mark the preferred viewing direction on the plan.
+
+- Approve the seam and edge treatment with the installer. Check that the drain cover can still lift out.
+
+## Looking after the finish
+
+- Clear leaves and grit around outlets, especially before monsoon rain.
+
+- Brush flattened fibres with a tool approved for the yarn. Have loose edges repaired before use.
+
+## Design inspiration
+
+Illustrative images. Compare the same turf brushed towards and away from the doorway.
+
+Rooftop terrace with green artificial turf and outdoor furniture
+
+Turf roll cutting plan
+
+Balcony doors with exterior roller shutters and a metal railing
+
+## Plan your selection
+
+Mark drains and roll direction on the terrace plan. Keep adjacent strips facing the same way.
+
+### flooring quantity & cost calculator
+
+### SPC vs Laminate vs Vinyl: Which Flooring Is Right for Your Everyday Life?
+
+### Discuss samples and installation in Islamabad or Rawalpindi
+
+## Frequently asked questions
+
+### How long will terrace turf last?
+
+### Can grass cover a leaking roof?
+
+### Is a dense lawn good for a sled lane?
+
+## Related design guides
+
+Explore practical material advice and inspiration.
+
+### Herringbone, SPC, Carpet or Wood? Flooring Ideas for Every Room
+
+See how pattern, texture and maintenance shape a room, from a quiet bedroom to a busy family lounge.
+
+### Office and Gym Flooring: Avoid Costly Mistakes with Rubber, SPC and Laminate
+
+A floor that survives office chairs may not survive dropped weights. Learn to specify different surfaces for different commercial zones.
+
+### From Kitchen Floors to Garden Terraces: Choosing Vinyl, PVC, Decking and Artificial Grass
+
+Indoor and outdoor surfaces face different conditions. Learn what to choose for kitchens, balconies and garden corners without compromising drainage or maintenance.
+
+## Discuss artificial grass
+
+Send a photo after rain and the terrace size so drainage work and turf can be priced separately.
+
+[All guides and tools](https://www.wallnfloor.com/llms.txt)

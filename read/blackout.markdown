@@ -1,0 +1,107 @@
+# Blackout Curtains
+
+[View the full page](https://www.wallnfloor.com/blackout.html)
+
+Explore lined and room-darkening curtain fabrics. Consider track overlap, edge gaps, fullness and privacy. Available for projects in Islamabad and Rawalpindi.
+
+Room darkness depends on the top, centre and side edges as much as the lining.
+
+## Choosing blackout curtains
+
+A dim-out weave reduces incoming light. A coated lining may block more light through the face, but a short track or a gap between panels can still create a bright stripe across the bed. Compare the assembled curtain at the time you normally sleep.
+
+## Questions about Blackout Curtains
+
+- Where is the strongest edge leak?
+
+- Do the two leading edges overlap?
+
+- Is the lining compatible with the face fabric?
+
+## Planning for Blackout Curtains
+
+For a 2 m window with 200 mm of usable wall on either side, try a 2.4 m track on the drawing. Allow separate fabric for the returns and centre overlap. Check that the stack clears the opening.
+
+Record your measurements · Buyer’s Guide
+
+## Compare fabric opacity with edge coverage
+
+Blackout curtains reduce light through the fabric, but gaps above and beside the track can remain. Unlike sheer curtains , they can substantially reduce daylight when closed.
+
+Check track overlap, lining, centre closure and floor clearance. Request separate costs for fabric, lining, stitching, track and fitting; test a sample against strong light.
+
+## Details to confirm in writing
+
+- Blackout Construction · Triple-Weave High-Density Dim-Out or 3-Pass Coated Blackout Lining
+
+- Fabric Weight · 280 – 420 GSM heavy drapery weight
+
+- Side Return Overlap · 15 cm – 25 cm past frame width to minimize edge light-bleed
+
+- Heading & Track · Pinch Pleat, Ripple Fold, or Eyelet on heavy-duty aluminum track
+
+Confirm the selected Blackout Curtains specification with Wall & Floor before ordering.
+
+## Where to consider it
+
+## Blackout Curtains fitting checks
+
+- Find the edges where light reaches the pillow or screen.
+
+- Choose a compatible lining and heading with room for overlap.
+
+- Test closure in daylight and check that side returns reach their intended position.
+
+## Looking after the finish
+
+- Follow the lining care label and protect coated backs from high heat.
+
+- Check hooks at the meeting point before blaming a widening gap on the fabric.
+
+## Design inspiration
+
+Illustrative images. Check the centre overlap and the glow above the curtain rail.
+
+Window treatment beside a bed
+
+Curtain overlap plan
+
+Contemporary window drapery
+
+## Plan your selection
+
+A dense lining blocks light through fabric. Side returns and a covered track address light around it.
+
+### curtain fabric & cost calculator
+
+### Are Smart Curtains Worth It? How to Plan Motors, Tracks and Home Automation
+
+### Discuss samples and installation in Islamabad or Rawalpindi
+
+## Frequently asked questions
+
+### Will a blackout label make the room completely dark?
+
+### Can an existing curtain be lined?
+
+## Related design guides
+
+Explore practical material advice and inspiration.
+
+### Remote Control Curtains for Living Rooms: A Little Luxury That Makes Everyday Life Easier
+
+Plan a remote-operated track around the window, fabric and furniture, and understand what should be included in a motorized curtain quotation.
+
+### How to Get Hotel-Style Bedroom Curtains at Home: Layers, Fullness and Blackout
+
+Create a restful bedroom with fabric layers, considered proportions and practical light control rather than copying a showroom look blindly.
+
+### Control Curtains with Your Voice or Phone: A Practical Smart Home Setup
+
+From morning routines to local controls when the internet drops, learn how to choose a compatible system rather than just a smart label.
+
+## Discuss blackout curtains
+
+Include the space above the window and the wall on each side for a lined curtain quote.
+
+[All guides and tools](https://www.wallnfloor.com/llms.txt)

@@ -1,0 +1,105 @@
+# Smart Curtain Tracks & Motors
+
+[View the full page](https://www.wallnfloor.com/smart-tracks.html)
+
+Plan motorized track length, fabric weight, power, brackets and service access. Check compatibility with your preferred controls. Available for projects in Islamabad and Rawalpindi.
+
+Choose the rail route, drive position and service opening before the curtain pocket is closed.
+
+## Choosing smart tracks
+
+A powered track needs space for the motor as well as fabric. A bend can affect the supported load. Ask for the rating for the complete route and the actual curtain weight including lining, rather than relying on the advertised straight-track maximum.
+
+## Questions about Smart Tracks
+
+- What is the loaded weight including lining?
+
+- Will bends reduce the supported load?
+
+- Can the drive slide out for servicing?
+
+## Planning for Smart Tracks
+
+A bay with a 2.4 m centre and two 600 mm returns has 3.6 m of nominal straight runs. The measured bend radii and connector positions determine the final rail length. Check how the motor can be removed later.
+
+Record your measurements · Buyer’s Guide
+
+## Size the track for curtain weight and geometry
+
+Smart tracks must suit fabric weight, track length and bends. Compare remote-operated systems by actual motor and track specification.
+
+Measure the complete route, including corners, and request rated load, power location, carrier spacing and access for motor replacement.
+
+## Details to confirm in writing
+
+- Track plan · Straight or curved, stack direction and fixing substrate
+
+- Drive · Rated load for span, fabric and bends
+
+- Controls · Check receiver, hub, regional compatibility and local fallback
+
+Confirm the selected Smart Tracks specification with Wall & Floor before ordering.
+
+## Where to consider it
+
+## Smart Tracks fitting checks
+
+- Record curves, access points and the preferred parking side.
+
+- Have the installer confirm load, supports and power arrangements with the relevant trades.
+
+- Test limits, local controls and power recovery. Record the drive model and access method.
+
+## Looking after the finish
+
+- Keep the rail clear of fabric caught in carriers. Stop the drive if it binds.
+
+- Follow the motor service guide and avoid adding lubricant unless specified.
+
+## Design inspiration
+
+Illustrative images. Check the clearance around bends and the motor housing.
+
+Illustration of a centre-opening motorized curtain track, end motor and wireless remote
+
+Curtain measurement illustration showing track width, drop height and stacking space
+
+Lounge with tall curtains and an illustrative smart-control phone
+
+## Plan your selection
+
+Confirm the track bend radius and service access before finalising a curved pelmet.
+
+### curtain fabric & cost calculator
+
+### Are Smart Curtains Worth It? How to Plan Motors, Tracks and Home Automation
+
+### Discuss samples and installation in Islamabad or Rawalpindi
+
+## Frequently asked questions
+
+### Can a motor fit an existing pelmet?
+
+### Will a smart track work offline?
+
+## Related design guides
+
+Explore practical material advice and inspiration.
+
+### Remote Control Curtains for Living Rooms: A Little Luxury That Makes Everyday Life Easier
+
+Plan a remote-operated track around the window, fabric and furniture, and understand what should be included in a motorized curtain quotation.
+
+### How to Get Hotel-Style Bedroom Curtains at Home: Layers, Fullness and Blackout
+
+Create a restful bedroom with fabric layers, considered proportions and practical light control rather than copying a showroom look blindly.
+
+### Control Curtains with Your Voice or Phone: A Practical Smart Home Setup
+
+From morning routines to local controls when the internet drops, learn how to choose a compatible system rather than just a smart label.
+
+## Discuss smart tracks
+
+Send a plan showing bends and the motor end for a track and carrier estimate.
+
+[All guides and tools](https://www.wallnfloor.com/llms.txt)

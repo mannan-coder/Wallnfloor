@@ -1,0 +1,109 @@
+# Herringbone Flooring
+
+[View the full page](https://www.wallnfloor.com/herringbone-flooring.html)
+
+Plan a herringbone floor with a balanced layout. Compare plank format, directional pattern, cuts and pack quantities. Available for projects in Islamabad and Rawalpindi.
+
+Herringbone describes a pattern. The material beneath it determines the fitting and care.
+
+## Choosing herringbone flooring
+
+Look down the main sight line through the entrance. A centred run of V shapes can make a narrow room feel orderly. A layout centred on a sofa instead may leave small triangular cuts at the doorway. Decide which view matters before the first cut.
+
+## Questions about Herringbone Flooring
+
+- Where should the centre V meet the door?
+
+- Are matching left and right blocks supplied?
+
+- Does the estimate include a straight border?
+
+## Planning for Herringbone Flooring
+
+For an 18 m² room, a proposed 15% cutting allowance gives 20.7 m². With 1.8 m² packs the order rounds to 12 packs. If the system uses separate A and B boards, verify the mix against the actual cutting plan before ordering.
+
+Record your measurements · Buyer’s Guide
+
+## Allow for pattern layout and perimeter cuts
+
+Herringbone creates a directional pattern with more complex perimeter cuts than straight-laid SPC planks . The exact allowance depends on room shape and plank format.
+
+For a 150 sq.ft room, a hypothetical 15% allowance gives 172.5 sq.ft before pack rounding. Confirm the starting axis, compatible left and right pieces and installer experience.
+
+## Details to confirm in writing
+
+- Type · Herringbone Parquetry Flooring
+
+- Available Constructions · SPC Rigid Core or Multi-Layer Engineered Oak
+
+- Thickness · 5 mm – 6.5 mm (SPC) / 12 mm – 15 mm (Engineered Wood)
+
+- Wear / Top Layer · 0.5 mm commercial PU wear layer (SPC) or 3 mm real wood veneer
+
+- Locking / Joinery · A+B Left/Right angled click-lock or Tongue-and-Groove (T&G)
+
+Confirm the selected Herringbone Flooring specification with Wall & Floor before ordering.
+
+## Where to consider it
+
+## Herringbone Flooring fitting checks
+
+- Mark a centreline and try a loose V at the threshold.
+
+- Confirm the block handedness and border design. Check the minimum end cuts against both walls.
+
+- Review the first completed rows from the doorway and agree on transitions to straight planks.
+
+## Looking after the finish
+
+- Follow the cleaning instructions for the timber, laminate or vinyl surface selected.
+
+- Keep spare left and right pieces where the locking system uses paired blocks.
+
+## Design inspiration
+
+Illustrative images. Follow the central chevron from the main doorway.
+
+Dark herringbone flooring in a light contemporary lounge
+
+Area rug and adjoining floor finish
+
+Rooftop terrace with green artificial turf and outdoor furniture
+
+## Plan your selection
+
+Dry-lay a starter section and inspect triangular cuts at both walls before fixing the axis.
+
+### flooring quantity & cost calculator
+
+### SPC vs Laminate vs Vinyl: Which Flooring Is Right for Your Everyday Life?
+
+### Discuss samples and installation in Islamabad or Rawalpindi
+
+## Frequently asked questions
+
+### Can I use spare straight planks?
+
+### How much extra should I buy?
+
+## Related design guides
+
+Explore practical material advice and inspiration.
+
+### Herringbone, SPC, Carpet or Wood? Flooring Ideas for Every Room
+
+See how pattern, texture and maintenance shape a room, from a quiet bedroom to a busy family lounge.
+
+### Office and Gym Flooring: Avoid Costly Mistakes with Rubber, SPC and Laminate
+
+A floor that survives office chairs may not survive dropped weights. Learn to specify different surfaces for different commercial zones.
+
+### From Kitchen Floors to Garden Terraces: Choosing Vinyl, PVC, Decking and Artificial Grass
+
+Indoor and outdoor surfaces face different conditions. Learn what to choose for kitchens, balconies and garden corners without compromising drainage or maintenance.
+
+## Discuss herringbone flooring
+
+Mark the preferred direction on a plan so we can estimate perimeter cuts and borders.
+
+[All guides and tools](https://www.wallnfloor.com/llms.txt)

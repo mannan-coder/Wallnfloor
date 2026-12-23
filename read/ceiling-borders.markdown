@@ -1,0 +1,113 @@
+# Decorative Ceiling Borders
+
+[View the full page](https://www.wallnfloor.com/ceiling-borders.html)
+
+Explore perimeter ceiling details that frame a room. Compare profile dimensions, corners, lighting and finish. Available for projects in Islamabad and Rawalpindi.
+
+Select a border by how far it projects over the ceiling and how far it drops down the wall.
+
+## Choosing ceiling borders
+
+A shallow border can tidy the wall junction. A deeper cornice can crowd a wardrobe door or a curtain rail. Hold an actual corner sample against both walls and check the view from the room entrance.
+
+## Questions about Ceiling Borders
+
+- How far does the cornice project?
+
+- Does the wardrobe door pass below it?
+
+- Which corners need special returns?
+
+## Where the border meets a curtain pocket
+
+For a 12 × 14 ft room the top perimeter is 52 ft. A doorway below the border does not reduce the length. A full-height cabinet that interrupts one side might, depending on the return detail.
+
+Draw the proposed pocket with the curtain fully gathered. Look up from beside the window. A return across the front can hide the track but may obstruct the motor end. Mark the removable section before asking for a continuous painted finish.
+
+Record your measurements · Buyer’s Guide
+
+## Scale the border to the room
+
+A wide border can visually lower a compact room; a narrow ceiling moulding may be less intrusive.
+
+For a 10 × 12 ft room, the full perimeter is 44 ft before interruptions. Check corner cuts, stock lengths and whether painting and joint finishing are included.
+
+## Details to confirm in writing
+
+- Material · High-density Polyurethane (PU) or Extruded Polystyrene (PS)
+
+- Cornice Height · 5 cm – 20 cm wall-to-ceiling drop profiles
+
+- Standard Length · 2.4 m per piece
+
+- Cove Lighting Option · Indirect LED trough cornice profiles available
+
+- Curved Arches · Flexible PU profiles available for curved bay ceilings
+
+- Paintability · Factory pre-primed white, paints cleanly with ceiling emulsion
+
+Confirm the selected Ceiling Borders specification with Wall & Floor before ordering.
+
+## Where to consider it
+
+## Ceiling Borders fitting checks
+
+- Mark the finished drop against doors and cupboards.
+
+- Agree inside corners, outside returns and where long lengths join.
+
+- Inspect the line under ceiling light and check that curtains move freely.
+
+## Looking after the finish
+
+- Dust the upper edge with a suitable soft attachment.
+
+- Check any opening joints before touching up paint.
+
+## Design inspiration
+
+Illustrative images. Compare the border width with the clear space above your windows.
+
+Second decorative ceiling design reference for home interiors
+
+Ceiling detail in a furnished room
+
+Modern false ceiling design inspiration with LED cove lighting
+
+## Plan your selection
+
+Mark the curtain pocket before setting out the border. Keep the visible width even around the room.
+
+### false ceiling cost calculator
+
+### False Ceiling Ideas with LED Cove Lighting: Make Your Rooms Feel More Spacious
+
+### Discuss samples and installation in Islamabad or Rawalpindi
+
+## Frequently asked questions
+
+### Can I hide lighting behind a plain border?
+
+### How is this different from ceiling moulding?
+
+## Related design guides
+
+Explore practical material advice and inspiration.
+
+### Gypsum or PVC False Ceiling? What to Choose for Different Rooms in Pakistan
+
+Compare ceiling systems by appearance, moisture exposure, access to services and the complete installation cost.
+
+### 3D Ceiling Designs with Moulding and LED Lighting: Ideas for a Beautiful Room
+
+Learn how to use depth, symmetry and hidden lighting without overcrowding a ceiling or making future maintenance difficult.
+
+### Small Details, Big Impact: Classic and Modern Wall Trim Ideas for Your Home
+
+Discover how a simple border, wall frame or slim trim can change the character of a room without an entire renovation.
+
+## Discuss ceiling borders
+
+Send a ceiling sketch with beam locations so we can measure straight runs and returns.
+
+[All guides and tools](https://www.wallnfloor.com/llms.txt)

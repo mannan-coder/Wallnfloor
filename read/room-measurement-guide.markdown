@@ -1,0 +1,79 @@
+# How to Measure a Room for Interior Finishes
+
+[View the full page](https://www.wallnfloor.com/room-measurement-guide.html)
+
+Measure floors, walls, windows and trim with a worked room sketch. Turn dimensions into roll, pack and panel quantities before asking for a quote.
+
+## Draw the room before you start measuring
+
+Stand at the entrance and label the wall on your left A. Work clockwise around the room and give each window its wall letter and a number. A phone photograph marked B1 now has a clear place on the drawing. Record the date, floor level and whether skirting, old flooring or a false ceiling is still in place.
+
+Choose one unit for your sketch. For a product sold in millimetres, 1 ft equals 304.8 mm. Write 12 ft 6 in as 12.5 ft when a calculator asks for decimal feet. Typing 12.6 adds 1.2 inches. Keep the original readings beside any conversions.
+
+## Calculate a floor, including an awkward corner
+
+A rectangular room measuring 15 × 12 ft has 180 sq ft of floor. At a 10% allowance you need 198 sq ft of stock, exactly nine 22 sq ft packs. Now add a separate 3 × 2 ft doorway recess outside the rectangle. The measured area becomes 186 sq ft. With the same allowance it takes 204.6 sq ft and ten packs. That small recess changes the order.
+
+Illustrative layout · 180 sq ft floor + 18 sq ft allowance
+
+For an L-shaped room, draw two rectangles with a shared edge. Include the return once. In the flooring calculator , enter those rectangles as separate areas when using the same finish. Round to whole packs after combining them. Separate colours or products need separate orders.
+
+## Count strips and panels along each wall
+
+For a 9 ft high room with the same 15 × 12 ft footprint, the wall perimeter is 54 ft. The gross wall area is 486 sq ft. A 3 × 7 ft door brings the net area down to 465 sq ft, but it can still leave a strip above the door and two narrow cuts beside it.
+
+- Surface · Measurement to record · Ordering check
+
+- Wallpaper · Height at both ends and centre, width along each wall · Divide each width by roll width. Round up per wall, then apply repeat and trim.
+
+- Wall panels · Full height and effective cover after joining · A 3.2 m wall at 160 mm cover needs 20 vertical profiles before cuts.
+
+- Skirting · Each continuous run from casing to corner · 54 ft less a 3 ft doorway gives 51 ft before returns. Check stock lengths.
+
+- Ceiling · Horizontal area, border paths and vertical drops · For a flat face use 180 sq ft. A full perimeter cove measures 54 running ft.
+
+Use the roll estimator or panel calculator with the dimensions on your selected product. Ask for a drawing before reducing stock for openings.
+
+## Keep opening sizes and finished sizes separate
+
+For a recess, record top, middle and bottom widths plus left, centre and right heights. For example, keep all three readings of 1,502 mm, 1,497 mm and 1,500 mm. An average can hide the tight spot. Mark handles, sill depth and the direction the window opens. Let the maker state the deduction for the chosen mechanism.
+
+Illustrative layout · 1,460 mm cloth / 40 mm total difference
+
+For curtains, add the proposed track position and where the fabric will collect when open. Take the drop from the actual hanging point to the finished floor at several positions. Floor work still to come can change that drop.
+
+## Copy this brief into your enquiry
+
+“Lounge, first floor, Rawalpindi. Rough size 15 × 12 ft, height 9 ft. One 3 × 7 ft door and one recessed window on wall B. Existing tile to remain if suitable. Please quote the floor and skirting separately, including preparation, delivery upstairs and door clearance checks.”
+
+Attach the sketch and one full view of each wall. Take down personal documents and avoid including people in the photographs. Arrange a final site check before custom cutting. Next, use the Buyer’s Guide .
+
+## Frequently asked questions
+
+### Can I measure from an estate agent’s plan?
+
+### What if the two diagonals differ?
+
+### Should I round every measurement up?
+
+## Keep exploring
+
+### Interior Buyer’s Guide | From Samples to a Written Quote
+
+Select the right finish for your room, compare supply and fitting options, and request an itemised estimate from Wall and Floor in Rawalpindi or Islamabad.
+
+### How to Read Our Prices, Product Guides and Examples
+
+Find out what our PKR estimates include, how to interpret design references, what to verify on a product sheet and how to request a correction.
+
+### Interior Cost Calculator
+
+Estimate finishes and fitting for your selected room surfaces.
+
+Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business . Guide standards and corrections .
+
+## Ready to upgrade your space?
+
+Get in touch with Wall & Floor for premium turnkey interior solutions in Rawalpindi & Islamabad.
+
+[All guides and tools](https://www.wallnfloor.com/llms.txt)

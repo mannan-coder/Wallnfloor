@@ -1,0 +1,11 @@
+{
+  "name": "Wall & Floor public catalogue",
+  "version": "1.0.0",
+  "description": "Search public Wall & Floor guides and read product information in Markdown. No customer data or transactions.",
+  "serverInfo": {"name":"wallnfloor-catalogue","version":"1.0.0"},
+  "protocolVersion": "2025-11-25",
+  "endpoint": "https://www.wallnfloor.com/mcp.php",
+  "url": "https://www.wallnfloor.com/mcp.php",
+  "transport": {"type":"streamable-http","url":"https://www.wallnfloor.com/mcp.php"},
+  "capabilities": {"tools":{"listChanged":false}}
+}
