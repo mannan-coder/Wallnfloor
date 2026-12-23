@@ -126,17 +126,31 @@ Wall Moulding
 
 Draw the full wall elevation including sockets, switches and furniture before setting frame spacing. Count each horizontal and vertical cut, then check stock lengths and corner joints. The moulding calculator provides an initial estimate, not a finished cutting schedule.
 
-### What is PU moulding, and how is it different from wood? +
+## Frequently asked questions
 
-### What is the difference between wall frames and wainscoting? +
+### What is PU moulding, and how is it different from wood?
 
-### How much does PU moulding cost in Pakistan? +
+PU moulding is a manufactured polyurethane decorative profile. It is generally lightweight and less susceptible to moisture-related swelling and termite damage than untreated timber. Wood offers natural grain and can be repaired or refinished in different ways. Choose a profile according to its density, finish and installation requirements.
 
-### Can PU moulding be installed on a damp wall? +
+### What is the difference between wall frames and wainscoting?
 
-### Can PU moulding and wainscoting be painted? +
+Wall frames are decorative outlines that can extend over the full wall. Wainscoting usually treats the lower portion of the wall with panels or applied frames, often finished with a horizontal chair rail. Applied moulding can create a similar look without covering the entire wall with solid panels.
 
-### How high should wainscoting be? +
+### How much does PU moulding cost in Pakistan?
+
+There is no single reliable rate for every profile or installation. Ask for the price per running foot, total measured length, labour, adhesive, joint filling, paint, wall repairs and any transport charges. A measured quotation is more useful than an advertised per-foot price.
+
+### Can PU moulding be installed on a damp wall?
+
+Do not install decorative moulding over active dampness, loose plaster or mould. Fix leaks or rising damp first, allow the substrate to dry and follow the adhesive manufacturer’s surface preparation instructions. A moisture-resistant profile does not waterproof the underlying wall.
+
+### Can PU moulding and wainscoting be painted?
+
+Many paint-ready PU profiles can be painted. Check whether the product is factory-primed and use a compatible primer, filler and paint recommended by the supplier. Test a small sample before applying a metallic, solvent-based or specialty finish.
+
+### How high should wainscoting be?
+
+The lower third of a wall is a useful starting point, often around 850 to 1100 mm in an ordinary room, but there is no universal rule. Align the top rail with furniture, window sills and nearby openings, and mark the layout on the actual wall before ordering.
 
 ## Make the wall design work with the room
 
