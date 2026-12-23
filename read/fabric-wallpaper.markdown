@@ -38,7 +38,7 @@ Inspect adjoining samples and ask how seams, adhesive marks and fraying are mana
 
 - Width · 90 cm – 137 cm (wider than standard wallpaper)
 
-Confirm the selected Fabric Wallpaper specification with Wall & Floor before ordering.
+Check the backing, recommended adhesive and sensitivity to moisture or staining. Inspect a sample under side lighting, where seams and texture are more visible. Confirm whether the material can be spot cleaned before using it in a busy room.
 
 ## Where to consider it
 
