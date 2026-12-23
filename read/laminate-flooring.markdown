@@ -40,7 +40,7 @@ Ask whether the warranty covers standing water and which cleaning methods are pe
 
 - Click System · Wax-sealed Uniclick / Valinge drop-lock joints
 
-Confirm the selected Laminate Flooring specification with Wall & Floor before ordering.
+Compare the documented use class, locking system, pack coverage and moisture limitations of the selected board. Check door clearance and subfloor condition, and use only compatible underlay. Include transitions and perimeter trims in the quotation rather than comparing plank prices alone.
 
 ## Where to consider it
 
