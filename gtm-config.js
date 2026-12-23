@@ -8,7 +8,12 @@ const GTM_ID='GTM-MC8M8FPG';
 // Read existing refusals without creating a new consent record.
 function optedOut(){
  if(navigator.globalPrivacyControl===true||location.hash==='#essential-only')return true;
- try{return JSON.parse(localStorage.getItem('wf_consent_v3')||'null')?.choice==='essential';}
+ try{
+  const saved=localStorage.getItem('wf_consent_v3');
+  if(saved===null)return false;
+  const choice=JSON.parse(saved)?.choice;
+  return choice!=='analytics'&&choice!=='all';
+ }
  catch{return true;}
 }
 const settingsPage=location.pathname==='/cookie-policy.html';
@@ -29,6 +34,7 @@ function mountPreferences(){
  }
  button.addEventListener('click',()=>{
   try{
+   if(navigator.globalPrivacyControl===true||location.hash==='#essential-only')return;
    if(optedOut())localStorage.removeItem(key);
    else localStorage.setItem(key,JSON.stringify({choice:'essential'}));
    render();
@@ -84,6 +90,7 @@ if(enabled){
  script.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;
  document.head.appendChild(script);
 }
+window.addEventListener('hashchange',()=>{if(enabled&&optedOut())location.reload();});
 window.addEventListener('storage',e=>{if(enabled&&(e.key==='wf_consent_v3'||e.key===null)&&optedOut())location.reload();});
 window.addEventListener('pageshow',e=>{if(e.persisted&&enabled&&optedOut())location.reload();});
 window.WFTrack=function(event){

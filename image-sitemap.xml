@@ -1284,16 +1284,22 @@
   <url>
     <loc>https://www.wallnfloor.com/composite-cladding.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/batch02-exterior-roller-shutters.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/composite-cladding-concept-1440.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wf-panels-crop.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/plans/cladding-150.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/plans/cladding-145.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase_2.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/tv_panel_showcase_2.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/wf-panels-crop.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -1665,13 +1671,13 @@
   <url>
     <loc>https://www.wallnfloor.com/grass-cloth-jute.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wallpaper-design-neutral-lounge.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/grass-cloth-jute-concept-1440.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/batch02-custom-wall-mural.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/plans/jute-0.svg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_5.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/plans/jute-1.svg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase.webp</image:loc>
@@ -2337,10 +2343,16 @@
   <url>
     <loc>https://www.wallnfloor.com/printed-blinds.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/blinds_showcase.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/printed-blinds-concept-1440.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/blog_zebra_roller_blinds.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/plans/print-0.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/plans/print-1.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/blinds_showcase.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-blinds.webp</image:loc>
@@ -2490,13 +2502,13 @@
   <url>
     <loc>https://www.wallnfloor.com/roman.html</loc>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/blinds_showcase_2.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/roman-concept-1440.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/plans/roman.svg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/curtain-styles-classic-lounge.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/plans/roman-clearance.svg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blinds_showcase.webp</image:loc>
@@ -2835,7 +2847,13 @@
       <image:loc>https://www.wallnfloor.com/assets/cat_blinds.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/roman-concept-1440.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/blinds_showcase_2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/printed-blinds-concept-1440.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-exterior-roller-shutters.webp</image:loc>
@@ -2931,6 +2949,9 @@
       <image:loc>https://www.wallnfloor.com/assets/blog_pvc_wpc_wall_panels.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/composite-cladding-concept-1440.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://www.wallnfloor.com/assets/classic-wall-frame-design.webp</image:loc>
     </image:image>
   </url>
@@ -2979,7 +3000,7 @@
       <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_3.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_4.webp</image:loc>
+      <image:loc>https://www.wallnfloor.com/assets/grass-cloth-jute-concept-1440.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-custom-wall-mural.webp</image:loc>
@@ -2992,6 +3013,9 @@
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/batch02-childrens-wall-design.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wallnfloor.com/assets/wallpaper_showcase_4.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/cat_wallpapers.webp</image:loc>
