@@ -46,7 +46,7 @@ View samples beside upholstery in afternoon light. Check track length, stack-bac
 
 - Max Drop Height · Tailored up to 4.5 m+ for double-height lounges
 
-Confirm the selected Living Room Curtains specification with Wall & Floor before ordering.
+Check the window orientation and viewing angles from outside before choosing sheer or lined fabric. Allow space for the curtains to stack clear of the glazing. Compare the finished drop and fullness in the quotation rather than fabric price alone.
 
 ## Where to consider it
 
