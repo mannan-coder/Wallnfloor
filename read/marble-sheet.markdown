@@ -40,7 +40,7 @@ Lay out adjacent sheet samples to check vein direction and repetition. Ask for t
 
 - Joint Options · Flush bookmatched silicone join or gold/black aluminum T-trim
 
-Confirm the selected Marble Effect Wall Sheets specification with Wall & Floor before ordering.
+Plan sheet joints and vein direction on a measured wall elevation. Check substrate flatness, adhesive compatibility and the product’s heat and moisture limitations. Include edge trims and cutouts in the installation quotation.
 
 ## Where to consider it
 
