@@ -38,37 +38,37 @@ Explore how height, colour, joints and corner details affect the connection betw
 
 ## Use wall borders to organize a surface
 
-A horizontal strip can separate paint from wallpaper or frame a lower-wall treatment. Its height should relate to furniture and window sills rather than follow a fixed rule. Mark a trial line with removable tape and view it from the entrance before selecting a profile. Border strips .
+A horizontal strip can separate paint from wallpaper or frame a lower-wall treatment. Its height should relate to furniture and window sills rather than follow a fixed rule. Mark a trial line with removable tape and view it from the entrance before selecting a profile. Border strips.
 
 Design inspiration: plan frame spacing, horizontal rails and transitions before cutting stock lengths.
 
 ## Choose skirting for the way the room is cleaned
 
-PVC and some polymer profiles tolerate moisture better than untreated timber or MDF, but joints, finishes and adjacent walls still need protection. In dry formal rooms, timber may be appropriate. Consider impact resistance and whether the profile is easy to replace if damaged. Skirting .
+PVC and some polymer profiles tolerate moisture better than untreated timber or MDF, but joints, finishes and adjacent walls still need protection. In dry formal rooms, timber may be appropriate. Consider impact resistance and whether the profile is easy to replace if damaged. Skirting.
 
 ## Match scale to the living room
 
-A very tall skirting can overwhelm a low room, while a narrow strip may disappear beside large doors. Compare samples with the floor and architraves. Repeating one finish at transitions can make connected spaces look intentional without requiring ornate trim. Living room interior .
+A very tall skirting can overwhelm a low room, while a narrow strip may disappear beside large doors. Compare samples with the floor and architraves. Repeating one finish at transitions can make connected spaces look intentional without requiring ornate trim. Living room interior.
 
 ## Compare PS, PVC, PU and wood
 
-Profiles differ in density, stiffness, surface finish and fixing instructions. Lightweight decorative PU may suit walls; a lower-wall skirting needs enough resistance to routine knocks. Ask the supplier which profiles are intended for the floor edge and whether they accept the planned paint. Moulding .
+Profiles differ in density, stiffness, surface finish and fixing instructions. Lightweight decorative PU may suit walls; a lower-wall skirting needs enough resistance to routine knocks. Ask the supplier which profiles are intended for the floor edge and whether they accept the planned paint. Moulding.
 
 ## Allow for expansion and neat joints
 
-Floating flooring needs the clearance specified by its manufacturer. Fix skirting to the wall rather than pinning the floating floor in place. Dry-fit mitres before applying adhesive or fasteners. Check uneven plaster and plan a return or end cap beside door frames. Installation and preparation services .
+Floating flooring needs the clearance specified by its manufacturer. Fix skirting to the wall rather than pinning the floating floor in place. Dry-fit mitres before applying adhesive or fasteners. Check uneven plaster and plan a return or end cap beside door frames. Installation and preparation services.
 
 ## Measure and price the trim
 
-Measure each run, subtract openings where trim stops, and count internal and external corners. Account for stock lengths and cutting waste. Compare supply, adhesive, finishing and labour as separate costs; a perimeter estimate does not capture a decorative frame layout. Estimate moulding lengths and cost .
+Measure each run, subtract openings where trim stops, and count internal and external corners. Account for stock lengths and cutting waste. Compare supply, adhesive, finishing and labour as separate costs; a perimeter estimate does not capture a decorative frame layout. Estimate moulding lengths and cost.
 
 ## Calculate trim lengths using the actual layout
 
-A rectangular 14 × 12 ft room has a perimeter of 52 running ft. If skirting stops at a 3 ft doorway, the measured run is 49 ft before allowances. With a preliminary 10% allowance, budget 53.9 ft; 8 ft stock lengths would require seven lengths if cuts can be reused. Decorative wall frames are different: a 3 × 5 ft frame uses 16 running ft before mitres. Measure each frame and border separately, then confirm the cutting plan rather than applying only the room perimeter. Estimate moulding lengths and cost .
+A rectangular 14 × 12 ft room has a perimeter of 52 running ft. If skirting stops at a 3 ft doorway, the measured run is 49 ft before allowances. With a preliminary 10% allowance, budget 53.9 ft; 8 ft stock lengths would require seven lengths if cuts can be reused. Decorative wall frames are different: a 3 × 5 ft frame uses 16 running ft before mitres. Measure each frame and border separately, then confirm the cutting plan rather than applying only the room perimeter. Estimate moulding lengths and cost.
 
 ## Inspect profiles before installation
 
-Check a full-length sample for straightness, consistent finish and sound edges. Compare the depth against the door architrave and floor expansion gap. Decide whether corners will be mitred, joined with accessories or returned to the wall. Follow compatible fixing and paint instructions, especially where a surface will be cleaned frequently. After installation, inspect at normal viewing height and under directional light; gaps or poorly finished ends can be particularly noticeable against a dark floor. Installation and preparation services .
+Check a full-length sample for straightness, consistent finish and sound edges. Compare the depth against the door architrave and floor expansion gap. Decide whether corners will be mitred, joined with accessories or returned to the wall. Follow compatible fixing and paint instructions, especially where a surface will be cleaned frequently. After installation, inspect at normal viewing height and under directional light; gaps or poorly finished ends can be particularly noticeable against a dark floor. Installation and preparation services.
 
 ## Choose the skirting height in relation to the room
 
@@ -80,7 +80,7 @@ A 14 by 12 ft rectangular room has a gross perimeter of 52 linear feet, but the 
 
 ## Choose a profile that suits the everyday cleaning routine
 
-The skirting around a family lounge may receive more vacuum and mop contact than a border high on the wall. Inspect the face finish, edge, and product-specific care guidance. If moisture or uneven plaster is present, resolve that before fixing the profile. Include corner work, preparation, fastening and finishing in the quote rather than comparing length prices alone. For a broader wall-frame project, see the PU moulding and wainscoting guide .
+The skirting around a family lounge may receive more vacuum and mop contact than a border high on the wall. Inspect the face finish, edge, and product-specific care guidance. If moisture or uneven plaster is present, resolve that before fixing the profile. Include corner work, preparation, fastening and finishing in the quote rather than comparing length prices alone. For a broader wall-frame project, see the PU moulding and wainscoting guide.
 
 ## Resolve the last centimetre at the doorway
 
@@ -116,7 +116,7 @@ No. Measure the actual linear runs and count corners and stock lengths.
 
 Normally it is fixed to the wall so the flooring can move as specified by its manufacturer.
 
-Wall & Floor Home Interior provides interior products and installation services in Islamabad and Rawalpindi. About our business · Contact our team . Guide standards and corrections .
+Wall & Floor Home Interior provides interior products and installation services in Islamabad and Rawalpindi. About our business · Contact our team. Guide standards and corrections.
 
 ## Keep exploring
 
