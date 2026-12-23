@@ -44,7 +44,7 @@ A 10 × 12 ft room with a 3 ft doorway needs 41 linear ft before cuts, assuming 
 
 - Finish Options · Pre-finished Wood/Stone/Matte Black or paintable primed White
 
-Confirm the selected Skirting Boards specification with Wall & Floor before ordering.
+Measure the room perimeter, subtract door openings and allow for corner cuts and available lengths. Check the profile height against door architraves and furniture. Confirm compatibility with the flooring expansion detail and cleaning routine.
 
 ## Where to consider it
 
