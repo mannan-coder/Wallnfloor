@@ -50,8 +50,6 @@ Select a system specifically documented for the anticipated moisture exposure. C
 
 The entrance sees shoes carrying dust from outside, workstations see repeated chair movement, and a boardroom may see far less traffic. A good office specification responds to those differences. Ask the supplier for commercial-use and castor information for the actual product, not merely the material family. If part of the facility also serves as a gym, read the commercial zone and rubber flooring article ; impact loads need a separate assessment.
 
-Advertisement
-
 ## Think beyond installation day
 
 Compare the time the office must be closed, whether a damaged section can be replaced, and how furniture will be moved. A seemingly cheaper floor may be less attractive when preparation or access is difficult. Ask the installer to show the proposed transition and an approved cleaning routine. The SPC, laminate and vinyl comparison for everyday rooms explains the differences in material construction, while the commercial fit-out planning article places flooring within a wider project sequence.
@@ -68,15 +66,27 @@ Before ordering, check substrate flatness and moisture against the selected manu
 
 ### Can SPC be used in every office?
 
+Only if the particular product and installation are rated for the intended traffic, substrate and conditions.
+
 ### Is AC5 laminate always better than SPC?
+
+No. Abrasion class and material type describe different characteristics; compare the relevant documented performance.
 
 ### Can we install over tiles?
 
+Possibly, if the tiles are sound, dry and sufficiently flat for the chosen system.
+
 ### Do I need chair mats?
+
+Follow the product's castor requirements; suitable mats or wheels may protect the wear surface.
 
 ### What should the commercial quote include?
 
+Measured quantities, pack coverage, preparation, installation, transitions, exclusions and written warranty terms.
+
 ### Should the same underlay be used everywhere?
+
+Only use an underlay permitted by the exact flooring system and the intended commercial loading.
 
 ## Keep exploring
 
