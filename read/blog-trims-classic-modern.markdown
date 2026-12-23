@@ -86,15 +86,21 @@ Gold Accent Trims work best when they have something to relate to in the room: a
 
 Before selecting Gold Accent Trims, compare matte, brushed and glossy finishes in the room's lighting. A glossy strip may reflect more light than expected, especially near windows or spotlights. Check the material and finish for suitability in humid areas, and follow the supplier's cleaning instructions. A soft cloth is a sensible starting point; avoid abrasive cleaners that could damage the decorative surface. Good alignment and tidy joins are especially noticeable on metallic trims, so take care with the installation.
 
+## Wall moulding cost and installation in Islamabad and Rawalpindi
+
 When comparing wall trim prices, ask what is included in the installed rate. A simple rectangular frame and an ornate arrangement may use similar lengths of moulding but require very different amounts of cutting, filling and painting. Calculate the running feet of all four sides of each frame, then allow for corner cuts and wastage. Request a quotation that separates profiles, adhesive, labour, wall repairs and finishing.
 
 Before work begins, agree on the frame spacing, profile width, corner finish and paint sample. Clear the positions of electrical sockets and switches, and ask how long the adhesive and finish need to cure. If you are renovating an older house or see peeling paint after the monsoon, resolve the moisture problem first. For help planning the wider room, use our interior cost calculator as a starting point or contact our showroom for a project-specific quotation.
 
+## Make the moulding layout fit the furniture
+
 Start with the sofa, bed or console rather than drawing equal boxes across an empty wall. A classic arrangement may use symmetrical frames around a central feature, while a contemporary room may need only two or three long rectangular lines. Keep switch plates and furniture heights clear of intersections. Mark the proposed lines with removable tape and view them from the entrance. The PU moulding and wainscoting article explains how to translate a composition into measurable profiles.
 
-Advertisement
+## Choose details that will not fight one another
 
 If the ceiling already has a decorative border, a quieter wall frame can create balance. Decide where skirting ends and where a wall panel begins, especially around door frames. Use a physical corner sample before purchasing matching trims, since different profiles create different shadow lines. For floor-level edges and proportions, see skirting and wall border design .
+
+## Compare the opening inside two frames
 
 Keep the outside rectangle at 1,000 by 1,500 mm. A 20 mm face leaves a 960 by 1,460 mm opening. A 50 mm face reduces it to 900 by 1,400 mm. Tape both inside edges at actual size. From the sofa, check how much air remains around the artwork and whether a switch lands across the wider profile.
 
@@ -113,6 +119,8 @@ Before approving a profile, hold a full-length sample against the wall and inspe
 ### Can moulding be installed on a damp wall? +
 
 ### How do I choose a wall frame layout for a small room? +
+
+## Choosing the right design for your home
 
 There is no need to use every type of trim in one room. Start with what suits your space: Mouldings & Trims for architectural definition, Classic Wall Frames for traditional character, Modern Wall Frames for a simpler look, Panel Moulding for depth, Corner Moulding for neat transitions, Decorative Trims for selected details and Gold Accent Trims for a touch of warmth. Decide on a layout, compare physical samples and work out the full installed cost before committing. If you live in Rawalpindi or Islamabad and are unsure where to begin, bring a few room photos and approximate measurements to the Wall & Floor showroom on Adyala Road. Seeing the profiles in person can make it much easier to choose a design you will enjoy living with, rather than one that only looks good in a photograph.
 
