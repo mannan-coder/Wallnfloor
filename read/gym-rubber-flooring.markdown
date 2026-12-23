@@ -38,7 +38,7 @@ Request impact and load suitability, tile dimensions, seam treatment and cleanin
 
 - Format · 1×1 m interlocking puzzle tiles, square tiles, or 1.2 m rolls
 
-Confirm the selected Gym / Rubber Flooring specification with Wall & Floor before ordering.
+Separate free-weight, cardio and circulation zones before selecting rubber thickness. Ask for documented impact performance and suitability for the equipment and substrate. Check seams, edge transitions and cleaning requirements; do not assume every rubber tile is suitable for dropped weights.
 
 ## Where to consider it
 
