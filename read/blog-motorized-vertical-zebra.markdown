@@ -42,37 +42,37 @@ Zebra blinds use alternating transparent and opaque bands to adjust light. A rol
 
 Window-treatment design inspiration: compare daylight control at the actual workstation and confirm the motor separately.
 
-For the material or planning details, see zebra blinds .
+Compare zebra blinds with the window facing direct sunlight; overlapping bands change glare control but do not guarantee blackout.
 
 ## Consider vertical blinds for wide glazing
 
 Vertical slats can suit sliding doors and wide openings because they rotate and stack to one side or both sides. Measure the stack space so it does not obstruct the door handle or passage. If the window opens inward, check the track position and clearances. Ask how individual slats can be replaced.
 
-For the material or planning details, see vertical blinds .
+For wide sliding doors, compare vertical blinds and allow space for the vanes to stack clear of the opening.
 
 ## Decide whether motorization is worthwhile
 
 Motorization is especially useful for tall windows and groups of blinds that are operated together. Compare wired and rechargeable systems based on power availability, expected load and control options. Ask whether the motor can be operated locally if internet access is unavailable. Voice or app support depends on the exact motor and hub, not just the product name.
 
-For the material or planning details, see motorized blinds .
+Before ordering motorized blinds, confirm power supply location and whether manual operation is possible during an outage.
 
 ## Measure for inside or outside mounting
 
 An inside-recess blind needs sufficient depth and an opening that is reasonably square. Measure width at the top, middle and bottom, and check handles, frames and tiles. Outside mounting can allow wider overlap but may interfere with furniture or curtains. The supplier should determine final manufacturing deductions after a site measurement.
 
-For the material or planning details, see roller blinds .
+Compare roller blinds fabrics by opacity and openness rather than colour alone.
 
 ## Ask for an itemized quotation
 
 Compare fabric grade, finished dimensions, headrail or tube, brackets, control mechanism, labour and delivery. Small windows may carry minimum charges. Motorized blinds can include a separate motor, receiver, remote and wiring cost. Request written compatibility and warranty terms for the quoted equipment.
 
-For the material or planning details, see estimate blind sizes and cost .
+Measure each opening separately and use the calculator to estimate blind sizes and cost; confirm fitting deductions with the installer.
 
 ## Check the installation in use
 
 Operate the blind through its full travel, confirm the brackets are firm and check whether the fabric rubs against handles or wall edges. Where children have access, choose cordless systems or appropriately secured controls. Keep instructions for cleaning, charging and resetting the equipment.
 
-For the material or planning details, see installation and preparation services .
+For uneven frames or weak mounting surfaces, discuss fixing locations with installation and preparation services before ordering.
 
 ## Compare a three-window installation
 
