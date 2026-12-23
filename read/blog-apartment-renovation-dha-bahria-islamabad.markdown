@@ -40,41 +40,41 @@ A practical room-by-room plan for apartment owners, including building coordinat
 
 ## Decide what the apartment really needs
 
-Walk through the apartment at different times of day. Note dark corners, storage shortages, noisy areas and damaged finishes. Separate essential repairs from decorative improvements. If you are renting it out, prioritize durable and replaceable surfaces; if you live there, consider your daily routines and future furniture. Apartment interior .
+Walk through the apartment at different times of day. Note dark corners, storage shortages, noisy areas and damaged finishes. Separate essential repairs from decorative improvements. If you are renting it out, prioritize durable and replaceable surfaces; if you live there, consider your daily routines and future furniture. Apartment interior.
 
 ## Check building rules and existing services
 
-Ask management about work hours, lift reservations, debris removal and approvals. Locate plumbing risers, electrical distribution and ventilation before moving partitions. Structural changes or alterations to shared services need appropriate professional review. Include transport and protection of shared corridors in the contractor scope. Installation and preparation services .
+Ask management about work hours, lift reservations, debris removal and approvals. Locate plumbing risers, electrical distribution and ventilation before moving partitions. Structural changes or alterations to shared services need appropriate professional review. Include transport and protection of shared corridors in the contractor scope. Installation and preparation services.
 
 ## Make better use of a two- or three-bedroom layout
 
-Draw furniture and door swings to scale. Shallow storage near the entrance, a clear path to the balcony and a compact media console can free useful space without building a new partition. Measure depth as well as width before commissioning cabinets. Keep access to utility equipment and sockets. Interior consultation .
+Draw furniture and door swings to scale. Shallow storage near the entrance, a clear path to the balcony and a compact media console can free useful space without building a new partition. Measure depth as well as width before commissioning cabinets. Keep access to utility equipment and sockets. Interior consultation.
 
 Design inspiration: check circulation and furniture clearances before finalizing fitted furniture.
 
 ## Design the living room and TV area together
 
-Choose a flooring finish first, then compare wall samples under the existing daylight. A single textured feature wall is often enough. Plan TV mounting, ventilation and cable routes before installing panels. If the room is narrow, keep contrast and pattern concentrated on one wall. Tv lounge interior .
+Choose a flooring finish first, then compare wall samples under the existing daylight. A single textured feature wall is often enough. Plan TV mounting, ventilation and cable routes before installing panels. If the room is narrow, keep contrast and pattern concentrated on one wall. Tv lounge interior.
 
 ## Refresh the kitchen without concealing leaks
 
-Inspect plumbing and cabinet carcasses before ordering new fronts. Use splashback materials rated for the location, especially near cooking appliances. A decorative sheet is not a substitute for a waterproofing system. Plan worktop joints, appliance clearances and access to valves. Kitchen finishing .
+Inspect plumbing and cabinet carcasses before ordering new fronts. Use splashback materials rated for the location, especially near cooking appliances. A decorative sheet is not a substitute for a waterproofing system. Plan worktop joints, appliance clearances and access to valves. Kitchen finishing.
 
 ## Improve the bedrooms for daily comfort
 
-Consider where sunlight reaches the bed and whether street lighting disturbs sleep. Layer sheers with a suitable opaque curtain if both daylight and privacy matter. Leave room for the curtain stack beside the window and compare wall finishes with bedding and floor samples. Bedroom curtains .
+Consider where sunlight reaches the bed and whether street lighting disturbs sleep. Layer sheers with a suitable opaque curtain if both daylight and privacy matter. Leave room for the curtain stack beside the window and compare wall finishes with bedding and floor samples. Bedroom curtains.
 
 ## Build an itemized budget and schedule
 
-Request quantities, material grades, labour, transport and disposal as separate lines. Include allowances for electrical or plumbing defects that are not visible until work begins. Ask which materials are in stock and which must be ordered. A realistic schedule follows approvals, service repairs, surface preparation, installation and snagging; it cannot be guaranteed from apartment size alone. Prepare a combined interior budget .
+Request quantities, material grades, labour, transport and disposal as separate lines. Include allowances for electrical or plumbing defects that are not visible until work begins. Ask which materials are in stock and which must be ordered. A realistic schedule follows approvals, service repairs, surface preparation, installation and snagging; it cannot be guaranteed from apartment size alone. Prepare a combined interior budget.
 
 ## Example: a staged apartment makeover
 
-Suppose the first phase covers a 14 × 12 ft lounge and a 12 × 10 ft bedroom. Their combined flooring area is 288 sq.ft. A preliminary 10% cutting allowance gives 316.8 sq.ft before pack rounding. Keep wall panels, paint, blinds and electrical changes in separate lines rather than multiplying this area by an all-inclusive rate. If the building has restricted working hours or no service lift, delivery and labour planning may change the cost. Set aside a contingency for concealed defects instead of committing every rupee to decorative finishes. Estimate floor quantities and installation costs .
+Suppose the first phase covers a 14 × 12 ft lounge and a 12 × 10 ft bedroom. Their combined flooring area is 288 sq.ft. A preliminary 10% cutting allowance gives 316.8 sq.ft before pack rounding. Keep wall panels, paint, blinds and electrical changes in separate lines rather than multiplying this area by an all-inclusive rate. If the building has restricted working hours or no service lift, delivery and labour planning may change the cost. Set aside a contingency for concealed defects instead of committing every rupee to decorative finishes. Estimate floor quantities and installation costs.
 
 ## Plan approvals, protection and acceptance
 
-Before work begins, photograph the existing apartment and common access routes. Confirm the building's approval process, noisy-work restrictions, permitted storage and waste disposal. At the design stage check whether the entrance door, balcony opening and utility panels remain usable. Set inspection milestones for hidden service work, prepared substrates and the first installed finish. At handover compare actual work with the agreed room-by-room scope, document snags and collect care instructions. A phased schedule is useful only when responsibilities are clear. Interior consultation .
+Before work begins, photograph the existing apartment and common access routes. Confirm the building's approval process, noisy-work restrictions, permitted storage and waste disposal. At the design stage check whether the entrance door, balcony opening and utility panels remain usable. Set inspection milestones for hidden service work, prepared substrates and the first installed finish. At handover compare actual work with the agreed room-by-room scope, document snags and collect care instructions. A phased schedule is useful only when responsibilities are clear. Interior consultation.
 
 ## Walk through the apartment before choosing finishes
 
@@ -86,7 +86,7 @@ A concealed electrical route, substrate problem or badly coordinated ceiling can
 
 ## Build a phased estimate rather than an attractive lump sum
 
-For a hypothetical two-bedroom apartment, divide the budget into preparation and services, fixed finishes, window treatments and movable furniture. Ask for a separate quantity and product description for each room. Keep an agreed contingency for discovered conditions, not a blanket allowance that substitutes for a scope. If the budget needs reduction, phase decorative items that can be added later without damaging finished surfaces. For choosing flooring by actual room use, compare SPC, laminate and vinyl .
+For a hypothetical two-bedroom apartment, divide the budget into preparation and services, fixed finishes, window treatments and movable furniture. Ask for a separate quantity and product description for each room. Keep an agreed contingency for discovered conditions, not a blanket allowance that substitutes for a scope. If the budget needs reduction, phase decorative items that can be added later without damaging finished surfaces. For choosing flooring by actual room use, compare SPC, laminate and vinyl.
 
 ## A lift booking can change the material choice
 
@@ -122,7 +122,7 @@ Not necessarily. Confirm management fees, access costs and waste disposal separa
 
 Order after checking dimensions, substrate and lead times; some finishes need final measurements after preceding trades.
 
-Wall & Floor Home Interior provides interior products and installation services in Islamabad and Rawalpindi. About our business · Contact our team . Guide standards and corrections .
+Wall & Floor Home Interior provides interior products and installation services in Islamabad and Rawalpindi. About our business · Contact our team. Guide standards and corrections.
 
 ## Keep exploring
 
