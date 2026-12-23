@@ -4,7 +4,7 @@
 
 Plan a playful room that can grow with your child, and understand which finishes are easier to maintain than suede or delicate textures.
 
-Children’s room design inspiration: a mural can create a focal wall; confirm the actual wallcovering material and cleanability with the supplier. Photo reference .
+Children’s room design inspiration: a mural can create a focal wall; confirm the actual wallcovering material and cleanability with the supplier. Photo reference.
 
 - — Check documented cleaning instructions.
 
@@ -78,11 +78,11 @@ Discuss damp patches, loose paint and adhesive compatibility with installation a
 
 ## Choose a finish by the kind of marks it will receive
 
-For a child's study corner, ask how pencil marks and fingerprints can be removed and whether repeated cleaning will damage the coating. For a quiet drawing room, a delicate suede or grass-cloth effect may be suitable if the household accepts its care requirements. Look for the exact product's cleaning symbols and instructions, rather than assuming the backing or face material determines washability. If a supplier permits a cleaning test, use a spare sample rather than testing a visible installed area. Vinyl paper .
+For a child's study corner, ask how pencil marks and fingerprints can be removed and whether repeated cleaning will damage the coating. For a quiet drawing room, a delicate suede or grass-cloth effect may be suitable if the household accepts its care requirements. Look for the exact product's cleaning symbols and instructions, rather than assuming the backing or face material determines washability. If a supplier permits a cleaning test, use a spare sample rather than testing a visible installed area. Vinyl paper.
 
 ## Measure and compare purchasing cost rather than the roll price alone
 
-A 10 ft wide feature wall with a 9 ft height requires about six full drops at 53 cm width. A plain 10 m roll with 10 cm trimming can yield three drops, so two rolls cover the base layout before contingency. A large pattern or a different roll size can increase purchases. Compare the roll specification, batch number, adhesive, preparation and fitting. Keep any spare paper dry, labelled and stored according to the supplier's advice for future patching. Estimate wallpaper rolls and installation costs .
+A 10 ft wide feature wall with a 9 ft height requires about six full drops at 53 cm width. A plain 10 m roll with 10 cm trimming can yield three drops, so two rolls cover the base layout before contingency. A large pattern or a different roll size can increase purchases. Compare the roll specification, batch number, adhesive, preparation and fitting. Keep any spare paper dry, labelled and stored according to the supplier's advice for future patching. Estimate wallpaper rolls and installation costs.
 
 ## Design a room that can grow up with your child
 
@@ -130,7 +130,7 @@ Choose a product suitable for the intended room and check relevant safety and em
 
 Yes, when practical; same-batch material can help with a small future repair.
 
-Wall & Floor Home Interior provides interior products and installation services in Islamabad and Rawalpindi. About us · Contact our team . Guide standards and corrections .
+Wall & Floor Home Interior provides interior products and installation services in Islamabad and Rawalpindi. About us · Contact our team. Guide standards and corrections.
 
 ## Keep exploring
 
