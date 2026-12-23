@@ -259,6 +259,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image:height" content="720" />
 <!-- Typography-only preview: original layout, content, media, colors and scripts retained. -->
 <link id="wf-typography-2026" rel="stylesheet" href="assets/css/home-typography.css?v=1">
+<style id="wf-hero-location">
+#top .wf-editorial-hero-copy .wf-hero-note {
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  margin:3px auto 0;position:relative;isolation:isolate;
+  font-family:var(--wf-modern-font);text-align:center;
+}
+#top .wf-hero-note::before {
+  content:"";position:absolute;inset:-36px -42px -32px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse closest-side,rgba(22,15,10,.7),rgba(22,15,10,.42) 56%,transparent);
+}
+#top .wf-hero-note .wf-hero-cities {
+  color:#fffaf1;font-size:clamp(.7rem,1.02vw,.88rem);font-weight:500;
+  line-height:1.5;letter-spacing:.18em;text-transform:uppercase;
+  text-shadow:0 1px 4px #140e09,0 0 12px #140e09;
+}
+#top .wf-hero-cities i {
+  display:inline-block;vertical-align:middle;width:5px;height:5px;
+  margin:0 .85em .15em;background:#ebc595;transform:rotate(45deg);
+}
+#top .wf-hero-note a.wf-room-estimate {
+  display:inline-flex;align-items:center;justify-content:center;gap:16px;
+  min-height:44px;padding:0 19px;box-sizing:border-box;
+  font:500 .94rem/1.25 var(--wf-modern-font);letter-spacing:.02em;
+  text-decoration:none;color:#fff9ee;background:rgba(28,21,16,.83);
+  border:1px solid #d6b58c;border-radius:0;
+  box-shadow:0 2px 12px #100c0826;
+}
+
+#top .wf-room-estimate .wf-arrow {position:relative;width:20px;height:1px;background:#f1d3ac}
+#top .wf-room-estimate .wf-arrow::after {
+  position:absolute;content:"";width:7px;height:7px;right:0;top:-3.5px;
+  border-top:1px solid #f1d3ac;border-right:1px solid #f1d3ac;transform:rotate(45deg);
+}
+#top .wf-hero-note a.wf-room-estimate:is(:hover,:focus-visible){background:#932027;border-color:#f8dabc}
+#top .wf-hero-note a.wf-room-estimate:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(max-width:480px){
+  #top .wf-hero-note .wf-hero-cities{letter-spacing:.13em;font-size:.69rem}
+  #top .wf-editorial-hero-copy .wf-hero-note{gap:10px}
+  #top .wf-hero-note a.wf-room-estimate{font-size:.875rem;padding-inline:15px}
+}
+</style>
 </head>
 <body>
 <noscript>
@@ -758,7 +799,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div style="margin-bottom:clamp(8rem, 28vh, 18rem); display:flex; flex-direction:column; align-items:center; text-align:center;">
         <h1 style="font-family:var(--font-display); font-weight:600; line-height:1.08; font-size:clamp(1.1rem, 0.5rem + 3.5vw, 3rem); color:var(--text-strong); margin:0; text-transform:uppercase;">Home <span style="color:var(--accent-gold);">Interiors</span></h1>
         <div style="width:64px; height:4px; background:var(--wf-red, #C4141B); margin:0.5rem auto 0.6rem;"></div>
-        <p style="color:var(--text-dim); font-weight:500; font-size:clamp(0.65rem, 0.55rem + 0.6vw, 0.78rem); line-height:1.5; width:100%; max-width:800px; margin:0 auto;">Explore finishes in Islamabad and Rawalpindi. <a href="interior-cost-calculator.html" style="color:inherit;text-decoration:underline">Estimate your room cost in PKR</a> with Quick Estimate.</p>
+        <div class="wf-hero-note">
+          <span class="wf-hero-cities">Islamabad <i aria-hidden="true"></i> Rawalpindi</span>
+          <a class="wf-room-estimate" href="interior-cost-calculator.html" aria-label="Estimate your room cost in PKR">Estimate your room cost<span class="wf-arrow" aria-hidden="true"></span></a>
+        </div>
       </div>
       
     </div>
