@@ -64,7 +64,7 @@ Use an assembly documented for the intended exposure. Review seams, penetrations
 
 ## The damp-wall problem you should solve before decorating
 
-A patch near a window after rain, a mark at the bottom of an external wall and a stain next to a bathroom pipe can have different causes. Do not assume a moisture-resistant sheet solves them all. Have the source investigated and corrected before covering the wall, and let the substrate reach the conditions required by the selected system. Covering active moisture can make later inspection harder. For a general comparison of panel types and installation details, start with the PVC, WPC and PU materials article .
+A patch near a window after rain, a mark at the bottom of an external wall and a stain next to a bathroom pipe can have different causes. Do not assume a moisture-resistant sheet solves them all. Have the source investigated and corrected before covering the wall, and let the substrate reach the conditions required by the selected system. Covering active moisture can make later inspection harder. For a general comparison of panel types and installation details, start with the PVC, WPC, PS and PU wall-panel guide.
 
 ## When marble-look cladding is a sensible design choice
 
