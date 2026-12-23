@@ -42,7 +42,7 @@ Ask for the actual board cross-section and fixing instructions. For a 10 ft run,
 
 - Surface Finish · Embossed wood grain, Stone, Fabric, Solid color
 
-Confirm the selected WPC Panels specification with Wall & Floor before ordering.
+Confirm the panel profile, usable coverage width, fixing method and suitability for the intended indoor or outdoor location. Check the substrate for moisture and unevenness before cladding. Request compatible corner trims and a cutting plan so the quotation includes the complete installed finish.
 
 ## Where to consider it
 
