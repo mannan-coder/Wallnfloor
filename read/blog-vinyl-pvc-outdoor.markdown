@@ -4,7 +4,7 @@
 
 Indoor and outdoor surfaces face different conditions. Learn what to choose for kitchens, balconies and garden corners without compromising drainage or maintenance.
 
-Terrace design reference: plan drainage, edge fixing and access to the substrate before laying artificial grass. Photo reference .
+Terrace design reference: plan drainage, edge fixing and access to the substrate before laying artificial grass. Photo reference.
 
 - Vinyl for indoor refurbishment
 
@@ -110,7 +110,7 @@ Measure each area, stock layout, edges and drainage details with the installer.
 
 Use the area as a starting measurement only; stock boards, supports, drainage and exterior fixing require a separate layout and quote.
 
-Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business . Guide standards and corrections .
+Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business. Guide standards and corrections.
 
 ## Keep exploring
 
