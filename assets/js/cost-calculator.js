@@ -79,7 +79,8 @@ function createAPI(RATES) {
  const read=(o,k,d,min,max)=>{const raw=o[k]??d;const n=(typeof raw==="number"||(typeof raw==="string"&&raw.trim()))?Number(raw):NaN;if(!Number.isFinite(n)||n<min||n>max)throw Error("Invalid "+k);return n;};
  const ceil=n=>n>0?Math.max(1,Math.ceil(n-1e-9)):Math.ceil(n);
  function estimate(category,inputs) {
-  if(inputs&&Object.prototype.hasOwnProperty.call(inputs,"surfaces"))return estimateSurfaces(category,inputs);
+  if(!inputs||typeof inputs!=="object"||Array.isArray(inputs))return null;
+  if(Object.prototype.hasOwnProperty.call(inputs,"surfaces"))return estimateSurfaces(category,inputs);
   try {
    if(!Object.prototype.hasOwnProperty.call(RATES,category))return null;
    const r=RATES[category], key=inputs.tier??"standard";
@@ -198,6 +199,7 @@ function createAPI(RATES) {
   if(!inputs||typeof inputs!=="object"||Array.isArray(inputs))return null;
   const allowed=["wallpaper","flooring","ceiling","moulding"];
   if(!Array.isArray(categories)||!categories.length||new Set(categories).size!==categories.length)return null;
+  if(inputs.options!=null&&(typeof inputs.options!=="object"||Array.isArray(inputs.options)))return null;
   const rows=[];
   for(const category of categories){
    if(!allowed.includes(category))return null;
