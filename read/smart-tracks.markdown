@@ -38,7 +38,7 @@ Measure the complete route, including corners, and request rated load, power loc
 
 - Controls · Check receiver, hub, regional compatibility and local fallback
 
-Confirm the selected Smart Tracks specification with Wall & Floor before ordering.
+Check the track geometry, curtain weight and motor compatibility before specifying automation. Confirm whether the chosen controls require a hub, internet connection or local remote. Plan service access and test opening limits after fitting.
 
 ## Where to consider it
 
