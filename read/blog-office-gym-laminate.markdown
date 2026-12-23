@@ -4,7 +4,7 @@
 
 A floor that survives office chairs may not survive dropped weights. Learn to specify different surfaces for different commercial zones.
 
-Gym flooring reference: verify impact performance, rolling loads and cleaning requirements for the selected material. Photo reference .
+Gym flooring reference: verify impact performance, rolling loads and cleaning requirements for the selected material. Photo reference.
 
 - Office flooring and rolling chairs
 
@@ -74,7 +74,7 @@ Draw equipment positions, free-weight areas, walkways and cleaning routes. A rub
 
 ## An example of a zone-based commercial quotation
 
-Suppose a small facility has a 200 sq.ft training room, 120 sq.ft reception and 100 sq.ft administration room. Request three separate material specifications and a measured drawing, not one average rate for the entire 420 sq.ft. Compare preparation and labour for each zone and agree when equipment can be moved back. Ask who supplies transitions, skirting, spare material and cleaning instructions. For a different visual finish in the reception, explore the room-by-room flooring design ideas ; for entry areas exposed to weather, consult outdoor flooring and drainage .
+Suppose a small facility has a 200 sq.ft training room, 120 sq.ft reception and 100 sq.ft administration room. Request three separate material specifications and a measured drawing, not one average rate for the entire 420 sq.ft. Compare preparation and labour for each zone and agree when equipment can be moved back. Ask who supplies transitions, skirting, spare material and cleaning instructions. For a different visual finish in the reception, explore the room-by-room flooring design ideas; for entry areas exposed to weather, consult outdoor flooring and drainage.
 
 ## Mark where the equipment will land
 
@@ -84,7 +84,7 @@ Illustrative layout · 6 m² lifting / 14 m² circulation and cardio
 
 Gym / Rubber Flooring
 
-A flooring sample alone cannot establish suitability for rolling chairs or dropped weights. Request the intended-use rating, substrate requirements and cleaning instructions for each zone. Compare pack quantities and installation separately with the flooring calculator .
+A flooring sample alone cannot establish suitability for rolling chairs or dropped weights. Request the intended-use rating, substrate requirements and cleaning instructions for each zone. Compare pack quantities and installation separately with the flooring calculator.
 
 ## Frequently asked questions
 
@@ -112,7 +112,7 @@ Use it as a preliminary allowance, then confirm the actual layout and pack sizes
 
 Not necessarily. Match the system to the activities and maintenance requirements in each zone.
 
-Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business . Guide standards and corrections .
+Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business. Guide standards and corrections.
 
 ## Keep exploring
 
