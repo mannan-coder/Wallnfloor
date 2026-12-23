@@ -40,7 +40,7 @@ Mark access hatches, lighting and ventilation before closing the ceiling. Compar
 
 - Finish · Paper/fiberglass seam tape + 2–3 skim coats ready for painting
 
-Confirm the selected Gypsum Ceiling Designs specification with Wall & Floor before ordering.
+Agree the finished ceiling level and locations of lights, access panels and services before framing begins. Confirm the board type and supporting system for the room conditions. Inspect joints and finishing under the intended lighting before painting.
 
 ## Where to consider it
 
