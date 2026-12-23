@@ -38,7 +38,7 @@ For corridors and reception areas, request cleaning instructions, fire classific
 
 - Roll Length · 15–25 meters (commercial rolls)
 
-Confirm the selected Office Wallpapers specification with Wall & Floor before ordering.
+Compare cleanability and abrasion resistance for reception areas and corridors. For branded walls, approve the artwork at the actual wall dimensions and plan around switches and signage. Include wall repairs and removal of old coverings in the quotation.
 
 ## Where to consider it
 
