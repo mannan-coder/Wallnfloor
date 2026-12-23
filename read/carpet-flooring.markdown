@@ -42,7 +42,7 @@ Measure the room against available roll widths and plan seams away from prominen
 
 - Format · Broadloom roll or 50x50cm carpet tiles
 
-Confirm the selected Carpet Flooring specification with Wall & Floor before ordering.
+Compare pile construction, backing, cleaning requirements and suitability for the expected foot traffic. Measure door clearances with the proposed underlay included. Ask for a seam layout and confirm whether the quotation covers fitting, edge finishing and furniture movement.
 
 ## Where to consider it
 
