@@ -48,7 +48,7 @@ Combine one dark focal surface with lighter surrounding finishes. Test screen gl
 
 ## Build around everyday comfort rather than a trend list
 
-A family lounge can feel more inviting with a clear seating arrangement, layered curtains and one considered wall feature. In a compact apartment, continuous tones and storage that keeps circulation clear may matter more than an elaborate ceiling. Test colours in morning and evening light before committing to them. For a bedroom or villa-specific design, see room-by-room interior ideas .
+A family lounge can feel more inviting with a clear seating arrangement, layered curtains and one considered wall feature. In a compact apartment, continuous tones and storage that keeps circulation clear may matter more than an elaborate ceiling. Test colours in morning and evening light before committing to them. For a bedroom or villa-specific design, see room-by-room interior ideas.
 
 ## Use fewer materials, but make each one count
 
@@ -56,7 +56,7 @@ Combine a restrained wall colour with a textured feature and one consistent floo
 
 ## Refresh in a sequence you can afford
 
-Start with layout, maintenance and lighting problems, then decide which fixed finishes need replacement. Try rearranging furniture or changing a curtain layer before ordering a full renovation. Where flooring or ceiling work is needed, coordinate hidden services and surface preparation first. Keep a simple palette board and measured schedule so later purchases still fit the design. For a larger phased project, read the apartment renovation planning article .
+Start with layout, maintenance and lighting problems, then decide which fixed finishes need replacement. Try rearranging furniture or changing a curtain layer before ordering a full renovation. Where flooring or ceiling work is needed, coordinate hidden services and surface preparation first. Keep a simple palette board and measured schedule so later purchases still fit the design. For a larger phased project, read the apartment renovation planning article.
 
 ## Build a one-evening sample board
 
@@ -106,7 +106,7 @@ Explore how grain, flutes and dark accents change the feel of a living room, and
 
 Choose patterns that complement your furniture, improve the feel of a room and stay comfortable to look at every day.
 
-Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business . Guide standards and corrections .
+Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business. Guide standards and corrections.
 
 ## Ready to upgrade your space?
 
