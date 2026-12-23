@@ -48,7 +48,7 @@ Select a system specifically documented for the anticipated moisture exposure. C
 
 ## Picture a normal Monday before choosing a floor
 
-The entrance sees shoes carrying dust from outside, workstations see repeated chair movement, and a boardroom may see far less traffic. A good office specification responds to those differences. Ask the supplier for commercial-use and castor information for the actual product, not merely the material family. If part of the facility also serves as a gym, read the commercial zone and rubber flooring article ; impact loads need a separate assessment.
+The entrance sees shoes carrying dust from outside, workstations see repeated chair movement, and a boardroom may see far less traffic. A good office specification responds to those differences. Ask the supplier for commercial-use and castor information for the actual product, not merely the material family. If part of the facility also serves as a gym, read the commercial zone and rubber flooring article; impact loads need a separate assessment.
 
 ## Think beyond installation day
 
@@ -102,7 +102,7 @@ Compare the three popular floor types through real room conditions, cleaning hab
 
 Plan circulation, workstations, acoustics, flooring and lighting before buying finishes; understand the decisions that keep an office project on track.
 
-Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business . Guide standards and corrections .
+Wall & Floor Home Interior supplies interior products and installation services in Islamabad and Rawalpindi. About our business. Guide standards and corrections.
 
 ## Ready to upgrade your space?
 
