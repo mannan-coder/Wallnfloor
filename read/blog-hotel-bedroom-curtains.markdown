@@ -104,7 +104,7 @@ When comparing quotes in Pakistan, ask for fabric and lining, stitching, tracks 
 
 ## Why hotel bedrooms feel calm
 
-The effect usually comes from a limited colour palette, a continuous window treatment and a clear separation between daylight and night-time privacy. A sheer can soften a view while an outer drape creates a richer frame. Full-height curtains can make the room feel cohesive, but the track and fabric should suit its dimensions. For a small bedroom, choose a quiet texture instead of several competing patterns. Read the curtain style comparison if you are deciding between pleated and ripple-fold headings.
+Before choosing fabric, photograph the window wall with the bed and bedside furniture in place. Mark the proposed track ends with removable tape and check whether the open curtain stack would cover a bedside socket, wardrobe door or air-conditioner controls. In a rented bedroom, confirm permission for ceiling fixings before ordering a concealed track. Use the curtain style comparison to compare heading styles once the available clearance is known.
 
 ## Darkness is an installation detail as well as a fabric choice
 
