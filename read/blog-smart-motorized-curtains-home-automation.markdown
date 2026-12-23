@@ -42,25 +42,25 @@ Discover when automation is genuinely useful, what to ask an installer and how t
 
 Consider which windows are difficult to reach and how daylight changes through the day. A bedroom may benefit from a morning opening schedule, while a west-facing lounge may need afternoon shading. Set routines around actual household preferences and leave a manual way to override them.
 
-For the material or planning details, see motorized curtains .
+For high or hard-to-reach windows, compare motorized curtains before deciding which openings need a motor.
 
 ## Match the motor to the track and fabric
 
 The total moving load includes fabric, lining, heading and the carrier system. Long tracks, bends and multiple curtain panels change the resistance. Ask for the manufacturer's maximum track length, load rating and supported layout. Test noise and movement with a similar load, not just an unloaded showroom motor.
 
-For the material or planning details, see smart tracks .
+Check the carrier and track configuration in smart tracks against the supplier’s documented load limits.
 
 ## Check app and voice compatibility
 
 Wi-Fi, Zigbee and other control methods are not interchangeable. Check the exact motor, bridge and supported platform versions. Ask whether schedules run locally or depend on cloud services, and whether a physical remote works if the router or internet is unavailable. Do not assume compatibility with Alexa, Google Home or Apple Home from the word smart alone.
 
-For the material or planning details, see app controlled curtains .
+When comparing app controlled curtains, ask which functions remain available without an internet connection.
 
 ## Plan curtain headings and stack space
 
 Ripple-fold and pinch-pleat headings need different carriers and fullness. Ask the track supplier how much space the gathered fabric occupies when open. A ceiling pocket must accommodate the track, motor and fabric without rubbing against the wall or lighting. Confirm whether the motor can be accessed for replacement.
 
-For the material or planning details, see ripple fold .
+Allow for the depth of ripple fold folds when specifying a recessed ceiling track.
 
 ## Use separate layers where needed
 
@@ -68,19 +68,19 @@ Sheers soften daylight, while an opaque or blackout lining offers more privacy a
 
 Design inspiration: independently controlled curtain layers may serve different daylight and privacy needs; verify track and motor compatibility.
 
-For the material or planning details, see sheer .
+Use the sheer collection to compare daylight-filtering fabrics for the inner layer.
 
 ## Choose a power supply and service plan
 
 A wired system needs an appropriate supply and accessible connections installed by a qualified electrician. Rechargeable motors avoid a permanent cable at some windows but need charging access and a suitable load rating. Ask how the curtain can be moved during a power cut and how the motor is reset.
 
-For the material or planning details, see remote control curtains .
+If scheduling is unnecessary, remote control curtains may provide the local control you need.
 
 ## Compare system quotations
 
 Ask for fabric, lining, tailoring, track, motor, brackets, controls, wiring and labour as separate items. Check whether a hub or extra remote is included. Request written warranty terms for the specific motor and track and clarify how service calls and replacements are handled. Do not rely on a universal warranty claim.
 
-For the material or planning details, see estimate curtain quantities and cost .
+Use the calculator to estimate curtain quantities and cost before requesting separate hardware and installation quotations.
 
 ## Example: a six-foot track with a lined curtain
 
