@@ -44,7 +44,7 @@ Confirm whether adhesive goes on the wall or paper and whether dry removal is su
 
 - Removal · Dry-strippable in full sheets
 
-Confirm the selected Non-Woven Wallpapers specification with Wall & Floor before ordering.
+Check whether the selected non-woven covering uses paste-the-wall installation or another method specified by its manufacturer. Measure the pattern repeat and roll dimensions before ordering. Ask about removal and wall preparation rather than assuming every non-woven product behaves identically.
 
 ## Where to consider it
 
