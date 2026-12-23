@@ -36,33 +36,33 @@ Learn to judge a portfolio, compare quotations, define the scope and protect you
 
 ## Decide what type of help you need
 
-A consultation may be enough if you only need colours and materials. A larger renovation can require drawings, a trade schedule and on-site coordination. Separate design fees from supply and installation. Ask whether the designer is responsible for supervising work or only recommending products. Interior consultation .
+A consultation may be enough if you only need colours and materials. A larger renovation can require drawings, a trade schedule and on-site coordination. Separate design fees from supply and installation. Ask whether the designer is responsible for supervising work or only recommending products. Interior consultation.
 
 ## Evaluate portfolios and references
 
-Look for completed work comparable to your property, not just attractive digital renderings. Ask what was included, how the final result compared with the design and whether the client agreed to share a reference. Examine corners, joints and finish details where possible. Confirm that photographs actually represent the firm's work. About the Wall & Floor team .
+Look for completed work comparable to your property, not just attractive digital renderings. Ask what was included, how the final result compared with the design and whether the client agreed to share a reference. Examine corners, joints and finish details where possible. Confirm that photographs actually represent the firm's work. About the Wall & Floor team.
 
 Design inspiration only: ask a prospective designer to distinguish renderings from verified completed projects.
 
 ## Review practical design decisions
 
-Good planning considers circulation, storage, seating, glare, lighting controls, maintenance, ventilation, accessibility, material transitions and future repairs. Ask the designer to explain why a proposed material suits a particular room. A smaller scheme with clear priorities may serve you better than a long list of decorative features. Complete home interior .
+Good planning considers circulation, storage, seating, glare, lighting controls, maintenance, ventilation, accessibility, material transitions and future repairs. Ask the designer to explain why a proposed material suits a particular room. A smaller scheme with clear priorities may serve you better than a long list of decorative features. Complete home interior.
 
 ## Consider materials and local conditions
 
-Samples should be checked in the room itself. Moisture, sunlight and daily cleaning affect products differently. Ask for manufacturer specifications and installation requirements, especially for wet areas and exterior surfaces. Resolve active dampness before decorative work. Wall panels .
+Samples should be checked in the room itself. Moisture, sunlight and daily cleaning affect products differently. Ask for manufacturer specifications and installation requirements, especially for wet areas and exterior surfaces. Resolve active dampness before decorative work. Wall panels.
 
 ## Compare scope, cost and timeline
 
-Obtain an itemized bill of quantities and check exclusions such as electrical changes, transport, disposal and site preparation. Agree who orders materials, how variations are approved and when payments become due. Do not accept a fixed timeline without checking site conditions, lead times and approvals. Prepare a combined interior budget .
+Obtain an itemized bill of quantities and check exclusions such as electrical changes, transport, disposal and site preparation. Agree who orders materials, how variations are approved and when payments become due. Do not accept a fixed timeline without checking site conditions, lead times and approvals. Prepare a combined interior budget.
 
 ## A comparison method for three designer quotations
 
-Give each designer the same brief: room sizes, reference images, essential repairs, the furniture to retain and an overall budget. Ask for a design deliverables list and a separate bill of quantities. Compare product specifications, preparation, installation, supervision, transport, exclusions and payment terms. If one quote is lower, identify which work or materials differ before choosing. Treat photographs of completed projects as evidence only when the designer confirms their provenance; renderings are valuable for discussion but not proof of completed workmanship. Interior consultation .
+Give each designer the same brief: room sizes, reference images, essential repairs, the furniture to retain and an overall budget. Ask for a design deliverables list and a separate bill of quantities. Compare product specifications, preparation, installation, supervision, transport, exclusions and payment terms. If one quote is lower, identify which work or materials differ before choosing. Treat photographs of completed projects as evidence only when the designer confirms their provenance; renderings are valuable for discussion but not proof of completed workmanship. Interior consultation.
 
 ## Agree the decisions before work starts
 
-Establish a single contact for approvals and record the agreed drawings, samples, finish references and change process. Decide which work requires qualified specialists or building approvals. Ask who resolves defects, how extra costs are approved and which warranty terms are in writing. Keep a signed handover checklist rather than relying on verbal promises. A professional relationship should make it easy to understand the project even if the client has no technical background. Contact the interior team .
+Establish a single contact for approvals and record the agreed drawings, samples, finish references and change process. Decide which work requires qualified specialists or building approvals. Ask who resolves defects, how extra costs are approved and which warranty terms are in writing. Keep a signed handover checklist rather than relying on verbal promises. A professional relationship should make it easy to understand the project even if the client has no technical background. Contact the interior team.
 
 ## A good first conversation should be about your life, not a style catalogue
 
@@ -74,7 +74,7 @@ Ask each provider to describe deliverables: design drawings, material selection,
 
 ## Set expectations for communication and change control
 
-Agree who will approve samples, how the schedule will be updated and how additional work will be priced before it is carried out. Keep drawings, material codes and written approvals together. At handover, inspect the agreed work and record any outstanding items and product care instructions. Do not choose a provider on the strength of unsupported superlatives alone. If the project is an office rather than a home, see the commercial office fit-out planning article .
+Agree who will approve samples, how the schedule will be updated and how additional work will be priced before it is carried out. Keep drawings, material codes and written approvals together. At handover, inspect the agreed work and record any outstanding items and product care instructions. Do not choose a provider on the strength of unsupported superlatives alone. If the project is an office rather than a home, see the commercial office fit-out planning article.
 
 ## A fair test for two design proposals
 
@@ -110,7 +110,7 @@ Use relevant portfolio evidence, clear deliverables and comparable quotations ra
 
 Ask for a written variation showing cost, quantity and schedule consequences before approving the change.
 
-Wall & Floor Home Interior provides interior products and installation services in Islamabad and Rawalpindi. About our business · Contact our team . Guide standards and corrections .
+Wall & Floor Home Interior provides interior products and installation services in Islamabad and Rawalpindi. About our business · Contact our team. Guide standards and corrections.
 
 ## Keep exploring
 
