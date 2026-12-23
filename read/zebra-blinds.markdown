@@ -42,7 +42,7 @@ For two adjacent windows, ask to see both blinds lowered together. Check privacy
 
 - Drop Height · Up to 300 cm standard
 
-Confirm the selected Zebra Blinds specification with Wall & Floor before ordering.
+For an inside-recess fitting, record the width at the top, middle and bottom and the height at both sides. Give all measurements to the fitter rather than applying an assumed deduction. Ask for the finished fabric width as well as the cassette width, since side gaps affect privacy. Listed size ranges are indicative and depend on the selected system.
 
 ## Where to consider it
 
