@@ -42,7 +42,7 @@ Inspect a sample under warm and cool lighting. Request written cleaning instruct
 
 - Finish · Matte charcoal, Smoked oak, Metallic gold/bronze inlays
 
-Confirm the selected Charcoal Panels specification with Wall & Floor before ordering.
+Compare the actual panel construction, surface finish and documented suitability for the installation location. Check how cut edges and corners will be finished. Request a sample under the intended lighting before ordering a full wall.
 
 ## Where to consider it
 
