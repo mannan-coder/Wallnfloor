@@ -42,7 +42,7 @@ For a 120 inch wall with a hypothetical 6 inch usable module, allow 20 modules b
 
 - Color Finishes · Burmese Teak, American Walnut, Ash Grey, Charcoal, & White
 
-Confirm the selected Fluted Wall Panels specification with Wall & Floor before ordering.
+Measure the effective face width after joining rather than the overall panel width. Plan the flute alignment around corners, sockets and the television bracket. Ask for a sample showing the cut edge and compatible finishing trims.
 
 ## Where to consider it
 
