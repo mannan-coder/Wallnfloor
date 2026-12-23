@@ -40,7 +40,7 @@ For a hypothetical 12 sq.m wall and 0.25 sq.m usable panel coverage, the theoret
 
 - Paintability · Matte white finish ready to spray-paint with any interior emulsion
 
-Confirm the selected 3D Wall Panels specification with Wall & Floor before ordering.
+Inspect the relief depth and repeat pattern under lighting similar to the intended room. Measure usable panel coverage and plan joints around sockets, corners and furniture. Confirm the substrate, fixing system and cleaning method for the selected panel.
 
 ## Where to consider it
 
