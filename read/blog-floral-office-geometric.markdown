@@ -40,7 +40,7 @@ Choose patterns that complement your furniture, improve the feel of a room and s
 
 A large botanical print works well behind a sofa or bed when the surrounding surfaces are quieter. Small repeat patterns are often easier across several walls, but contrast and colour still matter. Hold several adjacent samples together to see how the flowers repeat, rather than judging a single motif. In a room with patterned upholstery, try a quieter floral with a shared background colour.
 
-For the material or planning details, see floral wallpapers .
+Compare floral wallpapers at full pattern scale; a small swatch may conceal how large motifs repeat across a wall.
 
 ## Use geometric patterns to define a wall
 
@@ -48,31 +48,31 @@ Vertical lines can emphasize height, while horizontal motifs draw attention to t
 
 Design inspiration: compare the pattern scale against furniture and check the repeat at corners.
 
-For the material or planning details, see geometric wallpapers .
+Check the repeat direction of geometric wallpapers around corners and door openings before calculating quantities.
 
 ## Choose wallpaper for workspaces
 
 For meeting rooms and reception areas, compare the wallpaper with signage, screen glare and everyday cleaning needs. A woven appearance can add softness, but decorative fabric finishes should not be treated as certified acoustic treatments. Ask for the cleaning and fire-performance documentation required for the building. A restrained pattern near desks will compete less with computer displays.
 
-For the material or planning details, see office wallpapers .
+For shared workspaces, compare office wallpapers by cleanability and glare under task lighting.
 
 ## Calculate quantities before buying
 
 For a wall 12 ft wide and 9 ft high, a 53 cm wide roll needs about seven full drops across the wall. With a 10 m roll and 64 cm straight repeat, allowing 10 cm for trimming gives a rounded drop length of 3.2 m. Three drops fit per roll, so at least three rolls are needed before considering mistakes or special matching. A half-drop pattern or an uneven wall changes the calculation. Confirm the batch and roll size with the supplier.
 
-For the material or planning details, see estimate wallpaper rolls and installation costs .
+Record each wall width and pattern repeat before using the calculator to estimate wallpaper rolls and installation costs.
 
 ## Check the wallpaper beside curtains and lights
 
 Place the wallpaper sample next to the curtain fabric and flooring in the room. Light from a wall sconce can exaggerate relief and seams; indirect lighting may be more forgiving. A warm lamp shifts pale neutrals towards cream, while cooler daylight can reveal grey undertones. Check both conditions before approving the colour.
 
-For the material or planning details, see estimate curtain quantities and cost .
+If window treatments are also being replaced, use the calculator to estimate curtain quantities and cost separately from wall finishes.
 
 ## Plan installation and cleaning
 
 Resolve active dampness, remove unstable paint and prepare the wall to the adhesive manufacturer's instructions. Ask whether the selected surface is wipeable or only suitable for dry cleaning. Keep a spare piece from the same production batch for a future patch. Compare quotes that include preparation, rolls, adhesive and labour separately.
 
-For the material or planning details, see installation and preparation services .
+Ask about moisture testing and substrate preparation when comparing installation and preparation services.
 
 ## Plan a repeat before choosing the first strip
 
