@@ -38,7 +38,7 @@ Understand what the material names really tell you, how to choose by room and ho
 
 A TV wall, narrow hallway or bedhead can benefit from a defined surface. Draw the layout around doors, sockets and furniture before choosing the panel width. A sample may look different once repeated across an entire wall. Consider how cut edges, corners and transitions will be finished.
 
-For the material or planning details, see wall panels .
+Compare wall panels using effective coverage per piece rather than the nominal face width.
 
 ## Compare PVC, WPC, PS and PU
 
@@ -46,25 +46,25 @@ Hollow PVC profiles can be lightweight but may dent under impact. WPC products c
 
 Panel design inspiration: compare actual core materials, usable widths, edge details and fixing instructions.
 
-For the material or planning details, see pvc panel .
+For pvc panel, confirm core construction, edge joint and the approved fixing method before comparing prices.
 
 ## Design fluted and TV walls carefully
 
 Plan slat direction, repeat and the junction with skirting before ordering. The TV bracket needs suitable support behind the finish, and equipment needs access and ventilation. Concealed lighting can highlight texture but may also reveal irregular joints. Test a full panel and finish sample beside the screen in daylight and at night.
 
-For the material or planning details, see fluted wall panels .
+With fluted wall panels, calculate the final strip width and check how exposed ends will be finished.
 
 ## Understand moisture and thermal limitations
 
 A moisture-resistant panel is not a waterproofing system. Water may reach the wall through joints, penetrations or the rear face. Resolve leaks and assess substrate suitability first. Ask for fire and thermal documentation when required; decorative profiles do not automatically provide rated insulation or acoustic performance.
 
-For the material or planning details, see waterproof panels .
+Ask for the documented exposure limits of waterproof panels; a moisture-resistant face does not establish that the complete wall assembly is waterproof.
 
 ## Calculate quantities and compare the quote
 
 Measure the actual wall area and openings, then calculate complete stock panels based on usable width and length. Include cut-offs, end trims, internal and external corners, preparation, adhesive or framing, and labour. Special finishes or complicated TV details may require separate pricing. A square-foot estimate is a guide, not a final quotation.
 
-For the material or planning details, see estimate wall panel quantities and costs .
+Measure each wall separately and use the calculator to estimate wall panel quantities and costs, keeping trim and labour allowances separate.
 
 ## Worked example: area versus stock panel quantity
 
