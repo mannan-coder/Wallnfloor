@@ -77,7 +77,7 @@ function createAPI(RATES) {
  const setText=(id,text)=>{const e=byId(id);if(e)e.textContent=text;};
  const show=(id,on)=>{const e=byId(id);if(e)e.hidden=!on;};
  const read=(o,k,d,min,max)=>{const raw=o[k]??d;const n=(typeof raw==="number"||(typeof raw==="string"&&raw.trim()))?Number(raw):NaN;if(!Number.isFinite(n)||n<min||n>max)throw Error("Invalid "+k);return n;};
- const ceil=n=>Math.ceil(n-1e-9);
+ const ceil=n=>n>0?Math.max(1,Math.ceil(n-1e-9)):Math.ceil(n);
  function estimate(category,inputs) {
   if(inputs&&Object.prototype.hasOwnProperty.call(inputs,"surfaces"))return estimateSurfaces(category,inputs);
   try {
@@ -195,6 +195,7 @@ function createAPI(RATES) {
  function stripText(s,p,d,o){return s+" full drops; "+p+" per roll; "+round(d)+" m per matched drop. "+(o>0?"Openings recorded, but not deducted from full-drop purchasing estimate. ":"")+"Straight match; offcut reuse and half-drop patterns require a layout check.";}
  function run(category,inputs,ids){const r=estimate(category,inputs);show(ids.box,!!r);if(!r)return null;setText(ids.qty,r.qtyLabel);setText(ids.tierLabel,r.tier.label);setText(ids.material,fmtPKR(r.matMin)+" – "+fmtPKR(r.matMax));setText(ids.install,fmtPKR(r.installMin)+" – "+fmtPKR(r.installMax));setText(ids.total,fmtPKR(r.totalMin)+" – "+fmtPKR(r.totalMax));setText(ids.detail,r.detail);return r;}
  function estimateRoom(categories,inputs){
+  if(!inputs||typeof inputs!=="object"||Array.isArray(inputs))return null;
   const allowed=["wallpaper","flooring","ceiling","moulding"];
   if(!Array.isArray(categories)||!categories.length||new Set(categories).size!==categories.length)return null;
   const rows=[];
