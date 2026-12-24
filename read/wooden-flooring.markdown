@@ -40,7 +40,7 @@ Request the timber species, finish, installation method and acclimatization inst
 
 - Board Thickness · 10mm – 15mm (solid or engineered)
 
-Confirm the selected Wooden Flooring specification with Wall & Floor before ordering.
+Compare solid and engineered wood for the intended room conditions, installation method and refinishing options. Ask for substrate moisture checks and the manufacturer's acclimation requirements. Include transitions, expansion details and finishing in the quote, rather than comparing board prices alone.
 
 ## Where to consider it
 
