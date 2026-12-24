@@ -40,7 +40,7 @@ Ask for lumens, colour temperature, dimmer compatibility and accessible drivers.
 
 - Serviceability · Removable front diffusers & accessible concealed driver hatches
 
-Confirm the selected LED Ceiling Designs specification with Wall & Floor before ordering.
+Mark task lighting and decorative lighting separately on the ceiling plan. A bedroom may need a different reading-light arrangement from a television lounge, even if both use the same decorative strip. Compare samples at the intended brightness and colour temperature, and require accessible drivers and compatible dimming controls in the quotation.
 
 ## Where to consider it
 
