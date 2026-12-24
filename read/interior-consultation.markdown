@@ -34,7 +34,7 @@ Record your measurements · Buyer’s Guide
 
 - Optional extras · Confirm the cost of drawings and revisions
 
-Confirm what your Interior Consultation quotation includes.
+Bring a measured floor plan, photographs of existing finishes and a list of budget priorities to the consultation. Ask whether the deliverable is verbal advice, a material schedule or dimensioned drawings, and whether revisions and site visits are included. A useful outcome is a shortlist of options with trade-offs rather than a single unexplained recommendation.
 
 ## Where to consider it
 
