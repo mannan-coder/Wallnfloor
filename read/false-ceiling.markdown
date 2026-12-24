@@ -42,7 +42,7 @@ Measure the lowest beam and required service clearance. Request a reflected ceil
 
 - Finish · Fiberglass joint tape, skim-coat putty & sand-smooth surface
 
-Confirm the selected False Ceiling Designs specification with Wall & Floor before ordering.
+Before comparing quotations, ask for a dimensioned ceiling plan and separate quantities for flat areas, vertical drops, coves and access panels. A 12 by 14 ft rectangular room has 168 square ft of plan area, but that does not include vertical faces or waste. Agree the finished height, service access and supporting system before approving the work.
 
 ## Where to consider it
 
