@@ -44,7 +44,7 @@ Check the printed brick scale against furniture and align mortar lines at seams.
 
 - Pattern Repeat · 53 cm straight match (typical)
 
-Confirm the selected Brick & Stone Effect Wallpaper specification with Wall & Floor before ordering.
+Compare the repeat pattern and surface texture at full wall scale. Plan corners and openings to avoid awkward narrow cuts. Confirm whether the selected finish is a wallcovering or a rigid cladding system before choosing adhesive and preparation.
 
 ## Where to consider it
 
