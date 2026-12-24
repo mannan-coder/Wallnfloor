@@ -67,8 +67,12 @@ class Refs(HTMLParser):
         super().__init__(convert_charrefs=True);self.page=page
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
-        for key in ('href','src','poster','data-wf-src'):
-            v=a.get(key)
+        values=[a.get(key) for key in ('href','src','poster','data-wf-src')]
+        for key in ('srcset','imagesrcset'):
+            raw=a.get(key) or ''
+            if not raw.startswith('data:'):
+                values.extend(part.strip().split()[0] for part in raw.split(',') if part.strip())
+        for v in values:
             if not v or '{{' in v or v.startswith(('#','data:','mailto:','tel:','javascript:')):continue
             u=urlsplit(urljoin(BASE+self.page,v))
             if u.netloc not in ('www.wallnfloor.com','wallnfloor.com') or u.scheme not in ('https','http'):continue
