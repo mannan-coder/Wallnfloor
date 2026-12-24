@@ -42,7 +42,7 @@ Ask about power supply, replacement remotes, manual override and motor load rati
 
 - Backup · Confirm operation during loss of power for this model
 
-Confirm the selected Remote Control Curtains specification with Wall & Floor before ordering.
+Decide whether each window needs its own remote channel or whether several tracks should move together. Test the remote from the intended seating position and ask how replacement remotes are paired. Confirm manual operation and recovery after power loss for the exact motor before ordering.
 
 ## Where to consider it
 
