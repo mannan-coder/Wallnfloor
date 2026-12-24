@@ -38,7 +38,7 @@ Count workstations and identify power, network and ventilation requirements. Ask
 
 - Lighting Standard · Anti-glare 4000K neutral linear LED profiles & recessed grids
 
-Confirm what your Corporate Office Interior quotation includes.
+Start with workstation count, circulation and meeting-room needs. Record existing power and data points and coordinate any changes with qualified trades. Compare flooring samples for chair movement and cleaning, and assess window glare at actual desk positions before selecting blinds. Request separate prices for finishes, furniture and service changes.
 
 ## Where to consider it
 
