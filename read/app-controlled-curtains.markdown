@@ -40,7 +40,7 @@ Ask which app, gateway and network are required, what happens offline, and wheth
 
 - Heading Styles · S-Wave Ripple Fold, Triple Pinch Pleat, or Tailored Double Pleat
 
-Confirm the selected App Controlled Curtains specification with Wall & Floor before ordering.
+Before buying, check whether the exact motor needs a separate hub, supports your phone operating system and can still be operated locally if Wi-Fi fails. Ask for a demonstration of account setup, shared household access and scheduling. Include the track, motor, controller and any hub as separate quotation items.
 
 ## Where to consider it
 
