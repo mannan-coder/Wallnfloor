@@ -1,0 +1,39 @@
+name: Targeted media and privacy acceptance
+on:
+  push:
+    branches: ['improvements/adsense-readiness-20261223']
+    paths: ['.github/workflows/functional-acceptance.yml','gtm-config.js','index.html','cookie-policy.html','scripts/final_media_controls.py','scripts/batch05_browser.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  functional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [final_media_controls, batch05_browser]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/functional-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: python scripts/${{ matrix.suite }}.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: functional-${{ matrix.suite }}
+          path: |
+            *-report.json
+            /tmp/functional-http.log
