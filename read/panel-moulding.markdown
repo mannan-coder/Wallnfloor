@@ -42,7 +42,7 @@ Check profile projection beside furniture and door trim. Measure the perimeter o
 
 - Paintability · Pre-primed white, compatible with all interior paints
 
-Confirm the selected Panel Moulding specification with Wall & Floor before ordering.
+A rectangular frame measuring 3 by 5 ft along its rail centreline requires 16 linear ft of moulding before mitre cuts and waste. Multiply by the number of frames, then prepare a cut list using the actual stock lengths. Check sockets, skirting and furniture heights before fixing the layout; nested frames require a separate measurement.
 
 ## Where to consider it
 
