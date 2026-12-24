@@ -40,7 +40,7 @@ Resolve leaks before installation. Ask about perimeter sealing, wet-area exclusi
 
 - Wear Layer · 0.3 mm – 0.7 mm heavy-duty PUR commercial finish
 
-Confirm the selected Waterproof Flooring specification with Wall & Floor before ordering.
+A water-resistant or waterproof plank does not necessarily make the installed floor a waterproof assembly. Check the manufacturer's instructions for joints, perimeter details and wet-area suitability. Investigate existing moisture problems before installation and compare written warranty exclusions for leaks and standing water.
 
 ## Where to consider it
 
