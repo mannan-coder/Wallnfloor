@@ -21,9 +21,10 @@ const enabled=production&&!settingsPage&&!optedOut();
 function mountPreferences(){
  const panel=[...document.querySelectorAll('#wf-measurement')].find(el=>!el.closest('x-dc,template,noscript'));
  if(!panel||panel.dataset.wfPreferencesMounted==='true')return;
- panel.dataset.wfPreferencesMounted='true';
  const status=panel.querySelector('[role="status"]');
  const button=panel.querySelector('button');
+ if(!status||!button)return;
+ panel.dataset.wfPreferencesMounted='true';
  const key='wf_consent_v3';
  function render(){
   const locked=navigator.globalPrivacyControl===true||location.hash==='#essential-only';
@@ -111,7 +112,14 @@ function productView(){
 document.addEventListener('input',e=>{
  if(!started && e.isTrusted && e.target instanceof Element && e.target.closest('.wf-estimator'))started=window.WFTrack('calculator_start');
 },true);
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',productView,{once:true});else productView();
+function initProductView(){
+ productView();
+ if(!enabled||productSent)return;
+ const observer=new MutationObserver(()=>{productView();if(productSent)observer.disconnect();});
+ observer.observe(document.body,{childList:true,subtree:true});
+ window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProductView,{once:true});else initProductView();
 document.addEventListener('click',e=>{
  const el=e.target instanceof Element?e.target:null;if(!el)return;
  if(el.closest('#wf-motion-toggle[aria-pressed=false]'))window.WFTrack('motion_enable_click');
