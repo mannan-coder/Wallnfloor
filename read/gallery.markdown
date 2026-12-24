@@ -32,9 +32,15 @@ Illustrative layout · 6 m² lifting / 14 m² circulation and cardio
 
 ### Can I request a similar room?
 
+Send the example title and your actual dimensions to discuss feasible materials.
+
 ### Are these completed Wall and Floor installations?
 
+These are illustrative references. Ask our team about examples available for your chosen finish.
+
 ### Will colours look identical on site?
+
+Compare a physical sample with the room lighting and nearby finishes before confirming a code.
 
 ## Keep exploring
 
