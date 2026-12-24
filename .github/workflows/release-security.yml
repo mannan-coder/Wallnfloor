@@ -18,6 +18,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clamav
+          sudo systemctl stop clamav-freshclam.service
           sudo freshclam
       - name: Scan repository working tree
         run: clamscan --recursive --infected --exclude-dir='^./.git$' .
@@ -29,9 +30,13 @@ jobs:
       - name: Screen tracked files for credential patterns
         if: always()
         run: |
-          if git grep -IlE '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,}' -- ':!*.yml' ':!*.yaml'; then
+          status=0
+          git grep -IlE -e '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,}' -- ':!*.yml' ':!*.yaml' || status=$?
+          if [ "$status" -eq 0 ]; then
             echo 'Potential credential patterns found; review filenames without printing secrets.'
             exit 1
+          elif [ "$status" -ne 1 ]; then
+            exit "$status"
           fi
       - name: Verify publisher records
         if: always()
