@@ -42,7 +42,7 @@ Mock up the frame layout with removable tape before ordering. Check symmetry aro
 
 - Paintability · Pre-primed white, ready for monochrome or two-tone paint
 
-Confirm the selected Classic Wall Frames specification with Wall & Floor before ordering.
+Lay out the frames around the furniture and mirror positions rather than dividing the entire wall blindly. For symmetrical panels, measure the usable wall width after subtracting end margins and gaps, then divide by the number of frames. Test decorative corner pieces with the selected rail profile before ordering; their dimensions can change the straight rail cut lengths.
 
 ## Where to consider it
 
