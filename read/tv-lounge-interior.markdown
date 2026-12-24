@@ -42,7 +42,7 @@ Mark the screen position, sockets and equipment access before selecting finishes
 
 - Screen Glare Control · Dim-out / Blackout Roller Blinds or Ripple-Fold Curtains
 
-Confirm what your Modern TV Lounge Interior quotation includes.
+Record the screen dimensions, mounting requirements and seating position before designing the feature wall. Plan cable routes and ventilation for equipment, keeping access for replacement. Compare window treatments at the time of day when glare is strongest, and separate decorative panel costs from electrical and mounting work.
 
 ## Where to consider it
 
