@@ -44,7 +44,7 @@ Arrange samples in installation order before fitting. Confirm whether the produc
 
 - Roll Length · 8–10 meters (shorter than standard due to handcraft process)
 
-Confirm the selected Grasscloth & Jute Wallpaper specification with Wall & Floor before ordering.
+Natural fibres can vary in shade and texture between rolls, and visible seams may be part of the finish. Compare adjacent samples before ordering and ask about moisture sensitivity and cleaning restrictions. Plan roll allocation across the wall so changes in tone are intentional rather than unexpected.
 
 ## Where to consider it
 
