@@ -42,7 +42,7 @@ Draw a section showing each drop and lighting position. Request separate costs f
 
 - Finish · Taped, skimmed, sanded seamless plaster ready for matte/eggshell paint
 
-Confirm the selected 3D Ceiling Designs specification with Wall & Floor before ordering.
+Measure the existing clear height and subtract the proposed deepest drop before approving a multi-tier design. For example, a 9 ft room with a 10 inch drop retains 8 ft 2 inches at that point, before any other obstructions. Check door heads, fan clearance and service access with the designer and obtain a dimensioned section before construction.
 
 ## Where to consider it
 
