@@ -40,7 +40,7 @@ For three hypothetical 2 × 4 ft frames, the total perimeter is 36 linear ft bef
 
 - Design Style · Monochrome flush-painted contemporary boxes & vertical grids
 
-Confirm the selected Modern Wall Frames specification with Wall & Floor before ordering.
+For a clean grid, establish one level datum and mark every frame before bonding. On a 12 ft usable wall, three equal frames with two 6 inch gaps and two 6 inch end margins would each occupy 40 inches of width. Check the rail face width when translating that layout into a cut list, and avoid placing joints directly beside switches or visible furniture edges.
 
 ## Where to consider it
 
