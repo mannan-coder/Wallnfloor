@@ -105,7 +105,11 @@ with sync_playwright() as p:
     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
     page=ctx.new_page();page.goto(BASE);page.locator('#top video[data-wf-motion]').wait_for(state='attached')
     page.wait_for_function("!!document.querySelector('#top video source[src]')",timeout=20000)
-    page.wait_for_function("(()=>{const v=document.querySelector('#top video');return v&&!v.paused&&v.currentTime>0.15})()",timeout=20000)
+    try:
+        page.wait_for_function("(()=>{const v=document.querySelector('#top video');return v&&!v.paused&&v.currentTime>0.15})()",timeout=20000)
+    except Exception:
+        print('Hero playback diagnostics:',page.locator('#top video').evaluate("""v=>({paused:v.paused,currentTime:v.currentTime,readyState:v.readyState,networkState:v.networkState,error:v.error?{code:v.error.code,message:v.error.message}:null,currentSrc:v.currentSrc,muted:v.muted,visibility:document.visibilityState,codec:v.canPlayType('video/mp4; codecs="avc1.42E01E"'),rect:v.getBoundingClientRect().toJSON()})"""),flush=True)
+        raise
     require(page.locator('#top video').evaluate('(v)=>v.muted&&v.loop&&v.playsInline'),'mobile hero missing autoplay-compatible attributes')
     require(page.locator('video[data-wf-motion]').evaluate_all('(vs)=>vs.filter(v=>!v.paused).length<=1'),'mobile multiple videos playing')
     page.locator('#wallpapers').evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
