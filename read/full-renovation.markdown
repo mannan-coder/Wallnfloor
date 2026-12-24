@@ -42,7 +42,7 @@ Request a scope separating demolition, repairs, services, finishes and disposal.
 
 - Completion · Room checks, final quantities and warranties
 
-Confirm what your Full Renovation quotation includes.
+Before demolition, document existing defects and identify which finishes will be retained. Separate removal, disposal, substrate repairs and new finishes in the quotation so unexpected repairs can be priced transparently. Agree how concealed defects will be documented and approved before additional work proceeds.
 
 ## Where to consider it
 
