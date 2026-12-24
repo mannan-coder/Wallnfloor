@@ -44,7 +44,7 @@ Measure both projection and drop using a sample. Ask for compatible adhesive, co
 
 - Finish · Pre-primed white, paintable in matte, eggshell, or gold leaf
 
-Confirm the selected Ceiling Moulding specification with Wall & Floor before ordering.
+Compare the wall drop and ceiling projection on a full-size sample before selecting a decorative profile. A deep cornice may interfere with tall cabinets or curtain tracks. Measure each straight run and mark internal and external corners separately; ask whether the quotation includes mitre cutting, joint finishing and painting.
 
 ## Where to consider it
 
