@@ -46,7 +46,7 @@ For a 10 × 12 ft room, the full perimeter is 44 ft before interruptions. Check 
 
 - Paintability · Factory pre-primed white, paints cleanly with ceiling emulsion
 
-Confirm the selected Ceiling Borders specification with Wall & Floor before ordering.
+For a rectangular 12 by 14 ft room, the uninterrupted perimeter is 52 linear ft before cutting allowance. Measure recesses separately and check curtain tracks, access panels and ceiling height before choosing the projection. If the border carries lighting, confirm access to the driver and a suitable mounting arrangement with the electrician.
 
 ## Where to consider it
 
