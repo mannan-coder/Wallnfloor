@@ -42,7 +42,7 @@ Inspect the sample from different angles because directional texture can change 
 
 - Roll Length · 10 meters
 
-Confirm the selected Suede Wallpapers specification with Wall & Floor before ordering.
+Check whether the finish is a textured wallcovering or another surface construction. Test the appearance under the intended lighting and ask about stain removal and moisture restrictions. Allow for pattern matching and batch consistency when ordering.
 
 ## Where to consider it
 
