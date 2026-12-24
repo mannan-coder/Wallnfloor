@@ -40,7 +40,7 @@ Request a demonstration with the intended assistant and confirm manual controls,
 
 - Fallback test · Try physical controls with internet disconnected
 
-Confirm the selected Voice Controlled Curtains specification with Wall & Floor before ordering.
+Check compatibility with the specific voice assistant and regional account settings, rather than assuming every smart motor supports voice commands. Test opening, closing and stopping with physical controls as well as voice. Agree how household access is managed and what happens when internet connectivity is lost.
 
 ## Where to consider it
 
