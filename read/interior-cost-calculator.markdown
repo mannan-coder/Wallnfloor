@@ -76,13 +76,23 @@ Measure your room · Buyer’s Guide
 
 ### How can I combine an outside quotation with this estimate?
 
+If a separate flooring offer of PKR 56,000 already covers material and labour, leave flooring out of the combined tool. For example, add that offer once to a PKR 90,000 estimate for the remaining trades to get PKR 146,000. Check skirting, disposal and delivery for overlap.
+
 ### What does the combined estimate cover?
+
+It includes selected materials and indicative installation costs for wallpaper, flooring, false ceiling and perimeter moulding. Accessories, repairs and special work may require a separate quote.
 
 ### Is cutting allowance included?
 
+Yes. Wallpaper, flooring and moulding use a fixed 10% allowance. Ceiling is estimated using actual area.
+
 ### Can I calculate multiple rooms?
 
+Add independently measured floors or ceilings and select individual walls or custom walls. Use the dedicated tools for blinds, curtains and individual wall panels.
+
 ### Are these final prices?
+
+No. Confirm the selected product, site condition, transport and installation scope with our team.
 
 ## Ready to plan your room renovation?
 
