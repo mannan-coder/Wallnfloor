@@ -40,7 +40,7 @@ Approve a measured ceiling section showing lighting, access hatches and ventilat
 
 - Drawing to request · Plan, section and maintenance access
 
-Confirm the selected Modern Ceiling Concepts specification with Wall & Floor before ordering.
+Choose the ceiling layout around actual room height, furniture and lighting needs rather than a reference photograph alone. Request a dimensioned plan showing drops, fixture positions and service access. Compare a simple perimeter design with a multi-level alternative using separate quantities for horizontal and vertical surfaces.
 
 ## Where to consider it
 
