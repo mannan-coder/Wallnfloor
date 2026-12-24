@@ -24,6 +24,11 @@ jobs:
       - name: Blog editorial audit
         if: always()
         run: python scripts/final_editorial_audit.py
+      - name: Editorial authority and topical links
+        if: always()
+        run: |
+          python scripts/authority_audit.py > authority-report.json
+          python -c "import json; r=json.load(open('authority-report.json')); print(json.dumps({'articles':r['articles'],'flags':r['flags']},indent=2))"
       - name: SEO regression
         if: always()
         run: python scripts/batch03_seo.py
@@ -35,3 +40,4 @@ jobs:
             adsense-content-report.json
             final-editorial-report.json
             batch03-seo-report.json
+            authority-report.json
