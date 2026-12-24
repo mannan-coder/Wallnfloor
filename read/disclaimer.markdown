@@ -20,9 +20,15 @@ Use a current sample and product sheet to check colour, exposure and permitted c
 
 ### Are rate ranges guaranteed?
 
+A dated written quote identifies the agreed rates and their validity.
+
 ### Can I order custom blinds from a calculator result?
 
+Confirm the final mounting method and fabrication deductions first.
+
 ### How do I flag an incorrect rate?
+
+Send the calculator URL, selected tier and dimensions to info@wallnfloor.com without personal documents.
 
 ## Keep exploring
 
