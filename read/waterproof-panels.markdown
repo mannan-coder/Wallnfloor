@@ -44,7 +44,7 @@ Before covering a damp wall, identify leaks or condensation. Ask for approved se
 
 - Background · Check substrate condition and permitted adhesive
 
-Confirm the selected Waterproof Panels specification with Wall & Floor before ordering.
+Check whether the panel system is approved for direct water exposure or only occasional splashes. Review joints, penetrations and perimeter sealing separately from the panel face. Do not substitute decorative panels for a required waterproofing membrane unless the complete system is documented for that application.
 
 ## Where to consider it
 
