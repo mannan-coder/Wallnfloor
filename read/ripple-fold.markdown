@@ -44,7 +44,7 @@ Ask for the specified fullness, carrier spacing, stack-back and track projection
 
 - Motor Compatibility · Available on silent motorized S-Wave belt tracks
 
-Confirm the selected Ripple Fold Curtains specification with Wall & Floor before ordering.
+Ripple folds depend on the spacing of carriers and the matching heading tape. Ask for a sample showing both the closed wave and the open stack, then measure the available stacking space beside the glazing. Confirm fabric quantity, track length and carrier spacing together rather than ordering the fabric independently.
 
 ## Where to consider it
 
