@@ -18,6 +18,9 @@ jobs:
         run: |
           python scripts/adsense_content_audit.py > adsense-content-report.json
           python -c "import json; r=json.load(open('adsense-content-report.json')); print({k:len(v) if isinstance(v,(list,dict)) else v for k,v in r.items()})"
+      - name: Print actionable content findings
+        run: |
+          python -c "import json; r=json.load(open('adsense-content-report.json')); print(json.dumps({k:r[k] for k in ('flags','repeated_paragraphs','near_duplicates','missing_static_links')},indent=2))"
       - name: Blog editorial audit
         if: always()
         run: python scripts/final_editorial_audit.py
