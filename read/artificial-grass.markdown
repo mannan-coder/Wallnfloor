@@ -42,7 +42,7 @@ For a 12 × 10 ft area, start with 120 sq.ft and plan cuts against the available
 
 - Edges · Seam layout, perimeter finish and drain access
 
-Confirm the selected Artificial Grass specification with Wall & Floor before ordering.
+Check pile density, backing drainage and suitability for the intended exposure. Measure the area and plan roll direction and seams before ordering. Include substrate preparation and edge fixing in the quotation.
 
 ## Where to consider it
 
