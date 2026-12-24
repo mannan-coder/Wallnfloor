@@ -38,7 +38,7 @@ Map entrances, desks and meeting rooms separately. Ask for installation phasing,
 
 - Thickness · 5 mm – 6.5 mm (SPC / Carpet Tile) or 12 mm (AC5 Laminate)
 
-Confirm the selected Office Flooring specification with Wall & Floor before ordering.
+Compare flooring against expected foot traffic, rolling chairs and cleaning routines. Request documented suitability for commercial use and check transitions at meeting rooms and entrances. Separate subfloor preparation, furniture moving and phased installation from the material rate when comparing quotations.
 
 ## Where to consider it
 
