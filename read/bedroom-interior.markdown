@@ -40,7 +40,7 @@ Mark wardrobe door swings, bedside sockets and reading lights on a measured plan
 
 - Lighting Design · 3000K warm indirect headboard & perimeter ceiling coves
 
-Confirm what your Bedroom Interior quotation includes.
+Start with bed and wardrobe dimensions, then mark circulation, bedside switches and curtain stacking space on the plan. Compare blackout and sheer fabrics in daylight and check whether the proposed flooring affects door clearance. Request separate prices for the headboard wall, window treatments, flooring and lighting so optional finishes can be removed without obscuring the budget.
 
 ## Where to consider it
 
