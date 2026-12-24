@@ -42,7 +42,7 @@ Measure each exposed corner height and check its actual angle. Request matching 
 
 - Paint Compatibility · Water-based emulsion, satin enamel, or metallic gilt
 
-Confirm the selected Corner Moulding specification with Wall & Floor before ordering.
+Measure each internal and external corner separately: a nominal right angle may not be square on site. Test two short offcuts before cutting full lengths, and check whether the profile projects into a door opening or obstructs hardware. For painted corners, agree on joint filling and paint compatibility with the installer.
 
 ## Where to consider it
 
