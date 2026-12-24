@@ -216,7 +216,7 @@ def record(p,s):
     if p in PRODUCTS:return dict(PRODUCTS[p])
     if p in SPECIAL:return dict(SPECIAL[p])
     if p=='blog.html' or p.startswith('blog-'):return {'title':title(s),'description':meta(s,'description'),'topic':title(s),'intent':'informational journal'}
-    if p in {'compare-interior-quotes.html','guide-standards.html','room-measurement-guide.html','faq.html','cookie-policy.html','disclaimer.html'}:
+    if p in {'compare-interior-quotes.html','guide-standards.html','room-measurement-guide.html','faq.html','cookie-policy.html','disclaimer.html','gallery.html'}:
         return {'title':title(s),'description':meta(s,'description'),'topic':title(s),'intent':'public information and buyer guidance'}
     raise ValueError('Unmapped indexable page '+p)
 def update(p,s,r):
