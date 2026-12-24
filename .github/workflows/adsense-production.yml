@@ -2,7 +2,7 @@ name: AdSense branch production acceptance
 on:
   push:
     branches: ['improvements/adsense-readiness-20261223']
-    paths: ['.github/workflows/adsense-production.yml','scripts/final_release_package.py','scripts/batch05_browser.py','gtm-config.js','index.html','blog.html','wallpaper-calculator.html']
+    paths: ['.github/workflows/adsense-production.yml','scripts/**','tests/**','assets/**','*.html','*.js','.htaccess','read/**','sitemap.xml','ads.txt']
   workflow_dispatch:
 permissions:
   contents: read
