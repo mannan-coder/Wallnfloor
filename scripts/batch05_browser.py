@@ -8,7 +8,7 @@ ORIGIN='https://www.wallnfloor.com'
 issues=[];checks=[]
 def check(condition,label):
     if not condition:issues.append(label)
-def setup(browser,width=375,production=True):
+def setup(browser,width=375,production=True,gpc=False):
     ctx=browser.new_context(viewport={'width':width,'height':812},reduced_motion='reduce')
     requests=[]
     base=ORIGIN if production else 'http://127.0.0.1:8081'
@@ -23,7 +23,7 @@ def setup(browser,width=375,production=True):
         if u.hostname=='maps.google.com':return r.fulfill(status=200,content_type='text/html',body='<title>Mock map</title><p>Map preview</p>')
         r.abort()
     ctx.route('**/*',handle)
-    ctx.add_init_script("Object.defineProperty(navigator, 'globalPrivacyControl', {get:()=>false, configurable:true}); window.open=(url,target,features)=>{window.wfTestOpened=String(url);return null;};")
+    ctx.add_init_script("Object.defineProperty(navigator, 'globalPrivacyControl', {get:()=>"+str(gpc).lower()+", configurable:true}); window.open=(url,target,features)=>{window.wfTestOpened=String(url);return null;};")
     page=ctx.new_page();page.set_default_timeout(15000)
     return ctx,page,base,requests
 def gtm_count(req):return sum(urlsplit(x).hostname=='www.googletagmanager.com' for x in req)
@@ -62,6 +62,15 @@ with sync_playwright() as p:
         check(gtm_count(req)==2,f'{w}: default restoration failed')
         checks.append(f'{w}: regional defaults, event allowlist, opt-out and restoration')
         ctx.close()
+    # Explicitly verify the privacy signal independently of the default browser case.
+    ctx,page,base,req=setup(browser,375,gpc=True)
+    ready(page,base,'blog.html')
+    check(gtm_count(req)==0 and not page.evaluate("window.WFTrack('whatsapp_click')"),'GPC did not block measurement')
+    ready(page,base,'cookie-policy.html')
+    page.locator('#wf-measurement').wait_for(state='visible')
+    check(not page.locator('#wf-measurement button').is_visible(),'GPC preference override available')
+    checks.append('GPC blocks analytics and prevents preference override')
+    ctx.close()
     ctx,page,base,req=setup(browser,375,False)
     ready(page,base,'blog.html')
     check(gtm_count(req)==0 and not page.evaluate("window.WFTrack('whatsapp_click')"),'localhost analytics not disabled')
