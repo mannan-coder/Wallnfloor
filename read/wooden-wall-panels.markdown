@@ -42,7 +42,7 @@ Ask whether the quote covers solid wood, veneer or printed finish. Check the sub
 
 - Pattern · Match grain and specify joints on an elevation
 
-Confirm the selected Wooden Wall Panels specification with Wall & Floor before ordering.
+Compare veneer, solid timber and wood-look panels using physical samples, including exposed edges. Check the mounting substrate, panel weight and moisture suitability, and ask how outlets and corners will be finished. Plan the grain direction and batch allocation before cutting so adjoining panels look consistent.
 
 ## Where to consider it
 
