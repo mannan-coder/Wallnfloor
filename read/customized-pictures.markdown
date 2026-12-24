@@ -38,7 +38,7 @@ Supply the exact wall dimensions and socket positions. Request a scaled proof, i
 
 - Substrate Options · Matte, Satin, Gloss, Textured
 
-Confirm the selected Custom Picture Wallpaper specification with Wall & Floor before ordering.
+Approve a scaled crop of the original image against the measured wall, including doors and sockets. Check the image resolution at the intended print size and obtain permission to reproduce any third-party artwork. Ask for a colour proof and agree where panel seams will fall before printing.
 
 ## Where to consider it
 
