@@ -20,11 +20,19 @@ Check the delivered codes and batch before opening everything. Inspect the first
 
 ### Where can I discuss samples?
 
+Visit Shop # 1, Ashraf Plaza, opposite Meezan Bank, Adyala Road, Rawalpindi. Call 0300-2444460 to check a specific sample before travelling.
+
 ### Can I send a picture for an estimate?
+
+Send a wide view and rough sizes with units. A picture alone cannot confirm substrate condition or final dimensions.
 
 ### Does a WhatsApp enquiry book a visit?
 
+Sending a message starts a conversation. Agree the visit time and any applicable fee with the team.
+
 ### What if the chosen finish is unavailable?
+
+Request a replacement sample, a revised price and a new delivery date before approving a substitution.
 
 ## Keep exploring
 
