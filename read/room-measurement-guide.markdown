@@ -52,9 +52,15 @@ Attach the sketch and one full view of each wall. Take down personal documents a
 
 ### Can I measure from an estate agent’s plan?
 
+Use it for orientation and check the finished surfaces on site. A plan may include walls or omit later changes.
+
 ### What if the two diagonals differ?
 
+Keep both measurements and flag the corner on the sketch. Ask how the layout will handle tapered cuts at the edges.
+
 ### Should I round every measurement up?
+
+Keep the raw figures. Apply rounding at the point of ordering full drops, panels, lengths and packs. Repeated rounding can overstate stock.
 
 ## Keep exploring
 
