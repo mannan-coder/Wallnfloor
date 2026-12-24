@@ -40,7 +40,7 @@ Prepare a room-by-room finish schedule and approve samples together. Separate cu
 
 - Execution Team · Dedicated senior supervisor + specialized finishing crews
 
-Confirm what your Complete Villa Interior quotation includes.
+Prepare a separate finish schedule for each floor and identify repeated rooms where material batches can be coordinated. Measure stairs, landings and double-height walls independently rather than applying a single floor-area rate. Ask for a staged delivery plan, protection of completed rooms and a written room-by-room handover checklist.
 
 ## Where to consider it
 
