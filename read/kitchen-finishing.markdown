@@ -40,7 +40,7 @@ Confirm appliance clearances, splashback requirements and ventilation. Separate 
 
 - Services · Coordinate appliance cutouts with current installation sheets
 
-Confirm what your Kitchen Finishing quotation includes.
+List appliance models and existing service points before choosing cabinet and wall finishes. Compare samples near the sink and cooking area for cleanability and documented suitability for moisture and heat. Ask for separate prices for surface preparation, edge finishing and appliance cutouts; qualified trades should handle electrical and plumbing changes.
 
 ## Where to consider it
 
