@@ -50,9 +50,15 @@ Before paying a deposit, confirm the final measured sizes, product code and batc
 
 ### Can I start without final dimensions?
 
+Yes. Rough measurements help with a budget. Confirm the actual opening or surface before ordering custom products.
+
 ### Can I ask for a lower budget option?
 
+Give us your target and the feature you want to keep. For a lounge that might mean keeping a lined curtain while choosing a simpler heading or manual track.
+
 ### How do I avoid paying for the same work twice?
+
+If a room package already includes fitting, delivery or trims, mark those items as included and leave them out of any separate allowance.
 
 ## Keep exploring
 
