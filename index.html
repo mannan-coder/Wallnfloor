@@ -217,7 +217,7 @@ function sync(){
     video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;
     video.setAttribute('muted','');video.setAttribute('loop','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
     if(!src.getAttribute('src')){src.src=src.dataset.wfSrc;video.load();}
-    const play=video.play();if(play?.catch)play.catch(()=>{attempted.delete(video);});
+    const play=video.play();if(play?.catch)play.catch(error=>{attempted.delete(video);if(error?.name==='AbortError'&&video.isConnected)requestAnimationFrame(sync);});
   }
 }
 const io='IntersectionObserver' in window?new IntersectionObserver(entries=>{
