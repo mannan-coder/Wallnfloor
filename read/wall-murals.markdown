@@ -38,7 +38,7 @@ Request a scaled proof showing sockets, doors and furniture outlines. Confirm pr
 
 - Panel Width · 60 cm – 100 cm per panel (depending on total wall size)
 
-Confirm the selected Wall Murals specification with Wall & Floor before ordering.
+Measure the wall at several heights and mark fixed furniture, switches and openings on a scaled elevation. Approve the artwork crop and panel sequence before printing, especially when a focal subject could be hidden behind furniture. Confirm trimming allowances and image usage rights with the supplier.
 
 ## Where to consider it
 
