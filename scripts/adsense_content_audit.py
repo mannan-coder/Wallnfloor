@@ -23,7 +23,7 @@ class Page(HTMLParser):
         if t=='a' and a.get('href'): self.links.append(a['href'])
         if t in VOID:return
         excluded=t in {'script','style','noscript','nav','header','footer','template'} or 'hidden' in a or any(x in c for x in ['wf-info-related','wf-info-cta','wf-editorial-toc'])
-        selected=any(x.startswith('wf-detail-') and x!='wf-detail-hero' for x in c) or 'blog-body' in c
+        selected=any(x.startswith('wf-detail-') and x!='wf-detail-hero' for x in c) or 'blog-body' in c or 'wf-guide' in c or 'wf-rates' in c
         self.stack.append([t,excluded,selected,[]])
     def handle_endtag(self,t):
         for i in range(len(self.stack)-1,-1,-1):
@@ -39,7 +39,7 @@ class Page(HTMLParser):
             if x[0]=='p':x[3].append(d)
 def main():
     urls=[x.text for x in ET.parse(ROOT/'sitemap.xml').getroot().findall('{*}url/{*}loc')]
-    docs={}; repeated=defaultdict(list); metadata=defaultdict(list); flags=[]; broken=set()
+    docs={}; repeated=defaultdict(list); disclosures=defaultdict(list); metadata=defaultdict(list); flags=[]; broken=set()
     for url in urls:
         path=unquote(urlsplit(url).path).lstrip('/') or 'index.html'
         f=ROOT/path
@@ -60,13 +60,14 @@ def main():
         if not words:continue
         if len(words)<250:flags.append([path,'short selected content: manual review',len(words)])
         for para in p.paras:
-            if len(para.split())>=18:repeated[para].append(path)
+            if para.startswith('the room or facade is an ai-generated illustration.'):disclosures[para].append(path)
+            elif len(para.split())>=18:repeated[para].append(path)
         docs[path]=(len(words),set(tuple(words[i:i+5]) for i in range(max(0,len(words)-4))))
     near=[]
     for (a,(_,x)),(b,(_,y)) in combinations(docs.items(),2):
         if x|y:
             score=len(x&y)/len(x|y)
             if score>=.35:near.append([a,b,round(score,3)])
-    report={'sitemap_urls':len(urls),'selected_content_pages':len(docs),'word_counts':{k:v[0] for k,v in docs.items()},'flags':flags,'duplicate_metadata':[{'type':k[0],'pages':v} for k,v in metadata.items() if len(v)>1],'repeated_paragraphs':[{'text':k,'pages':v} for k,v in repeated.items() if len(v)>1],'near_duplicates':near,'missing_static_links':sorted(broken),'limitations':'Selected product and blog sections only for text similarity; static links only; no external originality, rendered UX, traffic or policy certification.'}
+    report={'sitemap_urls':len(urls),'selected_content_pages':len(docs),'word_counts':{k:v[0] for k,v in docs.items()},'flags':flags,'duplicate_metadata':[{'type':k[0],'pages':v} for k,v in metadata.items() if len(v)>1],'repeated_paragraphs':[{'text':k,'pages':v} for k,v in repeated.items() if len(v)>1],'shared_transparency_disclosures':[{'text':k,'pages':v} for k,v in disclosures.items() if len(v)>1],'near_duplicates':near,'missing_static_links':sorted(broken),'limitations':'Selected product and blog sections only for text similarity; static links only; no external originality, rendered UX, traffic or policy certification.'}
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()
