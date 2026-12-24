@@ -42,7 +42,7 @@ Confirm the intended use, approval responsibilities and handover requirements wi
 
 - Handover · Test records, keys, manuals and snag list
 
-Confirm what your Complete Commercial Interior quotation includes.
+Compare fit-out quotations against the same measured scope, including partitions, finishes, service coordination, protection and handover. Identify any work that must occur outside trading hours and clarify responsibility for statutory approvals and specialist testing. Ask for a phased programme and written acceptance criteria before committing to a completion date.
 
 ## Where to consider it
 
