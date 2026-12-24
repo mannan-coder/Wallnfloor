@@ -40,7 +40,7 @@ Resolve leaks and condensation before installation. Ask for the roll width, patt
 
 - Roll Length · 10 meters (standard) or 15 meters
 
-Confirm the selected Vinyl Wallpapers specification with Wall & Floor before ordering.
+Check the actual backing, surface coating and manufacturer's cleaning instructions rather than assuming every vinyl wallpaper is washable. Resolve dampness before covering a wall. Compare the usable roll coverage after pattern matching and confirm adhesive compatibility with the backing and substrate.
 
 ## Where to consider it
 
