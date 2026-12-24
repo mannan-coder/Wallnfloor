@@ -42,7 +42,7 @@ Create a schedule of rooms, quantities and approved finishes. Identify exclusion
 
 - Project Supervision · Dedicated site coordinator with milestone progress updates
 
-Confirm what your Complete Home Interior quotation includes.
+Create a room schedule that separates essential work from optional finishes. For each room, record measured quantities, selected materials, labour, delivery and exclusions. Compare the combined room totals against the project quotation and agree payment milestones against completed work rather than dates alone.
 
 ## Where to consider it
 
