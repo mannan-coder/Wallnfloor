@@ -44,7 +44,7 @@ For a 6 ft track and a hypothetical fullness of two, allow 12 ft of flat fabric 
 
 - Fullness Ratio · 2.2× – 3.0× fullness (sheers look richer with generous gathering)
 
-Confirm the selected Sheer Curtains specification with Wall & Floor before ordering.
+Test a sheer sample against the actual window during daylight and after dark with indoor lights on. Daytime privacy does not guarantee nighttime privacy. Where privacy is important, compare a separate lined curtain or blind and allow enough track depth for both layers to move freely.
 
 ## Where to consider it
 
