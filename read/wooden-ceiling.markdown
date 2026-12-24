@@ -38,7 +38,7 @@ Ask for the actual material, fixing system, finish maintenance and documented fi
 
 - Protective Finish · 2-coat matte PU lacquer or natural penetrating wood oil
 
-Confirm the selected Wooden Ceiling Designs specification with Wall & Floor before ordering.
+Compare solid wood, veneer and wood-look composite samples for weight, appearance and maintenance rather than relying on photographs. Ask the installer to document the supporting system, moisture suitability and any required fire performance. Plan the direction of the boards and visible joints around the main viewing axis, with access to concealed services.
 
 ## Where to consider it
 
