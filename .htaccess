@@ -43,7 +43,7 @@
 
 # 2. GZIP / DEFLATE COMPRESSION (Improves Google PageSpeed Score)
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript text/markdown
     AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json
     AddOutputFilterByType DEFLATE image/svg+xml image/x-icon
 </IfModule>
@@ -107,7 +107,7 @@ ErrorDocument 404 /404.html
     </FilesMatch>
 </IfModule>
 <IfModule mod_brotli.c>
-    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css text/markdown application/javascript application/json image/svg+xml
 </IfModule>
 
 # Batch 05 security baseline. Validate on actual Apache/LiteSpeed hosting before release.
