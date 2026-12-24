@@ -40,7 +40,7 @@ Measure lift doors and stair turns, confirm building permissions and working hou
 
 - Space Strategy · Concealed pelmets, light-reflective neutrals & built-in media walls
 
-Confirm what your Complete Apartment Interior quotation includes.
+Prepare a room-by-room scope and record building management restrictions on deliveries, working hours and common-area protection. Compare flooring, ceiling and window-treatment quantities separately, including removal and disposal of existing finishes. Keep a written list of excluded items and agree how changes will be priced before work starts.
 
 ## Where to consider it
 
