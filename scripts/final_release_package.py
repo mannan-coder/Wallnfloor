@@ -24,6 +24,11 @@ if len(set(pages))!=len(pages):
 root_files=set(pages)|{'404.html','.htaccess','ads.txt','robots.txt','llms.txt','sitemap.xml','image-sitemap.xml','favicon.ico','favicon-16.png','favicon-32.png','gtm-config.js','support.js'}
 root_files|={p.name for p in ROOT.glob('google*.html')}
 files={ROOT/p for p in root_files}
+# Public Markdown representations and MCP discovery endpoints are part of the release.
+files.update(p for p in (ROOT/'read').glob('*.markdown') if p.is_file())
+for rel in ('mcp.php','.well-known/mcp/server-card.json','llms-full.txt'):
+    p=ROOT/rel
+    if p.is_file(): files.add(p)
 suffixes={'.css','.js','.mjs','.webp','.png','.jpg','.jpeg','.gif','.svg','.ico','.avif','.woff','.woff2','.ttf','.otf','.mp4','.webm','.mp3','.ogg','.json','.txt'}
 for folder in ('assets','_ds'):
     for p in (ROOT/folder).rglob('*'):
