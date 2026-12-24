@@ -44,7 +44,7 @@ Measure each run separately and check profile depth against adjoining finishes. 
 
 - Finish · Pre-primed paintable white or anodized metallic finishes
 
-Confirm the selected Decorative Trims specification with Wall & Floor before ordering.
+Measure each run and identify inside corners, outside corners and end returns. Check profile dimensions against adjacent finishes and confirm compatible adhesive or mechanical fixing. Include cutting allowance and finishing materials in the quotation.
 
 ## Where to consider it
 
