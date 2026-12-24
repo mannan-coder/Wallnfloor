@@ -42,7 +42,7 @@ Inspect a sample under daylight and evening lighting. Ask about coating composit
 
 - Light Interaction · Reflective / Light-amplifying
 
-Confirm the selected Metallic Wallpapers specification with Wall & Floor before ordering.
+Inspect the finish under the room’s actual lighting because reflective surfaces can emphasize uneven walls and joints. Approve a sample and confirm the cleaning method. Plan the pattern repeat and substrate preparation before ordering.
 
 ## Where to consider it
 
