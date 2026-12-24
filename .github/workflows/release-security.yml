@@ -1,0 +1,39 @@
+name: Release security screening
+on:
+  push:
+    branches: ['improvements/adsense-readiness-20261223']
+    paths: ['.github/workflows/release-security.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install malware scanner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clamav
+          sudo freshclam
+      - name: Scan repository working tree
+        run: clamscan --recursive --infected --exclude-dir='^./.git$' .
+      - name: Check JavaScript and PHP syntax
+        if: always()
+        run: |
+          git ls-files -z '*.js' '*.mjs' '*.cjs' | xargs -0 -r -n1 node --check
+          git ls-files -z '*.php' | xargs -0 -r -n1 php -l
+      - name: Screen tracked files for credential patterns
+        if: always()
+        run: |
+          if git grep -IlE '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,}' -- ':!*.yml' ':!*.yaml'; then
+            echo 'Potential credential patterns found; review filenames without printing secrets.'
+            exit 1
+          fi
+      - name: Verify publisher records
+        if: always()
+        run: |
+          python -c "from pathlib import Path; rows=[s.strip() for s in Path('ads.txt').read_text().splitlines() if s.strip() and not s.startswith('#')]; assert rows==['google.com, pub-8770030989673919, DIRECT, f08c47fec0942fa0']; print('Google-only publisher record verified')"
