@@ -40,7 +40,7 @@ For a 10 × 12 ft room, start with 120 sq.ft but check roll width and seam layou
 
 - Wear Layer · 0.3 mm – 0.55 mm UV-cured polyurethane protective layer
 
-Confirm the selected Vinyl Flooring specification with Wall & Floor before ordering.
+Distinguish sheet vinyl from individual tiles or planks when calculating material and seams. A 10 by 12 ft room has 120 square ft of floor area before layout allowances. Check the actual roll width or pack coverage and include substrate preparation and adhesive where required.
 
 ## Where to consider it
 
