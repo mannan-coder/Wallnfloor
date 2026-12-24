@@ -44,7 +44,7 @@ A 3 × 5 ft rectangular frame needs 16 linear ft before cutting allowance. Draw 
 
 - Curved Features · Flexible PU profiles available for rounded walls and arches
 
-Confirm the selected Wall Moulding specification with Wall & Floor before ordering.
+Prepare a measured wall elevation showing switches, door casings and skirting before choosing rail widths. For a 10 ft straight dado run, three 2.4 m stock lengths are not automatically necessary: two lengths provide sufficient total length, subject to the cut layout and waste. Agree where visible joints will fall and whether the wall needs levelling first.
 
 ## Where to consider it
 
