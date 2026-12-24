@@ -1,0 +1,35 @@
+name: Mobile performance diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [improvements/adsense-readiness-20261223]
+    paths: ['.github/workflows/mobile-performance-diagnostics.yml']
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m http.server 8765 --bind 127.0.0.1 >/tmp/mobile-http.log 2>&1 &
+      - name: Collect mobile Lighthouse diagnostics
+        run: |
+          mkdir -p mobile-diagnostics
+          for page in index blog contact-us wallpaper-calculator; do
+            npx --yes lighthouse@12.8.2 "http://127.0.0.1:8765/$page.html" --only-categories=performance --output=json --output-path="mobile-diagnostics/$page.json" --chrome-flags="--headless --no-sandbox" --quiet
+          done
+      - name: Print actionable layout and resource findings
+        run: |
+          node <<'JS'
+          const fs=require('fs');
+          for(const file of fs.readdirSync('mobile-diagnostics')){
+            const r=JSON.parse(fs.readFileSync('mobile-diagnostics/'+file));
+            console.log(file, JSON.stringify({performance:r.categories.performance.score,audits:Object.values(r.audits).filter(a=>/largest-contentful|layout-shift|render-blocking|unused-javascript|unused-css|network-requests|font-display|image-delivery|lcp-breakdown|lcp-discovery/.test(a.id)).map(a=>({id:a.id,displayValue:a.displayValue,items:a.details?.items?.slice(0,12)}))}));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-performance-diagnostics
+          path: mobile-diagnostics/
