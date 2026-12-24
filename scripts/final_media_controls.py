@@ -8,7 +8,7 @@ checks=[];issues=[]
 def require(ok,label):
     if not ok:issues.append(label)
 with sync_playwright() as p:
-    browser=p.chromium.launch()
+    browser=p.chromium.launch(channel='chrome')
     for width in (375,1440):
         ctx=browser.new_context(viewport={'width':width,'height':900},reduced_motion='reduce')
         ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
