@@ -46,7 +46,7 @@ Ask for the finished heading width, fullness ratio and stack-back dimensions. In
 
 - Hem Finishing · 10 cm double-turned blind-stitched bottom hem with corner weights
 
-Confirm the selected Pleated Curtains specification with Wall & Floor before ordering.
+Compare pinch pleat and double pleat samples using the same fabric, because heading construction changes the finished width and stack. For a 6 ft track, a specified fullness of 2.5 requires 15 ft of flat fabric width before seam and edge allowances. Confirm the workroom calculation and hook compatibility before cutting.
 
 ## Where to consider it
 
