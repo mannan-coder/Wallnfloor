@@ -42,7 +42,7 @@ View two adjoining drops under the intended lighting. Confirm whether the finish
 
 - Light Reflection · Subtle satin sheen (not high-gloss)
 
-Confirm the selected Silk & Texture Wallpapers specification with Wall & Floor before ordering.
+View the sample under daylight and side lighting to assess sheen and seam visibility. Check the pattern match and cleaning restrictions. Confirm roll dimensions and wall preparation before calculating the order.
 
 ## Where to consider it
 
