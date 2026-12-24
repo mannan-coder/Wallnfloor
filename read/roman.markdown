@@ -42,7 +42,7 @@ Measure clearance above the opening and check lining, lifting mechanism and chil
 
 - Clearance · Headrail depth, folded stack and sash swing
 
-Confirm the selected Roman Blinds specification with Wall & Floor before ordering.
+Measure the recess at several points and check handles and inward-opening sashes against the folded blind stack. Compare inside and outside mounting for light leakage and usable window opening. Ask for child-safe operating controls and confirm the finished dimensions before fabric is cut.
 
 ## Where to consider it
 
