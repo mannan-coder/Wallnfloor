@@ -42,7 +42,7 @@ Compare samples under daylight and warm artificial light. Ask about compatible c
 
 - Approval sample · Finished corner and adjoining material
 
-Confirm the selected Gold Accent Trims specification with Wall & Floor before ordering.
+Compare the trim against the actual panel edge, not just its face colour. A U-channel must accommodate the panel thickness, while a flat strip may leave the cut edge exposed. Ask for a corner sample under the room lighting and confirm whether the quote includes end caps, joints and cutting. Metallic finishes can show scratches, so agree on a suitable cleaning method before installation.
 
 ## Where to consider it
 
