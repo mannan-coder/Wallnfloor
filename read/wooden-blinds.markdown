@@ -40,7 +40,7 @@ For a hypothetical 4 × 5 ft window, the opening measures 20 sq.ft. Ask whether 
 
 - Width Range · 35 cm – 240 cm per blind
 
-Confirm the selected Wooden Blinds specification with Wall & Floor before ordering.
+Compare real wood and wood-look alternatives for weight, moisture suitability and cleaning. Wider slats can obstruct handles or require a deeper recess, so test the tilt and raised stack against the window opening. Specify child-safe controls and check the fixing substrate before ordering.
 
 ## Where to consider it
 
