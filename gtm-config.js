@@ -19,8 +19,9 @@ function optedOut(){
 const settingsPage=location.pathname==='/cookie-policy.html';
 const enabled=production&&!settingsPage&&!optedOut();
 function mountPreferences(){
- const panel=document.getElementById('wf-measurement');
- if(!panel)return;
+ const panel=[...document.querySelectorAll('#wf-measurement')].find(el=>!el.closest('x-dc,template,noscript'));
+ if(!panel||panel.dataset.wfPreferencesMounted==='true')return;
+ panel.dataset.wfPreferencesMounted='true';
  const status=panel.querySelector('[role="status"]');
  const button=panel.querySelector('button');
  const key='wf_consent_v3';
@@ -48,8 +49,13 @@ function mountPreferences(){
  render();
 }
 if(settingsPage){
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountPreferences,{once:true});
- else mountPreferences();
+ const initPreferences=()=>{
+  mountPreferences();
+  const observer=new MutationObserver(mountPreferences);
+  observer.observe(document.body,{childList:true,subtree:true});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initPreferences,{once:true});
+ else initPreferences();
 }
 const allowedEvents=new Set(['motion_enable_click','calculator_start','gallery_open','get_quote_click','product_view','whatsapp_click','phone_click','email_click','consultation_whatsapp_open','calculator_estimate_generated','calculator_quote_click','maps_open']);
 const cleanPath=/^\/[a-z0-9-]+\.html$/i.test(location.pathname)?location.pathname:'/';
