@@ -1,0 +1,141 @@
+name: AdSense branch production acceptance
+on:
+  push:
+    branches: ['improvements/adsense-readiness-20261223']
+    paths: ['.github/workflows/adsense-production.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: adsense-production-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Calculator regression
+        run: |
+          node --check assets/js/cost-calculator.js
+          node --check assets/js/calculator-report.js
+          node --check assets/js/brand-contact.js
+          node --check assets/js/calculator-scope.js
+          node --check assets/js/calculator-report.js
+          node tests/final-calculators.cjs
+      - name: Full-site SEO source audit
+        run: python scripts/batch03_seo.py
+      - name: Full editorial duplication audit
+        run: python scripts/final_editorial_audit.py
+      - name: Build public-only deployment ZIP
+        run: python scripts/final_release_package.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-qa-report
+          path: |
+            batch03-seo-report.json
+            final-editorial-report.json
+            release-output/package-report.json
+      - name: Build calculator-only update ZIP
+        run: python scripts/calculator_update_package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WallnFloor-calculator-update
+          path: release-output/WallnFloor-calculator-update.zip
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: candidate-package
+          path: |
+            release-output/WallnFloor-production.zip
+            release-output/SHA256.txt
+  browser:
+    needs: source-and-package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.56.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium firefox webkit
+      - run: python -m http.server 8765 --bind 127.0.0.1 >/tmp/final-http.log 2>&1 &
+      - name: Verify all public pages on desktop and mobile
+        run: python scripts/batch06_render.py
+      - name: Verify calculators and journal
+        if: always()
+        run: python scripts/batch02_browser.py
+      - name: Verify selected surfaces and multi-area calculations
+        if: always()
+        run: python scripts/calculator_scope_browser.py
+      - name: Verify media controls and reduced motion
+        if: always()
+        run: python scripts/final_media_controls.py
+      - name: Verify analytics and disabled advertising
+        if: always()
+        run: python scripts/batch05_browser.py
+      - name: Verify brand pages and contact form
+        if: always()
+        run: python scripts/brand_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-qa-reports
+          path: |
+            *-report.json
+            batch06-screenshots/
+            brand-page-screenshots/
+  lighthouse:
+    needs: source-and-package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m http.server 8765 --bind 127.0.0.1 >/tmp/final-http.log 2>&1 &
+      - name: Lighthouse desktop and mobile baseline
+        run: |
+          mkdir -p final-lighthouse
+          for page in index.html blog.html wallpaper-calculator.html contact-us.html; do
+            for profile in mobile desktop; do
+              preset=""
+              if [ "$profile" = desktop ]; then preset="--preset=desktop"; fi
+              npx --yes lighthouse@12.8.2 "http://127.0.0.1:8765/$page" $preset --chrome-flags="--headless --no-sandbox" --output=json --output-path="final-lighthouse/${page%.html}-$profile.json" --quiet
+            done
+          done
+      - name: Print Lighthouse metrics
+        if: always()
+        run: |
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync("final-lighthouse").filter(x=>x.endsWith(".json"))){const j=JSON.parse(fs.readFileSync("final-lighthouse/"+f));console.log(JSON.stringify({file:f,performance:j.categories.performance.score,accessibility:j.categories.accessibility.score,seo:j.categories.seo.score,bestPractices:j.categories["best-practices"].score,LCP:j.audits["largest-contentful-paint"].numericValue,CLS:j.audits["cumulative-layout-shift"].numericValue}));}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: final-lighthouse/
+
+  release:
+    needs: [source-and-package, browser, lighthouse]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-package
+          path: candidate
+      - name: Verify ZIP checksum
+        working-directory: candidate
+        run: sha256sum -c SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WallnFloor-production
+          path: candidate/
