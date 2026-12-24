@@ -29,7 +29,7 @@ def setup(browser,width=375,production=True,gpc=False):
 def gtm_count(req):return sum(urlsplit(x).hostname=='www.googletagmanager.com' for x in req)
 def ad_count(req):return sum(any(y in (urlsplit(x).hostname or '') for y in ('googlesyndication.com','doubleclick.net')) for x in req)
 def events(page):
-    return page.evaluate("window.dataLayer.filter(x=>x&&typeof x.event==='string'&&x.event.startsWith('wf_'))")
+    return page.evaluate("(window.dataLayer||[]).filter(x=>x&&typeof x.event==='string'&&x.event.startsWith('wf_'))")
 def accept(page,label='Accept all'):
     page.get_by_role('button',name=label,exact=True).click()
     page.locator('#wf-cookie-banner').wait_for(state='detached')
