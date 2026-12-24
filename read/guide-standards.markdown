@@ -58,9 +58,15 @@ Email info@wallnfloor.com with the page URL, the sentence or figure in question 
 
 ### Does a guide update mean prices were refreshed?
 
+An editorial update can change an explanation or illustration without changing prices. Use the rate note on the tool and obtain a current written offer.
+
 ### Does the pictured room prove product availability?
 
+No. Confirm the sample code, batch and available quantity with the showroom before agreeing on dates.
+
 ### Where can I check warranty cover?
+
+See the business terms for workmanship. For the material itself, ask for the warranty supplied with the selected product and check the conditions for your room.
 
 ## Keep exploring
 
