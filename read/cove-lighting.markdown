@@ -42,7 +42,7 @@ A 10 × 12 ft rectangular perimeter is 44 ft before interruptions. Measure actua
 
 - Control & Dimming · Wall dimmer, RF remote, or Tuya Wi-Fi smart dimming compatible
 
-Confirm the selected Cove Lighting specification with Wall & Floor before ordering.
+Compare a short illuminated mock-up before approving the cove depth: the same strip can produce a visible hotspot or a soft wash depending on its position. Request separate quotation lines for the cove, LED strip, diffuser, driver and controls. Have a qualified electrician confirm electrical compatibility and accessible driver locations before the ceiling is closed.
 
 ## Where to consider it
 
