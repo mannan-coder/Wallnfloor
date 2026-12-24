@@ -34,7 +34,7 @@ Record your measurements · Buyer’s Guide
 
 - Site Cleanup · Protective floor sheeting & full post-install vacuum cleanup
 
-Confirm what your Professional Installation Services quotation includes.
+For client-supplied materials, record the quantity, batch and condition at delivery and agree who supplies adhesives, trims and fixings. Check substrate readiness before scheduling the crew. At handover, inspect joints, edges and finish damage with the installer and record any outstanding corrections in writing.
 
 ## Where to consider it
 
