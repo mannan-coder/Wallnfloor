@@ -42,7 +42,7 @@ Tape furniture footprints on the floor and check routes between doors. Request s
 
 - Drapery Styling · 2.5× Fullness Pinch Pleat or S-Wave Ripple Curtains (motor-ready)
 
-Confirm what your Living Room Interior quotation includes.
+Mark the seating arrangement and main walking routes before selecting wall panels or curtains. Compare fabric samples in daylight and evening lighting, and check the space required for curtains when open. Separate the media wall, ceiling, flooring and window treatments in the quote so each can be evaluated against the room budget.
 
 ## Where to consider it
 
