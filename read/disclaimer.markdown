@@ -16,6 +16,8 @@ Widths printed on a box can include hidden joints. Rolls may need matching at a 
 
 Use a current sample and product sheet to check colour, exposure and permitted cleaning. Design images illustrate possible combinations. Confirm substitutions, payment stages, taxes, fitting and warranty scope in the written offer. See order terms and our buyer’s guide .
 
+Before paying a deposit, keep a copy of the dated quotation and the agreed finish reference. If a supplier proposes a replacement, compare its dimensions, installation requirements and warranty with the original selection before approving it. Record any change to the total and delivery arrangements in writing.
+
 ## Frequently asked questions
 
 ### Are rate ranges guaranteed?
