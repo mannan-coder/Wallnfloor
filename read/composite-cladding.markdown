@@ -44,7 +44,7 @@ Ask for fixing spacing, expansion gaps, ventilation details and suitable fastene
 
 - Subframe System · Galvanized / aluminum battens with stainless-steel hidden clips
 
-Confirm the selected Composite Cladding specification with Wall & Floor before ordering.
+Confirm the intended exterior or interior use, supporting framework and fixing details. Allow for movement according to the manufacturer’s instructions and plan drainage or ventilation where required. Request compatible corner and termination profiles.
 
 ## Where to consider it
 
