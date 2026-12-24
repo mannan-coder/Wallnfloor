@@ -40,7 +40,7 @@ Check track overlap, lining, centre closure and floor clearance. Request separat
 
 - Heading & Track · Pinch Pleat, Ripple Fold, or Eyelet on heavy-duty aluminum track
 
-Confirm the selected Blackout Curtains specification with Wall & Floor before ordering.
+Distinguish fabric opacity from the darkness achieved by the installed curtain. Light can still enter at the sides, centre overlap and above the track. Check those gaps against the room layout and compare a lined sample before choosing a heading. Ask whether the quote includes lining, track and fitting.
 
 ## Where to consider it
 
