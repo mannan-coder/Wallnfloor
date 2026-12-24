@@ -42,7 +42,7 @@ Check falls, drainage outlets, threshold heights and thermal movement. Request t
 
 - Exposure · Check the slip test for the proposed wet or dry location
 
-Confirm the selected Outdoor Flooring specification with Wall & Floor before ordering.
+Check drainage falls, slip performance in wet conditions and the product’s outdoor exposure rating. Plan movement joints and transitions at doors. Compare the installed system including substrate preparation rather than surface material alone.
 
 ## Where to consider it
 
