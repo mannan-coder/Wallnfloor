@@ -84,7 +84,11 @@ Match the draw direction to the moving door panel so the stack stays clear of th
 
 ### Can one vane be replaced?
 
+It often can if the carrier and width match. Keep a sample and product code for colour matching.
+
 ### Will the vanes drag on an uneven floor?
+
+Measure the drop at multiple points and confirm the clearance and finished hem line before ordering.
 
 ## Related design guides
 
