@@ -80,7 +80,11 @@ Approve one sample room before ordering for a floor. Record any windows that dif
 
 ### Can you promise a completely dark room?
 
+Inspect the full sample room in daylight and agree an acceptance test. A fabric rating alone does not cover top and side gaps.
+
 ### What certification should we request?
+
+The project team should confirm the applicable requirement and review the reports for the exact supplied fabrics and treatments.
 
 ## Related design guides
 
