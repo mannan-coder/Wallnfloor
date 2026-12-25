@@ -82,7 +82,11 @@ A dense lining blocks light through fabric. Side returns and a covered track add
 
 ### Will a blackout label make the room completely dark?
 
+Fabric ratings cover the tested material. A fitted room also has light paths around the curtains and through other openings.
+
 ### Can an existing curtain be lined?
+
+Check the heading, added weight, track capacity and cleaning compatibility first.
 
 ## Related design guides
 
