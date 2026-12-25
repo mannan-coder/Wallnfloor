@@ -82,7 +82,11 @@ List double-height spaces separately. Access and installation time can differ fr
 
 ### How is the motor selected for a tall curtain?
 
+The specialist needs the finished fabric weight, draw, track route and drive rating. Height alone is insufficient.
+
 ### Can every room use the same finish?
+
+Repeat a few visible details while choosing the floor and lining for the exposure and traffic in each room.
 
 ## Related design guides
 
