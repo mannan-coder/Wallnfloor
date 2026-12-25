@@ -82,7 +82,11 @@ Check the raised stack height and lifting weight before choosing one wide blind 
 
 ### Will wood and faux wood age alike?
 
+They can change colour differently in sunlight. Compare the finish warranties and avoid mixing unmatched slats across one elevation.
+
 ### Can the blind clear a window that opens inward?
+
+Obtain the raised stack height and compare it with the space above the sash. An outside mount may be needed.
 
 ## Related design guides
 
