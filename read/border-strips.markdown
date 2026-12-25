@@ -86,7 +86,11 @@ Measure each uninterrupted run and plan where the pattern can restart after a do
 
 ### Can the strip hide a wallpaper seam?
 
+It can frame an intentional change. Loose paper or an active seam problem needs repair first.
+
 ### Should a border continue behind a cabinet?
+
+Confirm whether the cabinet is permanent and whether any exposed return will remain visible.
 
 ## Related design guides
 
