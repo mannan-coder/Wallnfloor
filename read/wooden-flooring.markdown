@@ -82,7 +82,11 @@ Confirm the board construction and check the substrate moisture before selecting
 
 ### Can engineered wood be sanded?
 
+It depends on remaining face thickness and board construction. Have a flooring specialist inspect it before committing to refinishing.
+
 ### Will the boards keep the same colour?
+
+Timber can change tone with light and age. Compare a larger sample with any existing floor and discuss the expected change.
 
 ## Related design guides
 

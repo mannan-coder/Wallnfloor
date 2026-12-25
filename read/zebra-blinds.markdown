@@ -84,7 +84,11 @@ Mark a common top level and compare stripe positions with both blinds fully lowe
 
 ### Will it give complete darkness?
 
+Light can enter between bands and at the sides. For sleep during the day, compare a lined curtain or a purpose-designed blackout system.
+
 ### Can people see in at night?
+
+Test the exact weave with indoor lighting on. A daytime sample can give a misleading impression of privacy.
 
 ## Related design guides
 

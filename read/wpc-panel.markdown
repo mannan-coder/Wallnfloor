@@ -84,7 +84,11 @@ Measure a joined pair to establish effective coverage before calculating the str
 
 ### How does WPC differ from PVC?
 
+WPC includes a wood-based filler in a polymer composite. Compare actual samples for weight, profile and finish instead of relying on the name.
+
 ### Can it hide a leaking wall?
+
+Repair the source first. A decorative lining can make continuing moisture harder to spot.
 
 ## Related design guides
 

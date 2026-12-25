@@ -84,7 +84,11 @@ Approve a numbered sheet layout before cutting a continuous grain feature.
 
 ### Is veneer suitable beside a shower?
 
+Treat veneered MDF as a dry-room finish unless explicitly rated otherwise. Check wet-area approval separately for any WPC alternative.
+
 ### Will felt-backed slats stop neighbour noise?
+
+A surface treatment can affect room reflections. Sound transmission through a partition requires a different assessment.
 
 ## Related design guides
 
