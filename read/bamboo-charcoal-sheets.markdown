@@ -84,7 +84,11 @@ Confirm the actual core, skin and usable sheet size with a cut sample before cou
 
 ### Is a charcoal sheet an air purifier?
 
+Choose it for the finish. Ask for independent evidence before relying on any air-quality claim.
+
 ### How are the sheets joined?
+
+Depending on the product, a butt detail or trim may be appropriate. Ask for a sample joint before fabrication.
 
 ## Related design guides
 
