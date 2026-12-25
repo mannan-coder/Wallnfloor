@@ -84,7 +84,11 @@ Agree what comes out before comparing prices. Removal, disposal and repairs can 
 
 ### How much contingency do I need?
 
+Base it on unresolved conditions and the work likely to be exposed. Ask for provisional items separately from fixed prices.
+
 ### Can new panels cover seelan?
+
+Treat the source and confirm the wall has dried to the required condition before installing a decorative finish.
 
 ## Related design guides
 
