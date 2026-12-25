@@ -88,6 +88,10 @@ The typical workflow is outlined below. The actual sequence depends on the selec
 
 - 04 Test everyday operation Test open, close, stop and local operation with the network offline. Keep the pairing instructions and model codes.
 
+## Plan fabric fullness and track clearance
+
+For an illustrative 3 m track, a fullness ratio of 2 requires 6 m of finished fabric width before seam and heading allowances. The actual fabric order also depends on roll width, drop and pattern repeat. Check the space occupied by the open curtain, motor position and power provision before approving the track. [Plan your project requirements](https://www.wallnfloor.com/curtains-calculator.html).
+
 ## Curtain design inspiration
 
 Explore drapery styles, fabric layering and smart window treatments.
