@@ -88,7 +88,11 @@ Check how much curtain can park beside the glass without covering a balcony door
 
 ### Should the hem touch the floor?
 
+A small planned clearance is practical near busy doors. Measure at several points because floor levels can vary.
+
 ### Can I use different fabrics on adjoining windows?
+
+Repeat the heading height and colour family, then choose the lining for each exposure.
 
 ## Related design guides
 
