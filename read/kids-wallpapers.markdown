@@ -84,7 +84,11 @@ Mark low shelves and likely furniture changes before positioning characters or l
 
 ### How can I verify material claims?
 
+Request the product data and relevant test documentation for the paper, ink and adhesive. A colour or marketing label cannot establish suitability.
+
 ### Can I remove crayon with a household cleaner?
+
+Follow the exact washability instructions. A solvent can damage the print even when the paper is wipeable.
 
 ## Related design guides
 
