@@ -84,13 +84,23 @@ Measure your room · Buyer’s Guide
 
 ### Should a service hatch be deducted?
 
+A 12 × 15 ft ceiling has 180 sq ft of face and 54 ft of perimeter. A 2 × 2 ft hatch leaves 176 sq ft around it, but the frame and matching hatch face may be chargeable. Keep 180 sq ft in the gross estimate. Ask for the hatch, cove and lighting on their own lines.
+
 ### Is lighting included?
+
+The area rate is indicative. Confirm lighting, drivers, electrical labour and special framing separately.
 
 ### How much height will I lose?
 
+The finished height depends on the selected framing, services and ceiling design.
+
 ### Why is no cutting allowance added?
 
+This is an area-based ceiling budget, not an exact board or framing purchase schedule.
+
 ### Can I install a ceiling in an existing room?
+
+Often possible, subject to the substrate, existing services and installation access.
 
 ## Plan your ceiling with our interior team
 
