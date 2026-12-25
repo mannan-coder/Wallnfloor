@@ -44,6 +44,11 @@ jobs:
         run: |
           python scripts/faq_markdown_audit.py > faq-markdown-report.json
           cat faq-markdown-report.json
+      - name: FAQ text and structured data consistency
+        if: always()
+        run: |
+          python scripts/faq_markdown_audit.py --detailed > faq-consistency-report.json
+          python -c "import json; r=json.load(open('faq-consistency-report.json')); print({k:len(v) if isinstance(v,list) else v for k,v in r.items()}); print(json.dumps(r['findings'],indent=2))"
       - name: SEO regression
         if: always()
         run: python scripts/batch03_seo.py
@@ -59,3 +64,4 @@ jobs:
             search-intent-report.json
             entity-report.json
             faq-markdown-report.json
+            faq-consistency-report.json
