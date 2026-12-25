@@ -76,6 +76,10 @@ Check the hanging instructions for orientation and test a spare piece for paste 
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Separate textile appearance from acoustic performance
+
+A woven finish can soften the appearance of a meeting room or bedroom, but a decorative textile wallcovering is not automatically an acoustic treatment. Ask for tested performance if sound absorption matters. In a reception, check cleaning, abrasion and applicable fire documentation. Compare actual textile with printed woven effects and include specialist fitting in the quotation. Read the [related design and buying guide](blog-floral-office-geometric.html) for further planning.
+
 ## Frequently asked questions
 
 ### Will seams disappear?

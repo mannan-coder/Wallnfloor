@@ -82,6 +82,10 @@ View two full widths together. Natural fibres can vary even within a single batc
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Allow for natural variation and delicate care
+
+Natural-fibre wallcoverings can bring texture to a quiet bedroom or formal lounge. Visible seams and shade variation may be inherent in the selected material. In a busy corridor or splash-prone area, compare a documented cleanable imitation instead. Request the actual fibre, backing and care instructions; approve adjoining samples before ordering. Read the [related design and buying guide](blog-kids-suede-vinyl.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can natural fibre look completely uniform?

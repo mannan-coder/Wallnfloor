@@ -80,6 +80,10 @@ Rotate a sample under the room lights to see whether the metallic pattern change
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Use reflective detail selectively
+
+A metallic accent behind a console can complement warm lighting in a formal drawing room. In a bright office or TV lounge, test reflections from windows and screens before covering a large wall. Grazing light can reveal seams and uneven plaster. Approve a large sample under the actual lighting and include preparation in the installed quote. Read the [related design and buying guide](blog-wallpapers-buying-guide-islamabad.html) for further planning.
+
 ## Frequently asked questions
 
 ### Is every metallic finish non-conductive?

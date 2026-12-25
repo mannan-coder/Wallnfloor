@@ -76,6 +76,10 @@ Print a small section beside the logo to check contrast under office lighting.
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Select wall finishes by workplace function
+
+A reception feature wall should coordinate with signage and lighting; a meeting room background should remain calm on camera. At workstations, avoid high-contrast patterns that distract from screens. In circulation areas, prioritize documented cleaning and abrasion performance. Confirm applicable fire requirements and compare replacement availability across the proposed finishes. Read the [related design and buying guide](blog-floral-office-geometric.html) for further planning.
+
 ## Frequently asked questions
 
 ### Is every commercial paper fire rated?

@@ -78,6 +78,10 @@ Confirm the washability symbols on the roll before selecting a finish for a busy
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose a cleaning grade for the actual wall
+
+In a family dining room, compare documented stain removal and cleaning instructions; in a dry bedroom, a less heavily coated finish may suit the desired texture. In a humid utility room, investigate condensation and ventilation before decorating. Vinyl coating alone does not establish suitability for wet areas. Compare seams, adhesive and substrate preparation. Read the [related design and buying guide](blog-kids-suede-vinyl.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can it cover bathroom damp?

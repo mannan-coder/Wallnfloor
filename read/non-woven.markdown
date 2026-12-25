@@ -82,6 +82,10 @@ Read the roll label for the pasting method and check whether dark wall repairs s
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose the backing and face separately
+
+For a bedroom refresh, compare the manufacturer's hanging and removal instructions before choosing non-woven wallpaper. In a busy hallway, the face coating and documented cleaning grade matter more than the backing alone. Ask whether adhesive goes on the wall or paper, and inspect the substrate before installation. A removable product may still damage weak paint. Read the [related design and buying guide](blog-wallpapers-buying-guide-islamabad.html) for further planning.
+
 ## Frequently asked questions
 
 ### Will it strip off in one piece?
