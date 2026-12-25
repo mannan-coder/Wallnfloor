@@ -14,7 +14,7 @@ def main():
         p=ROOT/name
         md=ROOT/'read'/(p.stem+'.markdown')
         if not md.is_file(): continue
-        source=p.read_text(encoding='utf-8')
+        source=re.sub(r'<noscript\b[^>]*>.*?</noscript>', '', p.read_text(encoding='utf-8'), flags=re.S|re.I)
         markdown=md.read_text(encoding='utf-8')
         pairs=re.findall(r'<summary\b[^>]*>(.*?)</summary>\s*<div class="wf-faq-answer">(.*?)</div>',source,re.S)
         if not pairs: continue
@@ -51,7 +51,7 @@ def detailed_audit():
         name=urlsplit(loc.text).path.lstrip('/') or 'index.html'
         p=ROOT/name
         if not p.is_file(): continue
-        source=p.read_text(encoding='utf-8')
+        source=re.sub(r'<noscript\b[^>]*>.*?</noscript>', '', p.read_text(encoding='utf-8'), flags=re.S|re.I)
         pairs=re.findall(r'<summary\b[^>]*>(.*?)</summary>\s*<div class="wf-faq-answer">(.*?)</div>',source,re.S)
         visible=defaultdict(list)
         for q,a in pairs:
