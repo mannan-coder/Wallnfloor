@@ -74,6 +74,50 @@ For a 4 × 3 m room, retain serviceable furniture and choose one 3 m accent wall
 
 Keep the existing floor if sound, use a rug with a suitable non-slip underlay, and choose freestanding storage and removable textiles. Ask the owner before drilling, applying adhesive or replacing fixtures. Test removable products on an inconspicuous area; removal can still damage paint. Prioritise lighting and furniture placement before permanent finishes.
 
+## Ready-made room ideas with itemised budgets
+
+These are illustrative design briefs, not completed installations or verified market quotations. Rates are hypothetical currency units (CU), not exchange-rate conversions. Replace them with your supplier’s prices; taxes and structural work are excluded.
+
+### Warm modern living room
+
+4 × 3 m, height 2.5 m. Keep existing sofa; place seating along the long wall, leaving door and window access clear. Use warm white paint and one oak-toned accent.
+
+- Flooring, 8 packs of 1.8 m² — 35 CU per stated unit; 280 CU total
+- Accent finish, 8.25 m² including allowance — 12 CU per stated unit; 99 CU total
+- Curtains, one supplier set — 90 CU per stated unit; 90 CU total
+- Fitting and delivery allowance — 160 CU per stated unit; 160 CU total
+
+Subtotal: 629 CU; with 10% contingency: 691.90 CU.
+
+Check floor moisture and door clearance. Accent area assumes a 3 m wall with no openings.
+
+### Calm minimalist bedroom
+
+3.5 × 3 m, height 2.5 m. Keep the existing bed and flooring. Use a soft neutral accent behind the bed, blackout curtains and movable bedside lighting.
+
+- Wallpaper, 4 rolls (53 cm × 10 m) — 25 CU per stated unit; 100 CU total
+- Blackout curtain set — 110 CU per stated unit; 110 CU total
+- Two plug-in lamps — 25 CU per stated unit; 50 CU total
+- Fitting and delivery allowance — 75 CU per stated unit; 75 CU total
+
+Subtotal: 335 CU; with 10% contingency: 368.50 CU.
+
+A 3.5 m wall needs seven drops; 10% allowance gives eight. Three rolls suffice if three drops fit per roll; four allow for a two-drop pattern match. Confirm the actual repeat.
+
+### Rental-friendly home office
+
+3 × 2.5 m. Keep existing walls and floor. Place the desk perpendicular to the window where practical; use freestanding storage and removable textiles.
+
+- Area rug, one — 80 CU per stated unit; 80 CU total
+- Freestanding desk, one — 120 CU per stated unit; 120 CU total
+- Task lamp, one — 35 CU per stated unit; 35 CU total
+- Freestanding storage, one — 65 CU per stated unit; 65 CU total
+- Delivery allowance — 30 CU per stated unit; 30 CU total
+
+Subtotal: 330 CU; with 10% contingency: 363.00 CU.
+
+Check desk dimensions and circulation. Avoid permanent adhesives or drilling without permission.
+
 ## Frequently asked questions
 
 ### Can I measure from an estate agent’s plan?
