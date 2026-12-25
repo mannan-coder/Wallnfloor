@@ -80,6 +80,10 @@ Check whether alternate drops need an offset. A half-drop repeat changes the cut
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose floral scale for the furniture and room
+
+A formal drawing room with plain upholstery can accommodate a large botanical focal wall, while a bedroom with patterned bedding may benefit from a quieter repeat. Compare a full-width sample rather than a single flower. Check the repeat against the wall height and furniture positions. Ask for the usable roll length and match type before calculating the order. Read the [related design and buying guide](blog-floral-office-geometric.html) for further planning.
+
 ## Frequently asked questions
 
 ### Does a small room need a tiny flower?

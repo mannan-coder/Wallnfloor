@@ -80,6 +80,10 @@ Compare two drops in the intended hanging direction before selecting a batch.
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Reserve delicate texture for lower-contact surfaces
+
+A formal bedroom or drawing-room accent can benefit from the soft visual depth of suede-effect wallpaper. In a hallway or children's play area, compare a documented cleanable alternative. Examine the sample in side lighting for variations and ask whether rubbing changes the nap or finish. Include preparation and specialist installation in the quote, not just roll cost. Read the [related design and buying guide](blog-kids-suede-vinyl.html) for further planning.
+
 ## Frequently asked questions
 
 ### Is suede paper practical behind a bench?

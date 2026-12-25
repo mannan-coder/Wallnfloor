@@ -80,6 +80,10 @@ Hold the sample vertically under side light to see whether the texture highlight
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Evaluate sheen under daytime and evening lighting
+
+A silk-effect finish can complement a formal lounge with restrained upholstery, but strong side lighting may reveal substrate irregularities. In a bedroom, compare the sample under bedside lighting and near the window. Distinguish real textile from printed or embossed effects and request the actual cleaning instructions. Compare installed costs including wall preparation and seam treatment. Read the [related design and buying guide](blog-brick-silk-customized.html) for further planning.
+
 ## Frequently asked questions
 
 ### Is silk texture made of silk?

@@ -82,6 +82,10 @@ Check the horizontal courses against the ceiling line. Start from a level guide 
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose realistic scale without confusing appearance with performance
+
+For a compact lounge, a restrained brick print may suit one focal wall better than every surface. In a café or reception, check the pattern against seating height and signage. Printed stone effects do not provide masonry's structural, heat or impact properties. Compare repeat alignment, cleaning suitability and installed cost with decorative panels or real masonry. Read the [related design and buying guide](blog-brick-silk-customized.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can brick paper serve as a kitchen splashback?

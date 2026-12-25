@@ -84,6 +84,10 @@ Set a plumb centre line and preview the two end cuts before committing the first
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Align the pattern with architectural reference lines
+
+In a reception, align the pattern with the desk and signage; in a narrow hallway, test whether strong contrast makes the space feel visually busy. Check the ceiling and corners for irregularity before selecting a precise grid. For video-call backgrounds, inspect fine patterns through the actual camera. Include repeat waste and installer alignment in the quotation. Read the [related design and buying guide](blog-floral-office-geometric.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I turn the paper sideways?
