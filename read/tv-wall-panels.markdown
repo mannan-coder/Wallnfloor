@@ -82,7 +82,11 @@ Locate the mounting support and cable exits before deciding where panel joints w
 
 ### Can I mount the television on fluted strips?
 
+Use a support solution specified for the screen and structural background. Decorative strips alone are not a mount.
+
 ### How wide should the centre panel be?
+
+Work from the screen body, planned upgrade size and margins. The diagonal size alone does not give the required width.
 
 ## Related design guides
 
