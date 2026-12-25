@@ -84,7 +84,11 @@ List which windows need separate control and which should move together on one r
 
 ### Can one remote operate two rooms?
 
+It depends on its channel count and range through the actual walls. Test at both locations.
+
 ### Do I need an app?
+
+A directly paired system may work independently. Ask the installer to demonstrate it with the router off.
 
 ## Related design guides
 
