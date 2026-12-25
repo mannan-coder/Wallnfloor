@@ -88,13 +88,23 @@ Measure your room · Buyer’s Guide
 
 ### What changes if I enter a pattern repeat?
 
+For four walls of 12 × 14 ft at 9 ft high, the tool counts 32 drops before a 10% allowance. With 10 cm trim, a 64 cm straight repeat rounds the cut to 3.20 m. You can still cut three drops from 10 m. At an 80 cm repeat the cut is also 3.20 m, but at 70 cm it rises to 3.50 m and you get only two per roll. Confirm the actual label and matching method.
+
 ### How many rolls for a 12 × 14 ft room?
+
+With 9 ft walls, 53 cm × 10 m plain rolls, 10 cm trimming and 10% allowance, this estimator returns 12 rolls. Different roll sizes or patterns change the result.
 
 ### Why are openings not deducted?
 
+Full-height strips may still be needed around doors and windows. An installer can optimize offcuts after measuring the actual layout.
+
 ### Does the estimate include installation?
 
+It shows material cost and an indicative 15% installation allowance separately. Wall repair and special preparation may cost extra.
+
 ### What if the wallpaper has a half-drop repeat?
+
+The estimator uses straight pattern matching. Ask the installer for a cut plan for half-drop or irregular patterns.
 
 ## Find the right wallpaper for your space
 
