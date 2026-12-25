@@ -59,7 +59,7 @@ function applyDaily(doc,day){
       if(/^[1-9]\d*$/.test(a[key]||''))t.img.setAttribute(key,a[key]);else t.img.removeAttribute(key);
     }
     if(a.srcset){
-      t.img.setAttribute('sizes',i===0?'(max-width: 900px) calc(100vw - 32px), 55vw':'(max-width: 540px) calc(100vw - 32px), (max-width: 900px) 46vw, 25vw');
+      t.img.setAttribute('sizes',i===0?'(max-width: 900px) calc(100vw - 40px), (max-width: 1336px) 52vw, 680px':'(max-width: 540px) calc(100vw - 32px), (max-width: 900px) 46vw, 25vw');
       t.img.setAttribute('srcset',a.srcset);
     }else{t.img.removeAttribute('srcset');t.img.removeAttribute('sizes');}
     t.img.setAttribute('src',a.src);
