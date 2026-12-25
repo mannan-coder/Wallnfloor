@@ -80,7 +80,11 @@ Print a small section beside the logo to check contrast under office lighting.
 
 ### Is every commercial paper fire rated?
 
+Request the relevant test documentation and confirm acceptance with the building manager.
+
 ### Can we change branding later?
+
+A separate removable sign or framed insert may be easier to replace than a printed full-wall logo.
 
 ## Related design guides
 
