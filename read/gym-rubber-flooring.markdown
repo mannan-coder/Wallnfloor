@@ -80,9 +80,15 @@ Map the free weights, machines and stretching zones before comparing tile thickn
 
 ### Is gym rubber waterproof?
 
+Spills can reach the base through joints and perimeter gaps. Confirm cleaning methods and moisture limits for the rubber, adhesive and substrate together.
+
 ### When should a gym tile be replaced?
 
+Look for permanent indentations, opening joints, curling or lost grip. Obtain written coverage for the actual lifting activity before ordering.
+
 ### Will a thicker mat silence dropped weights?
+
+Thickness alone cannot predict impact noise. Ask for test results for a comparable floor build-up and agree any noise restrictions with the building manager.
 
 ## Related design guides
 
