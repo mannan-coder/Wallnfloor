@@ -84,7 +84,11 @@ Mark any valves or equipment that need access before deciding where the ceiling 
 
 ### What determines the fitting time?
 
+Existing services, levels, return details, drying time and the paint finish all matter. Request dates by stage for your rooms.
+
 ### Can the ceiling be opened later?
+
+Plan access hatches or removable modules wherever equipment requires maintenance.
 
 ## Related design guides
 
