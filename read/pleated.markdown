@@ -88,7 +88,11 @@ Ask for the finished heading width as well as the flat fabric width when compari
 
 ### Can I use a large floral print?
 
+Ask for a pinned sample showing the motif between folds. A deep pleat can swallow the main detail.
+
 ### What determines the drop?
+
+Measure from the agreed hanging point to the finished floor and allow for the heading and desired clearance.
 
 ## Related design guides
 
