@@ -84,7 +84,11 @@ Place a full strip against the intended background. A light joint can show throu
 
 ### Will charcoal make a small room look smaller?
 
+Try a narrow bay first. Leaving the other walls light can keep the room visually open.
+
 ### Can I replace one strip later?
+
+Ask how the joints come apart and keep a matching profile from the same batch.
 
 ## Related design guides
 
