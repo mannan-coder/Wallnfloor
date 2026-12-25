@@ -84,7 +84,11 @@ Identify public areas that must stay open during fitting and agree on handover b
 
 ### Can the business stay open?
 
+It depends on approved separation, safe access, noise and the work involved. Agree closure periods before booking.
+
 ### What should a tender include?
+
+List preparation, after-hours labour, protection, disposal, sign-off and any exclusions for specialist work.
 
 ## Related design guides
 
