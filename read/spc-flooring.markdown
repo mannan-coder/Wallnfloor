@@ -76,6 +76,10 @@ For a 10 by 12 ft room, 120 sq ft is the starting area. Round to full cartons af
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Compare SPC in a busy lounge and a quiet bedroom
+
+A family lounge with frequent spills may benefit from an SPC product documented for the intended use, while a dry bedroom may favor the feel of timber or laminate. A rigid core does not eliminate the need for a flat substrate or appropriate movement gaps. Compare locking system, wear performance, acoustic assembly and repair options. In a 20 m² room, an illustrative 10% allowance gives 22 m² before pack rounding; verify the layout and supplier instructions. Read the [related design and buying guide](blog-spc-vs-laminate-vs-vinyl-flooring.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I lay SPC directly on tile?

@@ -78,6 +78,10 @@ A 12 ft roll can span a 10 ft room in one piece if the route allows delivery. Ch
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Compare sheet and plank formats for the intended room
+
+In a kitchen or utility area, compare a suitable sheet system with plank vinyl by seams, cleaning and repair access. In a rented apartment, check whether the selected installation method is compatible with the existing floor and landlord requirements. A thin finish may reveal substrate imperfections, so include preparation in the quote. Commercial hygiene or wet-area suitability requires documentation for the complete assembly, not simply a washable surface. Read the [related design and buying guide](blog-vinyl-pvc-outdoor.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can one damaged part be repaired?
