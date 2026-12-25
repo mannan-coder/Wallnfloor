@@ -84,6 +84,10 @@ The typical workflow is outlined below. The actual sequence depends on the selec
 
 - 04 Walk the perimeter Check door swing, level changes and movement gaps with the fitter. Keep labelled spare material.
 
+## Check the finished floor height
+
+Before ordering, add the thickness of the selected floor and any permitted underlay to the existing base level. For an illustrative 6 mm floor with a 1 mm approved underlay, the new surface rises 7 mm. Compare that rise with door clearance, adjoining tiles and appliance access. Ask the installer to specify transition profiles and any door adjustment in the quote. [Plan your quantities and measurements](https://www.wallnfloor.com/flooring-calculator.html).
+
 ## Flooring inspiration
 
 Explore floor textures, plank layouts and coordinated finishes.
