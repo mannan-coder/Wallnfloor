@@ -92,6 +92,10 @@ The typical workflow is outlined below. The actual sequence depends on the selec
 
 - 04 Inspect exposed edges Review all returns, socket surrounds, transitions and service openings before accepting the work.
 
+## Calculate effective cover and edge cuts
+
+A hypothetical 3.05 m wall needs 20 profiles at 160 mm effective cover, not 19. The last profile may need trimming, depending on the starting edge and joint design. Confirm whether the advertised width includes an overlapping tongue, and agree the socket and corner finishing details before ordering. [Plan your quantities and measurements](https://www.wallnfloor.com/wall-panel-calculator.html).
+
 ## Wall panel inspiration
 
 Explore different panel profiles, textures and combinations.
