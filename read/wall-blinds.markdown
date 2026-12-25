@@ -118,9 +118,15 @@ Useful answers before you choose a material or arrange a consultation.
 
 ### Does blackout fabric make the room dark?
 
+Light can still pass beside the cloth and above the roller. Compare an outside mount with suitable overlaps or a system with side channels.
+
 ### How is a small window charged?
 
+A 2 by 3 ft opening measures 6 sq ft. If a supplier sets a minimum of 10 sq ft per blind, two identical windows are billed as 20 sq ft. Ask for the rule in writing.
+
 ### What should I check for an office screen?
+
+View the sample at the time of worst glare from a seated position. Record openness, colour, glass orientation and whether an evening privacy layer is needed.
 
 ## Window blinds design guides
 
