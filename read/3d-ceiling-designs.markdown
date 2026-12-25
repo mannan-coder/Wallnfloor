@@ -84,7 +84,11 @@ Draw a section through the deepest recess. Mark the finished height below it.
 
 ### Will three levels cost three times as much?
 
+Cost follows length of edges, complexity of support, finishing and lighting. A measured drawing makes quotes comparable.
+
 ### Can the pattern be offset?
+
+Yes. Centre it on the main activity where the furniture layout justifies the offset.
 
 ## Related design guides
 
