@@ -86,7 +86,11 @@ Check privacy after dark with the room lights on before choosing a single sheer 
 
 ### Will sheers hide the room at night?
 
+Test them with the interior brighter than outdoors. Use an opaque layer for reliable night privacy.
+
 ### Can I add sheers behind existing curtains?
+
+Measure the available depth, bracket position and movement of both layers first.
 
 ## Related design guides
 
