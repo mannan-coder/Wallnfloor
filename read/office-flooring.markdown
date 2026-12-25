@@ -76,6 +76,10 @@ Map rolling chairs and heavy foot traffic before selecting the wear specificatio
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose finishes for each workplace zone
+
+Reception needs entrance dirt control and a finish suited to concentrated foot traffic. Workstations need documented castor compatibility; meeting rooms may benefit from a suitable carpet tile system for comfort and sound absorption. Pantry floors require appropriate spill and cleaning performance. Compare replacement access and disruption costs, especially in occupied offices. Read the [related design and buying guide](blog-flooring-guide.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can fitting happen over a weekend?

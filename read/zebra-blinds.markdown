@@ -80,6 +80,10 @@ Mark a common top level and compare stripe positions with both blinds fully lowe
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose zebra blinds for adjustable daylight, not guaranteed darkness
+
+In a street-facing drawing room, adjustable bands can soften daylight while preserving some view. In a bedroom, test evening privacy and edge gaps with the lights on; an opaque roller or separate curtain may suit stronger darkness requirements. In an office, test glare at the desk. For adjacent windows, request a coordinated stripe layout and confirm child-safe controls. Compare installed prices including cassette, brackets and fitting. Read the [related design and buying guide](blog-motorized-vertical-zebra.html) for further planning.
+
 ## Frequently asked questions
 
 ### Will it give complete darkness?

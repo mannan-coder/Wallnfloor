@@ -80,6 +80,10 @@ Mark drain covers and thresholds. Preserve the fall and leave access for clearin
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose between an exposed terrace and a sheltered balcony
+
+For a sunny terrace, compare surface temperature, documented weather exposure and wet-slip performance. A sheltered balcony still needs unobstructed drainage and door clearance. Decking must not conceal unresolved leaks or prevent inspection. Ask a qualified professional about roof loads and waterproofing protection before selecting supports or fixings. Compare complete assemblies rather than board prices. Read the [related design and buying guide](blog-vinyl-pvc-outdoor.html) for further planning.
+
 ## Frequently asked questions
 
 ### How do I compare outdoor warranties?

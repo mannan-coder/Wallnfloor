@@ -80,6 +80,10 @@ Compare standard and reverse roll positions with the handle fully open.
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Match the fabric to the room before upgrading the mechanism
+
+A home office may benefit from screen fabric that balances view and glare, while a bedroom may need opaque fabric and compatible edge treatment. A kitchen requires a finish suitable for its cleaning and exposure conditions. For an accessible small window, a compliant manual or cordless mechanism may offer better value than motorization. For high windows, compare powered options and local controls. Ask for actual fabric width, not just overall bracket width. Read the [related design and buying guide](blog-motorized-vertical-zebra.html) for further planning.
+
 ## Frequently asked questions
 
 ### Does a sunscreen provide privacy after sunset?

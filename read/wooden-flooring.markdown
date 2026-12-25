@@ -78,6 +78,10 @@ Confirm the board construction and check the substrate moisture before selecting
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Where timber is worth the investment
+
+A dry formal drawing room or bedroom can justify real timber for its natural grain and potential repair options. In a busy entrance with wet shoes, compare a documented moisture-tolerant alternative instead. Engineered timber may suit some installations where solid boards are unsuitable, but check the exact system, including underfloor heating compatibility. Compare refinishing eligibility, spare boards and installed cost rather than assuming the most expensive board lasts longest. Read the [related design and buying guide](blog-spc-herringbone-carpet.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can engineered wood be sanded?

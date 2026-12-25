@@ -80,6 +80,10 @@ Mark drains and roll direction on the terrace plan. Keep adjacent strips facing 
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose turf for lounging, pets or decorative use
+
+A decorative balcony may suit a soft-looking pile, while a frequently used pet area needs a backing and base that can be cleaned and drained. Check seam access and cleaning instructions. Direct sunlight can make turf hot; test the actual surface before barefoot use. Decorative turf is not a tested playground impact system. Compare roll widths, offcuts and installation costs before paying for a thicker pile. Read the [related design and buying guide](blog-vinyl-pvc-outdoor.html) for further planning.
+
 ## Frequently asked questions
 
 ### How long will terrace turf last?
