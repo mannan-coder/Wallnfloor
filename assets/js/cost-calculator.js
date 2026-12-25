@@ -209,7 +209,26 @@ function createAPI(RATES) {
   }
   return {rows,totalMin:rows.reduce((sum,r)=>sum+r.totalMin,0),totalMax:rows.reduce((sum,r)=>sum+r.totalMax,0)};
  }
- return {RATES,fmtPKR,waLink,num,sel,setText,show,estimate,estimateRoom,run};
+ function localQuote(category, inputs, pricing){
+  try{
+   if(!pricing||typeof pricing!=="object")return null;
+   const currency=String(pricing.currency||"").toUpperCase();
+   if(!/^[A-Z]{3}$/.test(currency))return null;
+   const result=estimate(category,inputs);
+   if(!result)return null;
+   const unit=RATES[category].unit;
+   const metric=pricing.unitSystem==="metric";
+   const quantity=unit==="roll"?result.qty:unit==="ft"?result.qty*(metric?.3048:1):result.qty*(metric?.09290304:1);
+   const rate=read(pricing,"materialRate",NaN,0,1e9);
+   const labour=read(pricing,"labour",0,0,1e9);
+   const extras=read(pricing,"extras",0,0,1e9);
+   const tax=read(pricing,"taxPercent",0,0,100);
+   const material=quantity*rate,subtotal=material+labour+extras,total=subtotal*(1+tax/100);
+   if(!Number.isFinite(total))return null;
+   return {currency,quantity,unit:unit==="roll"?"roll":unit==="ft"?(metric?"m":"ft"):(metric?"m²":"sq.ft"),material,labour,extras,tax:subtotal*tax/100,total};
+  }catch{return null;}
+ }
+ return {RATES,fmtPKR,waLink,num,sel,setText,show,estimate,estimateRoom,run,localQuote};
 }
 const api=createAPI(RATES); if(typeof module==="object"&&module.exports)module.exports=api; if(typeof window!=="undefined")window.WFCalc=api;
 })();
