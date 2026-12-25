@@ -53,6 +53,12 @@ jobs:
         run: |
           python scripts/faq_markdown_audit.py --detailed > faq-consistency-report.json
           python -c "import json; r=json.load(open('faq-consistency-report.json')); print({k:len(v) if isinstance(v,list) else v for k,v in r.items()}); print(json.dumps(r['findings'],indent=2))"
+      - name: Room Ideas draft regression
+        if: always()
+        run: |
+          node --check assets/js/room-ideas.js
+          node --check assets/js/room-planner.js
+          python scripts/room_ideas_audit.py
       - name: SEO regression
         if: always()
         run: python scripts/batch03_seo.py
