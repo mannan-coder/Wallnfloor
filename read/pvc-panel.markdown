@@ -88,7 +88,11 @@ A 10 ft wall takes 15 full strips at 8 inches of usable width. Check the actual 
 
 ### Can PVC be fitted over tile?
 
+A sound tile surface may be acceptable under a documented system. Check loose areas and the increase in finished thickness.
+
 ### Does it waterproof the room?
+
+The panel face alone cannot seal the corners, pipe openings or wall behind it.
 
 ## Related design guides
 
