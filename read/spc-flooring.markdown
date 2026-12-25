@@ -80,7 +80,11 @@ For a 10 by 12 ft room, 120 sq ft is the starting area. Round to full cartons af
 
 ### Can I lay SPC directly on tile?
 
+A sound, suitably flat and dry tile surface may qualify. Have the fitter check grout depressions and loose tiles against the product instructions.
+
 ### Will SPC stop seepage?
+
+A resistant core cannot close a leak or protect a wet base. Investigate the moisture before the floor goes down.
 
 ## Related design guides
 
