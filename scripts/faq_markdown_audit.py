@@ -16,7 +16,7 @@ def main():
         if not md.is_file(): continue
         source=p.read_text(encoding='utf-8')
         markdown=md.read_text(encoding='utf-8')
-        pairs=re.findall(r'<summary>(.*?)</summary>\s*<div class="wf-faq-answer">(.*?)</div>',source,re.S)
+        pairs=re.findall(r'<summary\b[^>]*>(.*?)</summary>\s*<div class="wf-faq-answer">(.*?)</div>',source,re.S)
         if not pairs: continue
         pages+=1
         headings=list(re.finditer(r'^#{2,6}\s+(.+)$',markdown,re.M))
