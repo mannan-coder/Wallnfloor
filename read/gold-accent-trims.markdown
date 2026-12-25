@@ -84,7 +84,11 @@ Check a joint in evening light. Brushed and mirror finishes reflect adjacent col
 
 ### Will two champagne finishes match?
 
+Compare physical samples in room lighting. Different suppliers and batches can vary considerably.
+
 ### Can I paint over a scratch?
+
+Ask for the coating supplier’s repair advice. A painted patch may catch light differently, so price replacement of one strip.
 
 ## Related design guides
 
