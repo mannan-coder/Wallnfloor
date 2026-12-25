@@ -86,7 +86,11 @@ Confirm the grade for the exposure and use the specified support spacing and mov
 
 ### Can interior WPC go outside?
 
+Only specify profiles documented for the intended exterior use, exposure and building conditions.
+
 ### How do I compare colour warranties?
+
+Check permitted fading, orientation and exclusions for coastal or unusually exposed sites in the written terms.
 
 ## Related design guides
 
