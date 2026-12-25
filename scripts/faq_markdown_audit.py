@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 def norm(s):
-    return ' '.join(html.unescape(re.sub(r'<[^>]+>','',s)).split()).casefold()
+    return ' '.join(html.unescape(re.sub(r'<[^>]+>','',re.sub(r'<span\b[^>]*class="wf-faq-plus"[^>]*>.*?</span>','',s,flags=re.S))).split()).casefold()
 def main():
     pages=0; questions=0; flags=[]
     for loc in ET.parse(ROOT/'sitemap.xml').getroot().findall('{*}url/{*}loc'):
