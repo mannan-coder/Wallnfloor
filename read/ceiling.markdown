@@ -80,6 +80,10 @@ The typical workflow is outlined below. The actual sequence depends on the selec
 
 - 04 Review under light Test the lighting groups, inspect edges and joints from normal viewing positions and confirm hatch operation.
 
+## Separate ceiling area from lighting perimeter
+
+A rectangular 4 m by 3 m room has 12 square metres of horizontal ceiling and a 14 m perimeter. A perimeter cove is therefore measured differently from the flat ceiling face. Agree vertical drops, access panels, lighting channels and electrical work separately; have a qualified installer assess support and wiring. [Plan your project requirements](https://www.wallnfloor.com/ceiling-calculator.html).
+
 ## Ceiling design inspiration
 
 Explore layered ceiling forms, lighting and architectural details.
