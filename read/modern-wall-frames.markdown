@@ -82,7 +82,11 @@ Use masking tape to test a single large rectangle before adding smaller division
 
 ### Should I match the wall paint?
 
+A tonal finish keeps the shadow subtle. A contrast colour works best where the geometry is deliberate.
+
 ### Can a switch sit on a frame line?
+
+Adjust the bay width to leave the faceplate clear and accessible.
 
 ## Related design guides
 
