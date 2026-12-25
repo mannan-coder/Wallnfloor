@@ -29,6 +29,11 @@ jobs:
         run: |
           python scripts/authority_audit.py > authority-report.json
           python -c "import json; r=json.load(open('authority-report.json')); print(json.dumps({'articles':r['articles'],'flags':r['flags']},indent=2))"
+      - name: Search intent overlap screening
+        if: always()
+        run: |
+          python scripts/search_intent_audit.py > search-intent-report.json
+          python -c "import json; r=json.load(open('search-intent-report.json')); print(json.dumps(r['review_candidates'],indent=2))"
       - name: SEO regression
         if: always()
         run: python scripts/batch03_seo.py
@@ -41,3 +46,4 @@ jobs:
             final-editorial-report.json
             batch03-seo-report.json
             authority-report.json
+            search-intent-report.json
