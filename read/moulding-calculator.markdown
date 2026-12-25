@@ -88,13 +88,23 @@ Measure your room · Buyer’s Guide
 
 ### How do I handle skirting around a door?
 
+On a 15 ft wall with a 3 ft opening, two clear 6 ft runs total 12 ft. Enter the two runs separately. With a 10% allowance, 13.2 ft rounds up to two 8 ft lengths. Check that each continuous cut fits its stock piece and add any returns separately.
+
 ### Does the tool count decorative wall frames?
+
+Only if you enter their additional measured running length. The default calculation is the room perimeter.
 
 ### How is stock rounded?
 
+The required length including allowance is rounded up to whole stock lengths when a stock length is entered.
+
 ### Does the estimate subtract door openings?
 
+No. Confirm the actual trim layout with the installer before ordering.
+
 ### Is fitting included?
+
+Indicative installation is separate from material cost. Special joints, painting or repairs may need a separate quotation.
 
 ## Find the right moulding for your room
 
