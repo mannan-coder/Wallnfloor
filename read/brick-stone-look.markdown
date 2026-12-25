@@ -86,7 +86,11 @@ Check the horizontal courses against the ceiling line. Start from a level guide 
 
 ### Can brick paper serve as a kitchen splashback?
 
+Choose a documented splashback around heat and direct water. Reserve the print for a suitable dry wall.
+
 ### How do I avoid an obvious repeat?
+
+View several full widths together and choose a scale appropriate to the viewing distance.
 
 ## Related design guides
 
