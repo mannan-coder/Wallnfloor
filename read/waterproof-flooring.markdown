@@ -82,7 +82,11 @@ Check the warranty for seams and perimeter details. A water-resistant plank cann
 
 ### Does a resistant core seal my room?
 
+Water may still enter through the perimeter, seams or penetrations. The complete assembly determines the protection.
+
 ### Can I use it inside a shower?
+
+Only consider a documented wet-area system approved for that exact use, including drainage and waterproofing. Ordinary plank claims are insufficient.
 
 ## Related design guides
 
