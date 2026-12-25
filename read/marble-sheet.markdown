@@ -82,7 +82,11 @@ Ask to see the sheets together before cutting. A matching colour code does not e
 
 ### Can I use these sheets as flooring?
 
+This page covers a decorative wall product. For a stone look underfoot, ask for a floor-rated vinyl with a wear specification.
+
 ### Can it line a shower?
+
+Only use a complete system expressly documented for that exposure. Check the substrate, corners, penetrations and waterproofing together.
 
 ## Related design guides
 
