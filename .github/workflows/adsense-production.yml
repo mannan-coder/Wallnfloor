@@ -124,7 +124,7 @@ jobs:
       - name: Print Lighthouse metrics
         if: always()
         run: |
-          node -e 'const fs=require("fs");for(const f of fs.readdirSync("final-lighthouse").filter(x=>x.endsWith(".json"))){const j=JSON.parse(fs.readFileSync("final-lighthouse/"+f));console.log(JSON.stringify({file:f,performance:j.categories.performance.score,accessibility:j.categories.accessibility.score,seo:j.categories.seo.score,bestPractices:j.categories["best-practices"].score,LCP:j.audits["largest-contentful-paint"].numericValue,CLS:j.audits["cumulative-layout-shift"].numericValue}));}'
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync("final-lighthouse").filter(x=>x.endsWith(".json"))){const j=JSON.parse(fs.readFileSync("final-lighthouse/"+f));console.log(JSON.stringify({file:f,performance:j.categories.performance.score,accessibility:j.categories.accessibility.score,seo:j.categories.seo.score,bestPractices:j.categories["best-practices"].score,LCP:j.audits["largest-contentful-paint"].numericValue,CLS:j.audits["cumulative-layout-shift"].numericValue,LCPElement:j.audits["largest-contentful-paint-element"]?.details?.items?.[0],LCPBreakdown:j.audits["lcp-breakdown-insight"]?.details,renderBlocking:j.audits["render-blocking-insight"]?.details}));}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
