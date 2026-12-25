@@ -1,6 +1,7 @@
 (function(){"use strict";
 const form=document.getElementById("wf-room-plan");if(!form)return;
 const get=k=>document.getElementById("rp-"+k),result=get("result");
+const params=new URLSearchParams(location.search);if(params.has("room")){for(const k of ["room","style","tenure"]){const el=get(k);if([...el.options].some(o=>o.value===params.get(k)))el.value=params.get(k)}get("unit").value="m";for(const k of ["length","width","height"]){const v=Number(params.get(k));if(Number.isFinite(v)&&v>=0.1&&v<=Number(get(k).max))get(k).value=String(v)}}
 const advice={"Living room":"Arrange seating around conversation and preserve a clear route between doors.","Bedroom":"Check bed access, wardrobe door clearance and blackout needs.","Home office":"Position the desk to reduce window glare and keep power and cable access clear.","Dining room":"Allow space to pull chairs back and keep serving routes clear."};
 const palettes={"Warm modern":"Warm white, oak tones and muted taupe.","Minimalist":"Soft white, pale grey and one restrained accent.","Classic":"Cream, muted olive and medium wood tones."};
 form.addEventListener("input",()=>{result.textContent="";});
@@ -10,5 +11,5 @@ add("h3",room+" · "+get("style").value);add("p",advice[room]+" Palette: "+palet
 add("h4","Suggested budget allocation");const shares=rent?[["Rugs and reversible finishes",.25],["Textiles",.25],["Lighting and movable decor",.25],["Delivery and fitting",.15]]:[["Floor finishes",.35],["Wall finishes",.2],["Window textiles",.15],["Labour and delivery",.2]];let used=0;for(const [name,p] of shares){const amount=Math.round(b*p*100)/100;used+=amount;add("p",name+": "+currency+" "+f(amount));}add("p","Contingency: "+currency+" "+f(b-used));add("p",rent?"Obtain permission before permanent changes. Retain sound existing finishes.":"Check substrate, moisture and supplier installation requirements before purchasing.");add("p","These allocations are not quotations. Furniture, structural work and electrical alterations are not included. Compare local supplier prices before committing.");
 const a=document.createElement("a");a.href="interior-cost-calculator.html";a.textContent="Calculate material quantities and costs";result.append(a);
 }
-form.addEventListener("submit",generate);get("generate").addEventListener("click",generate);
+form.addEventListener("submit",generate);if(get("generate"))get("generate").addEventListener("click",generate);
 })();
