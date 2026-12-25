@@ -84,7 +84,11 @@ Hold the sample vertically under side light to see whether the texture highlight
 
 ### Is silk texture made of silk?
 
+The name can describe appearance alone. Check the fibre and surface composition before choosing the care routine.
+
 ### Can alternate drops be reversed?
+
+Only where the hanging instructions call for it. Directional finishes can look striped if reversed incorrectly.
 
 ## Related design guides
 
