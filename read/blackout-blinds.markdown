@@ -84,7 +84,11 @@ Compare the fabric width with the full bracket width. The difference leaves ligh
 
 ### Can I eliminate every light gap?
 
+Ask for the expected edge detail in writing. Fabric opacity alone cannot promise a completely dark room.
+
 ### Can I keep the existing curtains?
+
+A front layer can help cover the sides provided the fabric clears the cassette and moving bar.
 
 ## Related design guides
 
