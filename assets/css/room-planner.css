@@ -1,0 +1,15 @@
+/* Scoped room planning controls, aligned with the existing dark estimate experience. */
+#room-planner,#design-budget-examples{scroll-margin-top:110px;margin:2rem 0}
+#room-planner{padding:clamp(18px,4vw,36px);border:1px solid var(--border, #3b3832);background:var(--bg-card,#191816);color:var(--text,#f5f2ec)}
+#room-planner .wf-scope-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
+#room-planner .calc-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+#room-planner label{font-size:.85rem;font-weight:600;color:var(--text-dim,#c7c1b7)}
+#room-planner input,#room-planner select{box-sizing:border-box;width:100%;min-height:46px;padding:10px 12px;border:1px solid #514b43;border-radius:0;background:#121110;color:#f5f2ec;font:inherit;color-scheme:dark}
+#room-planner input:focus,#room-planner select:focus{outline:2px solid var(--accent-gold,#c9a66b);outline-offset:2px}
+#room-planner button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:12px 28px;border:1px solid #bd141a;border-radius:0;background:#bd141a;color:white;font:inherit;font-weight:600;cursor:pointer}
+#room-planner button:hover{background:#a91016}
+#rp-result:not(:empty){margin-top:24px;padding:20px;border:1px solid #514b43;background:#121110}
+#rp-result p{margin:.65rem 0}
+#design-budget-examples article{border:1px solid #514b43;padding:clamp(16px,3vw,28px);margin:16px 0;background:#191816}
+@media(max-width:760px){#room-planner .wf-scope-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#room-planner .wf-scope-fields{grid-template-columns:1fr}#room-planner button{width:100%}}
