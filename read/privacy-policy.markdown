@@ -34,7 +34,7 @@ Google may process analytics data under its own policies: Google Privacy Policy 
 
 ## 5. Advertising
 
-Cookie and browser storage choices . This configuration does not load an AdSense advertising script. Our ads.txt lists our Google AdSense publisher account. The file is a public list of advertising accounts. Opening this website does not activate advertising through that file.
+We do not currently load an advertising script on this website. If we introduce advertising, the information below explains how advertising providers may use data and how you can manage your choices.
 
 If advertising is enabled, third-party vendors, including Google, may use cookies or other identifiers to serve and measure ads based on earlier visits to this and other websites. Depending on your choices and applicable requirements, Google and its partners may use these cookies for personalised ads. See how Google uses information on partner sites . You can manage personalisation in Google Ads Settings or visit YourAdChoices for participating providers. Browser settings can also limit cookies. Analytics preferences do not grant permission for personalised ads. This site does not use its analytics switch to collect advertising consent.
 
