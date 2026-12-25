@@ -80,6 +80,10 @@ Match the draw direction to the moving door panel so the stack stays clear of th
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose vertical blinds for wide glazing
+
+A sliding patio door or wide office window may benefit from movable vertical vanes and a side stack. Check door handles, opening direction and the clearance needed for the stack. In a frequently used passage, compare durable washable vanes and compliant controls. For bedroom darkness, compare an opaque curtain system with fewer gaps. Read the [related design and buying guide](blog-motorized-vertical-zebra.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can one vane be replaced?

@@ -78,6 +78,10 @@ Test a fabric sample when glare is strongest and compare the view through it fro
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Select shading for desk orientation and working hours
+
+A west-facing workstation may need stronger glare control in the afternoon than an interior meeting room. Compare fabric openness, visible light performance and screen reflections using samples at the actual desk. In a presentation room, consider separate opaque shading. For several windows, compare grouped controls and maintenance access with independent manual operation. Read the [related design and buying guide](blog-office-outdoor-wooden.html) for further planning.
+
 ## Frequently asked questions
 
 ### Does every office blind carry a fire certificate?

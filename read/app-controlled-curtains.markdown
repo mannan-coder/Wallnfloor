@@ -78,6 +78,10 @@ Check whether schedules still run without internet and who can invite another ho
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose app control for useful household routines
+
+A bedroom schedule may help with morning daylight, while a shared lounge needs controls accessible to everyone. Check whether schedules run locally or depend on cloud services. Use homeowner-owned accounts, supported household permissions and available security updates. Test local operation during internet loss and agree a reset procedure before handover. Read the [related design and buying guide](blog-voice-app-curtains.html) for further planning.
+
 ## Frequently asked questions
 
 ### Does the app work without internet?

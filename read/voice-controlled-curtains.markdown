@@ -78,6 +78,10 @@ Confirm support for your voice platform and decide how to operate the track if t
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Keep voice control optional rather than essential
+
+Voice commands may help when hands are occupied or a window is difficult to reach. In a shared bedroom or guest room, provide a familiar physical control as well. Confirm assistant compatibility, room names, account permissions and offline alternatives. Avoid assuming that a smart speaker can operate every motor without a compatible controller. Read the [related design and buying guide](blog-voice-app-curtains.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I request half open?

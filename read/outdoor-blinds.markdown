@@ -78,6 +78,10 @@ Confirm exposure limits and the mounting surface before selecting exterior hardw
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Specify exterior shading for exposure
+
+A sheltered balcony and an exposed terrace have different wind and rain conditions. Confirm the manufacturer's permitted operating conditions, mounting substrate and retraction instructions. Do not treat an indoor blind as exterior equipment. Compare shade coverage, maintenance access and the complete installed system; obtain appropriate professional review for exposed or elevated installations. Read the [related design and buying guide](blog-office-outdoor-wooden.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I leave the blind down during a storm?

@@ -80,6 +80,10 @@ Compare the fabric width with the full bracket width. The difference leaves ligh
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Evaluate the whole opening for light control
+
+For a bedroom used during daylight hours, compare opaque fabric with suitable side and top treatments. A recess-mounted blind may leave light gaps around its mechanism. In a media room, test reflections with the screen on. Confirm window operation, ventilation and safe controls before choosing an outside mount or compatible guided system. Read the [related design and buying guide](blog-motorized-vertical-zebra.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I eliminate every light gap?
