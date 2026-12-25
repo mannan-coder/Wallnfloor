@@ -56,6 +56,10 @@ Consider chair castors, foot traffic, entrance dirt and cleaning schedules. Comp
 
 Request a detailed bill of quantities, material grades, subcontractor responsibilities and exclusions. If the office remains occupied, agree work zones, dust controls and outage windows. Confirm lead times and inspection points before setting the programme. At handover, check finishes, access panels, controls and outstanding defects. Turnkey interior works.
 
+### Plan an occupied office fit-out by operational zones
+
+For an illustrative 120 m² office, allocate 60 m² to workstations, 20 m² to meeting space, 15 m² to reception and 25 m² to circulation and support areas. These are budgeting assumptions, not occupancy or accessibility standards. Verify the actual layout, exit routes, ventilation and local requirements with qualified professionals. In an occupied office, sequence noisy and dusty work around agreed shutdown periods, protect existing equipment and maintain safe access. Specify flooring and blinds by zone, using the [office flooring guide](blog-flooring-guide.html) and [office shading guide](blog-zebra-roller-motorized-office-blinds.html). Compare quotations for preparation, installation, service coordination and handover separately.
+
 ## Build an office bill of quantities by zone
 
 A 30 × 20 ft open office has 600 sq.ft of floor area. A preliminary 10% allowance gives 660 sq.ft before pack rounding. Measure meeting-room partitions, reception wall finishes, window treatments and storage separately. Specify the exact floor rating, trim, acoustic system and lighting controls instead of using a generic luxury rate. Include removal, furniture relocation, temporary protection and service changes. In an occupied office, confirm when power, access and ventilation can safely be interrupted. Estimate floor quantities and installation costs.

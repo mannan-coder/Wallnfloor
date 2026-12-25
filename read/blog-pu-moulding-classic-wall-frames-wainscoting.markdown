@@ -82,6 +82,10 @@ If you are also adding a chair rail or skirting, measure those separately. Doubl
 
 A continuous rail and evenly spaced frames create rhythm along a passage.
 
+### Set out frames around the furniture rather than the empty wall
+
+For a 3.6 m drawing-room wall, three equal 900 mm wide frames leave 900 mm for four equal gaps, or 225 mm each, if measured to the outside edges of the frames. At 1.2 m frame height, the three outside perimeters total 12.6 m before cutting allowances. Check the actual mitre reference and stock lengths with the installer. In a modern lounge, a single wide frame may suit a low console better than three narrow frames; in a traditional room, align the rail with adjacent architectural details. Mark the layout with removable tape and check sockets, furniture and corners before buying profiles.
+
 ## Installation, paint and finishing
 
 A professional-looking result starts with a sound, dry, clean surface. Remove loose paint or plaster, repair uneven areas and deal with any signs of water penetration. This matters in ground-floor rooms and exterior-facing walls where dampness may be more noticeable during rainy periods.

@@ -68,6 +68,10 @@ Consider where sunlight reaches the bed and whether street lighting disturbs sle
 
 Request quantities, material grades, labour, transport and disposal as separate lines. Include allowances for electrical or plumbing defects that are not visible until work begins. Ask which materials are in stock and which must be ordered. A realistic schedule follows approvals, service repairs, surface preparation, installation and snagging; it cannot be guaranteed from apartment size alone. Prepare a combined interior budget.
 
+### Prioritize the work that would be expensive to undo
+
+For an occupied two-bedroom apartment, divide the project into essential repairs, permanent improvements and reversible decoration. Resolve leaks and electrical defects before closing walls; coordinate floor levels and door clearances before ordering joinery. If the family needs one usable bedroom throughout the project, agree a room-by-room schedule and safe separation from construction. A rental refresh may retain sound floors and cabinets, while an owner-occupied renovation may justify improved storage. Compare contractor quotations using identical scope and actual local rates, with separate allowances for uncertain substrate repairs. Use the [interior cost calculator](interior-cost-calculator.html) to organize preliminary quantities.
+
 ## Example: a staged apartment makeover
 
 Suppose the first phase covers a 14 × 12 ft lounge and a 12 × 10 ft bedroom. Their combined flooring area is 288 sq.ft. A preliminary 10% cutting allowance gives 316.8 sq.ft before pack rounding. Keep wall panels, paint, blinds and electrical changes in separate lines rather than multiplying this area by an all-inclusive rate. If the building has restricted working hours or no service lift, delivery and labour planning may change the cost. Set aside a contingency for concealed defects instead of committing every rupee to decorative finishes. Estimate floor quantities and installation costs.

@@ -54,6 +54,10 @@ A very tall skirting can overwhelm a low room, while a narrow strip may disappea
 
 Profiles differ in density, stiffness, surface finish and fixing instructions. Lightweight decorative PU may suit walls; a lower-wall skirting needs enough resistance to routine knocks. Ask the supplier which profiles are intended for the floor edge and whether they accept the planned paint. Moulding.
 
+### Choose skirting for the cleaning routine and floor system
+
+In a dry formal lounge, painted timber or a suitable decorative profile may complement door architraves. In a busy entrance or utility room, prioritize documented impact and moisture suitability, including the joints and backing. A floating floor needs its specified movement clearance; skirting must not trap it. For a 4 by 5 m room with a 900 mm doorway where skirting stops, the nominal run is 17.1 m. With 2.4 m stock lengths, eight pieces provide 19.2 m before evaluating cuts and reusable offcuts. Confirm the cutting list rather than treating this as a guaranteed purchase quantity. Compare installed finish and replacement availability.
+
 ## Allow for expansion and neat joints
 
 Floating flooring needs the clearance specified by its manufacturer. Fix skirting to the wall rather than pinning the floating floor in place. Dry-fit mitres before applying adhesive or fasteners. Check uneven plaster and plan a return or end cap beside door frames. Installation and preparation services.

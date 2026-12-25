@@ -56,6 +56,10 @@ Samples should be checked in the room itself. Moisture, sunlight and daily clean
 
 Obtain an itemized bill of quantities and check exclusions such as electrical changes, transport, disposal and site preparation. Agree who orders materials, how variations are approved and when payments become due. Do not accept a fixed timeline without checking site conditions, lead times and approvals. Prepare a combined interior budget.
 
+### Compare design proposals using a shared brief
+
+Imagine two proposals for the same apartment: one includes concept drawings and a material schedule, while another includes procurement and site coordination. Their headline prices are not comparable until the deliverables are aligned. Request the same measured layout, finish schedule, number of revisions, inspection responsibilities and exclusions from each candidate. Ask how substitutions and additional work will be approved in writing. Review actual completed projects with permission, distinguishing photographs from renderings. A local designer's familiarity with building approvals and suppliers may be valuable, but verify the relevant experience rather than assuming it from a location or marketing title.
+
 ## A comparison method for three designer quotations
 
 Give each designer the same brief: room sizes, reference images, essential repairs, the furniture to retain and an overall budget. Ask for a design deliverables list and a separate bill of quantities. Compare product specifications, preparation, installation, supervision, transport, exclusions and payment terms. If one quote is lower, identify which work or materials differ before choosing. Treat photographs of completed projects as evidence only when the designer confirms their provenance; renderings are valuable for discussion but not proof of completed workmanship. Interior consultation.
