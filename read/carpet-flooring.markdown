@@ -84,9 +84,15 @@ Draw the roll width across the room and keep seams away from the busiest walking
 
 ### Can I replace one stained square?
 
+A modular carpet tile may be replaceable. Keep the direction arrow, batch and fitting system on record. A new tile may look different beside worn pile.
+
 ### How do I judge service life?
 
+Check the traffic classification, backing warranty and cleaning conditions. A bedroom rating does not establish suitability for an office corridor.
+
 ### Will carpet hide a damp floor?
+
+Resolve the moisture source before fitting. Persistent damp can affect the backing and bond.
 
 ## Related design guides
 
