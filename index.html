@@ -243,9 +243,14 @@ function init(){
   document.addEventListener('visibilitychange',sync);
   motion.addEventListener?.('change',sync);compact.addEventListener?.('change',sync);
   navigator.connection?.addEventListener?.('change',sync);
-  const start=()=>{setTimeout(()=>{ready=true;sync();},700);};
+  // Keep automatic video downloads behind initial page loading and an idle opportunity.
+  // Explicit user playback remains immediate via the motion toggle above.
+  const start=()=>{setTimeout(()=>{
+    const activate=()=>{if(!ready){ready=true;sync();}};
+    if('requestIdleCallback' in window)window.requestIdleCallback(activate,{timeout:2000});
+    else activate();
+  },compact.matches?1800:700);};
   if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
-  setTimeout(()=>{ready=true;sync();},3000);
   scan();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
