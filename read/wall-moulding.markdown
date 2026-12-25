@@ -86,7 +86,11 @@ Lay out the rails from a level reference and check how the design meets uneven s
 
 ### Should all frames be equal?
 
+Equal frames suit a clear wall. A wider centre bay can work around art or a headboard.
+
 ### How is moulding priced?
+
+Add the outside perimeter of each frame, then separate profile lengths, fitting, joint preparation and paint.
 
 ## Related design guides
 
