@@ -33,6 +33,11 @@ jobs:
         run: python scripts/batch03_seo.py
       - name: Full editorial duplication audit
         run: python scripts/final_editorial_audit.py
+      - name: Verify image references and entity consistency
+        run: |
+          python scripts/image_provenance_audit.py > image-provenance.json
+          python scripts/entity_audit.py > entity-report.json
+          python -c "import json; assert not json.load(open('image-provenance.json'))['missing']; assert not json.load(open('entity-report.json'))['flags']"
       - name: Build public-only deployment ZIP
         run: python scripts/final_release_package.py
       - uses: actions/upload-artifact@v4
@@ -42,6 +47,8 @@ jobs:
           path: |
             batch03-seo-report.json
             final-editorial-report.json
+            image-provenance.json
+            entity-report.json
             release-output/package-report.json
       - name: Build calculator-only update ZIP
         run: python scripts/calculator_update_package.py
