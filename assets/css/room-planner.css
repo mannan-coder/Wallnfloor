@@ -13,3 +13,5 @@
 #design-budget-examples article{border:1px solid #514b43;padding:clamp(16px,3vw,28px);margin:16px 0;background:#191816}
 @media(max-width:760px){#room-planner .wf-scope-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){#room-planner .wf-scope-fields{grid-template-columns:1fr}#room-planner button{width:100%}}
+
+#design-budget-examples .wf-idea-visual{margin:0 0 20px}#design-budget-examples .wf-idea-visual img,#design-budget-examples .wf-idea-visual svg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;max-height:420px}#design-budget-examples .wf-idea-visual svg{object-fit:contain;background:#e6dfd3}#design-budget-examples figcaption{font-size:.8rem;color:var(--text-dim,#c7c1b7);margin-top:8px}
