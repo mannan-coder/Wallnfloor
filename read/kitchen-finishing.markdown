@@ -82,7 +82,11 @@ Separate splash areas from dry walls and verify each finish for the heat and moi
 
 ### Can a marble-look sheet go behind a hob?
 
+Only if its documented application and appliance instructions permit the heat exposure and clearance. Ask for written confirmation.
+
 ### Should the wall be measured before cabinets?
+
+Use a provisional layout early, then confirm finished openings after cabinets and counters are fixed.
 
 ## Related design guides
 
