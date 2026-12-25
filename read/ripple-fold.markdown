@@ -86,7 +86,11 @@ Use a sample carrier spacing to test the fold depth against handles and the back
 
 ### Will a standard pole create this wave?
 
+A consistent ripple normally needs the matched tape and carrier system. Confirm the hardware before sewing.
+
 ### How much glass will be covered when open?
+
+Ask for a stack sample using the actual fabric and carrier pitch.
 
 ## Related design guides
 
