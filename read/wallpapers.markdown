@@ -132,9 +132,15 @@ Useful answers before you choose a material or arrange a consultation.
 
 ### How can the same wall take more rolls?
 
+On a 4 m wide wall, a 53 cm roll needs eight drops. At a 3.25 m cut length you can get three from 10 m. A straight 64 cm repeat can take each to 3.84 m, giving two per roll. That changes three rolls to four before spares.
+
 ### Will a dark pattern cover damp marks?
 
+A covering can hide a stain while the cause continues. Find and resolve the moisture source, then check the repaired wall before choosing a finish.
+
 ### Can I deduct the window area?
+
+Count full drops first. Only deduct material where the shorter pieces above and below the opening can be cut with the pattern aligned.
 
 ## Wallpaper design guides
 
