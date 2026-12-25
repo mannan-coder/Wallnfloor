@@ -84,7 +84,11 @@ Arrange several panels on the floor to avoid an obvious repeat in the central ar
 
 ### Can a decorative panel surround a fireplace?
 
+Only use materials and details approved for the appliance clearances and heat exposure. Obtain professional confirmation.
+
 ### How do I finish an outside corner?
+
+Compare a matching corner piece with a returned cut in the same relief under side light.
 
 ## Related design guides
 
