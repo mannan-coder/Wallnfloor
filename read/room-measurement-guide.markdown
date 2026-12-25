@@ -62,6 +62,18 @@ With a provisional 10% floor cutting allowance, purchase area is 13.2 m². If a 
 
 For a local budget in any currency, multiply eight packs by the supplier’s pack price, then add preparation, labour, trims, delivery and applicable taxes. Use local product instructions and building requirements; the PKR estimates on this website are not international price quotations.
 
+## Plan a room around everyday needs
+
+Start with the activities that must fit: seating and conversation in a living room, sleep and clothing storage in a bedroom, or focused work in a home office. Mark door swings, sockets, radiators and window access before selecting finishes. Keep existing furniture dimensions on the sketch; test circulation with tape on the floor before buying anything.
+
+## Example: a warm living room on a controlled budget
+
+For a 4 × 3 m room, retain serviceable furniture and choose one 3 m accent wall at 2.5 m height (7.5 m²). A new floor needs 12 m² before cutting allowance; with 10% allowance and 1.8 m² packs, order eight packs. Use a washable neutral wall finish, a warm wood accent and curtains that do not obstruct heating or ventilation. A hypothetical budget of 1,000 local currency units could allocate 400 to flooring, 150 to wall finishes, 150 to curtains, 200 to labour and delivery, and 100 to contingency. These are planning allocations, not supplier prices; furniture and electrical work are excluded.
+
+## Choose reversible upgrades for rented homes
+
+Keep the existing floor if sound, use a rug with a suitable non-slip underlay, and choose freestanding storage and removable textiles. Ask the owner before drilling, applying adhesive or replacing fixtures. Test removable products on an inconspicuous area; removal can still damage paint. Prioritise lighting and furniture placement before permanent finishes.
+
 ## Frequently asked questions
 
 ### Can I measure from an estate agent’s plan?
