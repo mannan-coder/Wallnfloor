@@ -84,6 +84,10 @@ Check how much curtain can park beside the glass without covering a balcony door
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Coordinate curtains with seating
+
+In a formal drawing room, structured headings and a sheer layer can complement traditional furniture. A family lounge with a television may need adjustable glare control and washable fabrics. For a 3 m track, nominal 2:1 fullness requires 6 m of flat finished width before tailoring allowances. Compare stack space, lining and track capacity. Read the [related design and buying guide](blog-curtain-styles-sheer.html) for further planning.
+
 ## Frequently asked questions
 
 ### Should the hem touch the floor?

@@ -76,6 +76,10 @@ Confirm the track bend radius and service access before finalising a curved pelm
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Specify the track and controls as a system
+
+A straight bedroom track and a curved bay-window track can require different carriers and motors. Confirm bend compatibility, opening direction, stack space and curtain weight. For shared households, check local controls, account ownership and reset procedures. Verify exact controller and protocol compatibility. Read the [related design and buying guide](blog-smart-motorized-curtains-home-automation.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can a motor fit an existing pelmet?

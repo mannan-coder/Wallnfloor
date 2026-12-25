@@ -80,6 +80,10 @@ List which windows need separate control and which should move together on one r
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose control groups for everyday use
+
+In a lounge with two windows, independent control may be useful when sunlight reaches only one side. A single bedroom track may need only a directly paired handset. Check group assignment, local controls, battery replacement and operation without internet. Confirm motor load and track geometry rather than choosing by remote appearance. Read the [related design and buying guide](blog-remote-living-curtains.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can one remote operate two rooms?

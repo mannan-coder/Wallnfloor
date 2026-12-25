@@ -80,6 +80,10 @@ Measure the space above the frame to see whether raised folds will clear an inwa
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose Roman shades for compact windows
+
+A small bedroom with furniture beneath the window may benefit from a Roman shade instead of floor-length curtains. In a formal dining room, patterned fabric can become a focal point. Check raised stack, handle clearance, lining and compliant child-safe controls. Compare cleaning access with a simple roller shade. Read the [related design and buying guide](blog-curtain-styles-sheer.html) for further planning.
+
 ## Frequently asked questions
 
 ### How does a Roman blind differ from a roller?

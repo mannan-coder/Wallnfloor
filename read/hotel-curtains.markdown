@@ -76,6 +76,10 @@ Approve one sample room before ordering for a floor. Record any windows that dif
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Specify repeatable guest comfort
+
+A hotel bedroom needs intuitive privacy and light controls, while a lobby may prioritize daylight and appearance. Check applicable fire documentation, laundering instructions and spare fabric availability. For powered tracks, provide accessible local controls and maintenance procedures. Compare replacement downtime and fitting costs using a representative room sample. Read the [related design and buying guide](blog-hotel-bedroom-curtains.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can you promise a completely dark room?

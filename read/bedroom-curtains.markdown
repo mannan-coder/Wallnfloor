@@ -78,6 +78,10 @@ Mark the bed, side tables and window handles. Thick folds need space behind the 
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Design for sleep and privacy
+
+A street-facing bedroom needs evening privacy, while a shift worker may prioritize daylight reduction. Compare a sheer and opaque double layer with a single lined curtain, including side gaps and overlap. Check window opening, heater clearance and care. Allow stack space without crowding bedside furniture. Read the [related design and buying guide](blog-hotel-bedroom-curtains.html) for further planning.
+
 ## Frequently asked questions
 
 ### Is one lined curtain enough?
