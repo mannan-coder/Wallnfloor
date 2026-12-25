@@ -82,7 +82,11 @@ Pick one alignment for the main reveal, such as the dining table or the long wal
 
 ### Will a ceiling island make the room quieter?
 
+A tested acoustic system can reduce reflections. Ask for absorption data for its actual mounting method.
+
 ### How do I compare two island quotes?
+
+Separate the visible face, vertical returns, edge length, finish, supports and lighting. A single room-area rate can hide these differences.
 
 ## Related design guides
 
