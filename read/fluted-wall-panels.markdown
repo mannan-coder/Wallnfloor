@@ -84,7 +84,11 @@ Count complete grooves across the feature and decide which side can take a parti
 
 ### Can I mix ribs with a flat panel?
 
+Yes. Ask for a section showing the thickness difference and how the junction will finish.
+
 ### Should ribs always run vertically?
+
+Horizontal lines can suit a long low feature, provided the selected profile and fixing system permit that orientation.
 
 ## Related design guides
 
