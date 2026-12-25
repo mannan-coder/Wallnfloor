@@ -39,6 +39,11 @@ jobs:
         run: |
           python scripts/entity_audit.py > entity-report.json
           cat entity-report.json
+      - name: FAQ alternate completeness
+        if: always()
+        run: |
+          python scripts/faq_markdown_audit.py > faq-markdown-report.json
+          cat faq-markdown-report.json
       - name: SEO regression
         if: always()
         run: python scripts/batch03_seo.py
@@ -53,3 +58,4 @@ jobs:
             authority-report.json
             search-intent-report.json
             entity-report.json
+            faq-markdown-report.json
