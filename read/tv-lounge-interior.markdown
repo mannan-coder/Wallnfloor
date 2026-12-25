@@ -84,7 +84,11 @@ Mark screen reflections, speaker positions and paths to adjacent rooms before ar
 
 ### Can I hide all the equipment?
 
+Only if the layout maintains cooling, signal reception and service access. Test a closed cabinet first.
+
 ### Will a dark panel remove glare?
+
+It can reduce reflected light around the screen. A bright window reflected in the glass still needs attention.
 
 ## Related design guides
 
