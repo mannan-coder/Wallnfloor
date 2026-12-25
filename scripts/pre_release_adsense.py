@@ -17,7 +17,8 @@ for script,keys in checks.items():
         if data[key]: blockers.append({'check':script,'field':key,'count':len(data[key])})
 for name in ['about-us.html','contact-us.html','privacy-policy.html','cookie-policy.html','guide-standards.html','disclaimer.html']:
     if not (ROOT/name).is_file(): blockers.append({'missing_page':name})
-report={'automated_status':'blocked' if blockers else 'passed','blockers':blockers,'manual_review_required':['Originality and usefulness of individual pages','Image ownership and product relevance','Business claims and actual project evidence','Live consent and analytics','Search Console and AdSense account status'],'google_approval':'not assessed by Google','reports':reports}
+review_candidates=[{'page':p,'selected_words':n,'review_status':'pending'} for p,n in sorted(reports['adsense_content_audit.py']['word_counts'].items(),key=lambda item:item[1])]
+report={'editorial_review_queue':review_candidates,'content_warnings':reports['adsense_content_audit.py']['flags'],'automated_status':'blocked' if blockers else 'passed','blockers':blockers,'manual_review_required':['Originality and usefulness of individual pages','Image ownership and product relevance','Business claims and actual project evidence','Live consent and analytics','Search Console and AdSense account status'],'google_approval':'not assessed by Google','reports':reports}
 (ROOT/'pre-release-adsense.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 print(json.dumps({k:v for k,v in report.items() if k!='reports'},indent=2))
 sys.exit(bool(blockers))
