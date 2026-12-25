@@ -116,9 +116,15 @@ Useful answers before you choose a material or arrange a consultation.
 
 ### What does a running foot mean?
 
+It is one foot along a profile. A 3 by 5 ft rectangle takes 16 running feet around its outside edges, before cutting allowance.
+
 ### Can I order from the total perimeter?
 
+A total gives a starting budget. Two 5 ft uprights need separate 8 ft lengths even when the aggregate offcut looks useful. Check whether each remaining piece can be cut.
+
 ### How do I allow for a doorway?
+
+For skirting, remove the opening from the measured wall run, then add any reveals or returns separately. Keep architrave on its own line.
 
 ## Moulding design guides
 
