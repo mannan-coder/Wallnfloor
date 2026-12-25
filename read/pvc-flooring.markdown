@@ -82,7 +82,11 @@ Confirm whether the product comes in sheets, tiles or planks before comparing ma
 
 ### Does every PVC floor need welding?
 
+Joint treatment depends on the sheet and room requirements. Specify the method on the quote for each area.
+
 ### What evidence should a clinic request?
+
+Obtain applicable test reports, maintenance compatibility and the proposed seam detail for review by the facility manager.
 
 ## Related design guides
 
