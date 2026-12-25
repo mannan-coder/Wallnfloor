@@ -88,13 +88,23 @@ Measure your room · Buyer’s Guide
 
 ### How many whole sheets does a 12 ft wall need?
 
+A 12 ft wide by 9 ft high wall has 108 sq ft. Four 3 × 9 ft panels cover it before cuts. With a 10% allowance the estimate rounds 4.4 up to five whole panels, or 135 sq ft of stock. Verify the installed cover width and the usable height.
+
 ### Can panels cover a damp wall?
+
+Resolve the moisture source first. A decorative panel is not a replacement for waterproofing.
 
 ### How are stock panels counted?
 
+The calculator rounds full-width panels up and adds a 10% cutting allowance. Stock length must cover the wall height.
+
 ### Can a TV be mounted on panels?
 
+Use suitable structural support behind the decorative finish.
+
 ### Are trims included?
+
+Standard installation is estimated separately. Confirm trims, adhesive, framing and other accessories in the final quote.
 
 ## Bring your wall panel design to life
 
