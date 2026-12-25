@@ -88,13 +88,23 @@ Measure your room · Buyer’s Guide
 
 ### Why can two small blinds cost more per square foot?
 
+Two openings of 2 × 3 ft cover 12 sq ft. With a supplier minimum of 10 sq ft per blind, the billed area is 20 sq ft. At an example PKR 200 per sq ft, that means PKR 4,000 before any separately quoted brackets, fabric upgrades or motor.
+
 ### Can I calculate different window sizes together?
+
+Calculate each size group separately, then add the results.
 
 ### Do zebra blinds provide blackout?
 
+Zebra blinds adjust light through alternating bands. Check fabric opacity and edge gaps for blackout requirements.
+
 ### Is motor hardware included?
 
+Not automatically. Confirm the motor, remote, controls and power supply quotation and enter any separately quoted costs.
+
 ### How is minimum billable area used?
+
+Each window is charged at the greater of its actual area or the entered minimum area.
 
 ## Find the right blinds for your windows
 
