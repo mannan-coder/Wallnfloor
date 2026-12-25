@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 BASE='http://127.0.0.1:8765/'
 with sync_playwright() as p:
     browser=p.chromium.launch()
@@ -7,10 +7,13 @@ with sync_playwright() as p:
         page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
         page.goto(BASE+'interior-ideas.html',wait_until='domcontentloaded')
         cards=page.locator('.wf-hub-card[id^="room-category-"]')
-        assert cards.count()==3
+        expect(cards).to_have_count(3)
+        expect(page.locator('html')).to_have_attribute('data-room-ideas-ready','true')
         page.locator('[data-room-filter="room-category-1"]').click()
-        assert cards.filter(visible=True).count()==1
+        expect(cards.filter(visible=True)).to_have_count(1)
+        expect(page.locator('#room-category-1')).to_be_visible()
         page.locator('#room-category-1').click()
+        expect(page).to_have_url(BASE+'idea-minimalist-bedroom.html')
         form=page.locator('.wf-local-budget')
         form.wait_for()
         form.locator('input[type=number]').nth(0).fill('4')
