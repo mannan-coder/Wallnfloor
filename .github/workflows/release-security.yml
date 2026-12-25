@@ -2,7 +2,7 @@ name: Release security screening
 on:
   push:
     branches: ['improvements/adsense-readiness-20261223']
-    paths: ['.github/workflows/release-security.yml']
+    paths: ['.github/workflows/release-security.yml', '.github/workflows/adsense-production.yml']
   workflow_dispatch:
 permissions:
   contents: read
