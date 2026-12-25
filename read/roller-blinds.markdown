@@ -84,7 +84,11 @@ Compare standard and reverse roll positions with the handle fully open.
 
 ### Does a sunscreen provide privacy after sunset?
 
+With a bright room and dark street, people outside may see in. Test it under those conditions or add an opaque layer.
+
 ### Which width goes on the quote?
+
+Ask the supplier to distinguish opening width, bracket width and finished cloth width so a deduction is made only once.
 
 ## Related design guides
 
