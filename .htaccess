@@ -115,6 +115,9 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^(?:scripts|tests|tools|\.git|\.github)(?:/|$) - [F,L,NC]
+    # Block accidental deployment of environment files, repository metadata and backups.
+    RewriteRule (?:^|/)\.(?!well-known(?:/|$))[^/]+(?:/|$) - [F,L,NC]
+    RewriteRule \.(?:bak|backup|old|orig|sql|sqlite3?|swp|tmp|pem|key|p12|pfx|zip|tar|gz)$ - [F,L,NC]
     RewriteRule ^(?:batch0[0-9]-.*|package-lock|package|composer(?:\.lock)?)\.json$ - [F,L,NC]
 </IfModule>
 <IfModule mod_headers.c>
