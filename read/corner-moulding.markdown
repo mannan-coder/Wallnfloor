@@ -84,7 +84,11 @@ Measure the angle at several heights. A rigid right-angle trim may leave gaps on
 
 ### Are all corners exactly square?
 
+Plaster and old masonry can vary. A site template can prevent gaps on irregular angles.
+
 ### Will decorative moulding protect a busy passage?
+
+For repeated impact, specify an appropriate protective guard rather than assuming an ornamental profile can take the load.
 
 ## Related design guides
 
