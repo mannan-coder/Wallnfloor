@@ -80,6 +80,10 @@ Draw the roll width across the room and keep seams away from the busiest walking
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose carpet by traffic and replacement needs
+
+A bedroom may benefit from a soft pile underfoot, while a meeting room needs a product documented for commercial traffic and chair movement. In an office, modular carpet tiles may allow localized replacement; compare dye-lot availability and installation method. In entrances exposed to wet shoes, consider a suitable dirt-control zone before carpet. Ask for cleaning, emissions and fire documentation appropriate to the building. Read the [related design and buying guide](blog-spc-herringbone-carpet.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I replace one stained square?

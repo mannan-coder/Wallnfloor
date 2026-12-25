@@ -78,6 +78,10 @@ Confirm whether the product comes in sheets, tiles or planks before comparing ma
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Compare the floor system rather than the PVC label
+
+For a utility room, inspect seam treatment and cleaning suitability; for a rented bedroom, consider the permitted installation method and removal implications. PVC flooring products vary in backing, thickness and wear characteristics. Ask for documented slip, fire and use ratings where relevant. Include substrate preparation, transitions and adhesive in the installed quotation rather than comparing surface price alone. Read the [related design and buying guide](blog-vinyl-pvc-outdoor.html) for further planning.
+
 ## Frequently asked questions
 
 ### Does every PVC floor need welding?

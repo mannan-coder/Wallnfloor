@@ -82,6 +82,10 @@ Identify the source of moisture first. Surface panels cannot resolve a leaking p
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Distinguish a water-resistant finish from a waterproof assembly
+
+A splash-prone utility wall may benefit from a documented washable panel, but a shower requires an appropriate complete waterproofing system. Check corners, penetrations and joints as well as the face material. Investigate existing dampness before covering the wall. In a dry lounge, compare the same panel with other decorative finishes by appearance, repairability and installed cost rather than paying for an unnecessary performance claim. Read the [related design and buying guide](blog-waterproof-pvc-wpc-marble.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can panels cure rising damp?

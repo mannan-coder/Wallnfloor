@@ -80,6 +80,10 @@ Dry-lay a starter section and inspect triangular cuts at both walls before fixin
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Plan the pattern around the main sightline
+
+In a formal drawing room, align the pattern with the principal entrance or fireplace rather than an irregular side wall. In a narrow hallway, check the cut pattern at both edges before ordering. For a 20 m² room, illustrative allowances of 10% and 15% produce 22 and 23 m² respectively before pack rounding. Confirm actual waste using the board dimensions and layout. Compare installation labour and future repair options as well as material price. Read the [related design and buying guide](blog-spc-herringbone-carpet.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I use spare straight planks?

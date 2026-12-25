@@ -78,6 +78,10 @@ Lay out whole tiles from the centre. A cut through the raised motif can leave an
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Use relief where shadows enhance the room
+
+A large reception can accommodate a stronger relief pattern, while a compact bedroom may benefit from a shallow accent behind the headboard. In a TV lounge, test reflections and shadows from the seating position. Avoid deep profiles in narrow circulation routes if they obstruct use or complicate cleaning. Request the actual material, fire documentation and fixing instructions; decorative relief does not establish acoustic performance. Read the [related design and buying guide](blog-tv-fluted-pu-panels.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can relief cover a damp patch?

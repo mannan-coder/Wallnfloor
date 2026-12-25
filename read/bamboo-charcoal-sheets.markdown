@@ -80,6 +80,10 @@ Confirm the actual core, skin and usable sheet size with a cut sample before cou
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Evaluate the decorative sheet by its documented construction
+
+For a formal lounge, compare grain and sheen across several adjoining sheets. In a busy commercial corridor, verify impact and cleaning performance and how damaged sheets can be replaced. Bamboo charcoal branding alone does not establish air purification, fire resistance or moisture suitability. Request the core, face coating, adhesive requirements and relevant test documentation. Compare installed coverage after trimming and joint treatment. Read the [related design and buying guide](blog-wooden-ps-charcoal-panels.html) for further planning.
+
 ## Frequently asked questions
 
 ### Is a charcoal sheet an air purifier?
