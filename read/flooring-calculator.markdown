@@ -88,13 +88,23 @@ Measure your room · Buyer’s Guide
 
 ### How does a small change in pack size affect the order?
 
+A 15 × 12 ft floor gives 180 sq ft. Allowing 10% brings it to 198 sq ft. That is nine 22 sq ft packs or ten 20 sq ft packs. The second order contains 200 sq ft. Confirm which area is used for fitting charges.
+
 ### Which flooring should I choose?
+
+Compare product wear rating, moisture suitability, substrate requirements and cleaning needs, not just price.
 
 ### Is SPC waterproof?
 
+Many SPC products resist water, but joints, subfloor and installation conditions still matter. Check the specific manufacturer's wet-area instructions.
+
 ### Are floor repairs included?
 
+The estimate includes material and standard installation allowance. Removal, levelling and repairs may require extra costs.
+
 ### How are packs rounded?
+
+When pack coverage is entered, purchase area is rounded up to whole packs after adding 10% cutting allowance.
 
 ## Plan your flooring with confidence
 
