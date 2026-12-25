@@ -82,7 +82,11 @@ Confirm the washability symbols on the roll before selecting a finish for a busy
 
 ### Can it cover bathroom damp?
 
+Moisture behind a vinyl face still needs investigation and repair.
+
 ### Is vinyl the same as non-woven?
+
+Vinyl can describe the surface while non-woven describes the backing. A single roll may have both.
 
 ## Related design guides
 
