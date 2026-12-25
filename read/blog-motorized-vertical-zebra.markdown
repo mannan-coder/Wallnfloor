@@ -44,6 +44,10 @@ Window-treatment design inspiration: compare daylight control at the actual work
 
 Compare zebra blinds with the window facing direct sunlight; overlapping bands change glare control but do not guarantee blackout.
 
+### Choose a blind by the room's daily routine
+
+A street-facing drawing room may benefit from adjustable zebra bands during the day and a separate opaque curtain at night. In a bedroom where early sunlight interrupts sleep, compare an opaque roller with an appropriate overlap or compatible side channels. For a kitchen, prioritize a cleanable finish and suitable clearance from heat and splashes. In a home office, test screen glare at the actual desk rather than selecting the darkest sample. For a sliding patio door, compare vertical blinds with a separate covering for adjacent fixed glazing so the passage remains usable. Where children can reach the window, prioritize cordless or compliant child-safe controls.
+
 ## Consider vertical blinds for wide glazing
 
 Vertical slats can suit sliding doors and wide openings because they rotate and stack to one side or both sides. Measure the stack space so it does not obstruct the door handle or passage. If the window opens inward, check the track position and clearances. Ask how individual slats can be replaced.

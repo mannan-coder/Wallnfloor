@@ -120,6 +120,10 @@ Before installation, repair leaks and damaged surfaces, finalize the lighting an
 
 For early budgeting, try our interior cost calculator. For a room-specific quotation in Islamabad or Rawalpindi, share your room dimensions, photographs and preferred design with the Wall & Floor team.
 
+### Compare the loss of height before approving the ceiling budget
+
+Suppose a room measures 4 by 5 m with an existing ceiling height of 2.7 m. A hypothetical full ceiling drop of 150 mm leaves 2.55 m finished height and covers 20 m². A 300 mm wide perimeter band instead occupies 20 minus (3.4 × 4.4), or 5.04 m² in plan, before vertical faces and framing. These dimensions are illustrative, not minimum clearances or a construction specification. Check local requirements, actual service depth, fans, doors and mounting conditions. For a dry lounge, a painted gypsum border may retain the central height; in a utility space, compare a suitable accessible panel system. Obtain separate prices for framing, finish, lighting and service openings. See the [ceiling calculator](ceiling-calculator.html) for preliminary quantities.
+
 ## Different rooms ask different things of a ceiling
 
 A dry drawing room may prioritize a seamless painted finish and carefully formed edges. A utility area may prioritize cleaning and access, provided the selected system is suitable for the environment. Do not treat material names as proof of moisture or fire performance; ask for the documentation of the complete product and installation. For a ceiling that uses a recessed glow, read the LED cove lighting design ideas.

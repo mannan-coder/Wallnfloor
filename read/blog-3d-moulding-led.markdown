@@ -50,6 +50,10 @@ Design inspiration: a continuous indirect light line can emphasize ceiling geome
 
 Cove lighting should illuminate a surface rather than expose individual LED points. Make a short mock-up of the recess before fixing the final dimensions. The depth required depends on the strip, diffuser, viewing angle and ceiling height. A warm white sample may suit a lounge, while a neutral white sample can be easier to use in a work area. Cove lighting.
 
+### Design three lighting scenes before choosing decorative profiles
+
+In a family lounge, plan general light for cleaning and everyday activity, a softer indirect scene for television viewing, and focused task light where someone reads. In a formal drawing room, use a restrained cove to frame the architecture rather than repeating bright strips around every decorative shape. For an office, prioritize task visibility and glare control over decorative colour effects. A 4 × 5 m room has an 18 m perimeter; lighting only two 5 m sides uses 10 m of nominal strip length before connection and layout allowances. This is a design comparison, not an electrical sizing instruction. Have a qualified electrician verify compatible drivers, circuit capacity, dimming and service access. Test a sample from the seated viewing position before approving the entire ceiling.
+
 ## Make the lighting serviceable
 
 Decide where drivers and controllers will sit before closing the ceiling. They require appropriate ventilation, electrical ratings and access. Ask a qualified electrician to size the power supply and circuit for the actual strip length. Separate general lighting from decorative coves so a family can use the room without switching on every light. Led ceiling designs.

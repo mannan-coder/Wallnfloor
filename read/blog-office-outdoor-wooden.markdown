@@ -36,6 +36,10 @@ Exterior roller covering reference: distinguish shutter systems from fabric outd
 
 A patio shade needs weather-appropriate fabric, fittings and fixings, and any wind limit must come from the manufacturer. Indoor roller blinds are not automatically suitable outdoors. Consider drainage, wind exposure and safe retraction during adverse weather. The system should not obstruct a door or emergency exit, and building or landlord permission may be necessary for external fixings.
 
+### Specify a west-facing office and its adjoining terrace separately
+
+Consider an office with a 3 m wide glazed elevation and an adjoining terrace. Divide the indoor shades according to window mullions and desk positions so one employee can reduce glare without darkening every workstation. A meeting room used for presentations may need a separate opaque layer. On the terrace, specify an exterior-rated shading system with documented wind limits and an appropriate fixing design; do not reuse the indoor specification. Ask who is responsible for retracting the shade during adverse weather and how it is maintained. Compare installed costs per opening, including access equipment, controls and maintenance rather than fabric price alone.
+
 ## Wooden and wood-look Venetian blinds
 
 Tilting slats offers adjustable light and privacy. A wider slat may suit a large window, but a raised blind needs space for the stack. Real timber can respond to moisture and sunlight; wood-look alternatives have their own limitations. Check the weight, headrail and cleaning instructions. Choose cordless or safely secured controls where children can reach the window.
