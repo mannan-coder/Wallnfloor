@@ -90,6 +90,10 @@ The typical workflow is outlined below. The actual sequence depends on the selec
 
 - 04 Close the snag list Walk each room, assign actions and dates, then record the recheck and receive the agreed documents.
 
+## Agree dependencies before setting a completion date
+
+Separate the project into measured scope, material approval, preparation, installation and handover. For example, a floor finish may depend on completed wet work and a suitable dry substrate, while curtain drops depend on the finished floor height. Ask for a written sequence, responsibility for each trade and a process for approving additional work before it starts. [Plan your project requirements](https://www.wallnfloor.com/compare-interior-quotes.html).
+
 ## Interior design inspiration
 
 Explore coordinated interiors and renovation ideas across different spaces.
