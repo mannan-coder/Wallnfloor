@@ -82,7 +82,11 @@ Measure the lift opening and tightest landing before specifying large sheets or 
 
 ### Can I keep existing tiles?
 
+The proposed finish must suit the surface condition, height and moisture level. Check door and balcony clearances before adding thickness.
+
 ### How should I compare access charges?
+
+Ask each bidder to list carrying, lift protection, disposal and out-of-hours work separately.
 
 ## Related design guides
 
