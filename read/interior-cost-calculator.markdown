@@ -50,6 +50,10 @@ A rectangular room with a 9 ft ceiling has 120 sq.ft of floor, 120 sq.ft of ceil
 
 For illustration only, suppose flooring costs PKR 300 per sq.ft and fitting is quoted separately at PKR 6,000. The 132 sq.ft purchase quantity would cost PKR 39,600, bringing this flooring example to PKR 45,600 before extras. These are hypothetical figures, not current Wall & Floor rates or a reproduction of the calculator’s percentage-based installation estimate. Use the actual rates displayed in your estimate or a written supplier quotation.
 
+### Use the quantities with your own local prices
+
+Outside Pakistan, use the material quantities as a starting point rather than converting the PKR estimate into another currency. For flooring, 132 sq ft is approximately 12.26 m². Divide by your selected pack coverage and round up to whole packs. Multiply by your local pack price, then add fitting, preparation, trims, delivery and taxes. Confirm the product’s cutting allowance and installation instructions independently.
+
 ### Check the scope before ordering
 
 Ask whether removal of existing finishes, levelling, moisture treatment, skirting, delivery and disposal are included. For ceilings, confirm framing, lighting cut-outs and electrical work separately. Measure each irregular surface independently and check wallpaper pattern repeat and flooring pack sizes in the dedicated tools. Compare quotations against the same quantities and specifications rather than comparing only the grand totals.
@@ -110,7 +114,6 @@ No. Confirm the selected product, site condition, transport and installation sco
 
 Share your room measurements, selected finishes and estimate with our team. We can help confirm material quantities, installation scope and a project-specific quotation.
 
-Advertisement
 
 [Enter measurements for an interactive estimate](https://www.wallnfloor.com/interior-cost-calculator.html). Prices are indicative. Confirm material, fitting and delivery costs before ordering.
 

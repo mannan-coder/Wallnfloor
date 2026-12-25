@@ -22,6 +22,8 @@ We bring together decorative wall finishes, flooring, window treatments, ceiling
 
 Our showroom on Adyala Road is a place to discuss your ideas, compare material samples and work through practical questions about measuring, preparation and fitting. Bring a room sketch, a close-up of the existing surface and a photo of the full wall. Ask which parts of a quotation depend on a site visit. Room measurement guide .
 
+Our measurement and material guides are useful even if you live outside Pakistan or buy from another supplier. Start with the room measurement guide, compare the material’s intended use and installation requirements, and use your own supplier’s prices. Our showroom services and PKR estimates remain local to Pakistan.
+
 WallnFloor Team’s Writer is our shared editorial byline. Our team explains product choices, room measurements and fitting questions from the perspective of a local supplier. We sell the finishes we discuss. Read our standards or browse the design gallery .
 
 Shop # 1, Ashraf Plaza, opposite Meezan Bank, Adyala Road, Rawalpindi. 0300-2444460 · info@wallnfloor.com

@@ -54,6 +54,14 @@ A net surface area does not always predict the number of pieces required. For ex
 
 If the selected pattern requires a 3.4 m cut per drop, the same roll supplies only two full drops and the order rises to four rolls. Confirm the actual repeat, match direction and usable roll length with the supplier. Keep offcuts separate from full-length stock when planning another wall.
 
+## Plan quantities in metric or imperial units
+
+For a 4 m × 3 m room with a 2.5 m ceiling, the floor and ceiling each measure 12 m², the perimeter is 14 m and gross wall area is 35 m². A 0.9 m × 2.1 m doorway reduces net wall area to 33.11 m², but wallpaper still needs a separate drop layout.
+
+With a provisional 10% floor cutting allowance, purchase area is 13.2 m². If a pack covers 1.8 m², round up to eight packs (14.4 m²). To compare a supplier quoting in square feet, multiply square metres by 10.7639: 12 m² is about 129.17 sq ft. Keep the original dimensions and round only at the stock-order stage.
+
+For a local budget in any currency, multiply eight packs by the supplier’s pack price, then add preparation, labour, trims, delivery and applicable taxes. Use local product instructions and building requirements; the PKR estimates on this website are not international price quotations.
+
 ## Frequently asked questions
 
 ### Can I measure from an estate agent’s plan?
