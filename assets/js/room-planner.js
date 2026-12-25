@@ -11,5 +11,5 @@ add("h3",room+" · "+get("style").value);add("p",advice[room]+" Palette: "+palet
 add("h4","Suggested budget allocation");const shares=rent?[["Rugs and reversible finishes",.25],["Textiles",.25],["Lighting and movable decor",.25],["Delivery and fitting",.15]]:[["Floor finishes",.35],["Wall finishes",.2],["Window textiles",.15],["Labour and delivery",.2]];let used=0;for(const [name,p] of shares){const amount=Math.round(b*p*100)/100;used+=amount;add("p",name+": "+currency+" "+f(amount));}add("p","Contingency: "+currency+" "+f(b-used));add("p",rent?"Obtain permission before permanent changes. Retain sound existing finishes.":"Check substrate, moisture and supplier installation requirements before purchasing.");add("p","These allocations are not quotations. Furniture, structural work and electrical alterations are not included. Compare local supplier prices before committing.");
 const a=document.createElement("a");a.href="interior-cost-calculator.html";a.textContent="Calculate material quantities and costs";result.append(a);
 }
-form.addEventListener("submit",generate);if(get("generate"))get("generate").addEventListener("click",generate);
+form.addEventListener("submit",generate);
 })();
