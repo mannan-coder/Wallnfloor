@@ -80,7 +80,11 @@ Mark power outlets and network points before committing to partitions or desk ru
 
 ### Will wall slats soundproof a meeting room?
 
+They may change reflections inside the room. Speech privacy also depends on doors, partitions, ceilings and services.
+
 ### How do I compare fit-out tenders?
+
+Give every bidder the same seat count, area schedule, access hours and required testing.
 
 ## Related design guides
 
