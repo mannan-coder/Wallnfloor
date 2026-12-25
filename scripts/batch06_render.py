@@ -43,6 +43,12 @@ async def run():
                                 await p.evaluate("window.lucide?.createIcons()")
                                 if await p.locator('[data-lucide]:not(svg)').count():issues.append(key+['unrendered icons',data['icons']])
                             if f=='index.html' and document_fetches:issues.append(key+['redundant homepage fetch',document_fetches])
+                            if f=='index.html':
+                                for section in ['wallpapers','wall-panels','wall-blinds','ceiling','moulding','flooring','curtains','turnkey']:
+                                    target=p.locator('#'+section).first
+                                    await target.scroll_into_view_if_needed(timeout=10000)
+                                    await p.wait_for_function('(id)=>{const e=document.getElementById(id);return e && Number(getComputedStyle(e).opacity)>0.9}',arg=section,timeout=5000)
+                                await p.evaluate('window.scrollTo(0,0)')
                             if errors:issues.append(key+['page errors',errors[:4]])
                             if missing:issues.append(key+['missing local resources',missing[:6]])
                             results.append(key)
