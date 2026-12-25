@@ -80,6 +80,10 @@ The typical workflow is outlined below. The actual sequence depends on the selec
 
 - 04 Inspect the finish Review corner lines and joint filling before the final coat. Record the profile code and paint sheen.
 
+## Plan frame cuts before buying profiles
+
+An illustrative rectangular frame measuring 1.2 m by 0.8 m along its outer edges requires 4 m of profile before cutting losses. Two identical frames require 8 m. Actual stock quantities depend on available lengths, mitre cuts and profile orientation. Mark sockets and furniture positions before approving the frame layout. [Plan your project requirements](https://www.wallnfloor.com/moulding-calculator.html).
+
 ## Moulding and trim inspiration
 
 Explore frame layouts and finishing details for different interiors.
