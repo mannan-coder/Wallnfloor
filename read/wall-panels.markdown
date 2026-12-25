@@ -128,9 +128,15 @@ Useful answers before you choose a material or arrange a consultation.
 
 ### How many fluted profiles cover 3.2 m?
 
+At 160 mm of installed cover, count 20 vertical runs before cuts. Check stock length against wall height and how both ends will finish.
+
 ### Can I use marble-look sheets on the floor?
 
+The sheets in this collection are decorative wall finishes. A traffic surface needs a floor-rated product and suitable slip and wear data.
+
 ### Can panels go inside a shower?
+
+Require documentation for the complete wet-area assembly, joints and penetrations. If approval is missing, keep the decorative sheet outside the wet zone.
 
 ## Wall panel design guides
 
