@@ -82,7 +82,11 @@ Check whether schedules still run without internet and who can invite another ho
 
 ### Does the app work without internet?
 
+Some functions may be local while remote access depends on a service. Test both cases on the offered model.
+
 ### Can two people control the same track?
+
+Use the platform’s household sharing feature where available. Check permissions before accepting the installation.
 
 ## Related design guides
 
