@@ -82,7 +82,11 @@ Tape the bed footprint on the floor and open every wardrobe door before fixing s
 
 ### Should the wall match the mattress width?
 
+Use the full bed frame, tables and visible wall as references. The mattress alone can make the panel too narrow.
+
 ### Which floor suits a bedroom?
+
+Compare barefoot comfort, cleaning, noise and floor height at the door with the rest of the house.
 
 ## Related design guides
 
