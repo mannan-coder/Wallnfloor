@@ -76,7 +76,11 @@ Photograph the surface before buying supplies. Loose paint and uneven floors aff
 
 ### Can I book labour only?
 
+Ask for confirmation against the actual material and location. Identify who supplies adhesive, profiles, fasteners and access equipment.
+
 ### Who handles a faulty product?
+
+Record the seller’s material cover and the installer’s workmanship terms separately before fitting.
 
 ## Related design guides
 
