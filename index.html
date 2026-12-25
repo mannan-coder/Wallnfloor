@@ -401,6 +401,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     .wf-get-quote-btn { display: inline-flex; }
     /* Category sections */
     .wf-cat-section { height: 100vh; }
+    @supports (content-visibility: auto) {
+      .wf-cat-section { content-visibility: auto; }
+    }
     /* Section inner content */
     .wf-cat-content { padding-block: 4rem 2rem; }
     /* Section h2 */
