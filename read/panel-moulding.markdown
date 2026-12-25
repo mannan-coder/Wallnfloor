@@ -84,7 +84,11 @@ Set the rail height against the back of a chair before dividing the wall into pa
 
 ### Do I deduct a door?
 
+Break the run at the casing and calculate the two remaining sections separately.
+
 ### Can I use wallpaper inside the frame?
+
+Agree the paper boundary and the finishing order so the seam stays clean.
 
 ## Related design guides
 
