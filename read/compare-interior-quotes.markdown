@@ -46,6 +46,12 @@ Share your area, preferred finish, approximate sizes, floor level and intended s
 
 Before paying a deposit, confirm the final measured sizes, product code and batch, quote validity, installation date, exclusions and payment stages. Ask for the relevant material warranty and review our workmanship terms . Keep the signed scope and a labelled spare after handover.
 
+## Compare the handover obligations, not just the price
+
+Use the same acceptance checklist for both quotations: approved sample code, surface preparation, edge and joint finish, protection of existing furniture, removal of waste and responsibility for defects. Ask each supplier to identify which items are included and which require a separate agreement.
+
+For example, if one quote excludes a hypothetical PKR 3,000 waste-removal charge and another includes it, add that amount to the first quote before comparing. Do not treat this illustration as a current market rate. Record who will approve the finished work and what evidence is needed before the final payment.
+
 ## Frequently asked questions
 
 ### Can I start without final dimensions?
