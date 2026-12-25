@@ -83,8 +83,7 @@ def detailed_audit():
             if visible: findings.append({'page':name,'issue':'missing Markdown alternate'})
             continue
         markdown=md.read_text(encoding='utf-8')
-        headings=list(re.finditer(r'^#{2,6}\s+(.+)
-,markdown,re.M))
+        headings=list(re.finditer(r'^#{2,6}\s+(.+)$',markdown,re.M))
         for q,answers in visible.items():
             for i,h in enumerate(headings):
                 if norm(h.group(1))!=q: continue
