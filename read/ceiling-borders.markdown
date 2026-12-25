@@ -88,7 +88,11 @@ Mark the curtain pocket before setting out the border. Keep the visible width ev
 
 ### Can I hide lighting behind a plain border?
 
+Use a profile designed for the light source, clearances and access. A decorative lip alone may be unsuitable.
+
 ### How is this different from ceiling moulding?
+
+This page covers the perimeter junction. Ceiling moulding also covers applied outlines and decorative panels.
 
 ## Related design guides
 
