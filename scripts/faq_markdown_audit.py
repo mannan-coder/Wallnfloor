@@ -20,7 +20,11 @@ def main():
         if not pairs: continue
         pages+=1
         headings=list(re.finditer(r'^#{2,6}\s+(.+)$',markdown,re.M))
+        seen=set()
         for q,a in pairs:
+            key=norm(q)
+            if key in seen: continue
+            seen.add(key)
             questions+=1
             hits=[i for i,h in enumerate(headings) if norm(h.group(1))==norm(q)]
             if not hits:
