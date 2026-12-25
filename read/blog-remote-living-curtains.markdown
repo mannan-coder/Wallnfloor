@@ -66,6 +66,10 @@ For many households, a simple wireless remote is enough. It works well for guest
 
 In areas where electricity interruptions occur, decide how you want the curtains to behave when power is unavailable. A battery-powered system is not the same thing as a mains-powered motor with battery backup. Some systems offer a manual override, but not all do. Ask to see the exact model demonstrated before choosing. Our voice and app-controlled curtain guide covers smart control options in more detail.
 
+### Plan the opening direction around your furniture
+
+For a 3.2 m lounge track, a centre-opening pair nominally divides the span into two 1.6 m fields. If a bookcase occupies one end, a one-way opening may be more practical, provided the supplier confirms the required stack space and track configuration. Mark the sofa, window handles and cabinet doors on a measured elevation. Ask for the actual gathered width of the chosen heading before ordering; it cannot be calculated reliably from track width alone. A physical handset near the seating area may be more useful than a costly connected system for a single window.
+
 ## Living room curtain fabrics and styles
 
 Full-height curtains tend to make a living room feel more cohesive, particularly when the track is mounted close to the ceiling. In a modern lounge with neutral furniture, a soft oatmeal or warm grey fabric can add texture without competing with the wall finishes. A formal drawing room may suit a richer fabric and a more structured pleat.

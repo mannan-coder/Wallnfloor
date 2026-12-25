@@ -82,6 +82,10 @@ Ask for fabric, lining, tailoring, track, motor, brackets, controls, wiring and 
 
 Use the calculator to estimate curtain quantities and cost before requesting separate hardware and installation quotations.
 
+### Choose which windows deserve the automation budget
+
+Imagine a home with four windows: a high stairwell window, a wide lounge opening, a bedroom window and an easily reached kitchen window. Prioritize the high window and heavy lounge drapes for motorization; retain manual operation elsewhere if it meets the household's needs. For a dual-layer lounge, price a motor for the outer drapes and a manual sheer separately from two powered tracks. Compare the installed cost including power, hub and future servicing, not just the motor price. A staged purchase also lets you verify noise and controls before expanding to other rooms.
+
 ## Example: a six-foot track with a lined curtain
 
 A 6 ft track with 2× fullness requires 12 ft of gathered fabric width before hems and matching. With a usable fabric width of 4 ft, three full-width drops provide that width. A 9 ft finished drop plus a total 0.5 ft hem allowance requires 9.5 ft per drop, or 28.5 running ft of 4 ft wide cloth before any repeat allowance. Lining and a separate sheer layer need their own calculations. The motor must be selected using actual moving weight and track layout, not merely the fabric area. Estimate curtain quantities and cost .

@@ -102,6 +102,10 @@ As an example, a 3-metre track with a specified fullness of 2 would require abou
 
 When comparing quotes in Pakistan, ask for fabric and lining, stitching, tracks and accessories, installation and optional motorization as separate items. A cheaper fabric price may not mean a cheaper completed installation. The interior cost calculator is useful for preliminary planning, but a measured quotation is the right basis for ordering. Current supplier rates should be confirmed.
 
+### A hotel-inspired bedroom on three different budgets
+
+For a modest refresh, retain a sound track and choose a lined fabric close to the wall colour. For a mid-range renovation, use separate sheer and opaque layers with a ceiling-height installation if the mounting surface and clearances permit. For a premium suite, consider independent motorized tracks, accessible service points and a carefully designed recess. Spend first on privacy and the fit of the curtain edges rather than electronics. In a rental, obtain permission before changing fixings. In a guest room, ensure visitors can operate the curtains without an account or smartphone.
+
 ## Why hotel bedrooms feel calm
 
 Before choosing fabric, photograph the window wall with the bed and bedside furniture in place. Mark the proposed track ends with removable tape and check whether the open curtain stack would cover a bedside socket, wardrobe door or air-conditioner controls. In a rented bedroom, confirm permission for ceiling fixings before ordering a concealed track. Use the curtain style comparison to compare heading styles once the available clearance is known.
