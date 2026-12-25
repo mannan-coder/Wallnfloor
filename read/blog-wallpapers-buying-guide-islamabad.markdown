@@ -10,6 +10,14 @@ A beautiful sample can look completely different on your wall. Learn to compare 
 
 - Calculate usable drops, not just the advertised area per roll.
 
+## Choose wallpaper by the light and purpose of the room
+
+In a formal drawing room, a restrained metallic accent can catch evening light and complement brass or timber furniture. Test a full repeat beside the sofa: a reflective finish may exaggerate uneven walls. In a small north-facing bedroom, a light, low-contrast texture can keep the wall visually quiet without relying on a busy print. For a children's room or hallway, prioritize documented cleanability over a delicate finish. A non-woven backing describes construction, not necessarily the washability of the decorative surface.
+
+## Adapt the finish to your climate and wall condition
+
+In humid coastal homes, first investigate condensation, leaks and ventilation. Wallpaper is not a treatment for dampness. In dry climates, inspect cracks and dusty plaster before applying adhesive. For rented homes, obtain permission and test removable products on the actual paint; removal without damage is not guaranteed. These checks apply internationally, even though the price examples later in this guide are Pakistani estimates.
+
 ## Metallic wallpaper for a formal drawing room
 
 Metallic wallpaper is at its best when it catches a little light, not when it competes with every other finish in a room. Champagne, pewter and bronze tones can work beautifully behind a sofa, especially alongside muted upholstery and warm wall lights. A small pattern may feel calmer than a large, highly reflective motif.

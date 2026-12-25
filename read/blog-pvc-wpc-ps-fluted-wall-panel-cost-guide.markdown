@@ -34,6 +34,14 @@ Understand what the material names really tell you, how to choose by room and ho
 
 - Frequently asked questions
 
+## Match the panel to the wall's daily use
+
+A drawing-room feature wall can prioritize proportion, shadow lines and a refined finish. A family TV wall also needs cable access, ventilation and secure mounting into a suitable structure rather than decorative cladding alone. In a hallway, consider impact resistance and cleanability at shoulder and bag height. For kitchens or bathrooms, only shortlist systems explicitly approved for the expected moisture and temperature conditions. PVC, WPC, PS and PU labels alone do not establish fire performance, waterproofing or load capacity.
+
+## Spend more where the specification solves a real problem
+
+A premium fluted finish may be worthwhile in a focal wall viewed at close range if the sample shows consistent colour, straight profiles and neat joints. In a low-visibility area, a simpler finish may offer better value. Compare the cost of corner trims, substrate preparation and fitting as well as panels. For commercial interiors, obtain applicable fire and smoke classification documents and check local building requirements before purchase.
+
 ## Decide which wall needs a panel
 
 A TV wall, narrow hallway or bedhead can benefit from a defined surface. Draw the layout around doors, sockets and furniture before choosing the panel width. A sample may look different once repeated across an entire wall. Consider how cut edges, corners and transitions will be finished.

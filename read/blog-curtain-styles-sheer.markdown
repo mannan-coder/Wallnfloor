@@ -14,6 +14,14 @@ Room-design images are AI-generated inspiration, not photographs of completed Wa
 
 Start with the window you use most. In a family lounge, the priority might be glare on the television; in a bedroom, it might be light creeping in at sunrise. The same fabric will not necessarily solve both problems. Curtain style is really a combination of fabric, the way the top is sewn (the heading), the hanging hardware and the amount of material you use.
 
+## Choose curtains for the way each room is used
+
+A formal drawing room can use a sheer layer to soften daylight and a decorative outer curtain to frame the window. In a family lounge facing the afternoon sun, consider adjustable shading to reduce glare on screens; a sheer alone may not provide sufficient control. Bedrooms benefit from blackout lining when sleep schedules require darkness, but edge gaps and track position affect the result. In a kitchen, a suitable washable blind may be easier to manage than long fabric near work surfaces. Keep all window treatments clear of heat sources.
+
+## Balance privacy, climate and window proportions
+
+A street-facing ground-floor room needs privacy after dark, when illuminated interiors may be visible through sheers. In a hot sunny climate, compare solar-control options and fabric fade resistance; in a cold climate, lined curtains may improve perceived comfort but should not obstruct heaters or trap persistent condensation. A track mounted higher and wider than the opening can visually enlarge a window if wall space allows. Measure actual clearance before ordering, especially around radiators, handles and furniture.
+
 ## Sheer and blackout curtains: a better way to layer light
 
 Sheer curtains filter daylight rather than block it. Voile has a light, open appearance; a linen-look sheer has more visible texture and can make a simple room feel warmer. Either can work well on a large living-room window where you want daylight but not the harsh contrast of direct sun. The more transparent the weave, the less privacy it generally offers.

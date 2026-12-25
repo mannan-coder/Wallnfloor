@@ -4,6 +4,14 @@
 
 Rolling chairs, visitors, cleaning and installation downtime matter as much as appearance. Compare the options through the actual needs of an office.
 
+## Specify flooring by office zone, not by a single material name
+
+A reception area needs a welcoming finish that tolerates grit from outdoor shoes; a meeting room may prioritize quieter footfall and a formal wood appearance. At open-plan desks, repeated castor movement and concentrated furniture loads become more important. A pantry needs a system documented for expected spills and cleaning. Commercial-rated laminate may suit dry meeting rooms, while suitable SPC or commercial LVT may be worth comparing for circulation routes. Ask for evidence of intended-use and castor-chair performance rather than assuming a residential warranty covers an office.
+
+## Consider the cost of closing a work area
+
+A cheaper floor can become expensive if a repair requires moving desks and interrupting work. Compare whether individual planks can be replaced, how much matching stock can be retained and whether installation can be phased. For example, two hypothetical quotations differing by 10% in material price may reverse order once levelling, furniture relocation and downtime are included. Record these costs separately rather than inventing a universal lifespan.
+
 ## Begin with the traffic pattern
 
 An office reception, boardroom and pantry have different wear patterns. Mark entrances, rolling-chair workstations, cleaning routes and wet areas on a floor plan. Ask the building manager about slab condition and working hours. A single continuous design may look attractive but different zones may need different specifications. Use transition profiles where systems or floor heights change.
