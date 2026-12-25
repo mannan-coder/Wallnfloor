@@ -86,7 +86,11 @@ Hold a short profile against the highest cabinet door and check that the door cl
 
 ### Can I follow a slightly uneven wall?
 
+Agree a straight reference line and inspect where the offset changes most.
+
 ### Does the outline include the perimeter cornice?
+
+List them separately on the quote. They have different profiles and measured lengths.
 
 ## Related design guides
 
