@@ -84,7 +84,11 @@ Compare the stock length with the ceiling span to locate any end joints before f
 
 ### Does PVC stop roof leaks?
 
+A washable panel does not repair the waterproof layer above it. Fix leaks before closing the ceiling.
+
 ### Will the joints look seamless?
+
+Many planks retain a fine visible groove. Approve two interlocked samples in the intended light.
 
 ## Related design guides
 
