@@ -48,6 +48,12 @@ For curtains, add the proposed track position and where the fabric will collect 
 
 Attach the sketch and one full view of each wall. Take down personal documents and avoid including people in the photographs. Arrange a final site check before custom cutting. Next, use the Buyer’s Guide .
 
+## Check the cutting layout before ordering
+
+A net surface area does not always predict the number of pieces required. For example, a hypothetical 3.1 m wide wall with a 2.6 m height needs 7 vertical drops of 0.53 m wide wallpaper. If a 10 m roll allows three full drops after trimming, the order needs three rolls before any pattern-repeat adjustment.
+
+If the selected pattern requires a 3.4 m cut per drop, the same roll supplies only two full drops and the order rises to four rolls. Confirm the actual repeat, match direction and usable roll length with the supplier. Keep offcuts separate from full-length stock when planning another wall.
+
 ## Frequently asked questions
 
 ### Can I measure from an estate agent’s plan?
