@@ -82,7 +82,11 @@ Confirm exposure limits and the mounting surface before selecting exterior hardw
 
 ### Can I leave the blind down during a storm?
 
+Follow the exact wind limits and storage instructions. A weather-resistant fabric alone cannot establish a safe operating limit.
+
 ### Will it turn a balcony into a dry room?
+
+A screen can reduce exposure. Rain can still pass around the edges and through open mesh.
 
 ## Related design guides
 
