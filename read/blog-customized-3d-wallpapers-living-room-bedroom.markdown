@@ -50,6 +50,10 @@ Paper, non-woven and coated substrates vary in installation method, durability a
 
 In a living room, a wide composition can sit behind a low sofa. In a bedroom, avoid putting the most important part of the artwork below the headboard. Offices often need restrained patterns that do not compete with screens and signage. Test the palette against existing flooring and upholstery. Customized wall artwork.
 
+### Check the visible artwork rather than the total printed area
+
+A 3.6 m wide and 2.5 m high bedroom wall has 9 m² of gross area. A centred headboard measuring 1.8 m wide and 1.2 m high obscures approximately 2.16 m² of that wall if it sits flush against it. Keep the focal motif above or beside the headboard on the print proof; do not automatically deduct the hidden area from the order because the mural may need continuous panels. In a lounge, repeat this exercise with the sofa and artwork viewing position. Ask the printer to confirm crop, seam positions, bleed and artwork usage rights before approving production.
+
 ## Prepare the wall and agree installation details
 
 Check for uneven plaster, loose paint and moisture. Repair active leaks and follow product-specific preparation and adhesive instructions. Measure several points if walls are out of square. Confirm panel order, seam placement and the installer’s plan for corners and sockets. Installation and preparation services.

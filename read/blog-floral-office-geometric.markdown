@@ -56,6 +56,10 @@ For meeting rooms and reception areas, compare the wallpaper with signage, scree
 
 For shared workspaces, compare office wallpapers by cleanability and glare under task lighting.
 
+### Coordinate patterns across adjoining residential and commercial spaces
+
+In an open-plan home, a large botanical motif behind the dining table can define that zone while a quiet textured wall behind the sofa avoids visual competition. In a formal reception, align a geometric pattern with the desk and signage, checking where the repeat meets the ceiling. In a meeting room used for video calls, inspect the pattern through the actual camera because fine repeating lines may create distracting visual artifacts. Compare cleaning and applicable fire documentation for commercial use. Use the [wallpaper calculator](wallpaper-calculator.html) for initial quantities, then confirm repeat and batch requirements with the supplier.
+
 ## Calculate quantities before buying
 
 For a wall 12 ft wide and 9 ft high, a 53 cm wide roll needs about seven full drops across the wall. With a 10 m roll and 64 cm straight repeat, allowing 10 cm for trimming gives a rounded drop length of 3.2 m. Three drops fit per roll, so at least three rolls are needed before considering mistakes or special matching. A half-drop pattern or an uneven wall changes the calculation. Confirm the batch and roll size with the supplier.

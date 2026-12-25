@@ -70,6 +70,10 @@ Record roll width, length, repeat and the number of usable drops. A cheaper roll
 
 Record wall dimensions and pattern repeat before using the calculator to estimate wallpaper rolls and installation costs.
 
+### Budget for a room that changes as a child grows
+
+For a 3 by 4 m bedroom, consider a single 3 m wide accent wall rather than covering the full 14 m perimeter. At 2.5 m height this is 7.5 m² versus 35 m² gross wall area before openings. The difference is not a direct roll or cost saving because pattern repeat, usable roll dimensions and preparation vary. Choose a documented cleanable finish near the play area and a quieter pattern behind the bed. Keep delicate suede-effect or grasscloth surfaces for lower-contact spaces. Ask about emissions, adhesive suitability and care instructions for the exact product, and retain a spare matching roll if practical.
+
 ## Prepare the wall before decorating
 
 Wallpaper cannot repair leaks or loose plaster. Deal with the moisture source, allow the wall to dry and follow the chosen system's preparation instructions. For a children's room, agree ventilation and safe access during installation. Keep the supplier's care guide after handover.

@@ -32,6 +32,10 @@ List essential repairs, service changes and decorative purchases separately. Com
 
 Build a room-by-room renovation estimate before buying new finishes. If the budget is tight, ask our team which repairs or material upgrades should take priority.
 
+### Make a whole-room design brief before shopping
+
+For a family lounge with a serviceable tiled floor and dated walls, retain the floor if it is sound, select a warm wall colour against the existing tile, then coordinate curtains and one focal surface. In a formal drawing room, prioritize upholstery, a restrained feature wall and lighting rather than repeating the same texture everywhere. For a rented apartment, favor reversible changes with landlord permission. Allocate the first part of the budget to repairs and essential lighting, then compare decorative upgrades using local installed quotations. The [interior cost calculator](interior-cost-calculator.html) can help organize preliminary quantities.
+
 ## Choose a style based on daily life
 
 ### Warm minimalism

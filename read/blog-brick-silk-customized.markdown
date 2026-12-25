@@ -58,6 +58,10 @@ Remove loose paint and resolve leaks or seepage before installation. A wall shou
 
 For repeat-pattern rolls, calculate full-length drops from the roll width and usable length, allowing for the repeat and trimming. For a custom mural, confirm the supplier's printable panel width and total print dimensions. Include preparation, adhesive and installation in the quote. Estimate wallpaper rolls and installation costs.
 
+### Compare a printed effect with a physical finish before committing
+
+For a 3 m wide by 2.5 m high feature wall, compare 7.5 m² of printed stone-effect wallpaper with a decorative sheet or real stone installation using separate installed quotations. Wallpaper may offer a visual refresh with a relatively thin build-up, but it does not reproduce stone's depth, impact or heat characteristics. In a formal lounge, silk-effect wallpaper can complement soft lighting; in a narrow passage, inspect the finish for scuff visibility and documented cleaning limits. For a custom mural, include proofing, artwork rights and trimming. For repeat-pattern rolls, include full drops and repeat waste. Compare [marble-effect wall panels](blog-waterproof-pvc-wpc-marble.html) if a sheet finish better suits the room.
+
 ## Choose the finish for daily use
 
 A busy hallway may require a cleanable finish, while a quiet bedroom can accommodate a more delicate texture. Ask for cleaning instructions and retain spare material from the same batch where practical. Compare samples in your room before committing to a large order. Contact the interior team.
