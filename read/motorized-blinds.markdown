@@ -84,7 +84,11 @@ Verify the motor rating against the fabric weight and drop, especially on wide s
 
 ### Can an existing roller be upgraded?
 
+The tube diameter, brackets, weight and clearance determine compatibility. Ask for a parts list before replacing the complete blind.
+
 ### What if Wi-Fi fails?
+
+A directly paired remote may still work. Test the actual controls with the router disconnected.
 
 ## Related design guides
 
