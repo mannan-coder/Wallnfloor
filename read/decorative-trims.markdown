@@ -86,7 +86,11 @@ Compare trim depth with both finished surfaces, including adhesive and backing.
 
 ### Can a trim cover a moving joint?
 
+Only where the detail allows the expected movement. Ask the supplier for a compatible transition.
+
 ### Which width looks best?
+
+Start with the narrowest profile that covers the edge cleanly and compare one size wider on the wall.
 
 ## Related design guides
 
