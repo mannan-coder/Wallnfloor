@@ -86,7 +86,11 @@ View two full widths together. Natural fibres can vary even within a single batc
 
 ### Can natural fibre look completely uniform?
 
+Small shade and texture differences are normal. A printed alternative may suit a very uniform brief.
+
 ### Is jute a good choice beside a sink?
+
+A washable finish rated for the exposure is usually easier to maintain there.
 
 ## Related design guides
 
