@@ -82,7 +82,11 @@ Test a fabric sample when glare is strongest and compare the view through it fro
 
 ### Does every office blind carry a fire certificate?
 
+Confirm the specific fabric reference, test standard and report with the building manager before purchase.
+
 ### How do we avoid darkening the whole office?
+
+Divide the glazing by orientation and allow separate control of the bays that receive direct sun.
 
 ## Related design guides
 
