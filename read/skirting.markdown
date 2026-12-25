@@ -86,7 +86,11 @@ Subtract door openings from the room perimeter and count external returns separa
 
 ### Does skirting sit over a floating floor?
 
+Follow the flooring system detail so the edge stays covered while movement remains possible.
+
 ### Can new skirting cover an old paint mark?
+
+Measure the highest mark along the wall and compare it with a full-height sample.
 
 ## Related design guides
 
