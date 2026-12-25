@@ -131,8 +131,22 @@ jobs:
           name: lighthouse-reports
           path: final-lighthouse/
 
-  release:
+  adsense-reassessment:
     needs: [source-and-package, browser, lighthouse]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/pre_release_adsense.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pre-release-adsense-review
+          path: pre-release-adsense.json
+  release:
+    needs: [source-and-package, browser, lighthouse, adsense-reassessment]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
