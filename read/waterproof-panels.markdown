@@ -86,7 +86,11 @@ Identify the source of moisture first. Surface panels cannot resolve a leaking p
 
 ### Can panels cure rising damp?
 
+Covering the mark can conceal continuing damage. Address the cause first and confirm the base is suitable.
+
 ### Is a splashback suitable for a shower?
+
+Only if the entire installation has documented approval for that exposure. Ask to see the junction details and exclusions.
 
 ## Related design guides
 
