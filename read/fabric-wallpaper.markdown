@@ -80,7 +80,11 @@ Check the hanging instructions for orientation and test a spare piece for paste 
 
 ### Will seams disappear?
 
+Natural textiles can show panel edges even with careful fitting. Approve a paired sample first.
+
 ### Can I hang fabric in a humid room?
+
+Confirm room conditions and manufacturer limits. Resolve condensation before considering a textile finish.
 
 ## Related design guides
 
