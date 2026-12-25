@@ -96,6 +96,10 @@ The typical workflow is outlined below. The actual sequence depends on the selec
 
 - 04 Review the finish Check joins, corners and trimming. Save a batch label and an unused piece for future patches.
 
+## Compare usable drops rather than roll prices
+
+A hypothetical 10 m roll gives three 3 m drops, but only two 3.6 m drops. A larger pattern repeat can therefore change the order even when roll widths and prices are identical. Confirm the actual repeat and trim allowance, and ask whether spare rolls from the same batch can be reserved. [Plan your quantities and measurements](https://www.wallnfloor.com/room-measurement-guide.html).
+
 ## See wallpaper in real-room settings
 
 Explore the scale, colour and texture of different wall finishes.
