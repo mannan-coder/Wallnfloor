@@ -76,7 +76,11 @@ Choose a decision for the first meeting, such as a floor finish or a furniture l
 
 ### Do I need a finished floor plan?
 
+A hand sketch with wall lengths and openings is enough to start a conversation. Made-to-measure items require a confirmed site measure.
+
 ### Does the consultation include a 3D design?
+
+Confirm drawings, revision limits and fees when arranging the meeting. A measurement visit and a full design commission have different scopes.
 
 ## Related design guides
 
