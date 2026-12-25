@@ -84,7 +84,11 @@ Mock up one short length to check the light spread and leave access to the drive
 
 ### Can I add a cove to an existing ceiling?
 
+Check the available depth and access for supporting and servicing the system. A surface profile may suit a shallow room.
+
 ### Why do two similar strips look different?
+
+Output, optical cover, offset and paint colour all influence the reflection. Compare them on the proposed finish.
 
 ## Related design guides
 
