@@ -86,7 +86,11 @@ Read the roll label for the pasting method and check whether dark wall repairs s
 
 ### Will it strip off in one piece?
 
+Removal depends on the backing and wall preparation. Look for the specific stripping symbol on the label.
+
 ### Is non-woven always washable?
+
+The finish controls cleanability. Two rolls with similar backing can have different care grades.
 
 ## Related design guides
 
