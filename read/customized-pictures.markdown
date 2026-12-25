@@ -76,6 +76,10 @@ Request a print-size detail from the original image. A phone preview can hide so
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Approve a print proof at the intended scale
+
+A family photograph for a bedroom and a panoramic image for a reception require different crops and viewing distances. Ask the printer to assess the source image at the intended print dimensions, including colour and visible detail. Mark furniture, sockets and seams on the proof. Confirm artwork permissions and whether reprinting a damaged panel is possible. Read the [related design and buying guide](blog-customized-3d-wallpapers-living-room-bedroom.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can a portrait fill a wide wall?

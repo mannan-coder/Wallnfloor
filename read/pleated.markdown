@@ -84,6 +84,10 @@ Ask for the finished heading width as well as the flat fabric width when compari
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose pleat structure for the room proportions
+
+A formal drawing room can suit structured pleats with generous stack space, while a compact bedroom may need a less bulky heading. Compare fabric weight, lining and track capacity. A 3 m track at an illustrative fullness ratio of 2 requires 6 m of flat finished fabric width before seams, hems and pattern matching. Confirm the actual heading specification with the maker. Read the [related design and buying guide](blog-curtain-styles-sheer.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I use a large floral print?

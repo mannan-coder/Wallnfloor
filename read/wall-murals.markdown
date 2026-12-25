@@ -76,6 +76,10 @@ Mark the finished crop on the wall and confirm bleed on each side with the print
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Plan the artwork around the occupied room
+
+For a lounge mural, mark the sofa and viewing axis on the artwork proof; for a bedroom, keep the focal motif above the headboard. A 3.6 by 2.5 m wall has 9 m² gross area, but the printer may require additional trimming allowance. Approve panel divisions, colour proof and image rights before production. Do not deduct furniture-covered areas automatically. Read the [related design and buying guide](blog-customized-3d-wallpapers-living-room-bedroom.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can a mural continue around a corner?

@@ -82,6 +82,10 @@ Check privacy after dark with the room lights on before choosing a single sheer 
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Use sheers for daylight rather than guaranteed privacy
+
+In a formal drawing room, sheers can soften daylight and complement a separate decorative curtain. In a street-facing bedroom, test visibility after dark with indoor lights on and add an opaque layer where privacy matters. Compare fabric transparency, fullness and cleaning instructions. For a double track, check available recess depth and stack space before ordering. Read the [related design and buying guide](blog-curtain-styles-sheer.html) for further planning.
+
 ## Frequently asked questions
 
 ### Will sheers hide the room at night?

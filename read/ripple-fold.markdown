@@ -82,6 +82,10 @@ Use a sample carrier spacing to test the fold depth against handles and the back
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Plan a continuous wave around the window and furniture
+
+Ripple-fold curtains can complement a modern lounge with broad glazing and a simple ceiling track. Check whether the carrier spacing and fabric heading are compatible, and allow room for the open stack. In a narrow bedroom, verify that the curtain does not interfere with bedside furniture. Compare a full-size hanging sample rather than judging a flat fabric swatch. Read the [related design and buying guide](blog-curtain-styles-sheer.html) for further planning.
+
 ## Frequently asked questions
 
 ### Will a standard pole create this wave?

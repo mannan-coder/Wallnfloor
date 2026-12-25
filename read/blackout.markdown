@@ -78,6 +78,10 @@ A dense lining blocks light through fabric. Side returns and a covered track add
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Design for darkness at the window edges as well as the cloth
+
+A bedroom used by a shift worker may need stronger light control than a formal lounge. Compare opaque fabric, lining, overlap and compatible track details. Check light leakage above and beside the curtain, and avoid obstructing ventilation or heaters. A blackout label does not guarantee total room darkness. Compare the installed system and care requirements. Read the [related design and buying guide](blog-curtain-styles-sheer.html) for further planning.
+
 ## Frequently asked questions
 
 ### Will a blackout label make the room completely dark?
