@@ -84,7 +84,11 @@ Dry-lay a starter section and inspect triangular cuts at both walls before fixin
 
 ### Can I use spare straight planks?
 
+Only if the product is designed for that pattern. Many ordinary end joints cannot lock into a long edge.
+
 ### How much extra should I buy?
+
+A border, recesses and small rooms affect waste. Ask for a drawn cut plan before accepting a percentage.
 
 ## Related design guides
 
