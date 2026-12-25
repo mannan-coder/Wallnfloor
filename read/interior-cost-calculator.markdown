@@ -42,6 +42,18 @@ Select economy, standard or premium and the categories you want. Cutting allowan
 
 Compare material quantities, rates and installation before requesting a site-specific quote.
 
+### Worked example: a 12 × 10 ft room
+
+A rectangular room with a 9 ft ceiling has 120 sq.ft of floor, 120 sq.ft of ceiling and 396 sq.ft of gross wall area. If all four walls are selected, their perimeter is 44 ft. The combined estimator adds 10% to flooring and trim purchase quantities, giving 132 sq.ft of flooring and 49 ft of trim after rounding up. Ceiling remains 120 sq.ft. Wallpaper is calculated from full-height drops and roll dimensions rather than simply dividing wall area by roll area.
+
+### Separate material and fitting budgets
+
+For illustration only, suppose flooring costs PKR 300 per sq.ft and fitting is quoted separately at PKR 6,000. The 132 sq.ft purchase quantity would cost PKR 39,600, bringing this flooring example to PKR 45,600 before extras. These are hypothetical figures, not current Wall & Floor rates or a reproduction of the calculator’s percentage-based installation estimate. Use the actual rates displayed in your estimate or a written supplier quotation.
+
+### Check the scope before ordering
+
+Ask whether removal of existing finishes, levelling, moisture treatment, skirting, delivery and disposal are included. For ceilings, confirm framing, lighting cut-outs and electrical work separately. Measure each irregular surface independently and check wallpaper pattern repeat and flooring pack sizes in the dedicated tools. Compare quotations against the same quantities and specifications rather than comparing only the grand totals.
+
 ## Explore related calculators
 
 Estimate another finish or combine categories in the complete room estimator.
