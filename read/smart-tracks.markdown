@@ -80,7 +80,11 @@ Confirm the track bend radius and service access before finalising a curved pelm
 
 ### Can a motor fit an existing pelmet?
 
+Check a full-size section including rail, motor, connector and hanging folds. Allow space for servicing.
+
 ### Will a smart track work offline?
+
+A paired remote or wired control may remain available. Test the installed configuration without internet access.
 
 ## Related design guides
 
