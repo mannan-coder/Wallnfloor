@@ -80,7 +80,11 @@ Check movement allowances and ventilation details for the specified timber or ve
 
 ### Can I continue the same timber outdoors?
 
+Check the exterior exposure and fixing approvals. An interior veneer may need a different exterior counterpart.
+
 ### Do slats absorb sound?
+
+The backing, cavity and tested assembly determine acoustic performance. Ask for the full build-up behind any published result.
 
 ## Related design guides
 
