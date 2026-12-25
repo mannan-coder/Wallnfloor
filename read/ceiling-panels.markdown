@@ -84,7 +84,11 @@ Divide the clear span by the usable panel width and balance the two end cuts bef
 
 ### Can I swap a tile without replacing the grid?
 
+Check the actual edge detail, module and thickness. Nominal dimensions alone can be misleading.
+
 ### Should all ceiling panels be painted?
+
+A coating can change the appearance or acoustic behaviour of certain tiles. Use the documented finish.
 
 ## Related design guides
 
