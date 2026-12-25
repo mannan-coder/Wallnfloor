@@ -82,6 +82,10 @@ The typical workflow is outlined below. The actual sequence depends on the selec
 
 - 04 Try each control Operate every blind through its full travel, check clearances and record the fabric and mechanism codes.
 
+## Check recess clearance before choosing a blind
+
+If three recess widths measure 1202, 1196 and 1200 mm, retain all readings rather than ordering from the average. Ask the maker to specify the finished blind width and mechanism deductions. Check projecting handles, bracket depth and whether the fabric width differs from the overall assembly. [Plan your project requirements](https://www.wallnfloor.com/blinds-calculator.html).
+
 ## Window blind inspiration
 
 See how different styles work with interiors and window proportions.
