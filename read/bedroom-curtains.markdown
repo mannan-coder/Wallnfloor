@@ -82,7 +82,11 @@ Mark the bed, side tables and window handles. Thick folds need space behind the 
 
 ### Is one lined curtain enough?
 
+It can suit a room where daytime screening is unnecessary. Overlooked rooms often benefit from two independent layers.
+
 ### Can a long curtain clear a desk?
+
+Try a short blind inside the opening if the desk prevents a free drop.
 
 ## Related design guides
 
