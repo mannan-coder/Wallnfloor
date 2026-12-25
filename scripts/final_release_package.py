@@ -22,6 +22,8 @@ for elem in sitemap.findall('.//'+NS+'loc'):
 if len(set(pages))!=len(pages):
     raise ValueError('Duplicate sitemap URLs')
 root_files=set(pages)|{'404.html','.htaccess','ads.txt','robots.txt','llms.txt','sitemap.xml','image-sitemap.xml','favicon.ico','favicon-16.png','favicon-32.png','gtm-config.js','support.js'}
+# Linked preview pages remain noindex until editorial sign-off.
+root_files |= {'interior-ideas.html','idea-warm-modern-living-room.html','idea-minimalist-bedroom.html','idea-rental-home-office.html'}
 root_files|={p.name for p in ROOT.glob('google*.html')}
 files={ROOT/p for p in root_files}
 # Public Markdown representations and MCP discovery endpoints are part of the release.
