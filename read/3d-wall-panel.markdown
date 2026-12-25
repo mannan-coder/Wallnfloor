@@ -82,7 +82,11 @@ Lay out whole tiles from the centre. A cut through the raised motif can leave an
 
 ### Can relief cover a damp patch?
 
+Find and fix the source first. Gypsum and plant-fibre finishes in particular need suitable dry conditions.
+
 ### Can it be repainted?
+
+Check whether the face is paintable and test a spare tile. Excess coating can soften fine detail.
 
 ## Related design guides
 
