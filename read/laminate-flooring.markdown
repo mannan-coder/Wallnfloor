@@ -82,7 +82,11 @@ Measure the door clearance with a sample plank and underlay stacked together.
 
 ### Does AC5 mean waterproof?
 
+AC describes abrasion resistance. Ask separately about joint protection, time limits for spills and exclusions for appliance leaks.
+
 ### Can I fit a heavy fixed wardrobe over laminate?
+
+Check the floating-floor instructions first. A fixed cabinet can restrain movement, so the floor layout may need to stop at the base.
 
 ## Related design guides
 
