@@ -84,7 +84,11 @@ Tape the sofa and coffee table outlines on the floor. Walk through with the door
 
 ### Do I need a feature on every wall?
 
+One clear focal point often leaves more flexibility for artwork, lamps and furniture changes.
+
 ### Can I refresh the room in stages?
+
+Settle the flooring height and concealed services early, then phase the wall treatment and curtains.
 
 ## Related design guides
 
