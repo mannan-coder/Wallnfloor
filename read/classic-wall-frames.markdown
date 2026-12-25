@@ -84,7 +84,11 @@ Subtract the outer margins and all gaps first. Divide the remaining width by the
 
 ### Can the frame hold a mirror?
 
+The mirror needs independent support suitable for its weight and the background.
+
 ### Why are two frame sizes quoted?
+
+Outside dimensions govern the trim layout. Inside dimensions determine the available display area.
 
 ## Related design guides
 
