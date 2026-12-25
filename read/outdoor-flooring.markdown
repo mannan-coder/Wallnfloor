@@ -84,7 +84,11 @@ Mark drain covers and thresholds. Preserve the fall and leave access for clearin
 
 ### How do I compare outdoor warranties?
 
+Check that the listed application includes uncovered terraces and the actual fixing method. Compare fading and structural cover separately.
+
 ### Can deck tiles level a roof?
+
+The support system has to suit the base and preserve the drainage falls. Ask for a site check where water pools.
 
 ## Related design guides
 
