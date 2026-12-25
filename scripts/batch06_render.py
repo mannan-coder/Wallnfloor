@@ -26,6 +26,8 @@ async def run():
                         p=await ctx.new_page();errors=[];missing=[]
                         p.on('pageerror',lambda e:errors.append(str(e)))
                         p.on('response',lambda r:missing.append(r.url) if r.url.startswith(BASE) and r.status>=400 and not r.url.endswith('favicon.ico') else None)
+                        document_fetches=[]
+                        p.on('request',lambda r:document_fetches.append(r.url) if r.resource_type in ('fetch','xhr') and r.url.split('#')[0]==BASE else None)
                         key=[name,width,f]
                         try:
                             await p.goto(BASE+('' if f=='index.html' else f),wait_until='domcontentloaded',timeout=30000)
@@ -40,6 +42,7 @@ async def run():
                             if data['icons']:
                                 await p.evaluate("window.lucide?.createIcons()")
                                 if await p.locator('[data-lucide]:not(svg)').count():issues.append(key+['unrendered icons',data['icons']])
+                            if f=='index.html' and document_fetches:issues.append(key+['redundant homepage fetch',document_fetches])
                             if errors:issues.append(key+['page errors',errors[:4]])
                             if missing:issues.append(key+['missing local resources',missing[:6]])
                             results.append(key)
