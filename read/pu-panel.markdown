@@ -80,6 +80,10 @@ Arrange several panels on the floor to avoid an obvious repeat in the central ar
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose sculptural relief for a deliberate focal point
+
+In a formal reception, a stone-effect PU relief can create depth under grazing light. In a compact TV lounge, a restrained matte surface may be less distracting. Inspect the seams and exposed corners in a sample installation. Check the product's fire and heat limitations and fixing requirements; a stone-effect finish does not have the structural or thermal properties of natural stone. Read the [related design and buying guide](blog-tv-fluted-pu-panels.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can a decorative panel surround a fireplace?

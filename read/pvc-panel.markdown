@@ -84,6 +84,10 @@ A 10 ft wall takes 15 full strips at 8 inches of usable width. Check the actual 
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Select PVC by the actual exposure
+
+A utility room or kitchen wall may benefit from a documented cleanable PVC finish, provided the product is suitable for the location and heat exposure. In a formal lounge, compare seam visibility and surface sheen with other finishes. Decorative PVC is not a waterproofing assembly; resolve leaks first. Ask for fire documentation, compatible fixing methods and replacement availability. Read the [related design and buying guide](blog-waterproof-pvc-wpc-marble.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can PVC be fitted over tile?

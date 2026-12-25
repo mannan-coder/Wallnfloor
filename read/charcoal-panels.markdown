@@ -80,6 +80,10 @@ Place a full strip against the intended background. A light joint can show throu
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Balance dark finishes with the room's lighting
+
+A charcoal-toned feature can frame a screen or pale furniture in a well-lit lounge. In a small bedroom with limited daylight, consider a narrow accent rather than a full dark wall. Charcoal is not a standardized material composition; request the actual core, coating and cleaning instructions. Do not assume air purification or acoustic performance without relevant evidence. Read the [related design and buying guide](blog-wooden-ps-charcoal-panels.html) for further planning.
+
 ## Frequently asked questions
 
 ### Will charcoal make a small room look smaller?

@@ -78,6 +78,10 @@ Ask to see the sheets together before cutting. A matching colour code does not e
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Compare marble appearance with actual service requirements
+
+A marble-effect sheet can provide a continuous-looking focal surface behind a console or in a dry reception. Check pattern scale, seams and reflections under the actual lighting. Near a vanity or kitchen, verify moisture and heat suitability for the exact assembly; do not substitute decorative sheets for waterproofing or rated splashback systems. Compare installed cost, edge treatment and repairability with tile or natural stone. Read the [related design and buying guide](blog-waterproof-pvc-wpc-marble.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I use these sheets as flooring?

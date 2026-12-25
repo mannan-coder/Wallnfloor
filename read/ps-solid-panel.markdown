@@ -80,6 +80,10 @@ Measure the installed thickness with its backing before choosing a finishing str
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Use decorative PS where its finish suits the room
+
+A decorative PS profile may suit a bedroom accent or formal wall frame. In a busy entrance, compare a documented impact-resistant alternative if the surface will receive frequent knocks. Check density, coating, adhesive compatibility and heat limitations for the exact product. Decorative PS is not structural backing. Compare a complete installed sample rather than price per piece. Read the [related design and buying guide](blog-wooden-ps-charcoal-panels.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can a solid profile carry a shelf?
