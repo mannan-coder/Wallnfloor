@@ -84,7 +84,11 @@ Rotate a sample under the room lights to see whether the metallic pattern change
 
 ### Is every metallic finish non-conductive?
 
+The construction varies. Check the manufacturer’s instructions and have electrical work reviewed by a qualified professional.
+
 ### Can I hide a repaired patch under foil?
+
+A reflective finish can reveal it. Inspect a prepared trial area in the strongest side light.
 
 ## Related design guides
 
