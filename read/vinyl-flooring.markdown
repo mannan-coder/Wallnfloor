@@ -82,7 +82,11 @@ A 12 ft roll can span a 10 ft room in one piece if the route allows delivery. Ch
 
 ### Can one damaged part be repaired?
 
+A fitter may replace a bonded plank locally. Sheet repairs usually leave a join, so agree on the likely appearance beforehand.
+
 ### What is the difference from PVC flooring?
+
+The terms overlap. This guide compares home formats. See the PVC page for roll layout and maintenance requirements in shared spaces.
 
 ## Related design guides
 
