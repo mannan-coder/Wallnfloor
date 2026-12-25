@@ -80,7 +80,11 @@ Map rolling chairs and heavy foot traffic before selecting the wear specificatio
 
 ### Can fitting happen over a weekend?
 
+Include furniture moves, preparation, curing and handover in the proposed window. Confirm a fallback work area if the base needs extra work.
+
 ### Is a heavy-duty label enough?
+
+Ask for the actual commercial use class and written castor conditions. Check any requirement for chair mats.
 
 ## Related design guides
 
