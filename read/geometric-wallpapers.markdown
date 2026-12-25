@@ -88,7 +88,11 @@ Set a plumb centre line and preview the two end cuts before committing the first
 
 ### Can I turn the paper sideways?
 
+Confirm the maker permits horizontal hanging and that the printed match still works.
+
 ### How do I handle an off-centre door?
+
+Test the pattern centred on the widest visible section and compare it with the whole-wall centre.
 
 ## Related design guides
 
