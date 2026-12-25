@@ -1,0 +1,43 @@
+"""Inventory image references and exact duplicate files; never infer usage rights."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+from collections import defaultdict
+import hashlib, json, xml.etree.ElementTree as ET
+ROOT=Path(__file__).resolve().parents[1]
+class Images(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs=[]
+    def handle_starttag(self, tag, attrs):
+        a=dict(attrs)
+        if tag=='img' or (tag=='video' and a.get('poster')):
+            self.refs.append(a.get('src' if tag=='img' else 'poster',''))
+        if tag in ('img','source'):
+            self.refs.extend(x.strip().split()[0] for x in a.get('srcset','').split(',') if x.strip())
+pages=ET.parse(ROOT/'sitemap.xml').getroot()
+uses=defaultdict(set)
+external=defaultdict(set)
+missing=[]
+for loc in pages.findall('{*}url/{*}loc'):
+    page=unquote(urlsplit(loc.text).path).lstrip('/') or 'index.html'
+    p=ROOT/page
+    if not p.is_file(): continue
+    parser=Images()
+    parser.feed(p.read_text(encoding='utf-8'))
+    for ref in filter(None,parser.refs):
+        u=urlsplit(ref)
+        if u.scheme or u.netloc:
+            external[ref].add(page)
+            continue
+        target=(ROOT/unquote(u.path).lstrip('/')) if u.path.startswith('/') else (p.parent/unquote(u.path))
+        target=target.resolve()
+        if not target.is_relative_to(ROOT) or not target.is_file():
+            missing.append({'page':page,'reference':ref})
+            continue
+        uses[target.relative_to(ROOT).as_posix()].add(page)
+hashes=defaultdict(list)
+for name in sorted(uses):
+    hashes[hashlib.sha256((ROOT/name).read_bytes()).hexdigest()].append(name)
+report={'local_images':len(uses),'external_references':{k:sorted(v) for k,v in external.items()},'missing':missing,'exact_duplicate_groups':[v for v in hashes.values() if len(v)>1],'inventory':[{'path':k,'pages':sorted(v),'rights_status':'unverified'} for k,v in sorted(uses.items())],'limitations':'Inventory only; identical bytes do not establish infringement. Responsive derivatives, CSS images, visual similarity and ownership require separate review. No license is inferred.'}
+print(json.dumps(report,indent=2))
