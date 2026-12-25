@@ -82,7 +82,11 @@ Mark long daylight-facing surfaces where the joint finish needs particular atten
 
 ### Is moisture-resistant board sufficient for a leak?
 
+It cannot remedy active water ingress. Repair the source and have affected material assessed.
+
 ### Can a fan hang from the board?
+
+Ask a qualified installer to specify independent support suitable for the fan and structure.
 
 ## Related design guides
 
