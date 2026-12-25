@@ -126,9 +126,15 @@ Useful answers before you choose a material or arrange a consultation.
 
 ### Is a per-square-foot budget enough?
 
+Two equal apartments may need very different amounts of dismantling, cabinetry and electrical work. Request a room schedule and line prices before comparing totals.
+
 ### Can I occupy part of the home?
 
+Agree separation, safe access and usable services with the contractor and building manager. Ask which stages require the rooms to be vacant.
+
 ### What happens if extra work is found?
+
+Document the issue, affected quantity, price, schedule impact and approval before adding the change to the original scope.
 
 ## Interior design guides
 
