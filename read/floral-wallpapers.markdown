@@ -84,7 +84,11 @@ Check whether alternate drops need an offset. A half-drop repeat changes the cut
 
 ### Does a small room need a tiny flower?
 
+A single larger motif can be calmer than a dense all-over print. View it from the normal doorway distance.
+
 ### Can two rolls with the same pattern differ?
+
+Dye lots can vary. Match the batch and inspect adjacent drops in daylight.
 
 ## Related design guides
 
