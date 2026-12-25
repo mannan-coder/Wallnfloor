@@ -116,9 +116,15 @@ Useful answers before you choose a material or arrange a consultation.
 
 ### Are the cove and ceiling billed together?
 
+A 12 by 15 ft ceiling measures 180 sq ft. A continuous perimeter cove runs 54 ft. Ask for a separate length, lighting and finishing line.
+
 ### Can a PVC ceiling solve a roof leak?
 
+Repair the source first and assess the background and services. Covering the underside can delay detection of further leaks.
+
 ### How many grid tiles do I need?
+
+A clear 4.8 by 3.6 m rectangle has 48 nominal 600 mm grid positions. Mark light fittings, edge cuts and spare tiles on a reflected ceiling plan.
 
 ## Ceiling design guides
 
