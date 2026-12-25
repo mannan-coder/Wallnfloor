@@ -80,7 +80,11 @@ Request a print-size detail from the original image. A phone preview can hide so
 
 ### Can a portrait fill a wide wall?
 
+A full-width crop may lose much of the top and bottom. Try a framed panel or a coordinated plain border.
+
 ### How do I protect a private picture?
+
+Agree who may receive and store the artwork and whether any portfolio use is permitted.
 
 ## Related design guides
 
