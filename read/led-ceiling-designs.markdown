@@ -82,7 +82,11 @@ Plan separate circuits for work light and background light before closing the ce
 
 ### Can I retrofit an existing ceiling?
 
+Check the depth and service route first. A surface channel can avoid cutting a new recess.
+
 ### Why are dots visible through the cover?
+
+Strip spacing, diffuser and profile depth interact. Examine the exact assembly before buying.
 
 ## Related design guides
 
