@@ -80,6 +80,10 @@ Approve a numbered sheet layout before cutting a continuous grain feature.
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose timber character without overlooking the core
+
+In a formal drawing room, natural veneer can provide grain variation and a warm focal point. In a busy family lounge, compare a documented cleanable wood-look finish instead. Ask whether the face is timber, veneer or printed film and how exposed edges are finished. Keep spare matching pieces for repairs. Avoid covering active dampness; compare installed costs including backing, trims and preparation. Read the [related design and buying guide](blog-wooden-ps-charcoal-panels.html) for further planning.
+
 ## Frequently asked questions
 
 ### Is veneer suitable beside a shower?

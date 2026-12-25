@@ -78,6 +78,10 @@ Locate the mounting support and cable exits before deciding where panel joints w
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Design around the screen and equipment
+
+For a compact lounge, a matte central field and narrow fluted accents can frame the screen without crowding it. In a larger room, coordinate the panel widths with the console and seating axis. Provide independent structural support for the screen, ventilation and accessible cable routes. For a 3.6 m wall with a 2 m centre, each side field is 800 mm wide; calculate each finish separately. Read the [related design and buying guide](blog-tv-fluted-pu-panels.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I mount the television on fluted strips?

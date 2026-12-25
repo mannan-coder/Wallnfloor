@@ -80,6 +80,10 @@ Count complete grooves across the feature and decide which side can take a parti
 
 ### Discuss samples and installation in Islamabad or Rawalpindi
 
+## Choose flute depth for the viewing distance and cleaning routine
+
+A narrow vertical rhythm can suit a small bedroom or lounge, while a deeper profile may create stronger shadows in a large reception. Inspect two adjoining pieces under side lighting. In a busy corridor, compare flatter finishes for easier cleaning and documented impact suitability. Check usable face width: a 3.2 m field needs twenty 160 mm profiles before cuts and stock allowances. Read the [related design and buying guide](blog-pvc-wpc-ps-fluted-wall-panel-cost-guide.html) for further planning.
+
 ## Frequently asked questions
 
 ### Can I mix ribs with a flat panel?
