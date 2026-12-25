@@ -84,7 +84,11 @@ Compare two drops in the intended hanging direction before selecting a batch.
 
 ### Is suede paper practical behind a bench?
 
+Repeated contact can flatten the pile. Use a separate protective panel below the flock or choose a wipeable finish.
+
 ### Can a flattened patch be restored?
+
+Ask the manufacturer before brushing it. Some compression marks remain visible.
 
 ## Related design guides
 
