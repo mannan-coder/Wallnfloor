@@ -39,5 +39,6 @@ for loc in pages.findall('{*}url/{*}loc'):
 hashes=defaultdict(list)
 for name in sorted(uses):
     hashes[hashlib.sha256((ROOT/name).read_bytes()).hexdigest()].append(name)
-report={'local_images':len(uses),'external_references':{k:sorted(v) for k,v in external.items()},'missing':missing,'exact_duplicate_groups':[v for v in hashes.values() if len(v)>1],'inventory':[{'path':k,'pages':sorted(v),'rights_status':'unverified'} for k,v in sorted(uses.items())],'limitations':'Inventory only; identical bytes do not establish infringement. Responsive derivatives, CSS images, visual similarity and ownership require separate review. No license is inferred.'}
+shared_images=sorted(({'path':k,'page_count':len(v),'pages':sorted(v)} for k,v in uses.items() if len(v)>1),key=lambda x:(-x['page_count'],x['path']))
+report={'shared_images':shared_images,'local_images':len(uses),'external_references':{k:sorted(v) for k,v in external.items()},'missing':missing,'exact_duplicate_groups':[v for v in hashes.values() if len(v)>1],'inventory':[{'path':k,'pages':sorted(v),'rights_status':'unverified'} for k,v in sorted(uses.items())],'limitations':'Inventory only; identical bytes do not establish infringement. Responsive derivatives, CSS images, visual similarity and ownership require separate review. No license is inferred.'}
 print(json.dumps(report,indent=2))
