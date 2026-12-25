@@ -84,7 +84,11 @@ List shared finishes once, then note room-specific exceptions to avoid ordering 
 
 ### Can I finish one floor first?
 
+Plan a protected access route and agree which shared services must be completed before occupying it.
+
 ### What belongs in the quotation?
+
+Include measured quantities, specifications, labour, preparation, logistics, exclusions and a written change process.
 
 ## Related design guides
 
