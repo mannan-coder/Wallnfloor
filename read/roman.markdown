@@ -84,7 +84,11 @@ Measure the space above the frame to see whether raised folds will clear an inwa
 
 ### How does a Roman blind differ from a roller?
 
+The cloth folds below a headrail instead of winding around a tube. The stack takes more vertical space.
+
 ### Which control should I choose near children?
+
+Choose a cordless design and have the installer check the complete system for accessible cords.
 
 ## Related design guides
 
