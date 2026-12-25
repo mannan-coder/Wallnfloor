@@ -88,13 +88,23 @@ Measure your room · Buyer’s Guide
 
 ### How do lining and cloth width affect the quantity?
 
+A 10 ft track at twice fullness requires 20 ft across the heading. With a usable 5 ft width, allow four drops. For an 8 ft finished drop plus 1 ft for hems, the face uses 36 linear feet or 180 sq ft. Price a separate lining from its own usable width and hem allowance. Add track and motor costs only if excluded from the offer.
+
 ### What is fabric fullness?
+
+Fullness is the ratio of gathered fabric width to track width. A 2× setting uses twice the track width before other allowances.
 
 ### Does this calculate fabric drops?
 
+Yes, if usable fabric width is supplied. Otherwise the estimator uses gathered fabric area.
+
 ### Are tracks and motors included?
 
+They are not guaranteed by the fabric rate. Enter separate supplier-quoted costs when available.
+
 ### Can existing curtains be motorized?
+
+Check heading compatibility, weight, track layout and motor ratings with the installer.
 
 ## Plan curtains that fit your space
 
