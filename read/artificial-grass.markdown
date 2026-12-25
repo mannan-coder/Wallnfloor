@@ -84,9 +84,15 @@ Mark drains and roll direction on the terrace plan. Keep adjacent strips facing 
 
 ### How long will terrace turf last?
 
+Sun exposure, foot traffic, backing and drainage all matter. Ask for the outdoor UV warranty and whether it covers fading, seam failure or only fibre breakdown.
+
 ### Can grass cover a leaking roof?
 
+Repair and test the roof first. Grass would hide the source and make the next inspection harder.
+
 ### Is a dense lawn good for a sled lane?
+
+Ask for a sports turf rated for repeated sled use. Landscape pile can offer very different resistance.
 
 ## Related design guides
 
