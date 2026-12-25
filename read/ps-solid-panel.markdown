@@ -84,7 +84,11 @@ Measure the installed thickness with its backing before choosing a finishing str
 
 ### Can a solid profile carry a shelf?
 
+Shelves need support designed for their load and the wall behind the finish.
+
 ### Will the cut edge match the front?
+
+Ask for a cross-section. A printed or wrapped face may need a separate end trim.
 
 ## Related design guides
 
