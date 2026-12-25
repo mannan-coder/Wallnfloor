@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 from collections import defaultdict
-import hashlib, json, xml.etree.ElementTree as ET
+import csv, hashlib, json, xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 class Images(HTMLParser):
     def __init__(self):
@@ -41,4 +41,9 @@ for name in sorted(uses):
     hashes[hashlib.sha256((ROOT/name).read_bytes()).hexdigest()].append(name)
 shared_images=sorted(({'path':k,'page_count':len(v),'pages':sorted(v)} for k,v in uses.items() if len(v)>1),key=lambda x:(-x['page_count'],x['path']))
 report={'shared_images':shared_images,'local_images':len(uses),'external_references':{k:sorted(v) for k,v in external.items()},'missing':missing,'exact_duplicate_groups':[v for v in hashes.values() if len(v)>1],'inventory':[{'path':k,'pages':sorted(v),'rights_status':'unverified'} for k,v in sorted(uses.items())],'limitations':'Inventory only; identical bytes do not establish infringement. Responsive derivatives, CSS images, visual similarity and ownership require separate review. No license is inferred.'}
+with (ROOT/'image-rights-review.csv').open('w',encoding='utf-8-sig',newline='') as out:
+    writer=csv.writer(out)
+    writer.writerow(['image_path','page_count','pages','rights_status','source_or_owner','license_evidence','relevance_review','replacement_required'])
+    for name, refs in sorted(uses.items(),key=lambda item:(-len(item[1]),item[0])):
+        writer.writerow([name,len(refs),' | '.join(sorted(refs)),'unverified','','','',''])
 print(json.dumps(report,indent=2))
