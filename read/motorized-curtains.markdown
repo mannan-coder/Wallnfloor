@@ -124,9 +124,15 @@ Useful answers before you choose a material or arrange a consultation.
 
 ### Does a motor price cover two layers?
 
+A sheer and a lined drape that move independently need separate control arrangements. Ask for a line per track, drive, receiver and fabric layer.
+
 ### Can the curtains work without internet?
 
+This depends on the controller. Test the supplied local remote or wall switch with internet disconnected while the motor remains powered.
+
 ### How does fullness change the fabric order?
+
+A 3 m working width at twice fullness starts at 6 m of flat fabric across the heading. Add seam and edge allowances and check the usable cloth width before counting drops.
 
 ## Curtain design guides
 
