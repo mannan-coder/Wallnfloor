@@ -82,7 +82,11 @@ Confirm support for your voice platform and decide how to operate the track if t
 
 ### Can I request half open?
 
+Only a compatible motor and integration with position feedback or calibrated travel can support a reliable percentage command.
+
 ### Will a voice routine run during an outage?
+
+Confirm which services it uses. A local button or directly paired remote gives an alternative where supported.
 
 ## Related design guides
 
