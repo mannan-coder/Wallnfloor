@@ -80,7 +80,11 @@ Mark the finished crop on the wall and confirm bleed on each side with the print
 
 ### Can a mural continue around a corner?
 
+Plan the return on the drawing. Keep faces and straight architectural features away from irregular corners.
+
 ### Can I use a photograph I found online?
+
+Use an image you own or have permission to reproduce and check its resolution at the final print size.
 
 ## Related design guides
 
