@@ -120,9 +120,15 @@ Useful answers before you choose a material or arrange a consultation.
 
 ### Can SPC go straight onto tiles?
 
+Ask the fitter to check tile stability, joints, flatness and moisture against the selected floor instructions. Include any levelling or removal in the price.
+
 ### How many packs cover a 15 by 12 ft floor?
 
+At a 10% allowance, 180 sq ft becomes 198 sq ft. At 22 sq ft per pack that is nine packs. Check the box label and pattern layout before ordering.
+
 ### Is indoor vinyl suitable for a terrace?
+
+Only consider products and fixings specifically approved for outdoor exposure. Review drainage, sunlight, movement and access to outlets.
 
 ## Flooring design guides
 
