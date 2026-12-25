@@ -34,6 +34,11 @@ jobs:
         run: |
           python scripts/search_intent_audit.py > search-intent-report.json
           python -c "import json; r=json.load(open('search-intent-report.json')); print(json.dumps(r['review_candidates'],indent=2))"
+      - name: Entity graph consistency
+        if: always()
+        run: |
+          python scripts/entity_audit.py > entity-report.json
+          cat entity-report.json
       - name: SEO regression
         if: always()
         run: python scripts/batch03_seo.py
@@ -47,3 +52,4 @@ jobs:
             batch03-seo-report.json
             authority-report.json
             search-intent-report.json
+            entity-report.json
