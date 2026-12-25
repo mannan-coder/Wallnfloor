@@ -22,9 +22,15 @@ Turn on Global Privacy Control in a supported browser before visiting to stop ou
 
 ### Will declining analytics prevent an estimate?
 
+The calculations run locally and do not require optional analytics.
+
 ### Do browser settings apply to another phone?
 
+Check the privacy settings on each device and browser.
+
 ### Does blocking cookies stop every request?
+
+No. Some measurement requests can be sent without cookies. Our site also respects Global Privacy Control.
 
 ## Keep exploring
 
