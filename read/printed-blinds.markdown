@@ -84,7 +84,11 @@ Keep important lettering clear of the roller wrap and bottom rail in the artwork
 
 ### Can I supply a logo?
 
+Use artwork you have permission to reproduce. A vector file helps keep edges clear when enlarged.
+
 ### Will the print fade?
+
+Ask for written exposure conditions and colour coverage for this ink and fabric combination, especially on sun-facing glass.
 
 ## Related design guides
 
