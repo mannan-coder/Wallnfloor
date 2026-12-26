@@ -52,11 +52,11 @@ Combine one dark focal surface with lighter surrounding finishes. Test screen gl
 
 ## Build around everyday comfort rather than a trend list
 
-A family lounge can feel more inviting with a clear seating arrangement, layered curtains and one considered wall feature. In a compact apartment, continuous tones and storage that keeps circulation clear may matter more than an elaborate ceiling. Test colours in morning and evening light before committing to them. For a bedroom or villa-specific design, see room-by-room interior ideas.
+Before buying furniture for a family lounge, mark the proposed sofa and cabinet footprints on the floor with removable tape. Walk from the entrance to the seating area while another person sits down, and open nearby doors and drawers. Check whether a side table can hold a lamp without a cable crossing the walking route. This simple trial exposes layout problems that a photograph of an attractive room cannot reveal. For a bedroom or villa-specific design, see room-by-room interior ideas.
 
 ## Use fewer materials, but make each one count
 
-Combine a restrained wall colour with a textured feature and one consistent floor finish where the product and rooms are suitable. Introduce warmth through timber-look accents, fabric and low-glare lighting instead of repeating gold or marble effects everywhere. A feature wall can give a room character without covering all four sides. Explore wood-look and charcoal wall panels or floral and geometric wallpaper depending on the mood you prefer.
+Plan the junctions between finishes before choosing decorative surfaces. A panel that projects beyond a door frame may need a return trim, while a new floor can change the clearance beneath a door. Ask for a sample of the actual edge profile alongside the main finish. In a family room, check whether textured grooves can be cleaned easily and whether a damaged panel can be replaced without dismantling adjacent work. Explore wood-look and charcoal wall panels or floral and geometric wallpaper depending on the mood you prefer.
 
 ## Refresh in a sequence you can afford
 
