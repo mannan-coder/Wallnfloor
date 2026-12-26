@@ -38,17 +38,19 @@ For a family lounge with a serviceable tiled floor and dated walls, retain the f
 
 ## Choose a style based on daily life
 
+Choose a style by comparing the way the room is used, the amount of daylight and the time available for cleaning. Warm minimalism works well when storage can be planned; classic detailing rewards careful proportions and skilled fitting; contemporary contrast needs balanced lighting. For a modest budget, retain sound flooring and furniture and change one focal surface first. The following options explain where each approach works and what to check before spending.
+
 ### Warm minimalism
 
-Use a small palette, comfortable textiles and concealed storage. Leave sufficient circulation and access to service panels. Do not let a desire for clean lines eliminate necessary task lighting.
+In a compact family lounge, combine warm white walls, a timber-look floor and washable neutral upholstery. Concealed storage reduces visual clutter, but cupboards need enough depth for everyday belongings. Retain task lighting beside seating and keep service panels accessible. This style is economical when existing furniture can be reused; bespoke storage can substantially increase the budget.
 
 ### Classic architectural detail
 
-Select one profile family for trims and frames, then coordinate it with door architraves and ceiling proportions. Approve a measured elevation before ordering decorative lengths.
+Classic detailing suits formal drawing rooms with symmetrical furniture and a clear focal wall. Coordinate one moulding profile with door architraves and ceiling height. In a low room, use fewer, slimmer frames rather than heavy ornament. Budget for accurate mitres, filling and painting, and approve a measured elevation before ordering.
 
 ### Contemporary contrast
 
-Combine one dark focal surface with lighter surrounding finishes. Test screen glare and lighting before fixing dark glossy panels or selecting highly reflective wallcoverings.
+Contemporary contrast works well in a TV lounge with sufficient daylight and a restrained furniture palette. Combine a matte charcoal accent with lighter walls and warm timber. Dark finishes can reveal dust, fingerprints and uneven lighting, so test a sample near the screen. Limit expensive cladding to the focal zone and retain accessible cable routes.
 
 ## Build around everyday comfort rather than a trend list
 
