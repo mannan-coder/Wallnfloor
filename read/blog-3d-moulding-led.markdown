@@ -84,7 +84,7 @@ A clean junction between ceiling and wall can make a restrained design feel more
 
 ## Test one lighting detail before repeating it
 
-A short sample of the proposed cove can reveal bright dots, visible reflections or uneven shadows. Check how the light looks with the room's actual paint colour and furniture. Agree access to drivers and service points, and let a qualified electrician plan the supply and controls. The finished quotation should distinguish framing, decorative profiles, finishing and electrical work. If the wall also needs decorative detailing, coordinate the ceiling with classic and modern wall trim ideas so that the two patterns do not compete.
+Ask the installer to include an internal corner in the lighting mock-up, not just a straight run. Inspect the transition where two illuminated surfaces meet and check whether a bright patch appears at the corner. View the sample from the sofa and the doorway, then ask the electrician to demonstrate the intended dimming range. Record the approved profile and diffuser so the same components are used throughout the room. If the wall also needs decorative detailing, coordinate the ceiling with classic and modern wall trim ideas so that the two patterns do not compete.
 
 ## How much border is actually visible?
 
