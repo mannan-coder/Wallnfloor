@@ -118,7 +118,7 @@ On a wall with a central sofa and two sconces, draw the sofa and fittings before
 
 ## Make a corner sample part of the acceptance process
 
-A profile that looks elegant as a straight length may reveal visible gaps at its mitred corners. Ask for a sample of the finished corner, surface preparation and paint treatment before the full installation. Count cut lengths rather than treating the purchase as a simple area calculation, and allow for the actual stock length and cutting arrangement. At the bottom of the wall, coordinate profiles with the skirting and border planning guide .
+Approve a finished corner sample using the actual profile, adhesive, filler and paint system. After the specified curing time, inspect it under the intended wall light and from the normal seating position. Look for a step between adjoining profiles, visible filler shrinkage or a change in sheen. Keep the approved sample as a reference for the remaining frames and agree how unacceptable joints will be corrected before final painting. At the bottom of the wall, coordinate profiles with the skirting and border planning guide .
 
 ## Turn three frames into a cutting list
 
