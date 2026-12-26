@@ -424,7 +424,7 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://www.wallnfloor.com/read/interior-cost-calculator.markdown">
 <script defer src="assets/js/wf-tools.js?v=1"></script>
-<link rel="stylesheet" href="assets/css/room-planner.css?v=2"></head>
+<link rel="stylesheet" href="assets/css/room-planner.css?v=3"></head>
 <body class="calc-page">
 <noscript>
   <div style="padding:2rem; max-width:920px; margin:0 auto; font-family:sans-serif; color:#E8E2D5; background:#120E0B; line-height:1.65;">
@@ -485,9 +485,9 @@
     <div class="calc-card wf-estimator" id="estimate"><p class="calc-note"><a href="#room-planner">Plan your room</a> · <a href="interior-ideas.html">Explore interior ideas and budgets</a></p><p class="calc-note">Planning estimate only. Final prices depend on the selected finish, site measurements and agreed work. <a href="disclaimer.html">Estimate disclaimer</a></p>
       <header class="wf-section-head"><span class="wf-kicker">Quick estimate</span><h2 class="wf-section-title">Complete room estimate</h2><p>Enter your room dimensions, select finishes and get an itemized material and installation estimate.</p></header><h3 class="m-step-heading">Room dimensions &amp; finish</h3>
       <div class="calc-grid m-room-grid">
-        <div class="calc-field"><label for="m-length">Room Length (ft)</label><input type="number" id="m-length" placeholder="e.g. 14" min="0" step="0.5"></div>
-        <div class="calc-field"><label for="m-width">Room Width (ft)</label><input type="number" id="m-width" placeholder="e.g. 12" min="0" step="0.5"></div>
-        <div class="calc-field"><label for="m-height">Wall Height (ft)</label><input type="number" id="m-height" placeholder="e.g. 9" value="9" min="0" step="0.5"></div>
+        <div class="calc-field"><label for="m-length">Room Length (ft)</label><input type="number" id="m-length" placeholder="e.g. 14" min="0.01" max="1000" step="any"></div>
+        <div class="calc-field"><label for="m-width">Room Width (ft)</label><input type="number" id="m-width" placeholder="e.g. 12" min="0.01" max="1000" step="any"></div>
+        <div class="calc-field"><label for="m-height">Wall Height (ft)</label><input type="number" id="m-height" placeholder="e.g. 9" value="9" min="0.01" max="100" step="any"></div>
 
         <div class="calc-field"><label for="m-tier">Quality Tier</label>
           <select id="m-tier">
@@ -497,6 +497,12 @@
           </select>
         </div>
       </div>
+      <h3 class="m-step-heading">Report currency</h3>
+      <div class="wf-currency-grid">
+        <div class="calc-field"><label for="m-currency">Currency</label><select id="m-currency" aria-describedby="m-currency-note"><option value="PKR">PKR — Pakistani Rupee</option><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British Pound</option><option value="AED">AED — UAE Dirham</option><option value="SAR">SAR — Saudi Riyal</option><option value="QAR">QAR — Qatari Riyal</option><option value="OMR">OMR — Omani Rial</option><option value="KWD">KWD — Kuwaiti Dinar</option><option value="BHD">BHD — Bahraini Dinar</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="NZD">NZD — New Zealand Dollar</option><option value="INR">INR — Indian Rupee</option><option value="BDT">BDT — Bangladeshi Taka</option><option value="JPY">JPY — Japanese Yen</option><option value="CNY">CNY — Chinese Yuan</option><option value="SGD">SGD — Singapore Dollar</option><option value="CHF">CHF — Swiss Franc</option><option value="TRY">TRY — Turkish Lira</option><option value="ZAR">ZAR — South African Rand</option></select></div>
+        <div class="calc-field" id="m-rate-field" hidden><label for="m-rate" id="m-rate-label">Exchange rate (PKR per 1 unit)</label><input type="number" id="m-rate" min="0.000001" max="1000000000" step="any" inputmode="decimal" placeholder="Enter your exchange rate" disabled aria-describedby="m-currency-note"></div>
+      </div>
+      <p class="m-help wf-currency-note" id="m-currency-note">Base prices are indicative Pakistani rupee rates. Choose another currency to convert the estimate using your own exchange rate, not local market prices.</p>
       <h3 class="m-step-heading">What would you like to estimate?</h3>
       <p class="m-help">Choose one or more categories.</p>
       <div class="calc-chip-row" id="m-chip-row">
@@ -519,9 +525,9 @@
       <button class="calc-btn" id="m-calc-btn" type="button">Calculate Total Estimate</button>
       <section class="calc-result" id="m-box" aria-labelledby="m-report-title" hidden>
         <header class="m-report-head">
-          <p class="m-report-kicker">Itemized budget estimate · PKR</p>
+          <p class="m-report-kicker" id="m-report-currency">Itemized budget estimate · PKR</p>
           <h3 class="m-report-title" id="m-report-title">Your room estimate</h3>
-          <p id="m-assumptions"></p>
+          <p id="m-assumptions"></p><p class="m-help wf-report-rate" id="m-report-rate"></p>
         </header>
         <div id="m-lines"></div>
         <div class="m-grand">
@@ -534,10 +540,41 @@
         <p class="m-report-disclaimer">Indicative budget only. Actual material specifications, cutting layouts, site preparation, accessories and installation conditions may change the final quotation.</p>
         <a id="m-wa" target="_blank" rel="noopener noreferrer" class="calc-wa-btn">Get Exact Quote on WhatsApp</a>
       </section>
-      <p class="calc-note">This is an approximate estimate based on average PKR rates. Final pricing depends on material brand, room condition, and site measurement. Prices last reviewed September 2026. Actual material prices may vary with ongoing market rate changes — confirm the latest rate with our team before purchase.</p>
-    </div>
+      <p class="calc-note">This is an approximate estimate based on indicative Pakistani rupee rates. Other report currencies use your supplied conversion rate, not local retail prices. Final pricing depends on material brand, room condition, and site measurement. Prices last reviewed September 2026. Actual material prices may vary with ongoing market rate changes — confirm the latest rate with our team before purchase.</p>
 
-    <section class="wf-calc-scope" id="room-planner"><h2>Plan your room and budget</h2><p>Build a preliminary finish plan using your own budget. No account or supplier purchase is required. This tool estimates allocations, not market prices.</p><form id="wf-room-plan"><div class="wf-scope-fields"><div class="calc-field"><label for="rp-room">Room</label><select id="rp-room"><option>Living room</option><option>Bedroom</option><option>Home office</option><option>Dining room</option></select></div><div class="calc-field"><label for="rp-style">Style</label><select id="rp-style"><option>Warm modern</option><option>Minimalist</option><option>Classic</option></select></div><div class="calc-field"><label for="rp-unit">Measurement units</label><select id="rp-unit"><option value="m">Metres</option><option value="ft">Feet</option></select></div><div class="calc-field"><label for="rp-length">Length</label><input id="rp-length" type="number" min="0.1" max="100" step="any" required value="4"></div><div class="calc-field"><label for="rp-width">Width</label><input id="rp-width" type="number" min="0.1" max="100" step="any" required value="3"></div><div class="calc-field"><label for="rp-height">Height</label><input id="rp-height" type="number" min="0.1" max="30" step="any" required value="2.5"></div><div class="calc-field"><label for="rp-budget">Available budget</label><input id="rp-budget" type="number" min="1" max="1000000000" step="any" required value="1000"></div><div class="calc-field"><label for="rp-currency">Currency code</label><input id="rp-currency" pattern="[A-Za-z]{3}" maxlength="3" required value="USD"></div><div class="calc-field"><label for="rp-tenure">Property</label><select id="rp-tenure"><option value="own">Owned</option><option value="rent">Rented</option></select></div></div><button type="submit" id="rp-generate" class="wf-scope-choice">Generate room plan</button></form><div id="rp-result" aria-live="polite"></div><noscript><p>Use the worked planning example above if JavaScript is disabled.</p></noscript></section><script defer src="assets/js/room-planner.js?v=6"></script><section class="calc-card wf-guide" id="guide"><header class="wf-section-head"><span class="wf-kicker">Planning guide</span><h2 class="wf-section-title">How your estimate works</h2><p>Three practical steps to get a useful budget before a site measurement.</p></header><div class="wf-step-grid"><article class="wf-step"><span class="wf-step-index" aria-hidden="true">01</span><h3>Measure the room</h3><p>Enter the length, width and height in feet. Select walls and add independently measured floors or ceilings.</p></article><article class="wf-step"><span class="wf-step-index" aria-hidden="true">02</span><h3>Choose the finishes</h3><p>Select economy, standard or premium and the categories you want. Cutting allowance is included where applicable.</p></article><article class="wf-step"><span class="wf-step-index" aria-hidden="true">03</span><h3>Review your estimate</h3><p>Compare material quantities, rates and installation before requesting a site-specific quote.</p></article></div><div class="wf-step-grid"><article class="wf-step"><h3>Worked example: a 12 × 10 ft room</h3><p>A rectangular room with a 9 ft ceiling has 120 sq.ft of floor, 120 sq.ft of ceiling and 396 sq.ft of gross wall area. If all four walls are selected, their perimeter is 44 ft. The combined estimator adds 10% to flooring and trim purchase quantities, giving 132 sq.ft of flooring and 49 ft of trim after rounding up. Ceiling remains 120 sq.ft. Wallpaper is calculated from full-height drops and roll dimensions rather than simply dividing wall area by roll area.</p></article><article class="wf-step"><h3>Separate material and fitting budgets</h3><p>For illustration only, suppose flooring costs PKR 300 per sq.ft and fitting is quoted separately at PKR 6,000. The 132 sq.ft purchase quantity would cost PKR 39,600, bringing this flooring example to PKR 45,600 before extras. These are hypothetical figures, not current Wall &amp; Floor rates or a reproduction of the calculator’s percentage-based installation estimate. Use the actual rates displayed in your estimate or a written supplier quotation.</p></article><article class="wf-step"><h3>Use the quantities with your own local prices</h3><p>Outside Pakistan, use the material quantities as a starting point rather than converting the PKR estimate into another currency. For flooring, 132 sq ft is approximately 12.26 m². Divide by your selected pack coverage and round up to whole packs. Multiply by your local pack price, then add fitting, preparation, trims, delivery and taxes. Confirm the product’s cutting allowance and installation instructions independently.</p></article><article class="wf-step"><h3>Check the scope before ordering</h3><p>Ask whether removal of existing finishes, levelling, moisture treatment, skirting, delivery and disposal are included. For ceilings, confirm framing, lighting cut-outs and electrical work separately. Measure each irregular surface independently and check wallpaper pattern repeat and flooring pack sizes in the dedicated tools. Compare quotations against the same quantities and specifications rather than comparing only the grand totals.</p></article></div></section>
+    <section id="room-planner" class="wf-room-planner" aria-labelledby="rp-title">
+      <header class="wf-section-head"><span class="wf-kicker">Budget planner</span><h2 class="wf-section-title" id="rp-title">Plan your room and budget</h2><p>Set a spending limit and see how to divide it across finishes, fitting and contingency. Use the same dimensions for an itemized Quick Estimate.</p></header>
+      <form id="wf-room-plan">
+        <div class="rp-group"><h3 class="m-step-heading">Room and style</h3>
+          <div class="calc-grid rp-fields rp-fields-three">
+            <div class="calc-field"><label for="rp-room">Room</label><select id="rp-room"><option>Living room</option><option>Bedroom</option><option>Home office</option><option>Dining room</option></select></div>
+            <div class="calc-field"><label for="rp-style">Style</label><select id="rp-style"><option>Warm modern</option><option>Minimalist</option><option>Classic</option></select></div>
+            <div class="calc-field"><label for="rp-tenure">Property</label><select id="rp-tenure"><option value="own">Owned</option><option value="rent">Rented</option></select></div>
+          </div>
+        </div>
+        <div class="rp-group"><div class="rp-group-heading"><h3 class="m-step-heading">Measurements</h3><button type="button" class="rp-text-action" id="rp-import">Use estimate dimensions</button></div>
+          <div class="calc-grid rp-fields rp-fields-four">
+            <div class="calc-field"><label for="rp-unit">Units</label><select id="rp-unit"><option value="m">Metres</option><option value="ft">Feet</option></select></div>
+            <div class="calc-field"><label for="rp-length">Length (m)</label><input id="rp-length" type="number" min="0.1" max="100" step="any" inputmode="decimal" required value="4"></div>
+            <div class="calc-field"><label for="rp-width">Width (m)</label><input id="rp-width" type="number" min="0.1" max="100" step="any" inputmode="decimal" required value="3"></div>
+            <div class="calc-field"><label for="rp-height">Height (m)</label><input id="rp-height" type="number" min="0.1" max="30" step="any" inputmode="decimal" required value="2.5"></div>
+          </div>
+          <p id="rp-measure-message" class="m-help" role="status"></p>
+        </div>
+        <div class="rp-group"><h3 class="m-step-heading">Budget</h3>
+          <div class="calc-grid rp-fields rp-fields-budget">
+            <div class="calc-field"><label for="rp-currency">Currency</label><select id="rp-currency" aria-describedby="rp-budget-note"><option value="PKR">PKR — Pakistani Rupee</option><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British Pound</option><option value="AED">AED — UAE Dirham</option><option value="SAR">SAR — Saudi Riyal</option><option value="QAR">QAR — Qatari Riyal</option><option value="OMR">OMR — Omani Rial</option><option value="KWD">KWD — Kuwaiti Dinar</option><option value="BHD">BHD — Bahraini Dinar</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="NZD">NZD — New Zealand Dollar</option><option value="INR">INR — Indian Rupee</option><option value="BDT">BDT — Bangladeshi Taka</option><option value="JPY">JPY — Japanese Yen</option><option value="CNY">CNY — Chinese Yuan</option><option value="SGD">SGD — Singapore Dollar</option><option value="CHF">CHF — Swiss Franc</option><option value="TRY">TRY — Turkish Lira</option><option value="ZAR">ZAR — South African Rand</option></select></div>
+            <div class="calc-field"><label for="rp-budget" id="rp-budget-label">Available budget (PKR)</label><input id="rp-budget" type="number" min="1" max="1000000000" step="any" inputmode="decimal" required placeholder="Enter your budget" aria-describedby="rp-budget-note"></div>
+          </div>
+          <p class="m-help" id="rp-budget-note">Enter your budget directly in the selected currency. Allocations are planning suggestions, not market prices.</p>
+        </div>
+        <div class="rp-actions"><button type="submit" id="rp-generate" class="calc-btn">Generate room plan</button><button type="button" id="rp-transfer" class="rp-secondary">Use dimensions in Quick Estimate</button></div>
+      </form>
+      <div id="rp-result" class="rp-result" aria-live="polite" hidden></div>
+      <noscript><p>Use the worked planning examples below if JavaScript is disabled.</p></noscript>
+    </section>
+    </div>
+    <script defer src="assets/js/room-planner.js?v=7"></script><section class="calc-card wf-guide" id="guide"><header class="wf-section-head"><span class="wf-kicker">Planning guide</span><h2 class="wf-section-title">How your estimate works</h2><p>Three practical steps to get a useful budget before a site measurement.</p></header><div class="wf-step-grid"><article class="wf-step"><span class="wf-step-index" aria-hidden="true">01</span><h3>Measure the room</h3><p>Enter the length, width and height in feet. Select walls and add independently measured floors or ceilings.</p></article><article class="wf-step"><span class="wf-step-index" aria-hidden="true">02</span><h3>Choose the finishes</h3><p>Select economy, standard or premium and the categories you want. Cutting allowance is included where applicable.</p></article><article class="wf-step"><span class="wf-step-index" aria-hidden="true">03</span><h3>Review your estimate</h3><p>Compare material quantities, rates and installation before requesting a site-specific quote.</p></article></div><div class="wf-step-grid"><article class="wf-step"><h3>Worked example: a 12 × 10 ft room</h3><p>A rectangular room with a 9 ft ceiling has 120 sq.ft of floor, 120 sq.ft of ceiling and 396 sq.ft of gross wall area. If all four walls are selected, their perimeter is 44 ft. The combined estimator adds 10% to flooring and trim purchase quantities, giving 132 sq.ft of flooring and 49 ft of trim after rounding up. Ceiling remains 120 sq.ft. Wallpaper is calculated from full-height drops and roll dimensions rather than simply dividing wall area by roll area.</p></article><article class="wf-step"><h3>Separate material and fitting budgets</h3><p>For illustration only, suppose flooring costs PKR 300 per sq.ft and fitting is quoted separately at PKR 6,000. The 132 sq.ft purchase quantity would cost PKR 39,600, bringing this flooring example to PKR 45,600 before extras. These are hypothetical figures, not current Wall &amp; Floor rates or a reproduction of the calculator’s percentage-based installation estimate. Use the actual rates displayed in your estimate or a written supplier quotation.</p></article><article class="wf-step"><h3>Use the quantities with your own local prices</h3><p>Outside Pakistan, use the material quantities as a starting point. The optional report conversion reflects Pakistani prices at your entered exchange rate; it does not represent local market prices. For flooring, 132 sq ft is approximately 12.26 m². Divide by your selected pack coverage and round up to whole packs. Multiply by your local pack price, then add fitting, preparation, trims, delivery and taxes. Confirm the product’s cutting allowance and installation instructions independently.</p></article><article class="wf-step"><h3>Check the scope before ordering</h3><p>Ask whether removal of existing finishes, levelling, moisture treatment, skirting, delivery and disposal are included. For ceilings, confirm framing, lighting cut-outs and electrical work separately. Measure each irregular surface independently and check wallpaper pattern repeat and flooring pack sizes in the dedicated tools. Compare quotations against the same quantities and specifications rather than comparing only the grand totals.</p></article></div></section>
 <div class="calc-card" id="tools">
       <header class="wf-section-head"><span class="wf-kicker">More tools</span><h2 class="wf-section-title">Explore related calculators</h2><p>Estimate another finish or combine categories in the complete room estimator.</p></header>
       <div class="calc-tools-grid wf-premium-directory">
@@ -578,7 +615,20 @@
       chip.setAttribute('aria-pressed',String(chip.classList.contains('active')));
       chip.addEventListener('click',()=>{chip.classList.toggle('active');chip.setAttribute('aria-pressed',String(chip.classList.contains('active')));refreshScopes();invalidate();});
     });
-    ['length','width','height','tier'].forEach(id=>{get('m-'+id).addEventListener('input',invalidate);get('m-'+id).addEventListener('change',invalidate);});
+    ['length','width','height','tier','rate'].forEach(id=>{get('m-'+id).addEventListener('input',invalidate);get('m-'+id).addEventListener('change',invalidate);});
+    const currencySelect=get('m-currency'), rateInput=get('m-rate');
+    function syncCurrency(){
+      const currency=currencySelect.value, converted=currency!=='PKR';
+      get('m-rate-field').hidden=!converted;
+      rateInput.disabled=!converted;
+      rateInput.required=converted;
+      get('m-rate-label').textContent='Exchange rate (PKR per 1 '+currency+')';
+      get('m-currency-note').textContent=converted?'Enter how many Pakistani rupees equal 1 '+currency+'. All report amounts will use that rate; this is a conversion of Pakistani prices, not a local market estimate.':'Base prices are indicative Pakistani rupee rates. Select another currency to convert using your own exchange rate.';
+      rateInput.value='';
+      invalidate();
+    }
+    currencySelect.addEventListener('change',syncCurrency);
+    syncCurrency();
     get('m-calc-btn').addEventListener('click',()=>{
       invalidate();
       if(!window.WFCalc||typeof WFCalc.estimateRoom!=='function'){fail('Calculator update not loaded. Refresh the page and try again.');return;}
@@ -591,7 +641,14 @@
       for(const cat of categories)options[cat].surfaces=scopes[cat].read();
       const result=WFCalc.estimateRoom(categories,{length:L,width:W,height:H,wastage:waste,tier,options});
       if(!result){fail('One or more selected categories cannot be estimated. Check room measurements or try a dedicated calculator. No partial total is shown.');return;}
-      const money=(a,b)=>WFCalc.fmtPKR(a)+' – '+WFCalc.fmtPKR(b);
+      const currency=currencySelect.value;
+      const rate=currency==='PKR'?1:Number(rateInput.value);
+      if(currency!=='PKR'&&(!rateInput.value.trim()||!rateInput.checkValidity()||!Number.isFinite(rate)||rate<=0)){fail('Enter a valid exchange rate: PKR per 1 '+currency+'.');rateInput.focus();return;}
+      const formatter=new Intl.NumberFormat('en',{style:'currency',currency,currencyDisplay:'code',...(currency==='PKR'?{maximumFractionDigits:0,minimumFractionDigits:0}:{})});
+      const money=(a,b)=>formatter.format(a/rate)+' – '+formatter.format(b/rate);
+      const rateText=currency==='PKR'?'Based on indicative Pakistani rupee rates.':'Converted from PKR at 1 '+currency+' = '+new Intl.NumberFormat('en',{maximumFractionDigits:8}).format(rate)+' PKR (user-entered rate). Not local market prices.';
+      get('m-report-currency').textContent='Itemized budget estimate · '+currency;
+      get('m-report-rate').textContent=rateText;
       const summary=[];
       function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
       function dataSection(title,entries){
@@ -636,8 +693,9 @@
       get('m-install-total').textContent=money(installMin,installMax);
       get('m-assumptions').textContent='Selected surfaces  |  Finish: '+tier.charAt(0).toUpperCase()+tier.slice(1)+'  |  '+result.rows.length+' selected categories';
       total.textContent=money(result.totalMin,result.totalMax);
-      quote.href=WFCalc.waLink('Hi Wall & Floor, please confirm my selected-surface estimate, '+tier+' tier, applicable cutting allowance '+waste+'%. '+summary.join(' | ')+' | Combined estimate: '+total.textContent+'. Please confirm the final quotation.');
+      quote.href=WFCalc.waLink('Hi Wall & Floor, please confirm my selected-surface estimate, '+tier+' tier, applicable cutting allowance '+waste+'%. '+rateText+' '+summary.join(' | ')+' | Combined estimate: '+total.textContent+'. Please confirm the final quotation.');
       box.hidden=false;
+      box.scrollIntoView({block:'start'});
       window.WFTrack?.('calculator_estimate_generated');
     });
   })();

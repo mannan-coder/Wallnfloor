@@ -1,17 +1,41 @@
-/* Scoped room planning controls, aligned with the existing dark estimate experience. */
-#room-planner,#design-budget-examples{scroll-margin-top:110px;margin:2rem 0}
-#room-planner{padding:clamp(18px,4vw,36px);border:1px solid var(--border, #3b3832);background:var(--bg-card,#191816);color:var(--text,#f5f2ec)}
-#room-planner .wf-scope-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
-#room-planner .calc-field{display:flex;flex-direction:column;gap:8px;min-width:0}
-#room-planner label{font-size:.85rem;font-weight:600;color:var(--text-dim,#c7c1b7)}
-#room-planner input,#room-planner select{box-sizing:border-box;width:100%;min-height:46px;padding:10px 12px;border:1px solid #514b43;border-radius:0;background:#121110;color:#f5f2ec;font:inherit;color-scheme:dark}
-#room-planner input:focus,#room-planner select:focus{outline:2px solid var(--accent-gold,#c9a66b);outline-offset:2px}
-#room-planner button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:12px 28px;border:1px solid #bd141a;border-radius:0;background:#bd141a;color:white;font:inherit;font-weight:600;cursor:pointer}
-#room-planner button:hover{background:#a91016}
-#rp-result:not(:empty){margin-top:24px;padding:20px;border:1px solid #514b43;background:#121110}
-#rp-result p{margin:.65rem 0}
+/* Integrated room planning and currency controls — scoped to Quick Estimate. */
+#design-budget-examples{scroll-margin-top:110px;margin:2rem 0}
+html body.calc-page #estimate #room-planner{scroll-margin-top:110px;margin:clamp(28px,5vw,56px) 0 0;padding:clamp(26px,4vw,42px) 0 0;border:0;border-top:1px solid var(--border,#44382e);background:transparent;box-shadow:none;color:var(--text-strong,#f5f2ec);text-align:left}
+html body.calc-page #estimate #room-planner .wf-section-head{max-width:76ch;margin-bottom:24px}
+html body.calc-page #estimate :is(.rp-fields,.wf-currency-grid){display:grid;gap:clamp(12px,1.5vw,20px);margin:0 0 16px;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+html body.calc-page #estimate .rp-fields-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body.calc-page #estimate .rp-fields-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body.calc-page #estimate :is(.rp-fields,.wf-currency-grid) .calc-field{min-width:0;margin:0}
+html body.calc-page #estimate :is(.rp-fields,.wf-currency-grid) :is(input,select){box-sizing:border-box;width:100%;min-width:0;color-scheme:dark}
+html body.calc-page #estimate #m-rate-field[hidden],html body.calc-page #estimate #rp-result[hidden]{display:none!important}
+html body.calc-page #estimate .wf-currency-note{margin:0 0 1rem}
+html body.calc-page #estimate .wf-report-rate{margin:.6rem 0 0}
+#room-planner .rp-group{padding:0;margin:0 0 22px}
+#room-planner .rp-group-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#room-planner .m-step-heading{margin:0 0 12px}
+#room-planner .rp-text-action{padding:0 0 2px;background:none!important;border:0!important;border-bottom:1px solid currentColor!important;color:var(--accent-gold,#d9b982)!important;font:inherit;font-size:.85rem;cursor:pointer}
+#room-planner #rp-measure-message:empty{display:none}
+#room-planner .rp-actions{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin:20px 0 0}
+html body.calc-page #estimate #room-planner #rp-generate{display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:auto;margin:0;background:#c4141b!important;color:#fff!important;border:1px solid #c4141b!important;letter-spacing:0!important;text-transform:none!important}
+html body.calc-page #estimate #room-planner #rp-generate:hover{background:#a91016!important;border-color:#a91016!important}
+html body.calc-page #estimate #room-planner .rp-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border:1px solid var(--border,#44382e);background:transparent;color:var(--text-strong,#fff8ef);font:inherit;font-weight:500;cursor:pointer;text-align:center}
+#room-planner .rp-secondary:hover{border-color:#c4141b;color:#fff}
+#room-planner :is(button,input,select):focus-visible{outline:2px solid var(--accent-gold,#d9b982);outline-offset:3px}
+#room-planner .rp-result{border-top:1px solid var(--border,#44382e);margin-top:28px;padding-top:24px;overflow-wrap:anywhere}
+#room-planner .rp-result .m-report-head h3{font:500 clamp(1.25rem,2.4vw,1.7rem)/1.3 var(--wf-modern-font,"Jost",sans-serif);margin:0 0 8px;color:var(--text-strong,#fff8ef);text-align:left;text-transform:none}
+#room-planner .rp-result p{font-size:.9rem;line-height:1.6;color:var(--text-dim,#d0c1b2);text-align:left;max-width:none;margin:8px 0}
+#room-planner .rp-result .m-report-kicker{font-size:.75rem;color:var(--accent-gold,#d9b982);margin:0 0 6px}
+#room-planner .rp-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 22px;padding:0 0 18px;border-bottom:1px solid var(--border,#44382e)}
+#room-planner .rp-summary div{min-width:0}
+#room-planner .rp-summary dt{color:var(--text-dim,#d0c1b2);font-size:.82rem}
+#room-planner .rp-summary dd{margin:5px 0 0;color:var(--text-strong,#fff8ef);font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:500;font-variant-numeric:tabular-nums}
+#room-planner .rp-result h4{font:500 1.05rem/1.4 var(--wf-modern-font,"Jost",sans-serif);margin:18px 0 8px;color:var(--text-strong,#fff8ef);text-align:left}
+#room-planner .rp-result .m-data{width:100%;max-width:none}
+#room-planner .rp-result .rp-total{border-top:1px solid var(--border,#44382e);padding-top:12px;margin-top:6px}
+#room-planner .rp-result .rp-total dd{color:var(--accent-gold,#d9b982);font-size:1.05rem;font-weight:600}
+@media(max-width:800px){html body.calc-page #estimate .rp-fields-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){html body.calc-page #estimate :is(.rp-fields-three,.rp-fields-budget,.wf-currency-grid){grid-template-columns:1fr}#room-planner .rp-summary{grid-template-columns:1fr 1fr}#room-planner .rp-actions{display:grid;grid-template-columns:1fr}html body.calc-page #estimate #room-planner #rp-generate{width:100%}}
+@media(max-width:360px){html body.calc-page #estimate .rp-fields-four{grid-template-columns:1fr}#room-planner .rp-summary{grid-template-columns:1fr}}
 #design-budget-examples article{border:1px solid #514b43;padding:clamp(16px,3vw,28px);margin:16px 0;background:#191816}
-@media(max-width:760px){#room-planner .wf-scope-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){#room-planner .wf-scope-fields{grid-template-columns:1fr}#room-planner button{width:100%}}
 
 #design-budget-examples .wf-idea-visual{margin:0 0 20px}#design-budget-examples .wf-idea-visual img,#design-budget-examples .wf-idea-visual svg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;max-height:420px}#design-budget-examples .wf-idea-visual svg{object-fit:contain;background:#e6dfd3}#design-budget-examples figcaption{font-size:.8rem;color:var(--text-dim,#c7c1b7);margin-top:8px}
