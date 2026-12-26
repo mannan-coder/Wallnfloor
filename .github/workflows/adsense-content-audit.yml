@@ -1,7 +1,7 @@
 name: AdSense content audit
 on:
   push:
-    branches: ['improvements/adsense-readiness-20261223']
+    branches: ['improvements/adsense-readiness-20261223', 'improvements/faq-recovery-completion-20261226']
   workflow_dispatch:
 permissions:
   contents: read
