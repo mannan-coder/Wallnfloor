@@ -82,7 +82,7 @@ Before work begins, photograph the existing apartment and common access routes. 
 
 ## Walk through the apartment before choosing finishes
 
-Record fixed walls, existing plumbing, electrical points, doors, glazing, floor levels and the furniture you want to keep. Check the building management's actual rules for deliveries, work hours, debris removal and proposed changes rather than assuming every society or building has identical requirements. Separate decorative work from any changes that need specialist assessment or permission. The turnkey project planning guide provides a useful structure for the initial scope.
+Prepare a dated condition record before the contractor arrives. Photograph existing cracks, damaged tiles, stained ceilings and door frames, including shared corridors where management permits. Mark each defect on a room sketch and distinguish items to repair from items to retain. Ask the contractor to acknowledge the record so existing damage is not confused with damage during renovation. The turnkey project planning guide provides a useful structure for the initial scope.
 
 ## Spend first on work that is difficult to reverse
 
