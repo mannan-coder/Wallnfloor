@@ -112,7 +112,7 @@ Before choosing fabric, photograph the window wall with the bed and bedside furn
 
 ## Darkness is an installation detail as well as a fabric choice
 
-A blackout fabric cannot eliminate every light gap if the track is short, the curtains separate at the centre or light enters above the heading. Ask the installer to demonstrate the proposed overlap and edge detail without obstructing ventilation or access. Review fabric samples in daylight, and decide how the curtains will be cleaned. If the window is wide or hard to reach, the remote-control curtain planning article helps evaluate whether motorization is worth including.
+For a bedroom used by a shift worker, inspect the closed curtains at the time of day when sleep is normally interrupted. Allow your eyes to adjust, then identify whether the strongest light enters through the cloth, above the track, at the centre or beside the wall. Record the location before asking for a remedy: a different lining will not fix a gap beside the track. Keep window operation and required ventilation accessible. If the window is wide or hard to reach, the remote-control curtain planning article helps evaluate whether motorization is worth including.
 
 ## Allow for the edges before choosing fullness
 
