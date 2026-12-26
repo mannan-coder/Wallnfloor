@@ -105,3 +105,9 @@ Explore comfortable layouts, thoughtful lighting and materials that complement d
 Send the headcount, meeting room needs and floor plan for a workstation layout.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical project checklist
+
+Agree the workstation plan, meeting rooms, data and power routes, glare control and ventilation. Itemize flooring, partitions, blinds, wiring, furniture, site cleaning and handover.
+
+Confirm the actual material, site measurements and supplier's installation instructions before ordering.

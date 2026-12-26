@@ -115,3 +115,9 @@ Advertisement
 [Enter measurements for an interactive estimate](https://www.wallnfloor.com/blinds-calculator.html). Prices are indicative. Confirm material, fitting and delivery costs before ordering.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical measurement example
+
+Example: a 1.2 m-wide by 1.4 m-high window can require different blind specifications for inside and outside mounting. Check control clearances and light gaps before ordering.
+
+Use the supplier's actual dimensions and current quotations; this example does not set a guaranteed price or product quantity.

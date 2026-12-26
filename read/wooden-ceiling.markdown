@@ -107,3 +107,9 @@ Discover how a simple border, wall frame or slim trim can change the character o
 Send the room span and preferred board direction for a support and finishing estimate.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Installation planning update
+
+Identify whether the finish is solid timber, veneer or composite. Confirm humidity suitability, supporting framework, access points and documented fire performance where required.
+
+These notes are for comparing supplier quotations. Confirm site conditions and the actual manufacturer's product specification before purchase.

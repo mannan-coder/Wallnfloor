@@ -115,3 +115,9 @@ Advertisement
 [Enter measurements for an interactive estimate](https://www.wallnfloor.com/moulding-calculator.html). Prices are indicative. Confirm material, fitting and delivery costs before ordering.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical measurement example
+
+Example: a 4 × 3 m rectangle has 14 m perimeter. Subtract a 0.9 m door interruption only when the selected trim stops there; order whole stock lengths and allow for joins.
+
+Use the supplier's actual dimensions and current quotations; this example does not set a guaranteed price or product quantity.

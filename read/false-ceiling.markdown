@@ -111,3 +111,9 @@ Discover how a simple border, wall frame or slim trim can change the character o
 Send the slab height, beam drops and access points to distinguish framing from service work.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Installation planning update
+
+Check the finished ceiling line beneath beams and services. A 12 × 14 ft room provides 168 sq ft of horizontal ceiling plan before coves, drops and waste. Ask for maintenance access and separate framing, finish and electrical quotes.
+
+These notes are for comparing supplier quotations. Confirm site conditions and the actual manufacturer's product specification before purchase.

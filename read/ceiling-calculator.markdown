@@ -111,3 +111,9 @@ Advertisement
 [Enter measurements for an interactive estimate](https://www.wallnfloor.com/ceiling-calculator.html). Prices are indicative. Confirm material, fitting and delivery costs before ordering.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical planning update
+
+Example: 12 ft × 14 ft = 168 sq ft of ceiling plan. Vertical drops, coves, lights, framing and waste may require extra line items.
+
+Examples are indicative; verify actual measurements, product specifications and quotations.

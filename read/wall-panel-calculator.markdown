@@ -115,3 +115,9 @@ Advertisement
 [Enter measurements for an interactive estimate](https://www.wallnfloor.com/wall-panel-calculator.html). Prices are indicative. Confirm material, fitting and delivery costs before ordering.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical measurement example
+
+Example: a 3 m-wide by 2.7 m-high feature wall measures 8.1 m² gross. Actual quantities depend on panel coverage, cut waste, direction and opening details.
+
+Use the supplier's actual dimensions and current quotations; this example does not set a guaranteed price or product quantity.

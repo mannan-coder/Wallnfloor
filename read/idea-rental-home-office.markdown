@@ -90,3 +90,9 @@ Explore material options and guidance
 
 Use your actual room measurements and supplier prices before ordering.
 
+
+## Practical planning update
+
+Obtain the landlord's permission before drilling. Test removable films on a small surface, check desk and chair clearance and reserve a budget for restoration at the end of the tenancy.
+
+Examples are indicative; verify actual measurements, product specifications and quotations.

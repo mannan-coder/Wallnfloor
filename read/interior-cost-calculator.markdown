@@ -118,3 +118,9 @@ Share your room measurements, selected finishes and estimate with our team. We c
 [Enter measurements for an interactive estimate](https://www.wallnfloor.com/interior-cost-calculator.html). Prices are indicative. Confirm material, fitting and delivery costs before ordering.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical measurement example
+
+Example: a 4 × 3 m room has 12 m² of floor area, but each wall needs separate width and height measurements. Distinguish products, labour, surface preparation, delivery and waste disposal.
+
+Use the supplier's actual dimensions and current quotations; this example does not set a guaranteed price or product quantity.

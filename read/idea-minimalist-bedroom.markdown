@@ -91,3 +91,9 @@ Explore material options and guidance
 
 Use your actual room measurements and supplier prices before ordering.
 
+
+## Practical planning update
+
+Test wallpaper in morning and evening light and address wall moisture before covering it. Measure curtain overlap, track clearance and fabric width; blackout fabric does not guarantee a completely dark room.
+
+Examples are indicative; verify actual measurements, product specifications and quotations.

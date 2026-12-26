@@ -92,3 +92,9 @@ Explore material options and guidance
 
 Use your actual room measurements and supplier prices before ordering.
 
+
+## Practical planning update
+
+Check subfloor moisture and levelness before selecting SPC floors, and map wall panel joints, sockets and television mounting locations. Compare samples under different lighting.
+
+Examples are indicative; verify actual measurements, product specifications and quotations.

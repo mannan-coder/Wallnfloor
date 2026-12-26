@@ -111,3 +111,9 @@ Discover how a simple border, wall frame or slim trim can change the character o
 Share the span and exhaust fan position so we can plan boards and access openings.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Installation planning update
+
+Verify the exact panel's heat limits, lighting clearance and product-specific safety documentation. Plan joints and service access, and check whether panels can later be replaced individually.
+
+These notes are for comparing supplier quotations. Confirm site conditions and the actual manufacturer's product specification before purchase.

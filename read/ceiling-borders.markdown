@@ -115,3 +115,9 @@ Discover how a simple border, wall frame or slim trim can change the character o
 Send a ceiling sketch with beam locations so we can measure straight runs and returns.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical project checklist
+
+Measure the visible runs and corners: a simple 4 × 3 m rectangle has 14 m perimeter before openings, returns and cutting allowance. Verify stock lengths, adhesive and profile finishing.
+
+Confirm the actual material, site measurements and supplier's installation instructions before ordering.

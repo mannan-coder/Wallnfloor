@@ -101,3 +101,9 @@ Explore comfortable layouts, thoughtful lighting and materials that complement d
 Tell us which materials are already on site and which rooms are ready for fitting.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical project checklist
+
+Document surface preparation, old-finish removal, levelling, damp repairs, protection, waste removal and final acceptance before signing a work order.
+
+Confirm the actual material, site measurements and supplier's installation instructions before ordering.

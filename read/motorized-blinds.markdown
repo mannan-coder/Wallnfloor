@@ -109,3 +109,9 @@ The right curtains change daylight, privacy and the proportions of a room. Explo
 Provide each blind size and the nearest power point to compare wired and battery options.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Installation planning update
+
+Compare the selected motor's actual load and width limits, power supply and local operation when internet is down. Ask for separate prices for blinds, motors, remotes, hubs and commissioning; blackout fabric may leave side gaps.
+
+These notes are for comparing supplier quotations. Confirm site conditions and the actual manufacturer's product specification before purchase.

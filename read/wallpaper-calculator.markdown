@@ -115,3 +115,9 @@ Advertisement
 [Enter measurements for an interactive estimate](https://www.wallnfloor.com/wallpaper-calculator.html). Prices are indicative. Confirm material, fitting and delivery costs before ordering.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical planning update
+
+Example: 3.6 m ÷ 0.53 m wallpaper width rounds up to seven vertical drops before allowance. Roll count depends on usable drop length and pattern repeat.
+
+Examples are indicative; verify actual measurements, product specifications and quotations.

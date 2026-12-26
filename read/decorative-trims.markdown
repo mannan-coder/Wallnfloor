@@ -113,3 +113,9 @@ Explore comfortable layouts, thoughtful lighting and materials that complement d
 Send a close-up of the junction and its length so we can match the trim depth.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical project checklist
+
+Compare the usable length of each trim piece, not only the purchase price. Mark sockets, door edges and corners, confirm adhesive and paint compatibility and allow for joint waste.
+
+Confirm the actual material, site measurements and supplier's installation instructions before ordering.

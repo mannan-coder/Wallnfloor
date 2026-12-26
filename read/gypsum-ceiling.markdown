@@ -109,3 +109,9 @@ Discover how a simple border, wall frame or slim trim can change the character o
 Send room spans and the desired paint finish for a board, jointing and paint breakdown.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Installation planning update
+
+Specify board type and supporting framework, then confirm installation instructions, joint finishing, surface primer and paint. Inspect side-lit joins and make sure concealed services remain accessible.
+
+These notes are for comparing supplier quotations. Confirm site conditions and the actual manufacturer's product specification before purchase.

@@ -115,3 +115,9 @@ Advertisement
 [Enter measurements for an interactive estimate](https://www.wallnfloor.com/flooring-calculator.html). Prices are indicative. Confirm material, fitting and delivery costs before ordering.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+## Practical planning update
+
+Example: 4 m × 3 m = 12 m². A sample 7% cut allowance gives 12.84 m² before rounding to whole packs. Product and layout may require different allowances.
+
+Examples are indicative; verify actual measurements, product specifications and quotations.
