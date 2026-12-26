@@ -90,11 +90,11 @@ form.addEventListener("submit",e=>{
  if(!form.reportValidity())return;
  const [l,w,h]=keys.map(k=>Number(get(k).value)),b=Number(get("budget").value),currency=get("currency").value,unit=get("unit").value,room=get("room").value,style=get("style").value,rent=get("tenure").value==="rent";
  if(![l,w,h,b].every(v=>Number.isFinite(v)&&v>0)||!advice[room]||!palettes[style])return;
- const formatter=formatCurrency(currency),scale=10**formatter.resolvedOptions().maximumFractionDigits,minor=Math.round(b*scale),money=n=>formatter.format(n/scale),area=unit==="m"?"m²":"sq.ft";
+ const formatter=formatCurrency(currency),scale=10**formatter.resolvedOptions().maximumFractionDigits,minor=Math.round(b*scale),money=n=>formatter.format(n/scale),area="sq.ft",areaFactor=unit==="m"?1/(metresPerFoot**2):1;
  const head=node("header","m-report-head");
  head.append(node("p","m-report-kicker","Budget allocation · "+currency),node("h3","",room+" · "+style),node("p","",advice[room]+" Palette: "+palettes[style]));
  result.append(head);
- addRows(result,[["Floor area",number(l*w)+" "+area],["Gross wall area",number(2*(l+w)*h)+" "+area],["Accent wall (width)",number(w*h)+" "+area]],"rp-summary");
+ addRows(result,[["Floor area",number(l*w*areaFactor)+" "+area],["Gross wall area",number(2*(l+w)*h*areaFactor)+" "+area],["Accent wall (width)",number(w*h*areaFactor)+" "+area]],"rp-summary");
  result.append(node("h4","","Suggested spending allocation"));
  const shares=rent?[["Rugs and reversible finishes",25],["Textiles",25],["Lighting and movable decor",25],["Delivery and fitting",15]]:[["Floor finishes",35],["Wall finishes",20],["Window textiles",15],["Labour and delivery",20]];
  let used=0;
