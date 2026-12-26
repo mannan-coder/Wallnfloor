@@ -94,7 +94,7 @@ A nursery can become a study space surprisingly quickly. Instead of putting a fa
 
 ## Match the finish to the mess you actually expect
 
-The wall beside a reading chair rarely gets the same wear as the wall next to a play table. A product with a documented cleaning rating may suit the latter, while a soft textile-like finish can be saved for a low-contact corner. Request the exact cleaning method, adhesive information and any relevant emissions documentation rather than relying on an attractive label. Try the approved cleaning method on a spare sample with a typical pencil or food mark; avoid testing unknown solvents in a child's room. If the surface cannot be cleaned as expected, change the finish before installation.
+Map the contact points at your child's current height: the light switch, desk edge, toy storage and the wall beside the bed. Keep delicate wallpaper outside these zones, or use a compatible painted finish on the most frequently touched wall. If the desk will move as the child grows, avoid placing a large mural motif where future shelving may cover it. Check that any protective wall treatment can be maintained without trapping moisture or introducing unsuitable adhesives.
 
 ## Plan a future refresh without replacing everything
 
