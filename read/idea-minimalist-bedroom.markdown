@@ -97,3 +97,9 @@ Use your actual room measurements and supplier prices before ordering.
 Test wallpaper in morning and evening light and address wall moisture before covering it. Measure curtain overlap, track clearance and fabric width; blackout fabric does not guarantee a completely dark room.
 
 Examples are indicative; verify actual measurements, product specifications and quotations.
+
+## Compare options before ordering
+
+Compare a textured non-woven accent with plain paint before ordering. If the bed is off-centre, align the pattern with the headboard rather than the room midpoint. Request a written roll schedule including repeat, batch number and spare material. For curtains, compare face-fabric opacity with the actual installed edge gaps; ask whether the quoted width is flat fabric or finished coverage.
+
+Related guidance: [Non-woven wallpaper](https://www.wallnfloor.com/non-woven.html) and [Bedroom curtains](https://www.wallnfloor.com/bedroom-curtains.html).
