@@ -46,3 +46,11 @@
 .wf-room-journal .wf-hub-card strong{margin:5px 0;font-size:.95rem}
 .wf-room-journal .wf-hub-card>div>p:last-child{padding-top:9px;font-size:.85rem}
 @media(max-width:760px){.wf-room-journal .wf-hub-card>div{padding:16px}}
+
+/* Use the complete matched camera frame for photographic renovation concepts. */
+.wf-room-journal .wf-hub-card .wf-transform-grid img[src$=".webp"] {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #171513;
+}
+
