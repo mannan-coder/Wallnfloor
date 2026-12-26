@@ -84,7 +84,7 @@ Brick-effect wallpaper can imitate shadow and mortar lines without the weight of
 
 ## Make the material comparison fair
 
-Ask each seller for the same finished wall dimensions and a breakdown of preparation, adhesive, trimming, labour and material. A heavily textured product may need different preparation or fitting, while a custom print may have an artwork or proofing charge. Compare the expected care routine and replacement options too. Keep the plain neighbouring wall finish in the brief so the installer can account for transitions at corners. For measuring full drops and comparing roll quantities, use the wallpaper buying guide.
+For a custom mural, ask whether the printer retains the approved artwork file, panel dimensions and colour settings for future reprints. A replacement panel may still differ in colour from an aged installation. For a repeating brick or silk-effect roll, ask whether unopened spare rolls can be purchased from the same batch. Compare these replacement arrangements before selecting a finish for a wall exposed to frequent contact. Keep the plain neighbouring wall finish in the brief so the installer can account for transitions at corners. For measuring full drops and comparing roll quantities, use the wallpaper buying guide.
 
 ## A three-sample test in the same light
 
