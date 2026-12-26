@@ -92,7 +92,7 @@ A roller shade can suit a compact opening where there is little space for fabric
 
 ## Test privacy at night, not only in daylight
 
-A fabric that looks private from inside during the day may behave differently when the room lights are on and it is dark outside. Test the actual sample in both conditions, and ask about edge gaps and the mounting arrangement. Blackout fabric does not guarantee a completely dark room. If the main concern is bedroom darkness, the hotel-style curtain article gives an alternative layered approach.
+For a meaningful privacy trial, hold a fabric sample against the glazing with the room lights switched on after dark. Ask another person to view it from the normal public approach, without entering neighbouring property. Check whether silhouettes are visible when someone stands close to the window. Repeat with the sample in its closed position if it has adjustable bands. If the main concern is bedroom darkness, the hotel-style curtain article gives an alternative layered approach.
 
 ## Decide whether motorization solves a real problem
 
