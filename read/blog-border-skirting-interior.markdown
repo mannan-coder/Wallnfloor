@@ -80,7 +80,7 @@ A tall skirting profile can suit a traditional drawing room with generous ceilin
 
 ## Plan doorways, corners and furniture before calculating length
 
-A 14 by 12 ft rectangular room has a gross perimeter of 52 linear feet, but the actual skirting length depends on doorway openings, built-in units and where the finish stops. Mark returns and external corners on the plan. Ask how joints will be finished and whether the profile suits the wall's condition. Do not use a decorative strip as a substitute for the movement clearance required by the flooring manufacturer.
+Make a separate cutting schedule for each uninterrupted wall run. For example, two 2.7 m runs cannot each be covered by a single 2.4 m stock length. If joints are acceptable, three stock lengths may cover both runs using two short extensions from the third length, subject to cutting losses. If visible joints are unacceptable, request longer stock. Mark which ends meet door casings and which need a return before approving the schedule.
 
 ## Choose a profile that suits the everyday cleaning routine
 
