@@ -76,7 +76,7 @@ For a living room with a low sofa, consider a wide landscape or an abstract comp
 
 ## Why a beautiful phone preview can fail on a full wall
 
-Picture a 12-foot wall with a door at the right and a sofa occupying its centre. A landscape photograph framed for a phone may lose the main tree when resized and cropped. Ask the printer for a marked elevation showing the actual furniture, wall edges and sockets. Compare a cropped preview from the main seating position with a second view from the entrance. Keep a plain margin around important subjects and agree whether the installer will trim at the top or bottom. For substrate choices and measuring basics, start with the wallpaper selection and roll guide.
+A 6000-pixel-wide image printed across a 4 m wall has approximately 38 pixels per inch before cropping or resampling. That figure alone does not determine whether the mural will look sharp: viewing distance, source detail and printing method matter. Ask for a full-size test strip containing fine detail and a smooth colour gradient. Inspect it from the usual seating distance and close up before approving production. For substrate choices and measuring basics, start with the wallpaper selection and roll guide.
 
 ## A small design brief makes the quotation more meaningful
 
