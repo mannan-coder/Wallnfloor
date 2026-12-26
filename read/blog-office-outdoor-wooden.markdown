@@ -68,7 +68,7 @@ Use a weather-rated system with documented wind limits, suitable fixings and saf
 
 ## Treat outdoor exposure as a different engineering problem
 
-An indoor wooden-look blind beside a balcony door is not the same as an exterior roller covering mounted on the balcony. Exterior products face wind, rain and direct sunlight. Ask for documented application and wind limits, mounting requirements and the manufacturer's instructions about operation in adverse weather. The support and fixings need to suit the actual structure. Do not leave a product exposed beyond its stated conditions simply because its fabric looks durable.
+Before specifying a terrace shade, photograph the proposed mounting surface and note whether it is exposed concrete, cladding or a lightweight enclosure. Ask the installer to identify the supporting structure and obtain approval for the fixing design where required. Check whether the retracted shade remains accessible for inspection and whether rainwater can drain without collecting against the fabric. Agree who will operate the system when the property is unattended.
 
 ## Select the indoor look by how you want to control light
 
