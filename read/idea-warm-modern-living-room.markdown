@@ -98,3 +98,9 @@ Use your actual room measurements and supplier prices before ordering.
 Check subfloor moisture and levelness before selecting SPC floors, and map wall panel joints, sockets and television mounting locations. Compare samples under different lighting.
 
 Examples are indicative; verify actual measurements, product specifications and quotations.
+
+## Compare options before ordering
+
+Compare the flooring sample against the existing sofa and wall finish in daylight and artificial light. Before ordering, request the actual pack coverage, installation instructions and transition profile details. If the floor is retained, use a smaller fluted accent around the television rather than covering the entire wall. Confirm cable access and suitable structural fixings independently of decorative panels.
+
+Related guidance: [SPC flooring](https://www.wallnfloor.com/spc-flooring.html) and [Fluted wall panels](https://www.wallnfloor.com/fluted-wall-panels.html).
