@@ -74,7 +74,7 @@ Explain who uses the rooms, what is currently inconvenient, what furniture must 
 
 ## Compare proposals for the same work
 
-Ask each provider to describe deliverables: design drawings, material selection, procurement, installation, supervision and handover. Clarify whether services or product purchases are separate charges, what is excluded and who is responsible for resolving site conditions. Request an itemized quotation rather than assuming two lump sums cover the same work. For a flat in a managed building, include building access and approval arrangements; read the DHA and Bahria apartment renovation article for a practical sequence.
+Before appointing a designer, ask for a sample drawing package with personal details removed. Check whether it includes dimensions, electrical positions, finish codes and installation details, rather than only perspective views. Agree which drawings will be issued to trades and who will check measurements on site. A beautiful rendering is not a substitute for a coordinated construction drawing. For a flat in a managed building, include building access and approval arrangements; read the DHA and Bahria apartment renovation article for a practical sequence.
 
 ## Set expectations for communication and change control
 
