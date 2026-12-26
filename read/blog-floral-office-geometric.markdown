@@ -96,7 +96,7 @@ In an office reception, use a single textured or geometric feature behind the se
 
 ## Budget for the pattern, not only the square footage
 
-Two patterns sold in identical roll sizes can require different quantities because their vertical repeats and matching instructions differ. Before deciding between them, ask the supplier to calculate usable full-height drops for your actual wall height. In a room with corners and doors, record each wall separately. Keep the estimate and approved sample together; a substitute with a different repeat can change the number of rolls and the look at seams. The wallpaper materials and cost overview explains what else to include in the purchase.
+Before ordering a geometric pattern, ask the installer to mark the proposed first seam and the central motif on a measured wall sketch. A narrow strip beside a door frame can make a regular grid look unbalanced, even when the total roll estimate is correct. Compare a layout centred on a motif with one centred on a seam. Include any additional full drops required by the preferred arrangement in the quotation. The wallpaper materials and cost overview explains what else to include in the purchase.
 
 ## When a pattern costs a whole extra roll
 
