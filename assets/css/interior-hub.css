@@ -32,3 +32,8 @@
 .wf-room-journal .wf-hub-card>div>span{font-weight:700;font-size:.75rem;letter-spacing:.08em}
 @media(max-width:992px){.wf-room-journal .wf-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.wf-room-journal .wf-hub-grid{grid-template-columns:minmax(0,1fr)}.wf-room-journal .wf-hub-card>div{padding:20px}}
+
+/* Larger before/after photography on the room collection. */
+.wf-room-journal .wf-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wf-room-journal .wf-hub-card .wf-transform-grid img{aspect-ratio:4/3;object-fit:contain;background:#171513}
+@media(max-width:760px){.wf-room-journal .wf-hub-grid{grid-template-columns:minmax(0,1fr)}}
