@@ -104,7 +104,7 @@ Record track span, bends, fabric layers, mounting surface and the approximate fa
 
 ## Build a simple daily routine first
 
-A morning opening schedule and an evening closing schedule may be all the automation a family needs. Decide what should happen if the internet is unavailable, whether everyone can use a physical control and whether group commands can be overridden per room. Test those conditions with the installed model, rather than assuming a Wi-Fi label provides them. The voice and app-controlled curtain article covers platform compatibility and naming routines; the sheer and blackout curtain styles article helps you choose fabric before choosing electronics.
+Create the first schedule using the household's own account rather than an installer's personal login. Check how another household member can receive authorized access and how that access can be revoked. Give each room a distinct device name and test a group command without moving curtains in an occupied bedroom unintentionally. Keep a record of the supported reset and ownership-transfer procedure for future servicing. The voice and app-controlled curtain article covers platform compatibility and naming routines; the sheer and blackout curtain styles article helps you choose fabric before choosing electronics.
 
 ## Rehearse a morning when the router is offline
 
