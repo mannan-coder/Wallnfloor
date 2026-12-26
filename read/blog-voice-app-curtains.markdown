@@ -120,7 +120,7 @@ Name each curtain by room and function, for example Lounge Sheer and Lounge Priv
 
 ## Check the system when things do not go to plan
 
-During handover, test ordinary commands, local control and the behaviour after an interruption to power or network connectivity. Verify the limits, group commands and any supported manual override with the actual motor. Keep a record of the model, setup steps and supported reset procedure. Do not assume a remote and an app work identically. If you only need to reach a difficult window, remote-operated living room curtains may be a simpler answer.
+Check for conflicting routines before enabling automatic movement. For example, a weekday timer may open bedroom curtains at 7 am while a separate sunrise routine opens them earlier. Disable one routine and confirm the remaining schedule on the actual controller. Test whether a manual stop cancels only the current movement or also changes future scheduled events. Record the behaviour rather than assuming every platform handles overrides in the same way. If you only need to reach a difficult window, remote-operated living room curtains may be a simpler answer.
 
 ## Test “close the bedroom” before accepting the setup
 
