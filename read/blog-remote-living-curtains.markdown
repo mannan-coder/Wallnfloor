@@ -118,7 +118,7 @@ In a lounge with a large sofa in front of the window, a simple handheld remote c
 
 ## Plan the visible curtain and invisible track together
 
-A full-width sheer and lined pair can create an elegant wall, but the folded fabric needs somewhere to stack. Mark the sofa, ceiling recess and glazing on a simple elevation. Ask the installer to confirm the track length, brackets, motor access and fabric weight before final stitching. If bedroom privacy is a bigger concern than convenience, the hotel-style curtain article explains how fabric layers and edge gaps affect the experience.
+Ask the workroom to demonstrate the finished heading on a short section of the proposed track. With both curtain layers gathered, check whether their folds touch each other or the window handles. If the motor is hidden behind a removable cover, ask the installer to show how it can be reached without removing the entire ceiling. Record the agreed clearance and access detail before the ceiling contractor finishes the recess. If bedroom privacy is a bigger concern than convenience, the hotel-style curtain article explains how fabric layers and edge gaps affect the experience.
 
 ## Write a channel list for the lounge
 
