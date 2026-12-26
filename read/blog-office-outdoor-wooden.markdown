@@ -54,17 +54,21 @@ Three identical windows measuring 4 × 5 ft have a combined actual area of 60 sq
 
 Estimate the blind sizes and fitting budget for each window group. Share with our team the mounting height, exposure to wind and required daylight control for a more useful quotation.
 
+## Choose a blind by the location and problem
+
+Start with the problem at each opening: reflected glare at a desk, unwanted light in a bedroom or direct weather exposure on a veranda. These needs require different fabric properties and mounting systems. Compare the installed price per opening, including controls and maintenance access, rather than selecting a single blind for every location. The examples below provide a starting specification to discuss with a supplier.
+
 ### Computer workstation
 
-Try a documented screen fabric with an appropriate openness and colour. Compare from the chair position with the monitor switched on; window orientation and nearby reflections matter.
+For a workstation facing bright glazing, compare screen fabrics with different openness levels from the seated position while the monitor is switched on. A more open fabric can preserve the view but may admit distracting light. Test a darker or less open sample before specifying every window, and check whether independent controls let nearby staff retain useful daylight.
 
 ### Bedroom
 
-Prioritize night privacy and check whether edge light is acceptable. Use an appropriate opaque fabric and mounting overlap when darkness matters, rather than assuming wooden slats block every gap.
+For a bedroom facing street lighting, compare an opaque roller with a lined curtain or a compatible side-channel system. An inside-mounted roller may leave visible edge gaps; a face-mounted overlap can help where the wall and handles permit it. Test privacy with indoor lights on and confirm that the window can still be opened safely.
 
 ### Outdoor veranda
 
-Use a weather-rated system with documented wind limits, suitable fixings and safe retraction instructions. Check permission, drainage and door clearance before external installation.
+For an exposed veranda, choose an exterior-rated shade rather than an indoor wooden blind. Ask for documented wind limits, fixing requirements and safe retraction instructions. Check drainage, door clearance and permission for external mounting. Include access for inspection and replacement parts in the quotation; the lowest fabric price may not represent the lowest installed cost.
 
 ## Treat outdoor exposure as a different engineering problem
 
