@@ -96,3 +96,9 @@ Use your actual room measurements and supplier prices before ordering.
 Obtain the landlord's permission before drilling. Test removable films on a small surface, check desk and chair clearance and reserve a budget for restoration at the end of the tenancy.
 
 Examples are indicative; verify actual measurements, product specifications and quotations.
+
+## Compare options before ordering
+
+Compare a light-filtering roller blind with a screen fabric before choosing full blackout. Check glare during video calls and verify that the blind can be raised without moving the monitor. Ask the supplier to confirm recess depth, handle clearance and the mounting system in writing. Keep the original fittings and photograph their condition before making approved changes.
+
+Related guidance: [Roller blinds](https://www.wallnfloor.com/roller-blinds.html) and [Blinds calculator](https://www.wallnfloor.com/blinds-calculator.html).
