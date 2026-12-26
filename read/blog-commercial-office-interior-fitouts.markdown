@@ -70,7 +70,7 @@ Approve a sample workstation or small finish area first. Check rolling-chair mov
 
 ## Design the office from the work people do
 
-A reception needs a clear visitor route, while a focused workstation area needs appropriate light, circulation and acoustic consideration. Meeting rooms may need privacy and reliable services for calls. Start with a measured occupancy and furniture brief, then coordinate the relevant building and safety requirements with qualified professionals. Avoid filling the plan with partitions before checking ventilation and access. The office blinds and glare article explains a common workplace comfort problem.
+Observe a normal working day before finalizing the office layout. Record where visitors wait, where staff take confidential calls and which meeting rooms are regularly unavailable. Test a proposed workstation using the actual monitor, chair and desk dimensions. Ask staff to demonstrate routine tasks such as reaching shared printers and storage. Use these observations to prioritize layout changes, while having qualified professionals verify accessibility, ventilation and escape routes. The office blinds and glare article explains a common workplace comfort problem.
 
 ## Coordinate flooring, services and furniture in the right sequence
 
