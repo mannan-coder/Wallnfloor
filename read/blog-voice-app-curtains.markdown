@@ -108,6 +108,8 @@ Wide-window design inspiration: confirm the motor, track span, fabric load and a
 
 Where you want two layers to move independently, ask about separate compatible tracks and motors. If only the outer drapes need automation, keeping the sheer layer manual may reduce cost and complexity. Take fabric swatches into the room and look at them during the day and evening before making the final choice. The motorized curtains collection is a starting point for discussing fabrics and hardware together.
 
+Before buying, verify the exact motor and hub model against the assistant's current compatibility documentation. A shared brand name does not guarantee support for every feature or region. Ask whether schedules run locally or require a cloud account, whether subscriptions apply and how ownership is transferred. At handover, remove installer access that is no longer needed and confirm the household can operate the curtains without sharing account passwords.
+
 ## Smart curtain prices and quotation planning
 
 There is no single installed price for voice and app-controlled curtains in Pakistan. Two equally wide windows can require different tracks, motors and fabric quantities. A quotation should identify the motor model, track length, smart accessories, fabric and stitching, installation, electrical provision and warranty. If you already own a compatible hub or have suitable curtains, ask whether they can be reused.
