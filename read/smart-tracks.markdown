@@ -40,6 +40,8 @@ Measure the complete route, including corners, and request rated load, power loc
 
 Check the track geometry, curtain weight and motor compatibility before specifying automation. Confirm whether the chosen controls require a hub, internet connection or local remote. Plan service access and test opening limits after fitting.
 
+Request the rated load for the actual span and bends, and confirm access for motor replacement and recovery after power loss.
+
 ## Where to consider it
 
 ## Smart Tracks fitting checks
