@@ -34,19 +34,21 @@ View samples beside upholstery in afternoon light. Check track length, stack-bac
 
 - Type · Custom Drawing & Living Room Curtains
 
-- Recommended Fabrics · Belgian Linen blends, Velvet, Jacquard Silk-effect, & Sheers
+- Recommended Fabrics · Confirm fabric composition and origin
 
 - Heading Options · Triple Pinch Pleat, Double Tailored Pleat, S-Wave Ripple, & Eyelets
 
-- Fullness Ratio · 2.2× – 2.5× custom tailored pleat depth
+- Fullness Ratio · Agree fullness with workroom
 
 - Hardware Choices · Decorative Metal/Wood Poles, Slim Ceiling Track, or Motorized
 
-- Lining Options · Cotton sateen interlining (for plush body) or Blackout lining
+- Lining Options · Specify lining and interlining separately
 
-- Max Drop Height · Tailored up to 4.5 m+ for double-height lounges
+- Max Drop Height · Confirm achievable drop, seams and hardware capacity
 
 Check the window orientation and viewing angles from outside before choosing sheer or lined fabric. Allow space for the curtains to stack clear of the glazing. Compare the finished drop and fullness in the quotation rather than fabric price alone.
+
+Tall curtains require a suitable fixing substrate and safe installation access. Lining and interlining serve different purposes.
 
 ## Where to consider it
 
