@@ -34,15 +34,17 @@ For a 120 inch wall with a hypothetical 6 inch usable module, allow 20 modules b
 
 - Material · WPC (Wood-Plastic Composite) or High-Density PS (Polystyrene)
 
-- Profile Width · 12 cm, 15 cm, or 16 cm interlocking slat modules
+- Profile Width · Confirm effective coverage width
 
-- Panel Height · 2.9 m (9.5 ft) single-piece vertical span
+- Panel Height · Confirm available stock lengths
 
-- Flute Depth · 12 mm – 24 mm vertical architectural relief
+- Flute Depth · Confirm actual relief depth
 
 - Color Finishes · Burmese Teak, American Walnut, Ash Grey, Charcoal, & White
 
 Measure the effective face width after joining rather than the overall panel width. Plan the flute alignment around corners, sockets and the television bracket. Ask for a sample showing the cut edge and compatible finishing trims.
+
+Fluting is a decorative profile, not an acoustic rating. Check documented performance if sound absorption is required.
 
 ## Where to consider it
 
