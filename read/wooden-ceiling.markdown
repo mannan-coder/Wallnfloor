@@ -34,11 +34,13 @@ Ask for the actual material, fixing system, finish maintenance and documented fi
 
 - Type · Timber & Slatted Wooden Ceiling
 
-- Material Options · Kiln-dried Ash/Oak/Walnut veneer, Solid Pine, or Outdoor WPC
+- Material Options · Confirm timber species, veneer substrate or composite composition
 
-- Protective Finish · 2-coat matte PU lacquer or natural penetrating wood oil
+- Protective Finish · Confirm compatible coating and maintenance requirements
 
 Compare solid wood, veneer and wood-look composite samples for weight, appearance and maintenance rather than relying on photographs. Ask the installer to document the supporting system, moisture suitability and any required fire performance. Plan the direction of the boards and visible joints around the main viewing axis, with access to concealed services.
+
+Check overhead fixing capacity, movement allowances and moisture conditions; wood-look appearance does not establish timber species or exterior suitability.
 
 ## Where to consider it
 
