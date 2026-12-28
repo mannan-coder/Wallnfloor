@@ -34,7 +34,7 @@ Compare samples under daylight and warm artificial light. Ask about compatible c
 
 ## Details to confirm in writing
 
-- Finish · PVD-coated stainless steel or anodised aluminium
+- Finish · Confirm base metal and coating process
 
 - Shape · Flat strip, T-profile, U-channel or edge trim
 
@@ -43,6 +43,8 @@ Compare samples under daylight and warm artificial light. Ask about compatible c
 - Approval sample · Finished corner and adjoining material
 
 Compare the trim against the actual panel edge, not just its face colour. A U-channel must accommodate the panel thickness, while a flat strip may leave the cut edge exposed. Ask for a corner sample under the room lighting and confirm whether the quote includes end caps, joints and cutting. Metallic finishes can show scratches, so agree on a suitable cleaning method before installation.
+
+Gold colour does not establish PVD coating, stainless steel grade or corrosion resistance. Request a sample and documented cleaning limits.
 
 ## Where to consider it
 
