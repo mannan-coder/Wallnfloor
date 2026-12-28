@@ -34,17 +34,19 @@ Confirm whether adhesive goes on the wall or paper and whether dry removal is su
 
 ## Details to confirm in writing
 
-- Material · Cellulose and polyester fiber blend
+- Material · Confirm fibre composition and backing
 
-- Thickness · 0.15 mm – 0.4 mm
+- Thickness · Confirm actual thickness
 
-- Width · 53 cm or 70 cm rolls
+- Width · Confirm usable roll width
 
-- Roll Length · 10 meters standard
+- Roll Length · Confirm roll length
 
-- Removal · Dry-strippable in full sheets
+- Removal · Confirm documented removal method
 
 Check whether the selected non-woven covering uses paste-the-wall installation or another method specified by its manufacturer. Measure the pattern repeat and roll dimensions before ordering. Ask about removal and wall preparation rather than assuming every non-woven product behaves identically.
+
+Non-woven backing alone does not guarantee dry stripping; wall preparation and adhesive affect removal.
 
 ## Where to consider it
 
