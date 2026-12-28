@@ -38,11 +38,13 @@ Request a scaled proof with the visible fabric area marked, confirm image rights
 
 - Type · Custom Printed Roller Blinds
 
-- Fabric Base · Blackout PVC-backed or Light-Filtering Polyester
+- Fabric Base · Confirm printable fabric construction and opacity
 
-- Width Range · 40 cm – 280 cm single panel (seamless up to 240 cm)
+- Width Range · Confirm printable width and seam requirements
 
 Approve the artwork crop against the finished fabric dimensions, not just the window opening. Request a print sample to check colour and detail under daylight. Confirm image resolution, orientation and whether the printed face is intended to be viewed from inside or outside.
+
+Obtain artwork reproduction permission and approve a print proof at the intended viewing distance.
 
 ## Where to consider it
 
