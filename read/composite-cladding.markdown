@@ -34,17 +34,19 @@ Ask for fixing spacing, expansion gaps, ventilation details and suitable fastene
 
 ## Details to confirm in writing
 
-- Material · Co-extruded capped Wood-Plastic Composite (WPC) exterior shield
+- Material · Confirm composite formulation and exterior suitability
 
-- Plank Width · 145 mm – 219 mm architectural slat & fluted profiles
+- Plank Width · Confirm effective installed coverage
 
-- Thickness · 20 mm – 26 mm heavy structural exterior profile
+- Thickness · Confirm profile thickness and intended nonstructural or documented structural use
 
-- Standard Length · 2.9 m per plank
+- Standard Length · Confirm stock length
 
-- Subframe System · Galvanized / aluminum battens with stainless-steel hidden clips
+- Subframe System · Confirm approved subframe, clips and fasteners
 
 Confirm the intended exterior or interior use, supporting framework and fixing details. Allow for movement according to the manufacturer’s instructions and plan drainage or ventilation where required. Request compatible corner and termination profiles.
+
+Cladding thickness alone does not establish structural capacity. Request system-specific wind, fire and moisture performance and movement details.
 
 ## Where to consider it
 
