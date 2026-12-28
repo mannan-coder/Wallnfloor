@@ -32,13 +32,15 @@ Request a scaled proof showing sockets, doors and furniture outlines. Confirm pr
 
 ## Details to confirm in writing
 
-- Material · Non-woven, self-adhesive vinyl, or woven textile substrates
+- Material · Confirm print substrate and adhesive system
 
-- Sizing · Custom-made to exact wall dimensions
+- Sizing · Agree measured dimensions and trimming allowances
 
-- Panel Width · 60 cm – 100 cm per panel (depending on total wall size)
+- Panel Width · Confirm printed panel widths and overlap requirements
 
 Measure the wall at several heights and mark fixed furniture, switches and openings on a scaled elevation. Approve the artwork crop and panel sequence before printing, especially when a focal subject could be hidden behind furniture. Confirm trimming allowances and image usage rights with the supplier.
+
+Approve a full-scale crop proof and verify artwork reproduction rights before printing. Confirm how replacement panels can be matched.
 
 ## Where to consider it
 
