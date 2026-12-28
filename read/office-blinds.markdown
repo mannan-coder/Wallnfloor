@@ -36,11 +36,13 @@ Test a sample beside a workstation at the brightest time of day. For ten identic
 
 - Type · Office Blinds
 
-- Width Range · 30 cm – 300 cm (custom sizes available)
+- Width Range · Confirm finished width and system capacity
 
-- Drop Height · Up to 300 cm standard
+- Drop Height · Confirm permitted drop
 
 Survey screen positions and window orientation before selecting fabric openness. Compare glare control, daytime privacy and access to window handles. For shared offices, specify which windows need independent controls and request a quotation that includes fitting and maintenance access.
+
+Compare glare and daylight at actual workstation positions. Request relevant commercial fire-performance documentation and child-safe controls where applicable.
 
 ## Where to consider it
 
