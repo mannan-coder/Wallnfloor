@@ -218,7 +218,12 @@ def patch_schema(s,p,r,image,visible):
 def record(p,s):
     if p in PRODUCTS:return dict(PRODUCTS[p])
     if p in SPECIAL:return dict(SPECIAL[p])
-    if p in DRAFTS:return {'title':title(s),'description':meta(s,'description'),'topic':title(s),'intent':'room design guidance'}
+    if p in DRAFTS or p in {'idea-luxury-tv-lounge.html','idea-modern-dining-room.html','idea-kids-bedroom.html','idea-executive-office.html','idea-modern-apartment.html','idea-premium-reception.html'}:
+        return {'title':title(s),'description':meta(s,'description'),'topic':title(s),'intent':'room design guidance'}
+    if p in {'turnkey-products.html','wall-cushioning.html','pvc-folding-doors.html','ss-metallic-gold-strips.html','beveled-glass.html','artificial-hedge-tiles.html','acrylic-mirror-tiles.html','artificial-planters.html','contemporary-furniture.html','sensor-profile-lights.html','landscaping.html'}:
+        return {'title':title(s),'description':meta(s,'description'),'topic':title(s),'intent':'commercial collection' if p=='turnkey-products.html' else 'commercial product or service'}
+    if p=='zain-ashraf.html':
+        return {'title':title(s),'description':meta(s,'description'),'topic':title(s),'intent':'business owner profile'}
     if p=='blog.html' or p.startswith('blog-'):return {'title':title(s),'description':meta(s,'description'),'topic':title(s),'intent':'informational journal'}
     if p in {'compare-interior-quotes.html','guide-standards.html','room-measurement-guide.html','faq.html','cookie-policy.html','disclaimer.html','gallery.html'}:
         return {'title':title(s),'description':meta(s,'description'),'topic':title(s),'intent':'public information and buyer guidance'}
