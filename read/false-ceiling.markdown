@@ -34,15 +34,17 @@ Measure the lowest beam and required service clearance. Request a reflected ceil
 
 - Type · Suspended False Ceiling System
 
-- Framing Hardware · 0.5 mm Galvanized Iron (GI) C-channels, studs & anchor fasteners
+- Framing Hardware · Confirm channel gauge, spacing, anchors and suspension design
 
-- Cavity Drop · 100 mm – 250 mm (customizable for AC ducts & recessed pelmets)
+- Cavity Drop · Confirm required service clearance and finished height
 
-- Pelmet Integration · Built-in concealed curtain tracks & motorized power drops
+- Pelmet Integration · Coordinate independent track support and electrical provision
 
 - Finish · Fiberglass joint tape, skim-coat putty & sand-smooth surface
 
 Before comparing quotations, ask for a dimensioned ceiling plan and separate quantities for flat areas, vertical drops, coves and access panels. A 12 by 14 ft rectangular room has 168 square ft of plan area, but that does not include vertical faces or waste. Agree the finished height, service access and supporting system before approving the work.
+
+Heavy fixtures and fans require suitable independent support unless the ceiling system is specifically designed for their loads.
 
 ## Where to consider it
 
