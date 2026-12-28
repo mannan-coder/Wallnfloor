@@ -34,19 +34,21 @@ For a 10 × 12 ft room, the full perimeter is 44 ft before interruptions. Check 
 
 ## Details to confirm in writing
 
-- Material · High-density Polyurethane (PU) or Extruded Polystyrene (PS)
+- Material · Confirm profile composition
 
-- Cornice Height · 5 cm – 20 cm wall-to-ceiling drop profiles
+- Cornice Height · Confirm actual drop and projection
 
-- Standard Length · 2.4 m per piece
+- Standard Length · Confirm stock length
 
-- Cove Lighting Option · Indirect LED trough cornice profiles available
+- Cove Lighting Option · Confirm lighting compatibility and support
 
-- Curved Arches · Flexible PU profiles available for curved bay ceilings
+- Curved Arches · Confirm flexible profile and permitted radius
 
-- Paintability · Factory pre-primed white, paints cleanly with ceiling emulsion
+- Paintability · Confirm compatible primer and paint
 
 For a rectangular 12 by 14 ft room, the uninterrupted perimeter is 52 linear ft before cutting allowance. Measure recesses separately and check curtain tracks, access panels and ceiling height before choosing the projection. If the border carries lighting, confirm access to the driver and a suitable mounting arrangement with the electrician.
+
+The 52 linear ft example excludes cuts and waste. Decorative cornices should not carry electrical equipment unless designed for that purpose.
 
 ## Where to consider it
 
