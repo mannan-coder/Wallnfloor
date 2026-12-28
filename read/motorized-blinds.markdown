@@ -38,11 +38,13 @@ For three windows, request an itemized quote for three suitable motors, power su
 
 - Fabric Options · Light-filtering, Sunscreen, Dim-out, Blackout
 
-- Width Range · 30 cm – 300 cm (custom sizes available)
+- Width Range · Confirm rated width for the selected drive
 
-- Drop Height · Up to 300 cm standard
+- Drop Height · Confirm rated drop and load
 
 For three adjacent windows, request separate motor and control specifications for each blind, even if all three will operate as a group. Confirm the motor model, power source, load limit, control compatibility, warranty and behaviour after a power interruption. Listed fabric and size ranges are indicative and must be checked against the selected drive system.
+
+Confirm motor torque, power supply, limit settings and safe local controls. Battery runtime depends on usage and load.
 
 ## Where to consider it
 
