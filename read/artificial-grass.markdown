@@ -34,7 +34,7 @@ For a 12 × 10 ft area, start with 120 sq.ft and plan cuts against the available
 
 - Surface · Landscape turf or purpose-rated sports turf
 
-- Sample pile heights · 20 to 40 mm on selected landscape products
+- Sample pile heights · Confirm available pile heights and intended use
 
 - Backing · Ask for drainage data for the chosen backing and base
 
@@ -43,6 +43,8 @@ For a 12 × 10 ft area, start with 120 sq.ft and plan cuts against the available
 - Edges · Seam layout, perimeter finish and drain access
 
 Check pile density, backing drainage and suitability for the intended exposure. Measure the area and plan roll direction and seams before ordering. Include substrate preparation and edge fixing in the quotation.
+
+Pile height alone does not establish sports suitability or impact protection. Request relevant performance evidence and assess drainage and surface heating for the intended location.
 
 ## Where to consider it
 
