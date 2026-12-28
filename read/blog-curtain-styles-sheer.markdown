@@ -28,6 +28,8 @@ Strong sun can fade face fabrics; suitable lining offers some protection. In coo
 
 For a 3 m track and a heading requiring twice fullness, the flat fabric width is approximately 6 m before seam and side allowances. This is not automatically 6 linear metres from a roll: narrow fabric requires multiple vertical widths multiplied by cut drop, plus hems and pattern matching. Measure from the actual hanging point, and specify each layer separately. A sheer wave heading and pleated outer drape need enough track separation to move freely. Use the [curtain calculator](curtains-calculator.html) for preliminary quantities.
 
+For a 2.8 m track at an illustrative two-times fullness, the flat heading width is 5.6 m before allowances. With 1.4 m usable fabric width, four widths provide exactly 5.6 m before seam losses; an additional width may be needed depending on the workroom's calculation. Linear fabric metres also depend on finished drop, hems and pattern repeat. Ask for a separate cutting schedule for each sheer and lined layer.
+
 ## Compare installed prices, not fabric prices alone
 
 Ask suppliers in any country to separate face fabric, lining, tailoring, hardware, fitting and electrical work. Pakistani quotations may use different billing units from international suppliers, so compare the finished window rather than a metre price. Coordinate ceiling recesses before closing the ceiling; there is no universal pelmet width. For hard-to-reach windows, consider the [motorized curtain guide](blog-remote-living-curtains.html) before choosing tracks. Use the [interior cost calculator](interior-cost-calculator.html) as a starting point.
