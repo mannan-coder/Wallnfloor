@@ -244,12 +244,13 @@ function init(){
   motion.addEventListener?.('change',sync);compact.addEventListener?.('change',sync);
   navigator.connection?.addEventListener?.('change',sync);
   // Keep automatic video downloads behind initial page loading and an idle opportunity.
+  // Give compact viewports a longer poster-first window to reduce early media contention.
   // Explicit user playback remains immediate via the motion toggle above.
   const start=()=>{setTimeout(()=>{
     const activate=()=>{if(!ready){ready=true;sync();}};
     if('requestIdleCallback' in window)window.requestIdleCallback(activate,{timeout:2000});
     else activate();
-  },compact.matches?1800:700);};
+  },compact.matches?4500:700);};
   if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
   scan();
 }
