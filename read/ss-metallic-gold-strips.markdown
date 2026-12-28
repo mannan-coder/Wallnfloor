@@ -48,6 +48,8 @@ Only when the specified grade, finish and fixing system are suitable for that ex
 - **Length and cutting:** Stock length, cut list, end conditions and allowance.
 - **Quotation unit:** Linear feet or stock lengths; installation and cutting separately if applicable.
 
+Request the stainless steel grade and coating documentation; gold-coloured finishes are not necessarily PVD-coated. Check cut-edge treatment and cleaning limits.
+
 ## Where to consider it
 
 - Decorative panel inlays
