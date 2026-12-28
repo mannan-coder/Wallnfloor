@@ -34,13 +34,15 @@ For a hypothetical 4 × 5 ft window, the opening measures 20 sq.ft. Ask whether 
 
 - Type · Wooden & Faux-Wood Venetian Blinds
 
-- Ladder Styling · Color-matched braided cords or 25 mm decorative cloth tapes
+- Ladder Styling · Confirm ladder and tape options
 
-- Valance & Finish · Matching mitered wood fascia valance, matte/satin UV lacquer
+- Valance & Finish · Confirm valance material and surface finish
 
-- Width Range · 35 cm – 240 cm per blind
+- Width Range · Confirm rated width and lifting load
 
 Compare real wood and wood-look alternatives for weight, moisture suitability and cleaning. Wider slats can obstruct handles or require a deeper recess, so test the tilt and raised stack against the window opening. Specify child-safe controls and check the fixing substrate before ordering.
+
+Real wood and faux wood differ in weight and moisture response; neither should be assumed suitable for wet locations without documentation.
 
 ## Where to consider it
 
