@@ -64,13 +64,13 @@ Compare the existing material specifications and indicative price ranges before 
 
 - Category Type · Material / Substrate · Specs / Thickness · Indicative Prices (PKR) · Ideal Application
 
-- Tuya Smart Motor Track · Anodized Aluminum + Copper Motor · Verify load for span · PKR 14,000 – 28,000 / track · Villas, Living Rooms & Master Bedrooms
+- Smart motor track (confirm model and platform) · Confirm track and motor construction · Verify load for span · PKR 14,000 – 28,000 / track · Villas, Living Rooms & Master Bedrooms
 
-- Motorized Sheer Fabrics · Linen & Polyester Sheer Voile · Light Diffusing · PKR 180 – 350 / sqft · Daytime Light Filtration
+- Motorized Sheer Fabrics · Confirm sheer fibre composition · Light Diffusing · PKR 180 – 350 / sqft · Daytime Light Filtration
 
-- Motorized Blackout Drapes · Heavy Velvet / Thermal Lined · Check lining and side gaps · PKR 220 – 480 / sqft · Nighttime Darkening & Home Cinema
+- Motorized Blackout Drapes · Confirm face fabric and lining performance · Check lining and side gaps · PKR 220 – 480 / sqft · Nighttime Darkening & Home Cinema
 
-Price fabric, lining, track length, drive, controller, hub and fitting separately. Check whether a quoted fabric area is the opening or the actual cloth used. These rates are indicative. Confirm availability, tax and fitting in a dated quotation. Buyer’s Guide · Measuring · Guide standards
+Price fabric, lining, track length, drive, controller, hub and fitting separately. Check whether a quoted fabric area is the opening or the actual cloth used. These are unverified planning estimates, not current supplier quotations. Confirm availability, tax and fitting in a dated quotation. Buyer’s Guide · Measuring · Guide standards
 
 ## Curtain applications
 
@@ -90,7 +90,7 @@ The typical workflow is outlined below. The actual sequence depends on the selec
 
 ## Plan fabric fullness and track clearance
 
-For an illustrative 3 m track, a fullness ratio of 2 requires 6 m of finished fabric width before seam and heading allowances. The actual fabric order also depends on roll width, drop and pattern repeat. Check the space occupied by the open curtain, motor position and power provision before approving the track. [Plan your project requirements](https://www.wallnfloor.com/curtains-calculator.html).
+For an illustrative 3 m track, a fullness ratio of 2 requires 6 m of flat fabric width before seam and heading allowances. The actual fabric order also depends on roll width, drop and pattern repeat. Check the space occupied by the open curtain, motor position and power provision before approving the track. [Plan your project requirements](https://www.wallnfloor.com/curtains-calculator.html).
 
 ## Curtain design inspiration
 
