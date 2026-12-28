@@ -36,11 +36,13 @@ Measure beyond the window where space permits and check access to handles. Compa
 
 - Recommended Setup · Dual-track (Daytime Voile Sheer + Heavy Blackout Night Drape)
 
-- Fabric Library · Cotton-Linen blends, Triple-weave Blackout, Velvet, & Turkish Sheers
+- Fabric Library · Confirm available fabrics, origin and lining
 
-- Fullness Ratio · 2.0× – 2.5× tailored gather for rich, continuous vertical folds
+- Fullness Ratio · Agree fullness for selected fabric and heading
 
 Measure the track width and finished drop, then decide how much fabric should stack beside the window. Compare lining options for privacy and light control, and check the clearance above radiators or furniture. Ask for a quotation that includes stitching and fitting.
+
+A dual track is one option, not a requirement. Compare privacy and light leakage with the actual window and lighting.
 
 ## Where to consider it
 
