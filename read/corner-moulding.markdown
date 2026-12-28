@@ -34,15 +34,17 @@ Measure each exposed corner height and check its actual angle. Request matching 
 
 - Corner Types · 90° External Wall Guards, Decorative Frame Corners, & Ceiling Corners
 
-- Matching Rail Sizes · Sized for 2.5 cm, 4 cm, 5 cm, and 6 cm frame mouldings
+- Matching Rail Sizes · Confirm exact matching rail dimensions
 
-- Surface · Pre-primed smooth white (paintable)
+- Surface · Confirm supplied finish
 
-- Weight · Ultra-lightweight for fast ceiling or wall bonding
+- Weight · Confirm actual weight and approved fixing
 
-- Paint Compatibility · Water-based emulsion, satin enamel, or metallic gilt
+- Paint Compatibility · Confirm compatible coating system
 
 Measure each internal and external corner separately: a nominal right angle may not be square on site. Test two short offcuts before cutting full lengths, and check whether the profile projects into a door opening or obstructs hardware. For painted corners, agree on joint filling and paint compatibility with the installer.
+
+Decorative corner pieces are not necessarily impact-rated guards. Check intended use and fixing requirements.
 
 ## Where to consider it
 
