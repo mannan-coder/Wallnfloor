@@ -34,13 +34,15 @@ Request the timber species, finish, installation method and acclimatization inst
 
 - Type · Wooden Flooring
 
-- Wood Species · Oak, Teak, Walnut, or Engineered Wood (varies)
+- Wood Species · Confirm timber species and solid or engineered construction separately
 
-- Finish Type · UV-cured lacquer or oiled finish
+- Finish Type · Confirm factory or site-applied finish
 
-- Board Thickness · 10mm – 15mm (solid or engineered)
+- Board Thickness · Confirm board thickness and usable refinishing layer
 
 Compare solid and engineered wood for the intended room conditions, installation method and refinishing options. Ask for substrate moisture checks and the manufacturer's acclimation requirements. Include transitions, expansion details and finishing in the quote, rather than comparing board prices alone.
+
+Engineered wood is a construction type, not a timber species. Refinishing depends on the usable timber layer and manufacturer instructions.
 
 ## Where to consider it
 
