@@ -36,11 +36,13 @@ Resolve leaks before installation. Ask about perimeter sealing, wet-area exclusi
 
 - Available Formats · Rigid-Core SPC Planks, Sheet PVC Vinyl, LVT, & Outdoor WPC Decking
 
-- Thickness Range · 2.0 mm – 3.0 mm (PVC/LVT) / 4.0 mm – 6.5 mm (SPC)
+- Thickness Range · Confirm thickness for the selected system
 
-- Wear Layer · 0.3 mm – 0.7 mm heavy-duty PUR commercial finish
+- Wear Layer · Confirm surface construction and documented use classification
 
 A water-resistant or waterproof plank does not necessarily make the installed floor a waterproof assembly. Check the manufacturer's instructions for joints, perimeter details and wet-area suitability. Investigate existing moisture problems before installation and compare written warranty exclusions for leaks and standing water.
+
+Do not treat outdoor decking, indoor planks and sealed wet-area flooring as interchangeable. Obtain written exposure limits and installation details.
 
 ## Where to consider it
 
