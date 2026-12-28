@@ -42,6 +42,8 @@ Confirm appliance clearances, splashback requirements and ventilation. Separate 
 
 List appliance models and existing service points before choosing cabinet and wall finishes. Compare samples near the sink and cooking area for cleanability and documented suitability for moisture and heat. Ask for separate prices for surface preparation, edge finishing and appliance cutouts; qualified trades should handle electrical and plumbing changes.
 
+A moisture-resistant cabinet board is not necessarily waterproof, and a decorative backsplash is not automatically suitable beside a hob. Confirm appliance-specific heat clearances, sealed cut edges and ventilation before fabrication.
+
 ## Where to consider it
 
 ## From brief to handover
