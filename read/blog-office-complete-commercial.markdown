@@ -26,6 +26,8 @@ A 16 × 14 ft office conversion has 224 sq ft of floor area. A provisional 10% c
 
 A limited budget can fund repairs, essential services and the most-used room first. A mid-range project can coordinate flooring, walls and window coverings across connected spaces. A premium project can add bespoke joinery or more elaborate lighting when it solves a real need. Reserve a separately identified allowance for uncertain site conditions rather than treating it as a fixed price. Confirm stock and lead times before agreeing dates.
 
+Use a written change record for each variation: identify the original scope, revised quantity or specification, additional cost, schedule effect and approval before proceeding. For example, an illustrative 20 sq ft extra finish at PKR 300 per sq ft adds PKR 6,000 in material alone; fitting, preparation and taxes may be separate. Keep records of concealed services, product instructions and inspection results. Wall & Floor supplies interior finishes; the example is not a live quotation or a completed project.
+
 ## Inspect each stage before it is concealed
 
 Approve layouts, samples and product references first. Inspect repairs and service routes before covering them, then approve a representative finished section. Protect completed surfaces during subsequent trades. For an occupied office, agree temporary work areas and safe access. Assign responsibility for each stage and document approved changes.
