@@ -67,6 +67,11 @@ jobs:
       - name: Analytics JavaScript syntax
         if: always()
         run: node --check gtm-config.js
+      - name: Image provenance and duplicate inventory
+        if: always()
+        run: |
+          python scripts/image_provenance_audit.py > image-provenance-report.json
+          python -c "import json; r=json.load(open('image-provenance-report.json')); print(json.dumps({k:len(v) if isinstance(v,(list,dict)) else v for k,v in r.items()},indent=2))"
       - name: SEO regression
         if: always()
         run: python scripts/batch03_seo.py
@@ -85,3 +90,5 @@ jobs:
             faq-consistency-report.json
             crawler-access-report.json
             product-claims-report.json
+            image-provenance-report.json
+            image-rights-review.csv
