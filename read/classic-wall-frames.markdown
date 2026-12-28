@@ -32,17 +32,19 @@ Mock up the frame layout with removable tape before ordering. Check symmetry aro
 
 ## Details to confirm in writing
 
-- Material · High-density Polyurethane (PU) or High-Impact Polystyrene (PS)
+- Material · Confirm profile composition
 
-- Frame Rail Width · 2.5 cm – 6 cm stepped classic beading profiles
+- Frame Rail Width · Confirm actual rail width
 
-- Pre-Cut Corners · Matching decorative corner rosettes & 45° mitered frames
+- Pre-Cut Corners · Confirm matching corner pieces and cut geometry
 
-- Length · 2.4 m standard rail lengths
+- Length · Confirm stock length
 
-- Paintability · Pre-primed white, ready for monochrome or two-tone paint
+- Paintability · Confirm compatible primer and paint
 
 Lay out the frames around the furniture and mirror positions rather than dividing the entire wall blindly. For symmetrical panels, measure the usable wall width after subtracting end margins and gaps, then divide by the number of frames. Test decorative corner pieces with the selected rail profile before ordering; their dimensions can change the straight rail cut lengths.
+
+Specify whether frame dimensions refer to outer edges or internal openings before calculating the cut list.
 
 ## Where to consider it
 
