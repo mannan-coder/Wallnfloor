@@ -48,6 +48,8 @@ Yes if the layout and safe access are planned before installation; an electricia
 - **Performance:** Request documented fire or acoustic performance only where needed.
 - **Quotation unit:** Square feet, individual panels or complete fitted feature; agree what is included.
 
+Decorative padding is not automatically certified impact protection or sound insulation. Request assembly-specific test evidence if either performance is required.
+
 ## Where to consider it
 
 - Bedroom headboards
