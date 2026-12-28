@@ -82,6 +82,8 @@ Ask about moisture testing and substrate preparation when comparing installation
 
 For geometric wallpaper, align a central motif with a focal point rather than starting automatically from a corner. On a 12 ft wall, mark the centre and test where full-width strips meet the side edges. In a floral room, check how a large bloom is cut at a door or ceiling. Record whether the paper has a free, straight or offset match. The online calculator uses a straight-match model; an offset pattern needs its own layout. Ask for the same batch number across rolls and retain a spare piece for repairs. Estimate wallpaper rolls and installation costs.
 
+The eight-drop example assumes a usable 0.53 m roll width and no additional unusable edge. For a straight match, the 3.25 m drop rounds up to six 0.64 m repeats, or 3.84 m. Offset matches may need a different cutting sequence; obtain the manufacturer's match diagram before ordering. Check batch numbers and retain spare material where possible. For offices, request cleaning and fire performance documentation appropriate to the actual building use.
+
 ## Match the pattern to its viewing distance
 
 A reception wall can take a stronger motif because visitors view it from a distance. In a small study where a desk sits close to the wall, a high-contrast grid may be more distracting. Compare two or three full repeats against floor and upholstery samples, then view them in evening light. For a room with bright west-facing windows, confirm the particular finish's lightfastness and cleaning instructions. Check the product's applicable commercial requirements before selecting it for an office. Office wallpapers.
