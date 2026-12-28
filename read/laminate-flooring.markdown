@@ -34,13 +34,15 @@ Ask whether the warranty covers standing water and which cleaning methods are pe
 
 - Type · HDF Laminate Wooden Flooring
 
-- Plank Thickness · 8 mm (residential) or 12 mm (heavy residential / commercial)
+- Plank Thickness · Confirm board thickness and documented use class separately
 
-- Surface Layer · Embossed-in-register woodgrain melamine + aluminum oxide overlay
+- Surface Layer · Confirm surface construction and abrasion classification
 
-- Click System · Wax-sealed Uniclick / Valinge drop-lock joints
+- Click System · Confirm locking system and joint moisture protection
 
 Compare the documented use class, locking system, pack coverage and moisture limitations of the selected board. Check door clearance and subfloor condition, and use only compatible underlay. Include transitions and perimeter trims in the quotation rather than comparing plank prices alone.
+
+Board thickness does not determine commercial suitability. Request the exact product's abrasion rating, use class and warranty; laminate is not solid timber.
 
 ## Where to consider it
 
