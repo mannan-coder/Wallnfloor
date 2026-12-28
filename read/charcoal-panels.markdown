@@ -32,17 +32,19 @@ Inspect a sample under warm and cool lighting. Request written cleaning instruct
 
 ## Details to confirm in writing
 
-- Material · High-density Charcoal Polymer / PS Composite louver
+- Material · Confirm actual polymer and any charcoal content
 
-- Panel Width · 12 cm – 30 cm interlocking louver profiles
+- Panel Width · Confirm usable profile width
 
-- Standard Length · 2.9 m (9.5 ft) floor-to-ceiling seamless height
+- Standard Length · Confirm stock length and joint layout
 
-- Thickness · 9 mm – 18 mm deep fluted relief
+- Thickness · Confirm profile depth
 
 - Finish · Matte charcoal, Smoked oak, Metallic gold/bronze inlays
 
 Compare the actual panel construction, surface finish and documented suitability for the installation location. Check how cut edges and corners will be finished. Request a sample under the intended lighting before ordering a full wall.
+
+Charcoal appearance or naming does not establish air purification or acoustic performance.
 
 ## Where to consider it
 
