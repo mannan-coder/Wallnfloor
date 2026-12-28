@@ -34,15 +34,17 @@ A hypothetical 3 × 2.4 m wall has 7.2 square metres of face area. A nominal 0.6
 
 ## Details to confirm in writing
 
-- Material · High-density Polyurethane (PU) structural foam with mineral coating
+- Material · Confirm polyurethane composition and surface coating
 
-- Panel Format · 60 cm × 120 cm (PU Stone) or 30×120 cm sculpted relief slabs
+- Panel Format · Confirm available panel dimensions
 
-- Thickness / Relief · 20 mm – 50 mm realistic deep stone & rock profile
+- Thickness / Relief · Confirm actual panel thickness and relief depth
 
 - Finish · Natural Sandstone, Slate Charcoal, Travertine, & Concrete Grey
 
 Check the profile depth, joint treatment and recommended adhesive for the selected polyurethane panel. Plan socket cutouts and corner details before ordering. Confirm paint compatibility and any limitations near heat sources.
+
+Decorative PU foam should not be treated as structural support. Confirm fire and heat exposure limits and approved fixing details.
 
 ## Where to consider it
 
