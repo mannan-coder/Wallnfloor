@@ -48,6 +48,8 @@ Check circulation, tipping risk, fire requirements and suitable securing details
 - **Exposure:** Confirm indoor/outdoor rating and any required fire performance.
 - **Quotation unit:** Complete arrangement or separately specified foliage, container and placement.
 
+Check stability against tipping, especially in circulation areas or where children are present. Outdoor placement requires suitable anchoring and documented weather resistance.
+
 ## Where to consider it
 
 - Residential entrance corners
