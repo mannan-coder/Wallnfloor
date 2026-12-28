@@ -34,17 +34,19 @@ A 3 × 5 ft rectangular frame needs 16 linear ft before cutting allowance. Draw 
 
 ## Details to confirm in writing
 
-- Material · High-density PU (Polyurethane) & Extruded PS (Polystyrene)
+- Material · Confirm polymer composition
 
 - System Elements · Wall Box Rails, Dado Chair Rails, Corner Blocks, & Skirting
 
-- Profile Widths · 2 cm – 15 cm matching architectural profiles
+- Profile Widths · Confirm actual profile dimensions
 
-- Length · 2.4 m straight bars
+- Length · Confirm stock length
 
-- Curved Features · Flexible PU profiles available for rounded walls and arches
+- Curved Features · Confirm flexible profile and minimum bend radius
 
 Prepare a measured wall elevation showing switches, door casings and skirting before choosing rail widths. For a 10 ft straight dado run, three 2.4 m stock lengths are not automatically necessary: two lengths provide sufficient total length, subject to the cut layout and waste. Agree where visible joints will fall and whether the wall needs levelling first.
+
+The 2.4 m stock length example is illustrative. Check actual stock and cut layout before ordering.
 
 ## Where to consider it
 
