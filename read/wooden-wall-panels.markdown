@@ -36,13 +36,15 @@ Ask whether the quote covers solid wood, veneer or printed finish. Check the sub
 
 - Surface Finish · Matte natural oil/PU lacquer or textured embossed woodgrain film
 
-- Lighting Ready · Accepts recessed warm LED strips between vertical slats
+- Lighting Ready · Confirm lighting channel compatibility and independent electrical fixing
 
 - Construction · Solid timber, veneer on core or a printed wood effect
 
 - Pattern · Match grain and specify joints on an elevation
 
 Compare veneer, solid timber and wood-look panels using physical samples, including exposed edges. Check the mounting substrate, panel weight and moisture suitability, and ask how outlets and corners will be finished. Plan the grain direction and batch allocation before cutting so adjoining panels look consistent.
+
+Decorative timber or wood-look cladding is not a structural mounting surface. Check heat clearances and electrical access.
 
 ## Where to consider it
 
