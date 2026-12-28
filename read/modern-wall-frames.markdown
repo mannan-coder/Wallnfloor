@@ -32,15 +32,17 @@ For three hypothetical 2 × 4 ft frames, the total perimeter is 36 linear ft bef
 
 ## Details to confirm in writing
 
-- Material · Smooth Extruded High-Impact PS & Crisp-Edge PU profiles
+- Material · Confirm profile composition
 
-- Profile Geometry · Flat minimalist, Stepped modern bevel, & Slim 2–4 cm box rails
+- Profile Geometry · Confirm face width and projection
 
-- Length · 2.4 m rigid factory-straight lengths
+- Length · Confirm stock length
 
 - Design Style · Monochrome flush-painted contemporary boxes & vertical grids
 
 For a clean grid, establish one level datum and mark every frame before bonding. On a 12 ft usable wall, three equal frames with two 6 inch gaps and two 6 inch end margins would each occupy 40 inches of width. Check the rail face width when translating that layout into a cut list, and avoid placing joints directly beside switches or visible furniture edges.
+
+The 40 inch example refers to each outer frame width; internal opening depends on rail width.
 
 ## Where to consider it
 
