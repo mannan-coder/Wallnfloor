@@ -34,15 +34,17 @@ Inspect the sample from different angles because directional texture can change 
 
 ## Details to confirm in writing
 
-- Material · Micro-fiber suede coating on non-woven backing
+- Material · Confirm face coating and backing
 
 - Surface Finish · Ultra-matte velvet/suede texture
 
-- Width · 53 cm or 70 cm
+- Width · Confirm usable roll width
 
-- Roll Length · 10 meters
+- Roll Length · Confirm roll length
 
 Check whether the finish is a textured wallcovering or another surface construction. Test the appearance under the intended lighting and ask about stain removal and moisture restrictions. Allow for pattern matching and batch consistency when ordering.
+
+A suede-effect finish does not establish leather or textile composition. Test approved cleaning on a spare sample.
 
 ## Where to consider it
 
