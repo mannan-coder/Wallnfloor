@@ -36,11 +36,13 @@ For a busy entrance, request slip and wear performance documentation for the int
 
 - Construction · Multi-layer heterogeneous or homogeneous flexible PVC
 
-- Total Thickness · 1.5 mm – 3.0 mm (sheet rolls) / 2.0 mm – 3.0 mm (glue-down plank)
+- Total Thickness · Confirm thickness for the selected sheet or plank
 
-- Wear Layer · 0.3 mm – 0.7 mm polyurethane-reinforced (PUR) top coat
+- Wear Layer · Confirm wear-layer construction and surface treatment separately
 
 Identify whether the selected product is sheet vinyl, tile or plank, because seam treatment and installation methods differ. Check subfloor smoothness, adhesive compatibility and moisture limits. Request the actual wear-layer specification and include any required preparation in the quotation.
+
+A surface treatment is not the same as a wear layer. Homogeneous and heterogeneous flooring have different constructions; request the exact technical sheet.
 
 ## Where to consider it
 
