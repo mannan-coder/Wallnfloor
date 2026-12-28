@@ -18,6 +18,14 @@ A cove hides the source and illuminates a nearby surface. A smooth matte light-c
 
 Warm white around 2700–3000 K is a starting point for relaxed rooms with timber and warm fabrics; 3500–4000 K may suit a brighter contemporary look. Test both against paint and furnishings. Compare output and colour consistency as well as temperature. Dimming requires compatible strips, drivers and controllers. Prioritize a useful everyday white-light setting over decorative effects, and keep drivers accessible for replacement.
 
+## Calculate LED power and compare lighting specifications
+
+An illustrative 12 m cove using a strip rated at 9.6 W per metre has a nominal strip load of 115.2 W. At 24 V this corresponds to 4.8 A before accounting for driver losses. This is a budgeting example, not an electrical installation specification. Ask a qualified electrician to select compatible drivers, cable sizes, circuit protection and feed locations using the manufacturer's limits and thermal derating requirements.
+
+Compare lumens per metre, colour rendering, colour temperature and dimmer compatibility. Wattage alone does not establish brightness. Test a short section in the actual cove because the recess depth, paint reflectance and diffuser affect the visible result. Keep drivers accessible and follow the strip manufacturer's heat dissipation instructions.
+
+The [US Department of Energy LED lighting overview](https://www.energy.gov/energysaver/led-lighting) explains general LED efficiency and lighting characteristics. It does not establish the performance of any particular strip. Compare the [gypsum and PVC ceiling guide](../blog-gypsum-false-pvc.html) before finalizing the support and service access.
+
 ## Compare ceiling area and lighting length separately
 
 A 12 × 15 ft room has 180 sq ft of floor area and a 54 ft perimeter. A full ceiling and a perimeter cove are different quantities. In a 5 × 4 m room, a full perimeter is 18 m; omitting one 5 m curtain wall leaves 13 m. Request separate quotations for each layout, including framing, finishing, lighting, controls and electrical work. Compare the installed scope in your own currency rather than assuming a Pakistani square-foot rate applies elsewhere. Use the [ceiling calculator](ceiling-calculator.html) for preliminary area costs.
