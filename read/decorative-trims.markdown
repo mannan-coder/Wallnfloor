@@ -32,19 +32,21 @@ Measure each run separately and check profile depth against adjoining finishes. 
 
 ## Details to confirm in writing
 
-- Material · PU (Polyurethane), High-Impact PS, & Brushed Metal inlays
+- Material · Confirm profile and finish composition
 
-- Profile Widths · 1.5 cm – 10 cm trim & architrave widths
+- Profile Widths · Confirm actual width and projection
 
-- Length · 2.4 m per straight length
+- Length · Confirm stock length
 
 - Applications · Door casing surrounds, Wall niches, Media units, & Ceiling transitions
 
-- Flexibility · Flexible PU trim variants bend around arched openings
+- Flexibility · Confirm flexible variant and permitted bend radius
 
-- Finish · Pre-primed paintable white or anodized metallic finishes
+- Finish · Confirm coating and compatible finishing method
 
 Measure each run and identify inside corners, outside corners and end returns. Check profile dimensions against adjacent finishes and confirm compatible adhesive or mechanical fixing. Include cutting allowance and finishing materials in the quotation.
+
+Metallic appearance does not establish solid metal construction. Check exposed cut edges and compatibility with adjacent materials.
 
 ## Where to consider it
 
