@@ -36,13 +36,15 @@ Check falls, drainage outlets, threshold heights and thermal movement. Request t
 
 - Material · WPC composite or weather-treated wood
 
-- Drainage Gap · Grooved profile for water runoff
+- Drainage Gap · Confirm drainage gaps, substrate falls and unobstructed outlets
 
 - Support · Joist spacing and edge clearances per board data
 
 - Exposure · Check the slip test for the proposed wet or dry location
 
 Check drainage falls, slip performance in wet conditions and the product’s outdoor exposure rating. Plan movement joints and transitions at doors. Compare the installed system including substrate preparation rather than surface material alone.
+
+Surface grooves alone do not guarantee drainage or wet slip resistance. Confirm support spacing, movement allowances and exposure limits for the selected system.
 
 ## Where to consider it
 
