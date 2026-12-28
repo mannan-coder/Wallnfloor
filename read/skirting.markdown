@@ -32,19 +32,21 @@ A 10 × 12 ft room with a 3 ft doorway needs 41 linear ft before cuts, assuming 
 
 ## Details to confirm in writing
 
-- Material · High-Impact PS, Rigid PVC, or PU Polymer
+- Material · Confirm profile composition
 
-- Heights Available · 6 cm, 8 cm, 10 cm, 12 cm, & 15 cm architectural baseboards
+- Heights Available · Confirm available heights
 
-- Thickness · 12 mm – 18 mm (covers standard 10 mm SPC/laminate expansion gaps)
+- Thickness · Confirm projection sufficient for the flooring manufacturer's required expansion gap
 
-- Length · 2.4 m per rigid length
+- Length · Confirm stock length
 
-- Cable Management · Concealed rear wire channel available on select profiles
+- Cable Management · Confirm channel availability and permitted use
 
 - Finish Options · Pre-finished Wood/Stone/Matte Black or paintable primed White
 
 Measure the room perimeter, subtract door openings and allow for corner cuts and available lengths. Check the profile height against door architraves and furniture. Confirm compatibility with the flooring expansion detail and cleaning routine.
+
+Fix skirting to the wall without trapping a floating floor. Expansion gaps are system-specific, not universally 10 mm.
 
 ## Where to consider it
 
