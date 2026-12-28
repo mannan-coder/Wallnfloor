@@ -5,6 +5,7 @@ import json
 ROOT=Path(__file__).resolve().parents[1]
 BASE='http://127.0.0.1:8765/'
 checks=[];issues=[]
+EXPECTED_CATEGORIES=['wallpapers.html','wall-panels.html','wall-blinds.html','ceiling.html','moulding.html','flooring.html','motorized-curtains.html','turnkey-interior-works.html','turnkey-products.html']
 def require(ok,label):
     if not ok:issues.append(label)
 with sync_playwright() as p:
@@ -36,7 +37,7 @@ with sync_playwright() as p:
         menu.click()
         cats=page.locator('.wf-mobile-drawer .wf-drawer-categories-grid>a:visible')
         cats.first.wait_for()
-        require(cats.count()==8,f'{width}: expected eight expanded categories')
+        require(cats.evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')==EXPECTED_CATEGORIES,f'{width}: homepage category destinations mismatch')
         require(page.locator('.wf-mobile-drawer button[data-wf-react-menu="categories"]').count()==0,f'{width}: accordion still exists')
         button=page.locator('#wf-motion-toggle')
         button.wait_for(state='visible')
@@ -72,7 +73,7 @@ with sync_playwright() as p:
         require(page.locator('a.wf-global-back-btn:visible,button#bgMusicToggle:visible').count()==0,f'{width}: calculator legacy controls')
         page.get_by_role('button',name='Open menu',exact=True).first.click()
         page.locator('.wf-drawer-categories-grid>a:visible').first.wait_for()
-        require(page.locator('.wf-drawer-categories-grid>a:visible').count()==8,f'{width}: calculator categories missing')
+        require(page.locator('.wf-drawer-categories-grid>a:visible').evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')==EXPECTED_CATEGORIES,f'{width}: calculator category destinations mismatch')
         require(not errors,f'{width}: JS errors {errors}')
         checks.append(f'{width}: motion menu, loop, reduced motion, play/pause and legacy controls')
         ctx.close()
