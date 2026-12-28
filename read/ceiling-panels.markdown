@@ -34,15 +34,17 @@ Check panel module dimensions, support grid, fixture loads and documented fire p
 
 - Type · Modular Ceiling Panels & Tiles
 
-- Available Formats · 600×600 mm Mineral Fiber / PVC Gypsum Tiles or Interlocking PVC Planks
+- Available Formats · Confirm panel material and module dimensions
 
-- Thickness · 8 mm – 15 mm (material dependent)
+- Thickness · Confirm actual thickness
 
-- Grid System · 24 mm T-bar galvanized steel grid or concealed clip batten
+- Grid System · Confirm compatible suspension and grid specification
 
-- Access & Service · Demountable lift-out panels for easy HVAC & wiring access
+- Access & Service · Confirm whether selected panels are individually demountable
 
 Confirm the ceiling height, supporting framework and the selected panel’s installation requirements. Plan access to electrical connections and other services before closing the ceiling. Ask for documented fire and moisture performance where relevant to the room.
+
+For illustration, a 600 mm square module covers 0.36 square metres nominally. Actual panel count depends on grid layout, perimeter cuts and stock sizes.
 
 ## Where to consider it
 
