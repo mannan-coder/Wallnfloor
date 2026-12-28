@@ -32,17 +32,19 @@ Ask whether marks can be removed without damaging the print and whether the pape
 
 ## Details to confirm in writing
 
-- Material · Non-Woven or Vinyl (washable) substrate
+- Material · Confirm backing, face material and documented cleaning method
 
-- Width · 53 cm standard roll
+- Width · Confirm usable roll width
 
-- Roll Length · 10 meters
+- Roll Length · Confirm roll length
 
-- Removability · Dry-strippable options available
+- Removability · Confirm removal method for the selected covering
 
 - Themes · Animals, Space, Nature, Fairytale, Sports, Maps, Educational
 
 Choose a washable finish only where the manufacturer documents the cleaning method. Check the pattern scale at bed height and plan joins away from prominent focal points. Request product safety documentation and allow the installation to dry as directed before using the room.
+
+Request emissions information for the covering and adhesive; a children's theme does not establish a safety certification.
 
 ## Where to consider it
 
