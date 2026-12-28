@@ -34,15 +34,17 @@ Place a sample beside a socket and door casing to check projection. Request pric
 
 ## Details to confirm in writing
 
-- Material · Extruded High-Impact Polystyrene (HIPS) solid polymer
+- Material · Confirm polystyrene grade and core construction
 
-- Panel Width · 12 cm – 16 cm interlocking profiles
+- Panel Width · Confirm usable profile width
 
-- Panel Length · 2.9 m (9.5 ft) standard height
+- Panel Length · Confirm stock length
 
-- Thickness · 12 mm – 20 mm solid-core architectural depth
+- Thickness · Confirm profile depth and core thickness
 
 Compare effective coverage, profile depth and the recommended fixing method. Inspect a cut sample to understand how exposed edges will be finished. Confirm temperature and moisture limitations for the intended room.
+
+Solid PS does not establish impact, fire or heat resistance; request model-specific documentation.
 
 ## Where to consider it
 
