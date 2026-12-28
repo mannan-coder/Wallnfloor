@@ -22,6 +22,8 @@ Solid and engineered timber offer real wood surfaces, while laminate reproduces 
 
 A 180 sq ft room with a provisional 10% straight-layout allowance needs 198 sq ft; a hypothetical 15% herringbone allowance gives 207 sq ft. With 22 sq ft packs, these require nine and ten packs respectively. At an illustrative 40 currency units per pack, the pattern adds 40 units in material before extra fitting. These allowances are examples, not universal waste rates. Ask for a cutting plan and compatible board counts.
 
+Confirm whether the herringbone system uses separate left- and right-hand boards or a universal locking profile. Nine packs at 22 sq ft cover exactly 198 sq ft, leaving no additional margin beyond the assumed straight-layout allowance. Ten packs cover 220 sq ft, which is 13 sq ft above the hypothetical herringbone requirement. Pack rounding is not a cutting plan: confirm the pattern centreline, usable board counts and perimeter cuts before ordering. For carpet, compare roll width, seam placement and pile direction rather than applying plank waste percentages.
+
 ## Create a room-by-room purchase plan
 
 For a formal room, prioritize visual proportions; for a family lounge, documented wear and cleaning; for a bedroom, comfort and care. A 16 × 13 ft lounge measures 208 sq ft, or approximately 229 sq ft with a provisional 10% allowance before rounding. Include preparation, skirting, transitions and fitting separately. Use the [flooring calculator](flooring-calculator.html) with local prices. For commercial use see the [office flooring guide](blog-flooring-guide.html); outdoor surfaces require a separate [weather and drainage assessment](blog-vinyl-pvc-outdoor.html).
