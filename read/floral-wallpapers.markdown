@@ -34,15 +34,17 @@ Request the repeat length and match type before calculating rolls. View two adja
 
 ## Details to confirm in writing
 
-- Material · Available in Vinyl, Non-Woven, and Fabric substrates
+- Material · Confirm face material and backing
 
-- Width · 53 cm or 106 cm rolls
+- Width · Confirm usable roll width
 
-- Roll Length · 10 meters standard
+- Roll Length · Confirm roll length
 
-- Pattern Repeat · Varies by design (32 cm – 64 cm typical)
+- Pattern Repeat · Confirm repeat and match type
 
 Check the pattern repeat and match type before calculating roll quantities. View a full pattern sample against furniture and lighting, and allow for matching waste at corners. Confirm the wall preparation and cleaning instructions for the selected covering.
+
+Calculate drops from the actual repeat and match instructions rather than assuming a standard roll size.
 
 ## Where to consider it
 
