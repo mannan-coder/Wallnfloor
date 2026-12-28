@@ -32,13 +32,15 @@ Supply the exact wall dimensions and socket positions. Request a scaled proof, i
 
 ## Details to confirm in writing
 
-- Material · Non-woven, vinyl, or self-adhesive substrate
+- Material · Confirm print substrate and adhesive
 
-- Sizing · Custom to exact wall dimensions
+- Sizing · Agree measured dimensions and trimming allowances
 
-- Substrate Options · Matte, Satin, Gloss, Textured
+- Substrate Options · Confirm available surface finishes
 
 Approve a scaled crop of the original image against the measured wall, including doors and sockets. Check the image resolution at the intended print size and obtain permission to reproduce any third-party artwork. Ask for a colour proof and agree where panel seams will fall before printing.
+
+For illustration, a 3 m wide print at 100 pixels per inch needs about 11,811 pixels across before cropping. The required resolution depends on viewing distance and printer specifications.
 
 ## Where to consider it
 
