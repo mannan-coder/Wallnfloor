@@ -24,4 +24,27 @@ document.addEventListener('submit',function(e){
  window.open(url,'_blank','noopener,noreferrer');
 });
 document.addEventListener('input',e=>{if(e.target?.closest?.('#wf-brand-enquiry-form')){e.target.removeAttribute('aria-invalid');const error=document.getElementById('wf-enquiry-error');if(error)error.textContent='';const fallback=document.getElementById('wf-enquiry-fallback'),link=document.getElementById('wf-enquiry-wa-link');if(fallback)fallback.hidden=true;if(link){link.removeAttribute('href');link.onclick=null;link.onkeydown=null;}}});
+
+// The design-system replaces its raw x-dc template after scripts load.
+const roomIdeas = {"warm-modern-living-room":"Warm modern living room","minimalist-bedroom":"Calm minimalist bedroom","rental-home-office":"Rental-friendly home office","luxury-tv-lounge":"Luxury TV lounge","modern-dining-room":"Modern dining room","kids-bedroom":"Playful kids bedroom","executive-office":"Executive office","modern-apartment":"Modern small apartment","premium-reception":"Premium reception"};
+const roomSlug = new URLSearchParams(location.search).get("roomIdea");
+if (roomSlug && Object.prototype.hasOwnProperty.call(roomIdeas,roomSlug)) {
+ const prefilled = new WeakSet();
+ const mountRoomPrefill = () => {
+  const form = [...document.querySelectorAll("#wf-brand-enquiry-form")].find(el => !el.closest("x-dc,template,noscript"));
+  if (!form || prefilled.has(form)) return;
+  const message = form.querySelector("#wf-enquiry-message"), interest = form.querySelector("#wf-enquiry-interest");
+  if (!message || !interest) return;
+  prefilled.add(form);
+  if (!message.value) message.value = "I am interested in the " + roomIdeas[roomSlug] + " room idea. Please help me with a measured quotation.";
+  interest.value = "Complete interiors";
+ };
+ const startRoomPrefill = () => {
+  mountRoomPrefill();
+  const observer = new MutationObserver(mountRoomPrefill);
+  observer.observe(document.body,{childList:true,subtree:true});
+ };
+ if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",startRoomPrefill,{once:true});
+ else startRoomPrefill();
+}
 })();
