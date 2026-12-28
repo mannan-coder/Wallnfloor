@@ -81,7 +81,7 @@
     if (!rows.length) return;
     const form = document.createElement("form");
     form.className = "wf-local-budget";
-    const field = (label,value,type,optional=false) => {
+    const field = (label,value,type,optional=false,parent=form) => {
       const l = document.createElement("label");
       const input = document.createElement("input");
       l.textContent = label;
@@ -90,7 +90,7 @@
         input.min = "0"; input.step = "any"; input.max = "1000000000";
         input.inputMode = "decimal";
       }
-      l.append(input); form.append(l);
+      l.append(input); parent.append(l);
       return input;
     };
     const currency = field("Currency code (no conversion)","PKR","text");
@@ -100,10 +100,19 @@
       const qty = row.cells[1].textContent.trim();
       const quantity = Number.parseFloat(qty.replaceAll(",",""));
       const unit = qty.replace(/^[\d,.]+\s*/,"");
-      return [field(name + " quantity (" + unit + ")",String(quantity || 1),"number"),
-        field(name + " unit price","","number")];
+      const group = document.createElement("div");
+      group.className = "wf-budget-product";
+      const heading = document.createElement("strong");
+      heading.textContent = name;
+      group.append(heading);
+      form.append(group);
+      return [field("Quantity (" + unit + ")",String(quantity || 1),"number",false,group),
+        field("Unit price","","number",false,group)];
     });
-    const extras = ["Installation","Delivery","Other costs / taxes"].map(name => field(name + " (optional)","0","number",true));
+    const extraGroup = document.createElement("div");
+    extraGroup.className = "wf-budget-extras";
+    form.append(extraGroup);
+    const extras = ["Installation","Delivery","Other costs / taxes"].map(name => field(name + " (optional)","0","number",true,extraGroup));
     const button = document.createElement("button");
     button.type = "submit"; button.textContent = "Calculate estimate"; form.append(button);
     const output = document.createElement("output");
