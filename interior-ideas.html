@@ -326,6 +326,14 @@ html body .wf-room-journal .wf-hub-grid{display:block!important}
 .wf-room-journal .wf-room-price-note{font-size:.75rem;color:var(--text-dim,#bcb4a8)}
 .wf-room-journal .wf-info-cta{margin-top:48px}
 @media(max-width:700px){html body .wf-room-journal .wf-hero-grid .wf-hero-chip{flex:1 0 42%!important;white-space:normal!important}}
+</style><style>
+html body .wf-room-journal .wf-blog-category-menu .wf-hero-grid{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:6px!important}
+html body .wf-room-journal .wf-blog-category-menu .wf-hero-grid .wf-hero-chip{width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;padding:8px 3px!important;font-size:clamp(9px,.82vw,12px)!important;white-space:normal!important;text-align:center!important;min-height:44px!important}
+html body .wf-room-journal .wf-hero-grid .wf-hero-chip:not(.active):hover{background:transparent!important;border-color:#C4141B!important;color:inherit!important}
+html body .wf-room-journal .wf-room-section .wf-hub-card{width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:minmax(0, 1.6fr) minmax(0,1fr);align-items:center}
+html body .wf-room-journal .wf-room-section .wf-transform{margin:0!important;min-width:0}
+@media(max-width:1050px){html body .wf-room-journal .wf-blog-category-menu .wf-hero-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:650px){html body .wf-room-journal .wf-blog-category-menu .wf-hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body .wf-room-journal .wf-blog-category-menu .wf-hero-grid .wf-hero-chip{font-size:12px!important}html body .wf-room-journal .wf-room-section .wf-hub-card{grid-template-columns:1fr!important}}
 </style></head>
 <body class="wf-journal-article">
 
@@ -983,5 +991,5 @@ class Component extends DCLogic {
   <source src="assets/the_mountain-design-171609.mp3" type="audio/mpeg">
 </audio>
 
-<script defer src="assets/js/room-ideas.js?v=6"></script></body>
+<script defer src="assets/js/room-ideas.js?v=7"></script></body>
 </html>
