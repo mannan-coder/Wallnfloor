@@ -33,7 +33,7 @@
       if (!currentFilters.some(a => a.dataset.roomFilter === settings.room)) settings.room = "room-collection";
       let n = 0;
       currentCards.forEach(card => {
-        const roomMatches = settings.room === "room-collection" || card.id === settings.room;
+        const roomMatches = true;
         const budgetMatches = settings.budget === "all" || Number(card.dataset.budgetMin) < Number(settings.budget);
         const styleMatches = settings.style === "all" || card.dataset.style === settings.style;
         const hidden = !(roomMatches && budgetMatches && styleMatches);
@@ -143,9 +143,16 @@
       e.preventDefault();
       if (reset) {
         settings.budget = "all"; settings.style = "all"; settings.sort = "default"; settings.room = "room-collection";
-      } else settings.room = link.dataset.roomFilter;
+      } else {
+        settings.room = link.dataset.roomFilter;
+        settings.budget = "all"; settings.style = "all";
+      }
       mountCollection();
       history.replaceState(null, "", "#" + settings.room);
+      if (link) {
+        const target = settings.room === "room-collection" ? main.querySelector("#room-collection") : [...main.querySelectorAll(".wf-hub-card")].find(card => card.id === settings.room)?.closest(".wf-room-section");
+        target?.scrollIntoView({block:"start",behavior:"smooth"});
+      }
     });
     document.addEventListener("change", e => {
       const bar = rendered(".wf-room-filterbar");
