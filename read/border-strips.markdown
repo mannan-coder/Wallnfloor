@@ -32,19 +32,21 @@ For a 12 ft wall interrupted by a 3 ft doorway, the remaining horizontal run is 
 
 ## Details to confirm in writing
 
-- Material · High-density PU (Polyurethane), PS (Polystyrene), or Anodized Aluminum
+- Material · Confirm profile composition
 
-- Profile Width · 2.5 cm – 8 cm dado & divider strip profiles
+- Profile Width · Confirm actual face width
 
-- Standard Length · 2.4 m per rigid length
+- Standard Length · Confirm stock length
 
-- Surface Finish · Pre-primed matte white (paintable) or pre-finished brushed metal
+- Surface Finish · Confirm supplied coating
 
-- Curved Wall Fit · Flexible PU rubber-blend strips available for curved arches/pillars
+- Curved Wall Fit · Confirm flexible variant and permitted bend radius
 
-- Paint Compatibility · Accepts water-based acrylic, matte emulsion, or PU lacquer
+- Paint Compatibility · Confirm compatible primer and coating
 
 Plan the strip position on a measured wall elevation before cutting. Check the actual face width, corner joints and compatibility with adjoining finishes. Request a sample to compare colour and sheen under the room lighting.
+
+Do not assume solvent-based coatings are compatible with polymer profiles; test an offcut.
 
 ## Where to consider it
 
