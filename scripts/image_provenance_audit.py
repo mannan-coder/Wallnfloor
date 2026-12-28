@@ -46,19 +46,7 @@ for stylesheet in sorted((ROOT/'assets').rglob('*.css')):
         ref=match.group(2).strip()
         if not ref or ref.startswith(('data:','#')): continue
         u=urlsplit(ref)
-        if not re.search(r'\.(?:png|jpe?g|webp|avif|gif|svg|ico|bmp)
-for name in sorted(set(uses)|set(css_images)):
-    hashes[hashlib.sha256((ROOT/name).read_bytes()).hexdigest()].append(name)
-shared_images=sorted(({'path':k,'page_count':len(v),'pages':sorted(v)} for k,v in uses.items() if len(v)>1),key=lambda x:(-x['page_count'],x['path']))
-report={'css_images':{k:sorted(v) for k,v in sorted(css_images.items())},'css_external':{k:sorted(v) for k,v in css_external.items()},'css_missing':css_missing,'shared_images':shared_images,'local_images':len(uses),'external_references':{k:sorted(v) for k,v in external.items()},'missing':missing,'exact_duplicate_groups':[v for v in hashes.values() if len(v)>1],'inventory':[{'path':k,'pages':sorted(v),'rights_status':'unverified'} for k,v in sorted(uses.items())],'limitations':'Inventory only; identical bytes do not establish infringement. CSS inventory covers asset stylesheets only; inline styles, responsive derivatives, visual similarity and ownership require separate review. No license is inferred.'}
-with (ROOT/'image-rights-review.csv').open('w',encoding='utf-8-sig',newline='') as out:
-    writer=csv.writer(out)
-    writer.writerow(['image_path','page_count','pages','rights_status','source_or_owner','license_evidence','relevance_review','replacement_required','stylesheet_references'])
-    for name in sorted(set(uses)|set(css_images),key=lambda name:(-len(uses.get(name,())),name)):
-        refs=uses.get(name,())
-        writer.writerow([name,len(refs),' | '.join(sorted(refs)),'unverified','','','','',' | '.join(sorted(css_images.get(name,())))])
-print(json.dumps(report,indent=2))
-,u.path,re.I): continue
+        if not re.search(r'\.(?:png|jpe?g|webp|avif|gif|svg|ico|bmp)$',u.path,re.I): continue
         source=stylesheet.relative_to(ROOT).as_posix()
         if u.scheme or u.netloc:
             css_external[ref].add(source)
@@ -69,13 +57,14 @@ print(json.dumps(report,indent=2))
             continue
         css_images[target.relative_to(ROOT).as_posix()].add(source)
 hashes=defaultdict(list)
-for name in sorted(uses):
+for name in sorted(set(uses)|set(css_images)):
     hashes[hashlib.sha256((ROOT/name).read_bytes()).hexdigest()].append(name)
 shared_images=sorted(({'path':k,'page_count':len(v),'pages':sorted(v)} for k,v in uses.items() if len(v)>1),key=lambda x:(-x['page_count'],x['path']))
-report={'shared_images':shared_images,'local_images':len(uses),'external_references':{k:sorted(v) for k,v in external.items()},'missing':missing,'exact_duplicate_groups':[v for v in hashes.values() if len(v)>1],'inventory':[{'path':k,'pages':sorted(v),'rights_status':'unverified'} for k,v in sorted(uses.items())],'limitations':'Inventory only; identical bytes do not establish infringement. Responsive derivatives, CSS images, visual similarity and ownership require separate review. No license is inferred.'}
+report={'css_images':{k:sorted(v) for k,v in sorted(css_images.items())},'css_external':{k:sorted(v) for k,v in css_external.items()},'css_missing':css_missing,'shared_images':shared_images,'local_images':len(uses),'external_references':{k:sorted(v) for k,v in external.items()},'missing':missing,'exact_duplicate_groups':[v for v in hashes.values() if len(v)>1],'inventory':[{'path':k,'pages':sorted(v),'rights_status':'unverified'} for k,v in sorted(uses.items())],'limitations':'Inventory only; identical bytes do not establish infringement. CSS inventory covers asset stylesheets only; inline styles, responsive derivatives, visual similarity and ownership require separate review. No license is inferred.'}
 with (ROOT/'image-rights-review.csv').open('w',encoding='utf-8-sig',newline='') as out:
     writer=csv.writer(out)
-    writer.writerow(['image_path','page_count','pages','rights_status','source_or_owner','license_evidence','relevance_review','replacement_required'])
-    for name, refs in sorted(uses.items(),key=lambda item:(-len(item[1]),item[0])):
-        writer.writerow([name,len(refs),' | '.join(sorted(refs)),'unverified','','','',''])
+    writer.writerow(['image_path','page_count','pages','rights_status','source_or_owner','license_evidence','relevance_review','replacement_required','stylesheet_references'])
+    for name in sorted(set(uses)|set(css_images),key=lambda name:(-len(uses.get(name,())),name)):
+        refs=uses.get(name,())
+        writer.writerow([name,len(refs),' | '.join(sorted(refs)),'unverified','','','','',' | '.join(sorted(css_images.get(name,())))])
 print(json.dumps(report,indent=2))
