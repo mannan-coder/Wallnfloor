@@ -70,6 +70,8 @@ Inspect the ceiling in daylight and at night. Look for visible joints, uneven li
 
 For a 14 × 12 ft room, the ceiling area is 168 sq.ft and the room perimeter is 52 running ft. A full perimeter cornice starts with 52 ft before joints and cutting; a recessed central rectangle has a different perimeter. Draw both outlines and measure only the runs that actually carry moulding or LED strip. Keep the quotation for ceiling boards separate from channels, strips, drivers and painting. Do not assume a single square-foot price covers all three-dimensional details. Estimate false ceiling materials and costs.
 
+The 12 m inner lighting channel and 16 m wall perimeter in the example are separate quantities. Include vertical step faces, corner details and access openings in the ceiling quotation; the 16 m² horizontal plan alone does not describe all finished surfaces. Ask a qualified electrician to specify compatible drivers, wiring and dimming, and verify heat dissipation and service access according to the selected equipment instructions.
+
 ## Before approving the ceiling work
 
 Ask for a section drawing that identifies the finished drop, cornice dimensions, light recess, access panels, fan support and curtain pockets. Check where the light reflects when standing and when seated. A shallow recess may show individual diodes even when the same strip looks smooth in a deeper mock-up. Confirm which components are replaceable and how the electrician will reach them. At handover, check corners, paint sheen, visible joints, switches and the operation of each lighting circuit. Installation and preparation services.
