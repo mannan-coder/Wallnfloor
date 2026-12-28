@@ -34,15 +34,17 @@ Draw a section showing each drop and lighting position. Request separate costs f
 
 - Type · 3D Sculpted False Ceiling
 
-- Core Materials · 12.5 mm Gypsum board, CNC MDF inlays, or moulded POP reliefs
+- Core Materials · Confirm board and decorative relief materials
 
-- Suspension Grid · 0.5 mm – 0.6 mm Galvanized Iron (GI) furring & perimeter channels
+- Suspension Grid · Confirm engineered support and fixing specification
 
-- Drop Depth · 125 mm – 300 mm (multi-tier relief & lighting clearances)
+- Drop Depth · Confirm deepest drop from dimensioned section
 
-- Finish · Taped, skimmed, sanded seamless plaster ready for matte/eggshell paint
+- Finish · Confirm joint treatment and paint compatibility
 
 Measure the existing clear height and subtract the proposed deepest drop before approving a multi-tier design. For example, a 9 ft room with a 10 inch drop retains 8 ft 2 inches at that point, before any other obstructions. Check door heads, fan clearance and service access with the designer and obtain a dimensioned section before construction.
+
+The height example is illustrative, not a minimum clearance standard. Check local requirements and independent support for fans and heavy fittings.
 
 ## Where to consider it
 
