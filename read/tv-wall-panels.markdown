@@ -32,15 +32,17 @@ Mark the bracket, cable routes, sockets and ventilation before ordering. Request
 
 ## Details to confirm in writing
 
-- Material Combo · WPC Fluted Louvers + UV Marble / Bamboo Charcoal Center Slab
+- Material Combo · Select compatible decorative finishes
 
-- Panel Dimensions · 2.9 m fluted slats + 1220×2440 mm center marble/charcoal sheets
+- Panel Dimensions · Confirm usable stock dimensions
 
-- Cable Routing · Concealed 2-inch PVC conduit channel behind batten/ply backing
+- Cable Routing · Agree cable routes and service access with a qualified installer
 
-- Lighting Integration · 24V warm 3000K aluminum LED profiles built into side reveals
+- Lighting Integration · Confirm compatible lighting, driver and electrical installation
 
 Locate the structural television fixing, cable routes and ventilation before installing decorative panels. Measure the screen and furniture together to establish the panel layout. Keep service connections accessible and confirm the finish under the intended lighting.
+
+The television bracket must be fixed to suitable structural support, not decorative cladding alone. Confirm ventilation and equipment clearances.
 
 ## Where to consider it
 
