@@ -59,6 +59,14 @@ jobs:
           node --check assets/js/room-ideas.js
           node --check assets/js/room-planner.js
           python scripts/room_ideas_audit.py
+      - name: Product factual claims screening
+        if: always()
+        run: |
+          python scripts/product_claims_audit.py > product-claims-report.json
+          python -c "import json; r=json.load(open('product-claims-report.json')); print(json.dumps(r,indent=2))"
+      - name: Analytics JavaScript syntax
+        if: always()
+        run: node --check gtm-config.js
       - name: SEO regression
         if: always()
         run: python scripts/batch03_seo.py
@@ -76,3 +84,4 @@ jobs:
             faq-markdown-report.json
             faq-consistency-report.json
             crawler-access-report.json
+            product-claims-report.json
