@@ -34,11 +34,13 @@ A 120 sq.ft room with 10% planning allowance requires 132 sq.ft before pack roun
 
 - Type · SPC (Stone Polymer Composite) Rigid Core Flooring
 
-- Total Thickness · 4.0 mm, 5.0 mm, or 6.5 mm (including attached IXPE pad)
+- Total Thickness · Confirm total thickness and whether an attached pad is included
 
-- Wear Layer · 0.3 mm (residential) or 0.5 mm (heavy commercial) UV-cured PU
+- Wear Layer · Confirm wear-layer thickness, surface treatment and documented use class
 
 Request the exact plank dimensions, pack coverage, wear-layer specification and installation instructions. Check subfloor flatness, moisture limits and expansion clearances before ordering. Calculate pack quantities from the measured area and layout, and confirm whether underlay is integrated or separately approved.
+
+Wear-layer thickness alone does not establish commercial suitability. Confirm the exact model's use classification and warranty, including moisture exposure and rolling loads.
 
 ## Where to consider it
 
