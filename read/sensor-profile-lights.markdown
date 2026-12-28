@@ -48,6 +48,8 @@ Only with correctly rated equipment and installation for the location, confirmed
 - **Electrical safety:** Qualified electrician to confirm circuit, supply, heat dissipation and ingress protection.
 - **Quotation unit:** Linear profile runs plus separately itemised strips, drivers, sensors and fitting.
 
+Distinguish motion detection from door-contact and proximity sensing. Confirm the intended trigger, timeout, driver compatibility and service access with the installer.
+
 ## Where to consider it
 
 - Wardrobe interiors
