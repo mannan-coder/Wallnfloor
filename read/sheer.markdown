@@ -34,17 +34,19 @@ For a 6 ft track and a hypothetical fullness of two, allow 12 ft of flat fabric 
 
 - Type · Daytime Light-Filtering Sheer Curtains
 
-- Fabric Options · Turkish Voile, Linen-Weave Polyester, Chiffon, & Embroidered Sheer
+- Fabric Options · Confirm fibre composition and fabric origin
 
-- Fabric Weight · 65 – 140 GSM translucent light-diffusing weave
+- Fabric Weight · Confirm fabric weight in GSM
 
-- Privacy Profile · High daytime privacy, pair with blackout/dim-out for nighttime
+- Privacy Profile · Test privacy in daytime and at night
 
-- Hem Finishing · Weighted lead-cord bottom hem or deep 10 cm blind hem
+- Hem Finishing · Confirm suitable hem construction and safe weighting materials
 
-- Fullness Ratio · 2.2× – 3.0× fullness (sheers look richer with generous gathering)
+- Fullness Ratio · Agree fullness with the heading and fabric supplier
 
 Test a sheer sample against the actual window during daylight and after dark with indoor lights on. Daytime privacy does not guarantee nighttime privacy. Where privacy is important, compare a separate lined curtain or blind and allow enough track depth for both layers to move freely.
+
+For a 2 m track at illustrative 2.5 times fullness, the flat heading width is 5 m before allowances. Sheer fabric does not guarantee privacy under all lighting conditions.
 
 ## Where to consider it
 
