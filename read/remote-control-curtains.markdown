@@ -34,15 +34,17 @@ Ask about power supply, replacement remotes, manual override and motor load rati
 
 - Type · RF Remote-Controlled Motorized Curtains
 
-- Control Frequency · 433.92 MHz rolling-code RF (up to 30 m indoor range through walls)
+- Control Frequency · Confirm receiver frequency, security and operating range
 
-- Remote Channels · 1-channel, 6-channel, or 15-channel handheld / magnetic wall remote
+- Remote Channels · Confirm available channels and compatible remotes
 
 - Pairing · Record the channel and motor assigned to each layer
 
 - Backup · Confirm operation during loss of power for this model
 
 Decide whether each window needs its own remote channel or whether several tracks should move together. Test the remote from the intended seating position and ask how replacement remotes are paired. Confirm manual operation and recovery after power loss for the exact motor before ordering.
+
+Indoor range depends on obstructions and interference. Test the actual installation and confirm replacement remote availability.
 
 ## Where to consider it
 
