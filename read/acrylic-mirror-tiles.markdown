@@ -48,6 +48,8 @@ Removal depends on the adhesive and substrate, and may damage paint or tile back
 - **Location:** Check heat exposure, flatness and suitability; not a substitute for safety glazing.
 - **Quotation unit:** Piece count with cut pieces, pattern allowance and installation.
 
+Acrylic mirror can distort reflections on uneven substrates and scratch more readily than glass. Use a compatible adhesive and do not assume suitability near heat or as safety glazing.
+
 ## Where to consider it
 
 - Entrance feature walls
