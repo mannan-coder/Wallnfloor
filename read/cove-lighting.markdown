@@ -34,15 +34,17 @@ A 10 × 12 ft rectangular perimeter is 44 ft before interruptions. Measure actua
 
 - Type · Perimeter & Architectural Cove Lighting
 
-- Trough Construction · 12.5 mm Gypsum bulkhead or pre-formed aluminum shadow-gap profile
+- Trough Construction · Confirm substrate and profile construction
 
-- Cove Dimensions · 75 mm – 150 mm lip depth, 40 mm – 80 mm reveal gap
+- Cove Dimensions · Approve dimensions using an illuminated mock-up
 
-- Heat Management · Extruded aluminum LED profile with frosted polycarbonate diffuser
+- Heat Management · Confirm thermal requirements for selected LED strip
 
-- Control & Dimming · Wall dimmer, RF remote, or Tuya Wi-Fi smart dimming compatible
+- Control & Dimming · Confirm compatible driver, dimmer and control protocol
 
 Compare a short illuminated mock-up before approving the cove depth: the same strip can produce a visible hotspot or a soft wash depending on its position. Request separate quotation lines for the cove, LED strip, diffuser, driver and controls. Have a qualified electrician confirm electrical compatibility and accessible driver locations before the ceiling is closed.
+
+An aluminum profile alone does not establish safe operating temperature. Check ventilation, driver access and manufacturer limits.
 
 ## Where to consider it
 
