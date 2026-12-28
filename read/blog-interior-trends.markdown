@@ -26,6 +26,8 @@ Motorized curtains or blinds are helpful for tall windows and regularly schedule
 
 General light supports circulation, task light helps with reading or cooking, and accent light draws attention to a wall or object. Put these on suitable separate controls. Test cove lighting in a small mock-up to avoid visible LED dots and glare. Keep drivers accessible and use qualified electrical installation.
 
+Separate design preferences from measured performance: a textured wall may look warmer without improving thermal insulation, and a decorative acoustic-looking panel may not reduce sound transmission. Keep a sample register with product codes, finish, supplier, care instructions and approval date. Compare the cost of retaining existing finishes with replacement, including removal and repairs. These design ideas are options, not evidence of a ranked market trend.
+
 ## Renovate in a sensible sequence
 
 List essential repairs, service changes and decorative purchases separately. Complete leak repairs, wiring and substrate preparation before sensitive finishes. Approve samples and quantities before placing orders. As an example, an owner updating a 14 × 12 ft bedroom can price flooring and a feature wall first, then decide whether new curtains and ceiling work fit the remaining budget. Retain a contingency for defects uncovered during work.
