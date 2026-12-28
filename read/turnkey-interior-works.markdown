@@ -1,6 +1,8 @@
-# Turnkey Interior Design & Renovation
+# Turnkey Services — Interior Design & Renovation
 
 [View the full page](https://www.wallnfloor.com/turnkey-interior-works.html)
+
+[Explore the separate Turnkey Products catalogue](https://www.wallnfloor.com/turnkey-products.html).
 
 Plan coordinated home and office interiors from material selection through fitting. Discuss project scope, quantities and sequencing. Available for projects in Islamabad and Rawalpindi.
 
@@ -157,3 +159,29 @@ Plan circulation, workstations, acoustics, flooring and lighting before buying f
 Contact our design team today for a free site survey and a detailed BOQ for your home or office in Rawalpindi & Islamabad.
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+
+## Individual products
+
+- [Wall Cushioning](https://www.wallnfloor.com/wall-cushioning.html)
+- [PVC Folding Doors](https://www.wallnfloor.com/pvc-folding-doors.html)
+- [SS Metallic Gold Strips](https://www.wallnfloor.com/ss-metallic-gold-strips.html)
+- [Beveled Glass](https://www.wallnfloor.com/beveled-glass.html)
+- [Artificial Hedge Tiles](https://www.wallnfloor.com/artificial-hedge-tiles.html)
+- [Acrylic Mirror Tiles](https://www.wallnfloor.com/acrylic-mirror-tiles.html)
+- [Artificial Planters](https://www.wallnfloor.com/artificial-planters.html)
+- [Contemporary Furniture](https://www.wallnfloor.com/contemporary-furniture.html)
+- [Sensor Profile Lights](https://www.wallnfloor.com/sensor-profile-lights.html)
+- [Landscaping](https://www.wallnfloor.com/landscaping.html)
+
+## Catalogue work scopes
+
+- **Construction Works:** Define site boundaries, structural responsibilities, drawings, access, protection and approvals before contractor mobilisation.
+- **Renovations:** Record existing conditions, demolition scope, salvage, disposal, affected services and a staged work schedule.
+- **Maintenance:** Identify defects, priority, access and any parts required; agree the work and follow-up before starting.
+- **Finish Carpentry:** Confirm drawings, substrate, joinery, hardware, finish samples and tolerances before fabrication.
+- **Architecture Services:** Confirm the design deliverables, relevant professional credentials, approvals and scope of responsibility.
+- **Engineering Services:** Define the specialist discipline, design responsibilities, site information and professional approvals required.
+- **Hardware and Tool Supplies:** Request an itemised model, material, quantity, intended use and confirmed supply availability.
+- **Painting & Polish Works:** Agree substrate repairs, preparation, product system, coverage, finish sample and acceptance criteria.
+- **BOQ Execution:** Use an agreed bill of quantities, units, measured scope, exclusions, variation procedure and handover checklist.

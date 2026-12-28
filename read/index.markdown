@@ -52,6 +52,9 @@ Bring your interior vision to life with Wall & Floor. From material selection to
 
 - [Motorized Curtains](https://www.wallnfloor.com/motorized-curtains.html)
 
-- [Turnkey Interior Works](https://www.wallnfloor.com/turnkey-interior-works.html)
+- [Turnkey Services](https://www.wallnfloor.com/turnkey-interior-works.html)
 
 [All guides and tools](https://www.wallnfloor.com/llms.txt)
+
+
+- [Turnkey Products](https://www.wallnfloor.com/turnkey-products.html)

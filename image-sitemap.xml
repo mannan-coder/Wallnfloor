@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.wallnfloor.com/</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/catalogue-hero.webp</image:loc></image:image>
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/Hero-2-poster.webp</image:loc>
     </image:image>
@@ -3155,5 +3156,49 @@
     <image:image>
       <image:loc>https://www.wallnfloor.com/assets/wf-curtains.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/turnkey-products.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/catalogue-hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/wall-cushioning.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/wall-cushioning.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/pvc-folding-doors.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/pvc-folding-doors.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/ss-metallic-gold-strips.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/ss-metallic-gold-strips.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/beveled-glass.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/beveled-glass.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/artificial-hedge-tiles.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/artificial-hedge-tiles.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/acrylic-mirror-tiles.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/acrylic-mirror-tiles.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/artificial-planters.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/artificial-planters.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/contemporary-furniture.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/contemporary-furniture.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/sensor-profile-lights.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/sensor-profile-lights.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.wallnfloor.com/landscaping.html</loc>
+    <image:image><image:loc>https://www.wallnfloor.com/assets/turnkey-products/landscaping.webp</image:loc></image:image>
   </url>
 </urlset>

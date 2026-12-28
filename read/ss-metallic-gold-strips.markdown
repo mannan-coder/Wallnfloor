@@ -1,0 +1,41 @@
+# SS Metallic Gold Strips
+
+[View product page](https://www.wallnfloor.com/ss-metallic-gold-strips.html)
+
+Gold-finish stainless-steel decorative strips and profiles for crisp joints, inlays and accents.
+
+Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
+
+## Selection
+
+Select flat, U-shaped or other compatible profiles by the joint or panel edge being finished. Confirm the stainless-steel grade, finish process, dimensions, thickness and fixing method. Gold colour is a finish, not solid gold; colour variation and corrosion resistance depend on the exact product.
+
+## Measurement and quotation example
+
+A design with four vertical 8 ft lines requires 32 linear ft before cutting allowance. Record each individual cut length, joint location and available stock length; ask the supplier to prepare a cutting list rather than rounding the entire total only.
+
+## Installation considerations
+
+Dry-fit profiles against the actual panels; confirm recess depth and a clean, stable substrate. Use compatible adhesive or mechanical fixings and protect the finished surface during adjacent work. Have sharp edges trimmed and joints aligned by a competent installer.
+
+## Care and maintenance
+
+Use a soft non-abrasive cloth and the recommended cleaner. Avoid abrasive pads, chloride-containing cleaners and strong acids that may damage the finish. Remove protective film as directed after nearby work is complete.
+
+## Frequently asked questions
+
+### Are these strips the same as moulding?
+
+Not necessarily. These are decorative metal accents; moulding and border strips may have other materials or shaped profiles. Choose by edge or inlay detail.
+
+### Can they be fitted outdoors?
+
+Only when the specified grade, finish and fixing system are suitable for that exposure. Confirm the supplier's environmental rating.
+
+## Related products
+
+- [Beveled Glass](https://www.wallnfloor.com/beveled-glass.html)
+- [Wall Cushioning](https://www.wallnfloor.com/wall-cushioning.html)
+- [Sensor Profile Lights](https://www.wallnfloor.com/sensor-profile-lights.html)
+
+[Turnkey Products](https://www.wallnfloor.com/turnkey-products.html) · [Turnkey Services](https://www.wallnfloor.com/turnkey-interior-works.html) · [Request a quote](https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20SS%20Metallic%20Gold%20Strips.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges.)

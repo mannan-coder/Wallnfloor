@@ -1630,3 +1630,10 @@ padding-bottom:calc(clamp(10px,1.7vh,16px) + 20px)!important;
 html body #top .wf-editorial-overlay{margin-bottom:30px!important}
 html body .wf-cat-section .wf-cat-content{padding-bottom:26px!important}
 }
+
+
+/* Nine equally available home categories; preserve the original sharp gold/red controls. */
+html body #top .wf-editorial-overlay .wf-hero-grid{grid-template-columns:repeat(9,minmax(0,1fr))!important}
+html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold{height:38px!important;min-height:38px!important;max-height:none!important}
+@media(max-width:1100px){html body #top .wf-editorial-overlay .wf-hero-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:767px){html body #top .wf-editorial-overlay .wf-hero-grid > a.wf-btn--gold{height:auto!important;min-height:44px!important;max-height:none!important}}
