@@ -32,13 +32,15 @@ For corridors and reception areas, request cleaning instructions, fire classific
 
 ## Details to confirm in writing
 
-- Material · Heavy-duty commercial vinyl on non-woven backing
+- Material · Confirm construction and documented commercial suitability
 
-- Width · 106 cm (wide format for fewer seams)
+- Width · Confirm usable roll width
 
-- Roll Length · 15–25 meters (commercial rolls)
+- Roll Length · Confirm available roll length
 
 Compare cleanability and abrasion resistance for reception areas and corridors. For branded walls, approve the artwork at the actual wall dimensions and plan around switches and signage. Include wall repairs and removal of old coverings in the quotation.
+
+Request relevant fire performance and cleaning documentation for the selected wallcovering and installation system.
 
 ## Where to consider it
 
