@@ -104,6 +104,12 @@ For a restrained modern-classic look, paint the frame and the wall in the same s
 
 Coordinate the frames with baseboard skirting , cornices, decorative trims and gold accent trims . Check the required expansion gap and installation method if the room has floating flooring; the skirting must not restrict the floor’s movement.
 
+## Compare moulding profiles before approving the quotation
+
+Compare PU, timber and MDF profiles by actual dimensions, surface finish, substrate requirements and permitted exposure. A decorative PU profile is not structural support. Ask for the product-specific adhesive and paint instructions, and confirm whether joints require a separate filler. For a wall with uneven plaster, agree on preparation before fitting rather than expecting adhesive to conceal large gaps.
+
+For a fair quotation, record the stock length, number of full lengths, corner cuts, preparation, finishing and labour separately. Approve a painted corner sample under the room lighting. Compare the related [skirting and trim guide](../blog-border-skirting-interior.html) for junction details.
+
 ## PU moulding cost in Pakistan
 
 For a homeowner in Islamabad or Rawalpindi, the installed price depends on more than the number of running feet. A narrow, plain profile normally uses less material than a wide ornamental one, while a double-frame layout requires more cuts and joints than a single rectangular frame. Wall repairs, paint and difficult access can also affect the final cost.
