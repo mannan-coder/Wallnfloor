@@ -66,6 +66,8 @@ Ask whether pricing is based on printable area, finished wall area or a minimum 
 
 A wall 12 ft wide and 9 ft high measures 108 sq.ft before trimming. The designer needs the finished aspect ratio of 4:3, not merely the overall wall area. A wide landscape image cropped to this shape may lose important elements at its sides. Ask for a proof with the sofa outline, sockets, doors and any fixed furniture marked. Confirm the printer's panel width and overlap or seam method; the installer can then plan joins away from important faces, lettering or strong vertical lines where practical. The printed area may differ from the net wall area because of production allowances. Customized wall artwork.
 
+A 4 m wide mural printed at an illustrative 100 pixels per inch requires about 15,748 pixels across at final size (4,000 mm divided by 25.4, multiplied by 100). This is not a universal resolution requirement: viewing distance, artwork type and the printer's process determine acceptable quality. Ask for a full-scale crop proof, confirm permission to reproduce the artwork and agree how replacement panels will be colour matched.
+
 ## Approve a physical print sample before full production
 
 Check colour under the room's actual daylight and lamps, since a bright screen is not a reliable proof of printed colour. Inspect the substrate for surface texture, seam visibility and the recommended adhesive. Ask the supplier to explain the resolution needed at final size and normal viewing distance. Obtain permission to use any commissioned or licensed artwork. After approval, keep the final proof and panel sequence so installation can be checked against the intended composition. Do not install over damp or loose plaster. Wallpapers.
