@@ -106,6 +106,8 @@ For example, a four-metre opening may need a track wider than four metres if you
 
 For early planning, use the interior cost calculator or request a project-specific estimate. We have not quoted fixed market rates here because the actual motor model, fabric and installation conditions need to be confirmed.
 
+A motor's maximum stated load may depend on track length, bends, carrier configuration and mounting orientation. Request the rating for the proposed assembly rather than comparing motor wattage alone. Agree who provides the power outlet, how the motor can be accessed for replacement and whether a manual override is supported. Do not force a stalled curtain; follow the manufacturer's fault and maintenance instructions.
+
 ## Everyday use and maintenance
 
 Keep the track clear of dust and obstacles, and clean the fabric according to its care label. If the curtain begins to move unevenly, stop the motor and have the track and carriers checked. Avoid forcing the fabric by hand unless the specific motor is designed for manual operation. For battery-powered motors, make sure the charging point remains reachable after the curtains are fitted.
