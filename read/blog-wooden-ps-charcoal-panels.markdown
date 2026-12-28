@@ -22,6 +22,8 @@ Some sheets marketed as bamboo charcoal are suitable for particular curved appli
 
 For a 9 ft wide wall using profiles with 1 ft usable width and adequate stock length, nine pieces cover the width. A hypothetical 10% contingency rounds to ten pieces. If a different profile has only 0.9 ft usable width, ten pieces are needed before contingency. Compare usable coverage rather than nominal width or price per piece. Place two samples together to inspect seams and repeating grain, and mark the direction and exposed returns.
 
+For the 9 ft wall, a profile with 0.9 ft usable coverage requires ten pieces; applying an illustrative 10% contingency to that count gives eleven. Check whether corners, returns and grain matching require separate stock. Ask for the actual composition, coating, approved substrate and adhesive. Do not infer air purification, acoustic insulation or fire resistance from the word charcoal; request test evidence for the specific claimed performance. Keep a labelled spare from the same finish batch where practical.
+
 ## Spend on finish quality and repairability rather than marketing labels
 
 A dry formal room may justify a deeper relief or natural veneer; a busy passage may benefit from a flatter surface that is easier to clean. Compare preparation, fixing, trim, labour and spare stock using actual local prices. Keep product references and approved care instructions. Resolve active dampness before covering the wall using the [moisture guide](blog-waterproof-pvc-wpc-marble.html). For core differences see the [material comparison](blog-pvc-wpc-ps-fluted-wall-panel-cost-guide.html) and calculate stock with the [wall panel calculator](wall-panel-calculator.html).
