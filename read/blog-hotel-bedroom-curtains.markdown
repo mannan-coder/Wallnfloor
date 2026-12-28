@@ -94,6 +94,8 @@ Manual curtains may be all you need. For a large master suite or a window behind
 
 A paired remote can be a straightforward choice. If you want schedules or smart-home integration, check the exact model and available controls before purchasing. Explore voice-controlled curtains or remote-control curtains for the options to discuss with an installer. For a double layer, ask whether both tracks need motors or just the blackout layer. A manual sheer can keep the system simpler.
 
+For multiple guest rooms, measure each opening rather than assuming identical dimensions. Specify fabric and lining separately, including documented cleaning methods and any fire performance required by the building. Approve a sample installation with the actual track, overlap and returns. Blackout fabric alone cannot guarantee total room darkness because light may enter around edges or through other openings.
+
 ## Measuring and budgeting for bedroom curtains
 
 Rather than measuring the glass alone, measure the proposed track span and the drop from the final track position to the finished floor. Check whether window handles, air conditioners, furniture or ceiling details will interfere with the curtain movement. A concealed ceiling recess also needs enough space for the chosen tracks and the fabric folds.
