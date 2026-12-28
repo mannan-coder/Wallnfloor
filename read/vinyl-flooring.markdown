@@ -34,13 +34,15 @@ For a 10 × 12 ft room, start with 120 sq.ft but check roll width and seam layou
 
 - Type · Luxury Vinyl Plank & Tile (LVP / LVT)
 
-- Core Material · Flexible multi-layer virgin PVC with fiberglass stabilizer mesh
+- Core Material · Confirm composition and reinforcement for the selected model
 
-- Total Thickness · 2.0 mm – 3.0 mm (glue-down) / 4.0 mm – 5.0 mm (click-lock)
+- Total Thickness · Confirm total thickness and installation method
 
-- Wear Layer · 0.3 mm – 0.55 mm UV-cured polyurethane protective layer
+- Wear Layer · Confirm wear-layer thickness and surface treatment
 
 Distinguish sheet vinyl from individual tiles or planks when calculating material and seams. A 10 by 12 ft room has 120 square ft of floor area before layout allowances. Check the actual roll width or pack coverage and include substrate preparation and adhesive where required.
+
+Ask for the model-specific technical sheet and approved adhesive where applicable. Do not infer virgin material content, reinforcement or wet-area suitability from the vinyl category.
 
 ## Where to consider it
 
