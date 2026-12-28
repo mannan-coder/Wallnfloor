@@ -32,15 +32,17 @@ For a west-facing terrace, identify the afternoon sun angle and exposed edges. R
 
 ## Details to confirm in writing
 
-- Fabric & Screen · UV-stabilized PVC-coated fiberglass mesh (5% openness) or clear PVC
+- Fabric & Screen · Confirm screen composition, openness and documented outdoor suitability
 
-- Width Range · 60 cm – 400 cm per span
+- Width Range · Confirm rated span for the selected fixing system
 
 - Wind exposure · Obtain operating limits for the specified fixing and span
 
 - Details · Guide type, fastener material and drainage at sill
 
 Check the manufacturer’s permitted wind exposure, fixing substrate and weather limitations for the selected system. Confirm whether the blind must be retracted during strong winds or rain. Include access for cleaning and servicing in the installation plan.
+
+UV resistance does not establish wind resistance. Obtain model-specific operating and retraction limits and do not assume protection during storms.
 
 ## Where to consider it
 
