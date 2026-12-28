@@ -36,7 +36,7 @@ Before covering a damp wall, identify leaks or condensation. Ask for approved se
 
 - Material Options · Hollow/Solid PVC, Wood-Plastic Composite (WPC), & UV Marble Sheet
 
-- Thickness · 3 mm (UV Marble) / 8–10 mm (PVC) / 12–18 mm (WPC Fluted)
+- Thickness · Confirm thickness for the selected panel system
 
 - Wet zone · Request written approval for the complete system
 
@@ -45,6 +45,8 @@ Before covering a damp wall, identify leaks or condensation. Ask for approved se
 - Background · Check substrate condition and permitted adhesive
 
 Check whether the panel system is approved for direct water exposure or only occasional splashes. Review joints, penetrations and perimeter sealing separately from the panel face. Do not substitute decorative panels for a required waterproofing membrane unless the complete system is documented for that application.
+
+A water-resistant face does not establish watertight joints or penetrations. Obtain written wet-area approval for the complete assembly.
 
 ## Where to consider it
 
