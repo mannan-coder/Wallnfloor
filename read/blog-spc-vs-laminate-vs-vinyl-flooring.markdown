@@ -42,6 +42,18 @@ For a dry bedroom or sitting room, laminate may provide the wood appearance you 
 
 Vinyl sheets and flexible planks are useful alternatives when installation height or a continuous-looking finish matters. They need a suitably smooth substrate because imperfections can show through flexible material. For glued systems, include compatible adhesive and preparation in the quotation. Sheet seams and perimeter details matter in rooms exposed to water. A low material price can become less attractive if the existing floor requires extensive smoothing.
 
+## Quick comparison and independent specification checks
+
+| Floor type | Consider for | Check before buying |
+| --- | --- | --- |
+| SPC | Busy rooms with occasional spills | Subfloor flatness, locking joints and moisture warranty |
+| Laminate | Dry bedrooms and living rooms | Abrasion rating, edge protection and permitted cleaning |
+| Flexible vinyl | Rooms needing a low-profile finish | Substrate smoothing, adhesive and seam details |
+
+For indoor air quality, the [RFCI FloorScore program](https://rfci.com/floorscore/) explains independent testing for specified VOC emissions. For rigid-core products, the [SCS-111 certification standard](https://www.scsstandards.org/standards/certification-standard-rigid-core-resilient-flooring) covers additional performance and material criteria. Ask for documentation identifying the exact product and manufacturer; neither reference establishes that any Wall & Floor product is certified. Certification also does not replace installation instructions or local building requirements.
+
+Compare the [flooring collection](../flooring.html) and use the [room measurement guide](../room-measurement-guide.html) before requesting quotes. This guide is educational material from a flooring supplier, not an independent laboratory test.
+
 ## Compare the complete installation before choosing
 
 Once you have shortlisted products for the same room, ask each supplier to quote the exact product, purchased coverage, preparation, fitting, underlay or adhesive, trims and delivery. Check door clearance and transitions to adjacent rooms. Compare warranty exclusions and replacement stock rather than treating thickness as a universal quality rating. For rolling office chairs, see our [office flooring comparison](blog-flooring-guide.html). For exposed terraces, use the separate [outdoor surface guide](blog-vinyl-pvc-outdoor.html) rather than assuming indoor products are suitable.
