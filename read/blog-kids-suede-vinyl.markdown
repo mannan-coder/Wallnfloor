@@ -84,6 +84,8 @@ Discuss damp patches, loose paint and adhesive compatibility with installation a
 
 For a child's study corner, ask how pencil marks and fingerprints can be removed and whether repeated cleaning will damage the coating. For a quiet drawing room, a delicate suede or grass-cloth effect may be suitable if the household accepts its care requirements. Look for the exact product's cleaning symbols and instructions, rather than assuming the backing or face material determines washability. If a supplier permits a cleaning test, use a spare sample rather than testing a visible installed area. Vinyl paper.
 
+Washable, scrubbable and stain-resistant descriptions are not interchangeable. Follow the exact product care instructions and avoid solvents or abrasive pads unless explicitly permitted. In a child's room, request available emissions documentation for both the wallcovering and adhesive, and follow the specified ventilation and drying instructions. A vinyl face does not establish that the backing or installed assembly is waterproof. Repair active moisture problems before decorating.
+
 ## Measure and compare purchasing cost rather than the roll price alone
 
 A 10 ft wide feature wall with a 9 ft height requires about six full drops at 53 cm width. A plain 10 m roll with 10 cm trimming can yield three drops, so two rolls cover the base layout before contingency. A large pattern or a different roll size can increase purchases. Compare the roll specification, batch number, adhesive, preparation and fitting. Keep any spare paper dry, labelled and stored according to the supplier's advice for future patching. Estimate wallpaper rolls and installation costs.
