@@ -48,6 +48,8 @@ Module pattern, foliage density and layout affect seams. Review a joined sample 
 - **Fire performance:** Request documentation appropriate to the intended location, especially public interiors.
 - **Quotation unit:** Number of modules, perimeter cuts, fixings and fitting.
 
+For illustration, a 2 m by 3 m wall needs 24 nominal 500 mm square modules before cuts and waste. Verify actual module coverage, wind loading and fixing suitability; synthetic foliage is not automatically fire resistant.
+
 ## Where to consider it
 
 - Indoor greenery feature walls
