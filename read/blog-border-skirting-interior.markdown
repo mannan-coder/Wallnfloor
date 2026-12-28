@@ -68,7 +68,9 @@ Measure each run, subtract openings where trim stops, and count internal and ext
 
 ## Calculate trim lengths using the actual layout
 
-A rectangular 14 × 12 ft room has a perimeter of 52 running ft. If skirting stops at a 3 ft doorway, the measured run is 49 ft before allowances. With a preliminary 10% allowance, budget 53.9 ft; 8 ft stock lengths would require seven lengths if cuts can be reused. Decorative wall frames are different: a 3 × 5 ft frame uses 16 running ft before mitres. Measure each frame and border separately, then confirm the cutting plan rather than applying only the room perimeter. Estimate moulding lengths and cost.
+A rectangular 14 × 12 ft room has a perimeter of 52 running ft. If skirting stops at a 3 ft doorway, the measured run is 49 ft before allowances. With a preliminary 10% allowance, budget 53.9 ft. Seven 8 ft stock lengths provide 56 ft, but this is only a purchasing estimate, not a verified cutting plan. If the 3 ft doorway is centred on a 14 ft wall, the remaining runs are 5.5, 5.5, 12, 14 and 12 ft. A conservative eight-board plan uses two boards for the 5.5 ft runs and two boards for each of the three longer runs. A fitter may reduce waste by reusing offcuts, provided joint positions, mitres and saw kerf permit it. Confirm the cut schedule before ordering. Decorative wall frames are different: a 3 × 5 ft frame uses 16 running ft before mitres. Measure each frame and border separately, then confirm the cutting plan rather than applying only the room perimeter. Estimate moulding lengths and cost.
+
+For floating floors, fix the skirting to the wall rather than through the floor, and preserve the expansion clearance specified by the flooring manufacturer. Do not assume a standard gap applies to every product. Ask for the profile material, stock length, fixing method and corner treatment in the written quotation. Wall & Floor supplies these products; the example is illustrative rather than a measured customer project.
 
 ## Inspect profiles before installation
 
