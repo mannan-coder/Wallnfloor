@@ -36,15 +36,17 @@ Arrange samples in installation order before fitting. Confirm whether the produc
 
 ## Details to confirm in writing
 
-- Material · Natural seagrass, sisal, jute, or arrowroot fibers on paper/cotton backing
+- Material · Confirm face fibre and backing
 
-- Texture · Handwoven with natural fiber variation
+- Texture · Confirm woven or printed construction
 
-- Width · 91 cm (typical for grass cloth) or 53 cm
+- Width · Confirm usable roll width
 
-- Roll Length · 8–10 meters (shorter than standard due to handcraft process)
+- Roll Length · Confirm roll length
 
 Natural fibres can vary in shade and texture between rolls, and visible seams may be part of the finish. Compare adjacent samples before ordering and ask about moisture sensitivity and cleaning restrictions. Plan roll allocation across the wall so changes in tone are intentional rather than unexpected.
+
+Natural-looking texture does not establish natural fibre content or handmade manufacture. Check batch variation and moisture restrictions.
 
 ## Where to consider it
 
