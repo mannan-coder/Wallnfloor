@@ -28,6 +28,14 @@ A 12 ft by 9 ft wall covers 108 sq ft. If a full-height panel has 2 ft usable wi
 
 For a 3.2 m wall, a 160 mm effective-width profile requires 20 pieces. At a hypothetical PKR 1,100 each, material costs PKR 22,000. A 150 mm profile needs 22 pieces at PKR 1,020, or PKR 22,440. The lower unit price produces a higher wall cost. These are illustrative prices, not live supplier rates. Include trims, preparation, framing, fixing and labour when comparing offers in any currency.
 
+## Compare samples and verify the specification before ordering
+
+For a decorative wall, compare two joined full-length samples rather than isolated swatches. PVC, WPC, PS and PU are material families, not performance grades. Request the exact product code, usable width, stock length, approved fixing method, cleaning instructions and warranty exclusions.
+
+For commercial projects, ask for the applicable fire test report for the proposed assembly, including substrate and adhesive where relevant. A material name or a supplier's verbal assurance is not evidence of compliance. For damp walls, identify and correct the moisture source before fitting decorative finishes.
+
+Agree on a sample installation showing a corner, socket opening and final edge. Check joint alignment, colour consistency and access to services before accepting the full installation. Use our [room measurement guide](../room-measurement-guide.html) and [wall panel collection](../wall-panels.html) to prepare the specification. Wall & Floor supplies these products; this guidance is not an independent product test.
+
 ## Spend more only when it improves the finished room
 
 A premium fluted finish may justify its price on a close-view drawing-room focal wall if the sample has consistent colour, straight profiles and neat joints. A simpler finish may be better value in a less visible area. For a hallway, documented impact performance may matter more than texture. For a media wall, prioritize backing and service access over an expensive decorative face. Compare [WPC panels](wpc-panel.html) and [wood-look alternatives](blog-wooden-ps-charcoal-panels.html), then request a drawing showing joints, corners and sockets plus an itemized installed quote.
