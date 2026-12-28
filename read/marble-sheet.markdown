@@ -32,15 +32,17 @@ Lay out adjacent sheet samples to check vein direction and repetition. Ask for t
 
 ## Details to confirm in writing
 
-- Material · PVC & Calcium Carbonate stone-composite core with UV top coat
+- Material · Confirm composite core and surface coating
 
-- Sheet Size · 1220 mm × 2440 mm (4 ft × 8 ft) seamless slab format
+- Sheet Size · Confirm usable sheet dimensions and joint layout
 
-- Thickness · 2.5 mm, 3.0 mm, or 3.5 mm rigid-flex sheet
+- Thickness · Confirm actual sheet thickness
 
-- Joint Options · Flush bookmatched silicone join or gold/black aluminum T-trim
+- Joint Options · Confirm compatible joint treatment and trims
 
 Plan sheet joints and vein direction on a measured wall elevation. Check substrate flatness, adhesive compatibility and the product’s heat and moisture limitations. Include edge trims and cutouts in the installation quotation.
+
+Marble-effect sheets are not necessarily natural stone. Bookmatching requires compatible artwork and does not eliminate physical seams.
 
 ## Where to consider it
 
