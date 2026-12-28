@@ -56,6 +56,14 @@ Wi-Fi, Zigbee and other control methods are not interchangeable. Check the exact
 
 When comparing app controlled curtains, ask which functions remain available without an internet connection.
 
+## Compare smart curtain systems by control and service requirements
+
+A remote-only motor may be sufficient for an inaccessible window. An app-controlled system adds scheduling and remote access where supported, but may require a hub, account or internet connection. A locally controlled automation system may reduce cloud dependence, provided the exact motor and controller support it. Compare these options before paying for additional hardware.
+
+Ask for a demonstration of the exact motor and bridge, including local operation, account transfer and recovery after a power interruption. Confirm whether a replacement remote or hub can be purchased separately. Do not assume that a protocol logo guarantees every feature on every platform.
+
+For a shared household, confirm who can change schedules and remove former users. Use unique account credentials and follow the manufacturer's update instructions. Compare [remote control curtains](../remote-control-curtains.html) and [voice and app curtain guide](../blog-voice-app-curtains.html) only after checking the specific compatibility documentation.
+
 ## Plan curtain headings and stack space
 
 Ripple-fold and pinch-pleat headings need different carriers and fullness. Ask the track supplier how much space the gathered fabric occupies when open. A ceiling pocket must accommodate the track, motor and fabric without rubbing against the wall or lighting. Confirm whether the motor can be accessed for replacement.
