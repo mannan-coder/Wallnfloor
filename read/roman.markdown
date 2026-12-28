@@ -44,6 +44,8 @@ Measure clearance above the opening and check lining, lifting mechanism and chil
 
 Measure the recess at several points and check handles and inward-opening sashes against the folded blind stack. Compare inside and outside mounting for light leakage and usable window opening. Ask for child-safe operating controls and confirm the finished dimensions before fabric is cut.
 
+Specify a cordless or appropriately child-safe operating system and check accessible cords, including rear lifting cords, against applicable safety requirements.
+
 ## Where to consider it
 
 ## Roman Blinds fitting checks
