@@ -32,17 +32,19 @@ View two adjoining drops under the intended lighting. Confirm whether the finish
 
 ## Details to confirm in writing
 
-- Material · Embossed vinyl or coated non-woven with silk-effect finish
+- Material · Confirm face construction and backing
 
-- Surface Finish · Directional silk-sheen with micro-embossing
+- Surface Finish · Inspect actual texture and directional sheen
 
-- Width · 53 cm or 70 cm rolls
+- Width · Confirm usable roll width
 
-- Roll Length · 10 meters
+- Roll Length · Confirm roll length
 
-- Light Reflection · Subtle satin sheen (not high-gloss)
+- Light Reflection · Assess sheen under actual lighting
 
 View the sample under daylight and side lighting to assess sheen and seam visibility. Check the pattern match and cleaning restrictions. Confirm roll dimensions and wall preparation before calculating the order.
+
+Silk-effect appearance does not establish silk fibre content. Check hanging direction and cleaning instructions.
 
 ## Where to consider it
 
