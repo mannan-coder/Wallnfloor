@@ -34,11 +34,13 @@ Map entrances, desks and meeting rooms separately. Ask for installation phasing,
 
 - Type · Commercial & Office Flooring
 
-- Material Options · Commercial SPC (0.5 mm wear), AC5 Laminate, Nylon Carpet Tiles
+- Material Options · Compare SPC, laminate and carpet tiles with documented commercial suitability
 
-- Thickness · 5 mm – 6.5 mm (SPC / Carpet Tile) or 12 mm (AC5 Laminate)
+- Thickness · Confirm total thickness and use classification for each model
 
 Compare flooring against expected foot traffic, rolling chairs and cleaning routines. Request documented suitability for commercial use and check transitions at meeting rooms and entrances. Separate subfloor preparation, furniture moving and phased installation from the material rate when comparing quotations.
+
+AC abrasion rating and wear-layer thickness are not substitutes for documented commercial use and rolling-chair suitability.
 
 ## Where to consider it
 
