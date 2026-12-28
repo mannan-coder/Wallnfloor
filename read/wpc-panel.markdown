@@ -32,17 +32,19 @@ Ask for the actual board cross-section and fixing instructions. For a 10 ft run,
 
 ## Details to confirm in writing
 
-- Material · Wood fiber + PVC resin + Calcium carbonate composite
+- Material · Confirm polymer, wood fibre and filler composition
 
-- Thickness · 8 mm – 12 mm (solid core)
+- Thickness · Confirm thickness and core construction
 
-- Panel Width · 15 cm – 30 cm (interlocking)
+- Panel Width · Confirm effective coverage width
 
-- Panel Length · 2.9 m – 3.0 m
+- Panel Length · Confirm stock length
 
 - Surface Finish · Embossed wood grain, Stone, Fabric, Solid color
 
 Confirm the panel profile, usable coverage width, fixing method and suitability for the intended indoor or outdoor location. Check the substrate for moisture and unevenness before cladding. Request compatible corner trims and a cutting plan so the quotation includes the complete installed finish.
+
+WPC formulations vary. Indoor cladding is not automatically suitable for outdoor exposure.
 
 ## Where to consider it
 
