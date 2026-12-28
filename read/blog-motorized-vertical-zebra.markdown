@@ -82,6 +82,8 @@ For uneven frames or weak mounting surfaces, discuss fixing locations with insta
 
 Three identical windows measuring 4 × 5 ft total 60 sq.ft. If each blind has a minimum billable area, compare the minimum with each individual window area rather than combining all windows first. A motorized quotation may also contain three motors, one or more remotes, brackets and wiring or charging equipment. Request the finished manufacturing sizes and confirm which components are included in the material rate. For windows of different dimensions, calculate each size group separately. Estimate blind sizes and cost .
 
+For a 2.4 m opening, a 300 mm stack leaves 2.1 m of nominal exposed glazing, not necessarily 2.1 m of clear passage. Confirm the actual moving door leaf and hardware clearance. Ask the supplier to distinguish fabric width from overall bracket width on the order. Where children may access the window, prefer cordless or appropriately child-safe controls and follow the manufacturer's safety instructions. For motorized blinds, verify charging or power access and replacement control availability.
+
 ## Inspect movement, light and safety before handover
 
 Test the selected cloth in the morning and afternoon, including privacy when interior lights are switched on. Operate the blind through full travel to check that it clears handles, does not rub and stops correctly. For motorized units, test the local remote or switch before setting up app routines. Confirm safe cord arrangements where children can reach a window. Retain reset, cleaning and battery instructions and identify which service parts are available. Motorized blinds .
