@@ -48,6 +48,8 @@ Glass has a rigid mineral substrate and is typically heavier; acrylic is lighter
 - **Safety:** Glazier to confirm safety glazing classification and suitability for the application.
 - **Quotation unit:** Measured panel area or individual pieces, including edge work and fitting.
 
+Beveling is an edge finish, not a safety classification. A qualified glazier should specify the glass, support and safety treatment for the location before fabrication.
+
 ## Where to consider it
 
 - Decorative wall panels
