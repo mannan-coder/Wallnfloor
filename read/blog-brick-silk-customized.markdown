@@ -70,6 +70,8 @@ A busy hallway may require a cleanable finish, while a quiet bedroom can accommo
 
 Consider a 12 ft wide, 9 ft high feature wall. At 53 cm roll width, seven drops are required. Allowing 10 cm trimming, a plain drop is about 2.84 m; a 10 m roll provides three such drops. A straight 64 cm repeat rounds the drop to 3.2 m, still giving three drops per roll, but other repeats can reduce yield. Three rolls cover seven drops before an extra contingency. A custom mural instead follows the printer's panel divisions and approved crop; ask for the finished size and allowances in writing. Estimate wallpaper rolls and installation costs.
 
+For a brick-effect repeat, compare two adjacent full-width drops rather than a small swatch: a convincing mortar line on one sample may reveal a mismatch at the seam. For silk-effect products, confirm hanging direction and whether reverse hanging is specified. Keep the batch number and a spare roll where feasible. Request separate prices for wall preparation, repeat-matching waste and fitting; custom murals may instead be priced by printed area and panel layout.
+
 ## Check the full sample in your actual room
 
 A brick design should have believable scale beside furniture and door frames. A silk-effect finish can reflect a sconce differently from daylight; a small sample may not reveal the full repeat or seams. Tape a large sample in place and view it from the entrance, then compare with curtains and flooring. Ask whether the chosen backing needs special adhesive, whether the surface is cleanable, and how a damaged section can be replaced. Retain batch details and a spare piece where practical. Wallpapers.
