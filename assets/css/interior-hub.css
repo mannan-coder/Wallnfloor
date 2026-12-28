@@ -82,3 +82,18 @@
 .wf-room-faq p{line-height:1.6}
 @media(max-width:800px){.wf-room-filterbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.wf-room-filterbar{grid-template-columns:1fr}.wf-local-budget{grid-template-columns:1fr;padding:12px}.wf-room-material-grid{grid-template-columns:1fr}}
+
+/* Compact room estimates and collection cards. */
+html body .wf-room-local-estimate .wf-local-budget{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:900px;padding:18px;background:var(--surface,#211b16);border:1px solid var(--border-strong,#514b43)}
+.wf-local-budget>label{max-width:180px}
+.wf-local-budget .wf-budget-product{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:14px;align-items:end;border-top:1px solid #42372c;padding-top:12px}
+.wf-local-budget .wf-budget-product strong{align-self:center;color:var(--text-strong,#fff);font-size:.95rem}
+.wf-local-budget .wf-budget-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid #42372c;padding-top:12px}
+html body .wf-local-budget label{font-size:.85rem;gap:5px}
+html body .wf-local-budget input{height:40px;min-height:40px;padding:8px 10px;border-radius:0}
+html body .wf-local-budget button{justify-self:start;width:auto;min-width:180px;background:#C4141B;padding:10px 20px;border-radius:0}
+.wf-local-budget output:empty{display:none}
+html body .wf-room-journal .wf-room-section .wf-hub-card{grid-template-columns:minmax(0,560px) minmax(0,1fr)!important;max-width:1020px!important}
+html body .wf-room-journal .wf-room-section .wf-hub-card>div{padding:16px 20px;gap:6px}
+html body .wf-room-journal .wf-room-section .wf-hub-card .wf-transform-grid img{aspect-ratio:1/1;object-fit:contain}
+@media(max-width:700px){html body .wf-room-journal .wf-room-section .wf-hub-card{grid-template-columns:minmax(0,1fr)!important}.wf-local-budget .wf-budget-product{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-local-budget .wf-budget-product strong{grid-column:1/-1}.wf-local-budget .wf-budget-extras{grid-template-columns:minmax(0,1fr)}}
