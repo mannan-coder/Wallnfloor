@@ -48,6 +48,8 @@ Ask for itemised furniture, finish, delivery, installation or assembly charges, 
 - **Delivery and assembly:** Access, assembly, installation, securing and protection requirements.
 - **Quotation unit:** Individual item or approved custom assembly with clear scope.
 
+Distinguish solid timber from veneer and laminated boards. Confirm intended load, stability, anti-tip securing where appropriate, and delivery route dimensions.
+
 ## Where to consider it
 
 - Living-room seating
