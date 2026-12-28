@@ -34,13 +34,15 @@ Ask for lumens, colour temperature, dimmer compatibility and accessible drivers.
 
 - Type · Integrated LED Profile Ceiling
 
-- Ceiling Substrate · 12.5 mm Gypsum board with plaster-in anodized aluminum profiles
+- Ceiling Substrate · Confirm substrate and compatible profile installation
 
-- LED Options · Warm 3000K, Neutral 4000K, Cool 6500K, or Tunable Smart RGBW
+- LED Options · Confirm colour temperature, output and control compatibility
 
-- Serviceability · Removable front diffusers & accessible concealed driver hatches
+- Serviceability · Confirm diffuser removal and driver access
 
 Mark task lighting and decorative lighting separately on the ceiling plan. A bedroom may need a different reading-light arrangement from a television lounge, even if both use the same decorative strip. Compare samples at the intended brightness and colour temperature, and require accessible drivers and compatible dimming controls in the quotation.
+
+Colour temperature does not establish brightness or colour rendering. For illustration, 5 m of strip rated at 10 W per metre has a nominal 50 W load; a qualified electrician must specify the compatible driver and installation.
 
 ## Where to consider it
 
