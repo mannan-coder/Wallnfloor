@@ -34,13 +34,15 @@ Ask which app, gateway and network are required, what happens offline, and wheth
 
 - Type · Wi-Fi & App-Controlled Smart Curtains
 
-- Connectivity · 2.4 GHz Wi-Fi built-in or Zigbee 3.0 mesh hub
+- Connectivity · Confirm protocol, hub and network requirements
 
-- Track Hardware · Heavy-duty powder-coated aluminum with low-friction runners
+- Track Hardware · Confirm track construction and rated load
 
 - Heading Styles · S-Wave Ripple Fold, Triple Pinch Pleat, or Tailored Double Pleat
 
 Before buying, check whether the exact motor needs a separate hub, supports your phone operating system and can still be operated locally if Wi-Fi fails. Ask for a demonstration of account setup, shared household access and scheduling. Include the track, motor, controller and any hub as separate quotation items.
+
+Check account ownership transfer, supported software and any recurring fees before purchase.
 
 ## Where to consider it
 
