@@ -32,17 +32,19 @@ For a hypothetical 3 m wide wall, three nominal 1.22 m sheets span the width bef
 
 ## Details to confirm in writing
 
-- Material · Co-extruded carbonized bamboo charcoal & PVC composite core
+- Material · Confirm core composition and actual bamboo charcoal content
 
-- Sheet Size · 1220 mm × 2440 mm (4×8 ft) or 1220 mm × 2800 mm (4×9 ft)
+- Sheet Size · Confirm usable sheet dimensions
 
-- Thickness · 5 mm or 8 mm solid bendable core
+- Thickness · Confirm thickness and flexibility
 
 - Surface Finishes · Brushed Metal, Soft Cloth, Velvet Matte, Natural Wood, & Stone
 
-- Bending Capability · Can heat-bend around curved columns & 90° edges (V-groove)
+- Bending Capability · Confirm approved bend radius and fabrication method
 
 Request the actual sheet construction and surface finish rather than relying on the product name. Check joint details, substrate preparation and compatible adhesives. Ask for documented performance before relying on any environmental or air-quality claims.
+
+Do not heat or groove a sheet unless the manufacturer specifies a suitable fabrication method. Obtain evidence for environmental and emissions claims.
 
 ## Where to consider it
 
