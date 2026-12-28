@@ -34,15 +34,17 @@ For a 2.4 m opening, measure the spare wall beside the door before selecting a o
 
 - Type · Vertical Louver Window Blinds
 
-- Vane Options · 89 mm or 127 mm rigid PVC, blackout polyester, or sunscreen vanes
+- Vane Options · Confirm vane material and width
 
-- Headrail Track · Anodized extruded aluminum with self-aligning wheeled carriers
+- Headrail Track · Confirm carrier and headrail construction
 
 - Stacking Layout · Left stack, Right stack, or Center split draw
 
-- Max Span Width · Up to 450 cm single continuous track
+- Max Span Width · Confirm rated span for selected track
 
 Check the vane width, track length, stacking direction and clearance from the window or door handle. For sliding doors, choose a stack position that keeps the opening usable. Confirm replacement vane availability and the cleaning instructions for the selected fabric.
+
+Check vane rotation and stack clearance at doors. Specify child-safe controls and avoid accessible hazardous cord loops.
 
 ## Where to consider it
 
