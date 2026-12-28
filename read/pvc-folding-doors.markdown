@@ -48,6 +48,8 @@ The folded stack occupies some opening width. Confirm the assembled and folded d
 - **Clearance:** Folded stack, floor clearance and access width.
 - **Quotation unit:** Complete measured opening, including hardware and fitting.
 
+Measure clear passage with the door fully folded. Do not assume a decorative folding door is suitable for emergency egress, security or fire separation. Check pinch points and hardware safety.
+
 ## Where to consider it
 
 - Pantries and utility areas
