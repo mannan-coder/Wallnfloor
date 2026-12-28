@@ -97,9 +97,15 @@ if(enabled){
  script.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;
  document.head.appendChild(script);
 }
-window.addEventListener('hashchange',()=>{if(enabled&&optedOut())location.reload();});
-window.addEventListener('storage',e=>{if(enabled&&(e.key==='wf_consent_v3'||e.key===null)&&optedOut())location.reload();});
-window.addEventListener('pageshow',e=>{if(e.persisted&&enabled&&optedOut())location.reload();});
+function stopMeasurementIfOptedOut(){
+ if(!enabled||!optedOut())return;
+ // Revoke storage permissions before reloading an already measured page.
+ window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ location.reload();
+}
+window.addEventListener('hashchange',stopMeasurementIfOptedOut);
+window.addEventListener('storage',e=>{if(e.key==='wf_consent_v3'||e.key===null)stopMeasurementIfOptedOut();});
+window.addEventListener('pageshow',e=>{if(e.persisted)stopMeasurementIfOptedOut();});
 window.WFTrack=function(event){
  if(!enabled||optedOut()||!allowedEvents.has(event))return false;
  window.dataLayer.push({event:'wf_'+event,wf_page_path:cleanPath,wf_page_type:pageType});
