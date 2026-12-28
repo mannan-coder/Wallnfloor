@@ -34,13 +34,15 @@ Mark access hatches, lighting and ventilation before closing the ceiling. Compar
 
 - Type · Gypsum Board False Ceiling
 
-- Board Core · Calcium sulfate dihydrate core wrapped in heavy liner paper
+- Board Core · Confirm board type and facing
 
-- Framing · Galvanized steel furring channels at 400 mm (16 in) centers
+- Framing · Confirm framing spacing and suspension from approved system design
 
-- Finish · Paper/fiberglass seam tape + 2–3 skim coats ready for painting
+- Finish · Confirm compatible joint treatment and finish specification
 
 Agree the finished ceiling level and locations of lights, access panels and services before framing begins. Confirm the board type and supporting system for the room conditions. Inspect joints and finishing under the intended lighting before painting.
+
+Fire and moisture performance depend on the specified assembly. Do not use a generic framing spacing as a construction specification.
 
 ## Where to consider it
 
