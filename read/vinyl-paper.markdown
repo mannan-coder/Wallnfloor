@@ -32,15 +32,17 @@ Resolve leaks and condensation before installation. Ask for the roll width, patt
 
 ## Details to confirm in writing
 
-- Material · PVC (Polyvinyl Chloride) on paper/fabric backing
+- Material · Confirm vinyl face and backing construction
 
-- Thickness · 0.3 mm – 0.8 mm
+- Thickness · Confirm actual thickness
 
-- Width · 53 cm (standard roll) or 106 cm (wide format)
+- Width · Confirm usable roll width
 
-- Roll Length · 10 meters (standard) or 15 meters
+- Roll Length · Confirm roll length
 
 Check the actual backing, surface coating and manufacturer's cleaning instructions rather than assuming every vinyl wallpaper is washable. Resolve dampness before covering a wall. Compare the usable roll coverage after pattern matching and confirm adhesive compatibility with the backing and substrate.
+
+Washability and scrubbability are distinct properties. Check the selected product's cleaning instructions.
 
 ## Where to consider it
 
