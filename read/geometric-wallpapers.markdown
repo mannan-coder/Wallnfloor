@@ -34,19 +34,21 @@ Mark a vertical reference line and plan the pattern around the focal point. Ask 
 
 ## Details to confirm in writing
 
-- Material · Vinyl, Non-Woven, or Metallic foil substrates
+- Material · Confirm face material and backing
 
-- Print Quality · HD digital and gravure printing
+- Print Quality · Approve a full-scale print sample
 
-- Width · 53 cm or 106 cm rolls
+- Width · Confirm usable roll width
 
-- Roll Length · 10 meters standard
+- Roll Length · Confirm roll length
 
-- Pattern Repeat · 26 cm – 53 cm (varies by design)
+- Pattern Repeat · Confirm repeat and match type
 
 - 3D Effect Options · Available in select collections
 
 Mark a reference line and consider how the pattern will meet corners, doors and the main focal point. Confirm the roll dimensions and repeat before estimating quantities. Small alignment errors can become noticeable across a large geometric wall.
+
+A printed 3D effect is not necessarily a raised texture. Check alignment using adjacent full-width samples.
 
 ## Where to consider it
 
