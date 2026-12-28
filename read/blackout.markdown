@@ -32,15 +32,17 @@ Check track overlap, lining, centre closure and floor clearance. Request separat
 
 ## Details to confirm in writing
 
-- Blackout Construction · Triple-Weave High-Density Dim-Out or 3-Pass Coated Blackout Lining
+- Blackout Construction · Distinguish dim-out fabric from documented blackout fabric or lining
 
-- Fabric Weight · 280 – 420 GSM heavy drapery weight
+- Fabric Weight · Confirm fabric and lining weight
 
-- Side Return Overlap · 15 cm – 25 cm past frame width to minimize edge light-bleed
+- Side Return Overlap · Measure edge coverage and returns for the actual opening
 
-- Heading & Track · Pinch Pleat, Ripple Fold, or Eyelet on heavy-duty aluminum track
+- Heading & Track · Confirm heading and track load compatibility
 
 Distinguish fabric opacity from the darkness achieved by the installed curtain. Light can still enter at the sides, centre overlap and above the track. Check those gaps against the room layout and compare a lined sample before choosing a heading. Ask whether the quote includes lining, track and fitting.
+
+Dim-out and blackout are not interchangeable. Fabric opacity and installed room darkness must be assessed separately.
 
 ## Where to consider it
 
