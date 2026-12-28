@@ -22,6 +22,8 @@ A large marble-look sheet can create a focal point without natural stone. Compar
 
 Sketch the junction between a vanity counter and wall, tap penetrations and exposed sheet edges. Request documented suitability for that exposure, compatible substrate and sealing details, and maintenance instructions. A shower needs a complete wet-area specification appropriate to local requirements, not merely a decorative panel with a waterproof label. Resolve leaks before any installation.
 
+For an illustrative 8 ft wide by 8 ft high wall, three 4 ft wide by 8 ft high sheets are not automatically required: two sheets cover the nominal dimensions exactly, before trimming, pattern matching and defects. Verify usable sheet dimensions and joint allowances before deciding whether to order a spare. Request the exact product's exposure limitations, compatible adhesive, edge details and fire performance documentation where relevant. A decorative sheet does not replace a specified waterproofing system.
+
 ## Measure stock and compare the finished assembly
 
 A 10 × 9 ft wall has 90 sq ft of net area. Panels with 2 ft usable width and sufficient stock length need five full pieces before allowance; a hypothetical 10% contingency rounds to six. Compare actual stock dimensions, cuts, preparation, trims, fixing and labour separately. A premium finish may be worthwhile on a dry focal wall, while moisture-prone areas deserve investment in the appropriate underlying system first. Use the [panel calculator](wall-panel-calculator.html) and compare [panel options](waterproof-panels.html) against documented application limits.
