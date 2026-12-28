@@ -38,11 +38,13 @@ For a 4 × 6 ft opening, start with 24 sq.ft and ask whether brackets increase t
 
 - Fabric Options · Light-filtering, Sunscreen, Dim-out, Blackout
 
-- Width Range · 30 cm – 300 cm (custom sizes available)
+- Width Range · Confirm permitted width for selected tube and fabric
 
-- Drop Height · Up to 300 cm standard
+- Drop Height · Confirm permitted drop and operating load
 
 Compare fabric opacity, openness and the finished blind width, including brackets. For an inside mount, measure the recess at three points and check handle clearance. Ask for the actual fabric sample and operating mechanism before approving the order.
+
+Fabric openness is not the same as visible light transmission. Compare samples and specify cordless or appropriately child-safe controls.
 
 ## Where to consider it
 
