@@ -42,6 +42,8 @@ Approve a measured ceiling section showing lighting, access hatches and ventilat
 
 Choose the ceiling layout around actual room height, furniture and lighting needs rather than a reference photograph alone. Request a dimensioned plan showing drops, fixture positions and service access. Compare a simple perimeter design with a multi-level alternative using separate quantities for horizontal and vertical surfaces.
 
+An acoustic-looking baffle is not proof of sound absorption. Request documented acoustic performance for the proposed assembly and coordinate independent fixture supports.
+
 ## Where to consider it
 
 ## Modern Ceiling Concepts fitting checks
