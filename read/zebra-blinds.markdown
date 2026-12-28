@@ -38,11 +38,13 @@ For two adjacent windows, ask to see both blinds lowered together. Check privacy
 
 - Fabric Options · Light-filtering, Sunscreen, Dim-out, Blackout
 
-- Width Range · 30 cm – 300 cm (custom sizes available)
+- Width Range · Confirm finished cassette and fabric widths
 
-- Drop Height · Up to 300 cm standard
+- Drop Height · Confirm permitted drop for selected system
 
 For an inside-recess fitting, record the width at the top, middle and bottom and the height at both sides. Give all measurements to the fitter rather than applying an assumed deduction. Ask for the finished fabric width as well as the cassette width, since side gaps affect privacy. Listed size ranges are indicative and depend on the selected system.
+
+Check band alignment in the closed position; overlapping bands do not guarantee blackout. Specify child-safe controls.
 
 ## Where to consider it
 
