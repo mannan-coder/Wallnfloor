@@ -32,17 +32,19 @@ Check profile projection beside furniture and door trim. Measure the perimeter o
 
 ## Details to confirm in writing
 
-- Material · High-density Polyurethane (PU) & Polystyrene (PS) polymer
+- Material · Confirm polymer or other profile composition
 
-- Profile Widths · 2.0 cm – 6.5 cm stepped and beveled panel rails
+- Profile Widths · Confirm actual profile width
 
-- Standard Length · 2.4 m per piece
+- Standard Length · Confirm stock length
 
 - Inner/Outer Boxes · Supports single-frame and nested double-frame wainscoting
 
-- Paintability · Pre-primed white, compatible with all interior paints
+- Paintability · Confirm compatible primer and paint
 
 A rectangular frame measuring 3 by 5 ft along its rail centreline requires 16 linear ft of moulding before mitre cuts and waste. Multiply by the number of frames, then prepare a cut list using the actual stock lengths. Check sockets, skirting and furniture heights before fixing the layout; nested frames require a separate measurement.
+
+Test the finish on an offcut before painting the installed profiles. The frame calculation is illustrative.
 
 ## Where to consider it
 
