@@ -34,15 +34,17 @@ For a 150 sq.ft room, a hypothetical 15% allowance gives 172.5 sq.ft before pack
 
 - Type · Herringbone Parquetry Flooring
 
-- Available Constructions · SPC Rigid Core or Multi-Layer Engineered Oak
+- Available Constructions · Confirm SPC or engineered timber construction and available species
 
-- Thickness · 5 mm – 6.5 mm (SPC) / 12 mm – 15 mm (Engineered Wood)
+- Thickness · Confirm overall board thickness
 
-- Wear / Top Layer · 0.5 mm commercial PU wear layer (SPC) or 3 mm real wood veneer
+- Wear / Top Layer · Confirm SPC wear layer or engineered timber veneer thickness
 
 - Locking / Joinery · A+B Left/Right angled click-lock or Tongue-and-Groove (T&G)
 
 Confirm whether the chosen system uses separate left and right planks or a universal locking profile. Establish a centreline and dry-fit the pattern before finalizing the cutting allowance. Calculate pack quantities from the actual layout rather than applying the waste allowance for straight planks.
+
+Herringbone is a layout, not a performance classification. Confirm the exact board system and documented use class.
 
 ## Where to consider it
 
