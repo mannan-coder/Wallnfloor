@@ -36,17 +36,19 @@ Ask for the finished heading width, fullness ratio and stack-back dimensions. In
 
 - Pleat Styles · Triple French Pinch Pleat, Double Euro Pleat, Pencil, & Goblet
 
-- Fabric Fullness · 2.2× (double pleat) to 2.5× (triple pinch & goblet)
+- Fabric Fullness · Agree fullness for the selected heading
 
-- Header Stiffening · 100 mm woven washable buckram tape + metal/nylon pin hooks
+- Header Stiffening · Confirm heading tape and hook specification
 
-- Fabrics & Linings · Silk blends, Velvet, Linen, Jacquard + Cotton or Blackout lining
+- Fabrics & Linings · Confirm fibre composition and lining
 
-- Hardware Fit · Compatible with glider ceiling tracks, decorative rings, or motors
+- Hardware Fit · Confirm compatibility with selected track or pole
 
-- Hem Finishing · 10 cm double-turned blind-stitched bottom hem with corner weights
+- Hem Finishing · Agree hem construction and weights
 
 Compare pinch pleat and double pleat samples using the same fabric, because heading construction changes the finished width and stack. For a 6 ft track, a specified fullness of 2.5 requires 15 ft of flat fabric width before seam and edge allowances. Confirm the workroom calculation and hook compatibility before cutting.
+
+The 6 ft track example illustrates flat heading width, not linear fabric purchase length. Allow for drop, repeat, seams and hems.
 
 ## Where to consider it
 
