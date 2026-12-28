@@ -36,13 +36,15 @@ Measure the room against available roll widths and plan seams away from prominen
 
 - Pile Material · Nylon, Polypropylene, or Wool blend
 
-- Pile Height · 6mm – 12mm (loop, cut, or plush pile)
+- Pile Height · Confirm pile height and pile construction separately
 
-- Backing · Jute, latex, or synthetic action-back
+- Backing · Confirm backing composition and approved fitting method
 
-- Format · Broadloom roll or 50x50cm carpet tiles
+- Format · Confirm available roll width or tile dimensions
 
 Compare pile construction, backing, cleaning requirements and suitability for the expected foot traffic. Measure door clearances with the proposed underlay included. Ask for a seam layout and confirm whether the quotation covers fitting, edge finishing and furniture movement.
+
+Pile height alone does not establish durability. Request traffic suitability, cleaning instructions and relevant fire performance documentation.
 
 ## Where to consider it
 
