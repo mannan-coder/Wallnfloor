@@ -32,19 +32,21 @@ Measure both projection and drop using a sample. Ask for compatible adhesive, co
 
 ## Details to confirm in writing
 
-- Material · High-density PU (Polyurethane) & Reinforced PS profiles
+- Material · Confirm profile composition
 
-- Profile Size · 6 cm – 22 cm crown projection
+- Profile Size · Confirm wall drop and ceiling projection
 
-- Length · 2.4 m standard straight lengths
+- Length · Confirm stock length
 
-- Detail Quality · High-pressure steel-moulded sharp relief patterns
+- Detail Quality · Inspect actual relief and joint finish
 
-- Flexibility · Flexible PU variants available for rounded domes & bay windows
+- Flexibility · Confirm flexible variant and minimum bend radius
 
-- Finish · Pre-primed white, paintable in matte, eggshell, or gold leaf
+- Finish · Confirm primer and finish compatibility
 
 Compare the wall drop and ceiling projection on a full-size sample before selecting a decorative profile. A deep cornice may interfere with tall cabinets or curtain tracks. Measure each straight run and mark internal and external corners separately; ask whether the quotation includes mitre cutting, joint finishing and painting.
+
+A flexible profile is not interchangeable with a rigid profile. Check fixing and bend requirements on a sample.
 
 ## Where to consider it
 
