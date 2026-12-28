@@ -48,6 +48,8 @@ Tilting slats offers adjustable light and privacy. A wider slat may suit a large
 
 Opaque fabric blocks light through the cloth, while gaps around the roller, sides and bottom may still admit light. For a bedroom or projector room, test a face-mounted overlap or compatible side-channel system. Check handles and window opening clearances. Night privacy should be checked with indoor lights on, not inferred from a daytime sample.
 
+For a recessed window, record width at the top, middle and bottom, and height at both sides and centre. Check handle projection, opening direction and mounting depth. Give the supplier the actual opening measurements and ask who applies the fitting deductions; do not subtract clearance twice. For outdoor systems, obtain the manufacturer's operating limits and fixing requirements. Where children have access, select cordless or appropriately child-safe controls and follow the installation instructions.
+
 ## Measure and compare an itemized quote
 
 Three identical windows measuring 4 × 5 ft have a combined actual area of 60 sq.ft. If the supplier has a minimum area per window, calculate each billable area separately. Include brackets, headrail, fabric, operating mechanism, fitting and any motor or electrical work. Ask for a final manufacturing measurement rather than ordering from approximate homeowner dimensions.
