@@ -48,6 +48,8 @@ No single rate captures drainage, groundwork, plant selection, lighting, access 
 - **Lighting:** Outdoor-rated equipment and suitable installation by qualified professionals.
 - **Quotation unit:** Measured work by area, length or item, with preparation and labour separately specified.
 
+Distinguish drainage preparation from decorative surface installation. Confirm finished falls, runoff destination and maintenance obligations before approving quantities.
+
 ## Where to consider it
 
 - Garden walkways
