@@ -1,105 +1,50 @@
 # Calm minimalist bedroom
 
-[Full design](https://www.wallnfloor.com/idea-minimalist-bedroom.html)
+AI-generated same-room before/after design concepts for planning, not completed installations.
 
-Plan a bedroom accent wall and blackout curtains with wallpaper roll quantities, installation checks and editable supplier prices.
+- [Before](https://www.wallnfloor.com/assets/room-ideas/minimalist-bedroom-before.webp) / [After](https://www.wallnfloor.com/assets/room-ideas/minimalist-bedroom-after.webp)
+- Example dimensions: 3.5 × 3 × 2.5 m (length × width × height).
+- Style: Minimalist. Material budget: PKR 14,800–35,200.
 
-## Creating a calm minimalist bedroom
-
-Keep the bed and floor. Add subtle textured wallpaper behind the headboard and blackout curtains for light control.
-
-3.5 × 3 m, height 2.5 m. Keep the existing bed and flooring. Use a soft neutral accent behind the bed, blackout curtains and movable bedside lighting.
-
-## Before & After
-
-## Before you choose
-
-Check bed width and bedside socket positions.
-
-Compare wallpaper samples under evening light.
-
-Measure blackout curtain overlap at both edges.
-
-## Materials, quantities and estimated prices
-
-| Product | Quantity | Unit rate (PKR) | Cost (PKR) |
+| Material | Quantity | Illustrative unit rate (PKR) | Illustrative cost (PKR) |
 |---|---|---|---|
-| Non-woven wallpaper | 4 rolls | 2,500–5,500 | 10,000–22,000 |
-| Blackout curtains | 24 sq ft | 200–550 | 4,800–13,200 |
+| [Non-woven wallpaper](https://www.wallnfloor.com/non-woven.html) | 4 rolls | 2,500–5,500 | 10,000–22,000 |
+| [Blackout curtains](https://www.wallnfloor.com/blackout.html) | 24 sq ft | 200–550 | 4,800–13,200 |
 
-Product total: PKR 14,800–35,200
-
-Rates from existing indicative calculator bands; confirm supplier prices. Window quantities are assumptions. Furniture, lighting, labour, delivery and taxes excluded.
-
-## Planning your room
-
-A 3.5 m wall needs seven drops; 10% allowance gives eight. Three rolls suffice if three drops fit per roll; four allow for a two-drop pattern match. Confirm the actual repeat.
-
-Record your measurements · Understand estimate assumptions
-
-## How to achieve this look
-
-Repair and dry the headboard wall.
-
-Dry-plan wallpaper drops and pattern repeat.
-
-Fit curtains without obstructing windows or furniture.
-
-## Looking after the finish
-
-Use the wallpaper manufacturer’s approved cleaning method.
-
-Clean blackout fabric according to its care label.
-
-## Explore matching products
+Costs are indicative, not verified quotations. Labour, delivery, furniture, lighting, electrical work and taxes are excluded. Verify actual quantities and rates.
 
 ## How the quantities were calculated
 
-For a 3.5 m wide wall and 0.53 m roll width, round up to seven drops. Allow an eighth drop for cuts. If a 10 m roll yields only two usable drops after pattern matching, four rolls are required. Check actual wall height and repeat before purchase.
+Illustrative wallpaper: a 3.5 m wall and 0.53 m roll width require seven full-width drops. Allow an eighth for cuts. Four rolls cover eight drops when a 10 m roll yields two usable drops after pattern matching; check the actual repeat and roll length. Confirm curtain track and edge overlap; 24 sq ft is an example. Curtain-only material budget: PKR 4,800–13,200.
 
-Lower-cost alternative
+## Lower-cost alternative
 
-If the wallpaper is postponed, the illustrative curtain-only budget is PKR 4,800–13,200. For a rented bedroom, use an approved removable finish or retain the existing wall. Check ventilation and condensation before covering a damp surface.
+Retain the floor and furniture; start with blackout curtains, then wallpaper the headboard wall only if the budget permits.
 
-Prepared by the WallnFloor editorial team. These are conceptual designs, not documented installations. Read our guide standards for estimate limitations.
+## Colour palette
 
-## Calculate this look with your supplier rates
+Greige, ivory, pale oak.
 
-Enter your own unit prices and quantities. This is a product-only estimate, not a currency conversion or supplier quote.
+## Installation planning
+
+Inspect and repair the headboard wall; calculate wallpaper drops for the chosen roll and repeat, then measure the curtain track and full drop before ordering. Confirm preparation, scope and schedule.
+
+## Care and maintenance
+
+Dust wallpaper gently and follow the fabric’s care label. Do not wash a wallpaper unless its finish is rated washable.
 
 ## Frequently asked questions
 
-Do I need to wallpaper every wall?
+### Will blackout curtains make the room completely dark?
 
-No. The example covers the headboard accent wall only.
+Fabric can block light through the cloth, but side and top gaps still matter. Specify overlap and track mounting.
 
-Will blackout curtains eliminate all light?
+### Can I wallpaper only behind the bed?
 
-Not necessarily. Track position and edge overlap affect light leakage.
+Yes. A single accent wall can reduce both material and installation work.
 
-## Explore materials for this look
+### How many rolls do I need?
 
-Wallpaper Collection
+Confirm the roll width, usable length, pattern repeat, wall width and height before ordering; the four-roll example is not a site measurement.
 
-Explore material options and guidance
-
-Bedroom Curtains
-
-Explore material options and guidance
-
-## Adapt this design to your space
-
-Use your actual room measurements and supplier prices before ordering.
-
-
-## Practical planning update
-
-Test wallpaper in morning and evening light and address wall moisture before covering it. Measure curtain overlap, track clearance and fabric width; blackout fabric does not guarantee a completely dark room.
-
-Examples are indicative; verify actual measurements, product specifications and quotations.
-
-## Compare options before ordering
-
-Compare a textured non-woven accent with plain paint before ordering. If the bed is off-centre, align the pattern with the headboard rather than the room midpoint. Request a written roll schedule including repeat, batch number and spare material. For curtains, compare face-fabric opacity with the actual installed edge gaps; ask whether the quoted width is flat fabric or finished coverage.
-
-Related guidance: [Non-woven wallpaper](https://www.wallnfloor.com/non-woven.html) and [Bedroom curtains](https://www.wallnfloor.com/bedroom-curtains.html).
+[Plan your estimate](https://www.wallnfloor.com/interior-cost-calculator.html?room=Bedroom&length=3.5&width=3&height=2.5&style=Minimalist&tenure=own#room-planner) · [Explore the design](https://www.wallnfloor.com/idea-minimalist-bedroom.html) · [Request a quotation](https://www.wallnfloor.com/contact-us.html?roomIdea=minimalist-bedroom#enquiry)

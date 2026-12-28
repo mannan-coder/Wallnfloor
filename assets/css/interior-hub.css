@@ -54,3 +54,31 @@
   background: #171513;
 }
 
+
+/* Keep matching square camera frames, without cropping or distortion. */
+.wf-ideas-category .wf-transform-grid img,.wf-room-journal .wf-hub-card .wf-transform-grid img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#171513}
+.wf-transform-grid{align-items:start}
+.wf-room-filterbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;margin:0 0 16px;padding:16px;background:#211b16;border:1px solid #514b43}
+.wf-room-filterbar[hidden],#wf-room-empty[hidden]{display:none!important}
+.wf-room-filterbar label{display:grid;gap:6px;min-width:0;font-size:.83rem;color:#e4c28c}
+.wf-room-filterbar select,.wf-room-reset{padding:11px 12px;min-height:44px;max-width:100%;background:#171513;border:1px solid #514b43;color:#fff;font:inherit;border-radius:0}
+.wf-room-reset{cursor:pointer;background:#c4141b;border-color:#c4141b;font-weight:600}
+.wf-room-filterbar select:focus-visible,.wf-room-reset:focus-visible,.wf-local-budget input:focus-visible{outline:2px solid #e4c28c;outline-offset:3px}
+.wf-room-local-estimate{margin-top:24px}
+.wf-room-local-estimate p{margin:0 0 14px;line-height:1.6}
+.wf-local-budget{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px}
+.wf-local-budget input{min-width:0}
+.wf-local-budget button{grid-column:1/-1;min-height:44px}
+.wf-local-budget output{display:grid;gap:5px;font-size:1rem}
+.wf-local-budget output span:last-child{font-size:1.2rem;font-weight:700}
+.wf-room-material-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.wf-room-material-card{display:flex;flex-direction:column;background:#211b16}
+.wf-room-material-card img{aspect-ratio:4/3;object-fit:cover}
+.wf-room-material-card div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:18px}
+.wf-room-material-card h3{margin:0}
+.wf-room-material-card .wf-room-read{color:#e4c28c;font-weight:600;letter-spacing:0}
+.wf-room-calculator-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.wf-room-faq summary{font-weight:600;line-height:1.5}
+.wf-room-faq p{line-height:1.6}
+@media(max-width:800px){.wf-room-filterbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.wf-room-filterbar{grid-template-columns:1fr}.wf-local-budget{grid-template-columns:1fr;padding:12px}.wf-room-material-grid{grid-template-columns:1fr}}
