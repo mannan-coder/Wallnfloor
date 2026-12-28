@@ -36,13 +36,15 @@ For a bedroom facing the morning sun, compare the same fabric with and without s
 
 - Type · Rigid Roller / Day-Night Blackout Blind
 
-- Fabric Options · Light-filtering, Sunscreen, Dim-out, Blackout
+- Fabric Options · Confirm documented blackout or dim-out performance
 
-- Width Range · 30 cm – 300 cm (custom sizes available)
+- Width Range · Confirm finished blind and fabric widths
 
-- Drop Height · Up to 300 cm standard
+- Drop Height · Confirm permitted drop
 
 A blackout fabric can still leave a bright outline around the window. Plan the edges as well as the cloth.
+
+A blackout cloth does not guarantee total room darkness. Inspect edge gaps and specify child-safe operating controls.
 
 ## Where to consider it
 
