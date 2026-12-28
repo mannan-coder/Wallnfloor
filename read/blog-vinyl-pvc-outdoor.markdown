@@ -22,6 +22,8 @@ A small balcony with turf, planters and a bench can feel inviting, but drainage 
 
 For a 10 × 8 ft balcony, the net area is 80 sq ft. Record door clearance, drain positions and inspection covers. If water pools beside the door after rain, investigate the cause before adding a finish. Ask for removable access sections and a detail that protects existing waterproofing. A deck, tile and turf system each has different stock dimensions, support needs and waste. Coordinate with the [apartment renovation guide](blog-apartment-renovation-dha-bahria-islamabad.html).
 
+For the 80 sq ft balcony, hypothetical 1 sq ft modular tiles require at least 80 tiles by area, or 88 with an illustrative 10% allowance. Actual edge cuts and drain access may change the count. Confirm outdoor exposure suitability, wet slip performance, thermal movement and the finished threshold height. Do not drill through existing waterproofing without an approved detail. For indoor vinyl, request substrate preparation and adhesive specifications separately from the material price.
+
 ## Compare the complete installed cost
 
 A 10 × 14 ft indoor room measures 140 sq ft; a hypothetical 10% allowance gives 154 sq ft before stock rounding. An equally sized terrace cannot be priced using the same allowance or rate: supports, edges, drainage and weather-rated fixings change the scope. Request separate material, preparation, fitting and maintenance costs. Use the [flooring calculator](flooring-calculator.html) for preliminary area estimates and actual local supplier rates.
