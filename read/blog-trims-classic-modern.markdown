@@ -30,6 +30,8 @@ A thin brushed-gold line can connect a charcoal or warm neutral wall with brass 
 
 A frame measuring 1,000 × 1,500 mm externally has a 5 m outside perimeter. A 20 mm face leaves a 960 × 1,460 mm opening, while a 50 mm face leaves 900 × 1,400 mm. Tape both layouts and check artwork and switch clearance. Three such frames have 15 m of outside perimeter before cutting allowance; actual stock lengths and mitres determine purchase quantities. Use the [moulding calculator](moulding-calculator.html) and confirm individual cuts.
 
+Before approving the frame layout, check whether the wall is flat enough for the chosen profile. Use a small sample to test the specified adhesive, primer and paint on the actual substrate. For three rectangular frames, allow for 24 mitred ends across 12 pieces; ask whether the quotation includes cutting, filling and touch-up. Agree on the visible frame dimensions and joint finish before fitting. Metallic finishes may require different cleaning methods from painted profiles. Wall & Floor supplies decorative trims; these examples are planning guidance, not a record of a completed installation.
+
 ## Compare installed cost and choose where to spend more
 
 A simple painted frame may deliver more visual value than an ornate imported profile in a small room. Spend more on accurate fitting, durable finish and preparation where they improve the result. Request separate costs for profiles, adhesive, cutting, wall repairs, filling, painting and labour. In Islamabad or any other market, compare the same layout and scope rather than a unit price alone. Use the [interior cost calculator](interior-cost-calculator.html) for the wider project.
