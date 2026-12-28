@@ -34,19 +34,21 @@ On a damp wall, resolve the moisture source before cladding. For a 10 × 8 ft wa
 
 ## Details to confirm in writing
 
-- Material · Rigid PVC (Polyvinyl Chloride) with laminated surface
+- Material · Confirm PVC composition and surface finish
 
-- Core Type · Hollow-core (standard) or Solid-core (premium)
+- Core Type · Confirm hollow or solid profile; compare performance rather than premium labels
 
-- Thickness · 5 mm – 10 mm
+- Thickness · Confirm actual profile thickness
 
-- Panel Width · 20 cm – 40 cm (interlocking tongue-and-groove)
+- Panel Width · Confirm usable coverage after joining
 
-- Panel Length · 2.9 m – 3.0 m (standard room height)
+- Panel Length · Confirm available stock lengths
 
 - Surface Finish · Wood grain, Marble, Solid color, Fabric texture
 
 For a 3 m wide wall using a panel with 250 mm effective coverage, the starting quantity is 12 full-width panels before cuts and waste. Check the actual exposed width after interlocking, available lengths, trim allowances and the supplier’s installation requirements. Listed dimensions are indicative, not a confirmed stock specification.
+
+PVC composition alone does not establish fire performance or wet-area suitability. The 250 mm coverage example is illustrative.
 
 ## Where to consider it
 
