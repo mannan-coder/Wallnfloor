@@ -34,15 +34,17 @@ Check usable panel width, supporting framework and approved clearances around li
 
 - Type · Interlocking PVC Ceiling Panels
 
-- Material · Virgin & calcium-stabilized hollow-core PVC with laminated film
+- Material · Confirm PVC formulation and profile construction
 
-- Panel Thickness · 7 mm – 10 mm ribbed double-wall profile
+- Panel Thickness · Confirm actual profile thickness
 
-- Dimensions · 20 cm – 30 cm width × 2.9 m – 3.05 m / 5.9 m lengths
+- Dimensions · Confirm usable coverage and stock lengths
 
 - Finish Options · Matte white, Teak/Walnut woodgrain, Marble, & Metallic grooves
 
 Check panel span, supporting framework, expansion requirements and suitability near heat sources. Plan light fittings and access to services independently of decorative panels. Request the actual panel coverage and compatible perimeter trim before calculating quantities.
+
+Obtain documented fire performance and heat clearances for the selected ceiling system. Decorative panels are not structural supports.
 
 ## Where to consider it
 
