@@ -34,17 +34,19 @@ Ask for the specified fullness, carrier spacing, stack-back and track projection
 
 - Type · S-Wave / Ripple Fold Curtains
 
-- Carrier System · Pre-corded 60 mm or 80 mm pitch snap-glide carriers in aluminum track
+- Carrier System · Confirm carrier pitch and compatible track
 
-- Header Construction · Transparent snap-stud ripple tape (no hooks or pleated bulk)
+- Header Construction · Confirm matching heading tape and attachment
 
-- Stack-Back Profile · Compact uniform waves requiring ~15–18% side stack width
+- Stack-Back Profile · Measure actual open stack with selected fabric
 
 - Recommended Fabrics · Drapery-weight Linens, Soft Sheers, & Supple Dim-Out Weaves
 
-- Motor Compatibility · Available on silent motorized S-Wave belt tracks
+- Motor Compatibility · Confirm motor and carrier compatibility
 
 Ripple folds depend on the spacing of carriers and the matching heading tape. Ask for a sample showing both the closed wave and the open stack, then measure the available stacking space beside the glazing. Confirm fabric quantity, track length and carrier spacing together rather than ordering the fabric independently.
+
+Stack width depends on fabric, fullness and hardware. Request an actual sample rather than relying on a fixed percentage or silent-operation promise.
 
 ## Where to consider it
 
