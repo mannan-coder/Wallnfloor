@@ -32,6 +32,12 @@ After monsoon rain in Islamabad, or in humid coastal homes elsewhere, inspect st
 
 A 12 ft wide by 9 ft high wall needs seven drops from a 0.53 m wide roll. At 2.85 m per drop including trimming, a 10 m roll yields three drops before extra pattern matching, so at least three rolls are needed. A large or offset repeat can reduce that yield. For a 12 × 14 ft room, the four walls require 32 drops before openings and allowance; adding 10% rounds to 36, or 12 plain rolls at three drops each. Use the [wallpaper calculator](wallpaper-calculator.html) and confirm the actual repeat and batch.
 
+## Check the pattern repeat before paying for rolls
+
+For the 2.85 m drop in the example, a straight-match pattern with a 0.64 m repeat may require a 3.20 m cutting length (five repeats). A 10 m roll still yields three such drops if the starting position allows it. A larger 0.90 m repeat may require 3.60 m per drop, reducing the yield to two and increasing seven drops from three rolls to four. Offset matches require a separate cutting layout. These are planning examples; use the actual label and starting motif before ordering.
+
+Ask the supplier to record the roll dimensions, batch number, pattern match, cleaning symbol, adhesive and removal method. Check a sample against the wall in daylight and evening light. For moisture problems, the [US EPA guide to mold and moisture](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home) explains why correcting the water source matters before redecorating. It is general moisture guidance, not a certification of any wallpaper. See our [measurement guide](../room-measurement-guide.html) and [wallpaper collection](../wallpapers.html) for the next steps.
+
 ## Compare the installed price and make your decision
 
 If three rolls cost an illustrative PKR 3,500 each, material totals PKR 10,500 before adhesive, labour and preparation. This is not a live price. In any currency, compare the same finished wall, including roll dimensions, repeat, batch, preparation and fitting. A premium metallic finish may justify extra preparation in a formal focal wall; a washable finish may offer more value in a busy corridor. Bring samples home before ordering and request a written itemized quote. Use the [interior cost calculator](interior-cost-calculator.html) for wider planning.
