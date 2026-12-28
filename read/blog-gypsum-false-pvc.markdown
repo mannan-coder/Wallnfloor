@@ -104,6 +104,8 @@ A second ceiling design reference: use photographs as inspiration, then adapt th
 
 There is no universal winner. If a smooth painted ceiling is your priority, gypsum is worth considering. If easy cleaning matters more, look at suitable PVC products. If the goal is a warmer atmosphere, a carefully positioned wooden accent may be enough.
 
+The 4.8 × 3.6 m example has 17.28 m² of plan area and 48 nominal 600 mm grid positions. Actual tile dimensions, perimeter cuts, service openings and spare stock affect purchasing quantities. Request a complete suspension and fixing specification appropriate to the supporting structure. Moisture-resistant boards are not automatically waterproof, and fire performance must relate to the documented assembly rather than an isolated decorative finish.
+
 ## Ceiling cost and installation planning
 
 When comparing false ceiling prices in Pakistan, it is easy to focus on the advertised rate per square foot. But two quotes at the same rate can cover very different scopes of work. One may include framing, boards and joint finishing, while another excludes painting or electrical fittings.
