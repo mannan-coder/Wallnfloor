@@ -34,13 +34,15 @@ Request a demonstration with the intended assistant and confirm manual controls,
 
 - Type · Voice-Controlled Smart Drapery Systems
 
-- Fallback Controls · RF remote, wall switch & manual touch-motion pull
+- Fallback Controls · Confirm supported physical controls and manual operation
 
 - Voice command · Confirm exact assistant, bridge and region support
 
 - Fallback test · Try physical controls with internet disconnected
 
 Check compatibility with the specific voice assistant and regional account settings, rather than assuming every smart motor supports voice commands. Test opening, closing and stopping with physical controls as well as voice. Agree how household access is managed and what happens when internet connectivity is lost.
+
+Confirm whether voice commands depend on cloud services and whether local controls remain available during an outage.
 
 ## Where to consider it
 
