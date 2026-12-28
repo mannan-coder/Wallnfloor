@@ -34,11 +34,13 @@ Request impact and load suitability, tile dimensions, seam treatment and cleanin
 
 - Type · Gym Rubber Flooring
 
-- Material · High-density recycled SBR base with virgin EPDM color flecks
+- Material · Confirm rubber composition, recycled content and surface finish
 
-- Format · 1×1 m interlocking puzzle tiles, square tiles, or 1.2 m rolls
+- Format · Confirm available tile or roll dimensions and edge profile
 
 Separate free-weight, cardio and circulation zones before selecting rubber thickness. Ask for documented impact performance and suitability for the equipment and substrate. Check seams, edge transitions and cleaning requirements; do not assume every rubber tile is suitable for dropped weights.
+
+Request documented impact performance, emissions information and cleaning instructions for the exact rubber product. Thickness or recycled content alone does not establish suitability for a lifting zone.
 
 ## Where to consider it
 
