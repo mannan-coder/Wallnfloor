@@ -32,17 +32,19 @@ Inspect a sample under daylight and evening lighting. Ask about coating composit
 
 ## Details to confirm in writing
 
-- Material · Metallic foil, metallic-ink vinyl, or mica-coated substrates
+- Material · Confirm metallic finish construction and backing
 
 - Finish Types · Brushed, Polished, Oxidized, Hammered, Textured
 
-- Width · 53 cm or 70 cm
+- Width · Confirm usable roll width
 
-- Roll Length · 10 meters
+- Roll Length · Confirm roll length
 
-- Light Interaction · Reflective / Light-amplifying
+- Light Interaction · Assess reflection under actual room lighting
 
 Inspect the finish under the room’s actual lighting because reflective surfaces can emphasize uneven walls and joints. Approve a sample and confirm the cleaning method. Plan the pattern repeat and substrate preparation before ordering.
+
+Reflective finishes redistribute light rather than generating it. Check seam visibility and approved adhesive.
 
 ## Where to consider it
 
