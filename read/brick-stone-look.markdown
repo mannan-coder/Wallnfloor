@@ -34,17 +34,19 @@ Check the printed brick scale against furniture and align mortar lines at seams.
 
 ## Details to confirm in writing
 
-- Material · Heavy-duty embossed vinyl on non-woven backing
+- Material · Confirm face material and backing
 
-- Texture · Deep 3D embossing (1–3 mm relief depth)
+- Texture · Confirm printed or embossed relief
 
-- Width · 53 cm or 106 cm rolls
+- Width · Confirm usable roll width
 
-- Roll Length · 10 meters standard
+- Roll Length · Confirm roll length
 
-- Pattern Repeat · 53 cm straight match (typical)
+- Pattern Repeat · Confirm repeat and match type
 
 Compare the repeat pattern and surface texture at full wall scale. Plan corners and openings to avoid awkward narrow cuts. Confirm whether the selected finish is a wallcovering or a rigid cladding system before choosing adhesive and preparation.
+
+A stone-effect wallcovering is decorative and does not provide the structural or fire performance of masonry.
 
 ## Where to consider it
 
