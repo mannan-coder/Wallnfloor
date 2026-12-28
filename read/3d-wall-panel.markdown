@@ -32,15 +32,17 @@ For a hypothetical 12 sq.m wall and 0.25 sq.m usable panel coverage, the theoret
 
 ## Details to confirm in writing
 
-- Material · Matte PVC, Plant Fiber (bagasse), or High-Density Gypsum relief
+- Material · Confirm panel composition
 
-- Tile Dimensions · 50 cm × 50 cm (4 tiles = 1 sq.m) or 60 cm × 60 cm modular squares
+- Tile Dimensions · Confirm usable tile dimensions
 
-- Relief Depth · 12 mm – 28 mm raised 3D architectural projection
+- Relief Depth · Confirm actual relief depth
 
-- Paintability · Matte white finish ready to spray-paint with any interior emulsion
+- Paintability · Confirm approved primer and paint system
 
 Inspect the relief depth and repeat pattern under lighting similar to the intended room. Measure usable panel coverage and plan joints around sockets, corners and furniture. Confirm the substrate, fixing system and cleaning method for the selected panel.
+
+A 500 mm square tile covers a nominal 0.25 square metre before joints and cuts. Do not assume all relief panels accept the same paint or adhesive.
 
 ## Where to consider it
 
