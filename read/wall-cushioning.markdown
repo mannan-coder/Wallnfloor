@@ -39,3 +39,23 @@ Yes if the layout and safe access are planned before installation; an electricia
 - [Contemporary Furniture](https://www.wallnfloor.com/contemporary-furniture.html)
 
 [Turnkey Products](https://www.wallnfloor.com/turnkey-products.html) · [Turnkey Services](https://www.wallnfloor.com/turnkey-interior-works.html) · [Request a quote](https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Wall%20Cushioning.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges.)
+
+## Product details to confirm
+
+- **Facing:** Fabric or suitable faux leather; confirm exact textile and cleaning guidance.
+- **Core and backing:** Padding, board and attachment specified together.
+- **Dimensions:** Panel width, height, thickness and seam spacing from approved elevation.
+- **Performance:** Request documented fire or acoustic performance only where needed.
+- **Quotation unit:** Square feet, individual panels or complete fitted feature; agree what is included.
+
+## Where to consider it
+
+- Bedroom headboards
+- Soft feature walls
+- Seating and lounge accents
+
+## Related design guides
+
+- [Bedroom, Villa and TV Lounge Ideas: Create Rooms That Feel Like Home](https://www.wallnfloor.com/blog-bedroom-villa-tv.html)
+- [TV Wall Design Ideas: Fluted Panels, PU Stone and Hidden Wiring](https://www.wallnfloor.com/blog-tv-fluted-pu-panels.html)
+- [Beautiful Interior Design Ideas That Work in Real Pakistani Homes](https://www.wallnfloor.com/blog-interior-trends.html)

@@ -39,3 +39,23 @@ Only with correctly rated equipment and installation for the location, confirmed
 - [Contemporary Furniture](https://www.wallnfloor.com/contemporary-furniture.html)
 
 [Turnkey Products](https://www.wallnfloor.com/turnkey-products.html) · [Turnkey Services](https://www.wallnfloor.com/turnkey-interior-works.html) · [Request a quote](https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Sensor%20Profile%20Lights.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges.)
+
+## Product details to confirm
+
+- **Profile and diffuser:** Channel dimensions, diffuser type and fixed or recessed installation.
+- **LED strip:** Specified voltage, watts per metre, colour temperature and compatible cut lengths.
+- **Sensor and controls:** Sensor type, operating range, control and driver compatibility.
+- **Electrical safety:** Qualified electrician to confirm circuit, supply, heat dissipation and ingress protection.
+- **Quotation unit:** Linear profile runs plus separately itemised strips, drivers, sensors and fitting.
+
+## Where to consider it
+
+- Wardrobe interiors
+- Cabinet and shelf lighting
+- Selected interior accent details
+
+## Related design guides
+
+- [False Ceiling Ideas with LED Cove Lighting: Make Your Rooms Feel More Spacious](https://www.wallnfloor.com/blog-modern-false-ceiling-led-cove-lighting.html)
+- [3D Ceiling Designs with Moulding and LED Lighting: Ideas for a Beautiful Room](https://www.wallnfloor.com/blog-3d-moulding-led.html)
+- [TV Wall Design Ideas: Fluted Panels, PU Stone and Hidden Wiring](https://www.wallnfloor.com/blog-tv-fluted-pu-panels.html)

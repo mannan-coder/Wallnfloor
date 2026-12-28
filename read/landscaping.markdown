@@ -39,3 +39,23 @@ No single rate captures drainage, groundwork, plant selection, lighting, access 
 - [Sensor Profile Lights](https://www.wallnfloor.com/sensor-profile-lights.html)
 
 [Turnkey Products](https://www.wallnfloor.com/turnkey-products.html) · [Turnkey Services](https://www.wallnfloor.com/turnkey-interior-works.html) · [Request a quote](https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Landscaping.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges.)
+
+## Product details to confirm
+
+- **Site preparation:** Levels, ground conditions, drainage and access assessed on site.
+- **Hardscape:** Approved outdoor surface, base preparation and edge details.
+- **Planting:** Plant type, location, containers, irrigation and maintenance if applicable.
+- **Lighting:** Outdoor-rated equipment and suitable installation by qualified professionals.
+- **Quotation unit:** Measured work by area, length or item, with preparation and labour separately specified.
+
+## Where to consider it
+
+- Garden walkways
+- Residential courtyards
+- Outdoor planting and seating zones
+
+## Related design guides
+
+- [From Kitchen Floors to Garden Terraces: Choosing Vinyl, PVC, Decking and Artificial Grass](https://www.wallnfloor.com/blog-vinyl-pvc-outdoor.html)
+- [Hiring an Interior Designer in Islamabad or Rawalpindi? Here’s What to Ask First](https://www.wallnfloor.com/blog-best-interior-designer-islamabad-rawalpindi.html)
+- [Beautiful Interior Design Ideas That Work in Real Pakistani Homes](https://www.wallnfloor.com/blog-interior-trends.html)

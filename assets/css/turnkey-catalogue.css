@@ -44,3 +44,8 @@ html body.wf-turnkey-static .wf-turnkey-product-intro h1{font:500 clamp(2.3rem,4
 .wf-legacy-links a:hover{color:#ff777e}
 @media(max-width:767px){.wf-turnkey-product-layout{grid-template-columns:minmax(0,1fr);gap:24px}.wf-turnkey-product-intro{grid-row:1}.wf-turnkey-product-hero{padding-top:105px}.wf-turnkey-product-layout figure{max-width:560px}.wf-turnkey-checks,.wf-legacy-links ul{grid-template-columns:minmax(0,1fr)}.wf-turnkey-catalog .wf-collection-copy,.wf-turnkey-details .wf-collection-copy{padding:18px}.wf-turnkey-static [id],.wf-legacy-links li{scroll-margin-top:90px}}
 @media(prefers-reduced-motion:reduce){.wf-turnkey-static .wf-mobile-drawer{transition:none!important}}
+
+
+/* Two relevant product photographs, using the shared product inspiration/lightbox. */
+.wf-turnkey-product-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:599px){.wf-turnkey-product-gallery{grid-template-columns:minmax(0,1fr)}}

@@ -39,3 +39,23 @@ Only when the specified grade, finish and fixing system are suitable for that ex
 - [Sensor Profile Lights](https://www.wallnfloor.com/sensor-profile-lights.html)
 
 [Turnkey Products](https://www.wallnfloor.com/turnkey-products.html) · [Turnkey Services](https://www.wallnfloor.com/turnkey-interior-works.html) · [Request a quote](https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20SS%20Metallic%20Gold%20Strips.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges.)
+
+## Product details to confirm
+
+- **Base material:** Confirm stainless-steel grade for the application.
+- **Finish:** Gold-colour coating or other supplier-specified finish; not solid gold.
+- **Profile:** Flat, U-shaped or compatible design; confirm section drawing and width.
+- **Length and cutting:** Stock length, cut list, end conditions and allowance.
+- **Quotation unit:** Linear feet or stock lengths; installation and cutting separately if applicable.
+
+## Where to consider it
+
+- Decorative panel inlays
+- Feature-wall accent lines
+- Compatible edge transitions
+
+## Related design guides
+
+- [Skirting Boards and Wall Borders: The Small Details That Make an Interior Look Finished](https://www.wallnfloor.com/blog-border-skirting-interior.html)
+- [Small Details, Big Impact: Classic and Modern Wall Trim Ideas for Your Home](https://www.wallnfloor.com/blog-trims-classic-modern.html)
+- [TV Wall Design Ideas: Fluted Panels, PU Stone and Hidden Wiring](https://www.wallnfloor.com/blog-tv-fluted-pu-panels.html)

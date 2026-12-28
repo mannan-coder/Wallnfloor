@@ -39,3 +39,23 @@ Removal depends on the adhesive and substrate, and may damage paint or tile back
 - [Contemporary Furniture](https://www.wallnfloor.com/contemporary-furniture.html)
 
 [Turnkey Products](https://www.wallnfloor.com/turnkey-products.html) · [Turnkey Services](https://www.wallnfloor.com/turnkey-interior-works.html) · [Request a quote](https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Acrylic%20Mirror%20Tiles.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges.)
+
+## Product details to confirm
+
+- **Mirror material:** Decorative acrylic mirror substrate; confirm thickness and reflective backing.
+- **Tile geometry:** Shape, actual dimensions, pattern, edge and joint spacing.
+- **Fixing:** Manufacturer-approved adhesive or mounting method.
+- **Location:** Check heat exposure, flatness and suitability; not a substitute for safety glazing.
+- **Quotation unit:** Piece count with cut pieces, pattern allowance and installation.
+
+## Where to consider it
+
+- Entrance feature walls
+- Geometric decorative accents
+- Interior decorative panel arrangements
+
+## Related design guides
+
+- [Beautiful Interior Design Ideas That Work in Real Pakistani Homes](https://www.wallnfloor.com/blog-interior-trends.html)
+- [Small Details, Big Impact: Classic and Modern Wall Trim Ideas for Your Home](https://www.wallnfloor.com/blog-trims-classic-modern.html)
+- [Renovating an Apartment in DHA or Bahria Town? Avoid These Expensive Mistakes](https://www.wallnfloor.com/blog-apartment-renovation-dha-bahria-islamabad.html)

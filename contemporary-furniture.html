@@ -3,16 +3,320 @@
 <title>Contemporary Furniture | Wall &amp; Floor</title><meta name="description" content="Coordinated sofas, seating, tables and storage selected around room proportions and daily use.">
 <link rel="canonical" href="https://www.wallnfloor.com/contemporary-furniture.html"><meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Wall &amp; Floor Home Interior"><meta name="theme-color" content="#100D0B">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Wall &amp; Floor Home Interior"><meta property="og:title" content="Contemporary Furniture | Wall &amp; Floor"><meta property="og:description" content="Coordinated sofas, seating, tables and storage selected around room proportions and daily use."><meta property="og:url" content="https://www.wallnfloor.com/contemporary-furniture.html"><meta property="og:image" content="https://www.wallnfloor.com/assets/turnkey-products/contemporary-furniture.webp"><meta property="og:image:alt" content="Contemporary beige sofa and walnut coffee table in a well-proportioned living room">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Contemporary Furniture | Wall &amp; Floor"><meta name="twitter:description" content="Coordinated sofas, seating, tables and storage selected around room proportions and daily use."><meta name="twitter:image" content="https://www.wallnfloor.com/assets/turnkey-products/contemporary-furniture.webp">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Wall &amp; Floor Home Interior"><meta property="og:title" content="Contemporary Furniture | Wall &amp; Floor"><meta property="og:description" content="Coordinated sofas, seating, tables and storage selected around room proportions and daily use."><meta property="og:url" content="https://www.wallnfloor.com/contemporary-furniture.html"><meta property="og:image" content="https://www.wallnfloor.com/assets/turnkey-products/contemporary-furniture-concept-wide.webp"><meta property="og:image:width" content="1217"><meta property="og:image:height" content="644"><meta property="og:image:alt" content="Contemporary beige sofa, lounge chairs and walnut coffee table in a warm interior">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Contemporary Furniture | Wall &amp; Floor"><meta name="twitter:description" content="Coordinated sofas, seating, tables and storage selected around room proportions and daily use."><meta name="twitter:image" content="https://www.wallnfloor.com/assets/turnkey-products/contemporary-furniture-concept-wide.webp">
 <link rel="icon" href="assets/mark-light.webp?v=10" type="image/webp">
 <link rel="stylesheet" href="_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/styles-batch04-85b249dabe27.css?v=unified-4">
 <style>
-/* Page Loader CSS */
-@keyframes wfPageFade { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
-@keyframes wfPulse { 0% { transform: scale(0.95); opacity: 0.3; } 50% { transform: scale(1.05); opacity: 0.7; } 100% { transform: scale(0.95); opacity: 0.3; } }
-.wf-page-loader { position: fixed; inset: 0; background: var(--bg); z-index: 38; display: flex; align-items: center; justify-content: center; pointer-events: none; animation: wfPageFade 0.6s ease-out 0.2s forwards; }
+/* Related Blog Articles Section on Subcategory Pages */
+.subcat-related-blogs {
+    padding-block: 4rem 4.5rem;
+    background: rgba(20, 17, 15, 0.95);
+    border-top: 1px solid rgba(212, 163, 74, 0.25);
+    position: relative;
+    z-index: 2;
+}
+.subcat-blogs-container {
+    width: min(1240px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
+}
+.subcat-blogs-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+.subcat-blogs-eyebrow {
+    font-family: var(--font-serif);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    display: block;
+    margin-bottom: 0.4rem;
+}
+.subcat-blogs-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.subcat-blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+}
+.subcat-blog-card {
+    background: rgba(34, 30, 27, 0.75);
+    border: 1px solid rgba(212, 163, 74, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.38s ease;
+}
+.subcat-blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.45);
+    border-color: var(--accent-gold);
+}
+.subcat-blog-img-box {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+}
+.subcat-blog-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.subcat-blog-card:hover .subcat-blog-img {
+    transform: scale(1.08);
+}
+.subcat-blog-content {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.subcat-blog-cat {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+.subcat-blog-card-h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: #ffffff !important;
+    line-height: 1.35;
+    margin: 0 0 0.6rem;
+}
+.subcat-blog-card-h3 span {
+    color: #ffffff !important;
+    background-image: linear-gradient(#C4141B, #C4141B);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: 2px;
+    display: inline;
+}
+.subcat-blog-card:hover .subcat-blog-card-h3 span {
+    background-size: 100% 2px;
+}
+.subcat-blog-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin: 0;
+}
 
+@media (max-width: 900px) {
+  .subcat-blogs-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 640px) {
+        .wf-global-back-btn {
+    display: flex !important;
+    top: 76px !important;
+    left: 14px !important;
+    width: 36px !important;
+    height: 36px !important;
+    background: rgba(16, 13, 11, 0.8) !important;
+    border: 1px solid rgba(212, 163, 74, 0.5) !important;
+    z-index: 10001 !important;
+    top: 95px !important;
+    left: 16px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+  }
+  .subcat-blogs-grid { grid-template-columns: 1fr !important; gap: 1.2rem !important; }
+  .subcat-related-blogs { padding-block: 2.5rem 3rem !important; }
+}
+
+  
+
+  
+
+  /* Mobile & Desktop Touch / Hover Feedback System */
+  .header-nav-desktop a {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--text-dim) !important;
+    white-space: nowrap;
+    flex: none;
+    text-decoration: none !important;
+    position: relative;
+    padding-block: 0.25rem;
+    transition: color 0.25s ease, transform 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .header-nav-desktop a:hover,
+  .header-nav-desktop a:focus,
+  .header-nav-desktop a:active {
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+  }
+  .header-nav-desktop a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #C4141B;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .header-nav-desktop a:hover::after,
+  .header-nav-desktop a:focus::after,
+  .header-nav-desktop a:active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Mobile Touch Tap Feedback */
+  a:active, button:active, .wf-btn:active {
+    opacity: 0.88;
+    transform: scale(0.97);
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+
+
+  /* Universal Blog Card & Interactive Element Mobile Touch Animations */
+  .blog-post-card:hover .blog-card-content h2 span,
+  .blog-post-card:active .blog-card-content h2 span,
+  .blog-post-card:focus .blog-card-content h2 span,
+  .blog-post-card:focus-within .blog-card-content h2 span {
+    background-size: 100% 2px !important;
+  }
+
+  .blog-post-card:hover .blog-card-img-wrapper img,
+  .blog-post-card:active .blog-card-img-wrapper img,
+  .blog-post-card:focus .blog-card-img-wrapper img {
+    transform: scale(1.08) !important;
+  }
+
+  .blog-post-card:hover,
+  .blog-post-card:active,
+  .blog-post-card:focus {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.4) !important;
+    border-color: rgba(212, 163, 74, 0.4) !important;
+  }
+
+
+  
+
+  .blog-post-card:hover .blog-card-img-wrapper img,
+  .blog-post-card:active .blog-card-img-wrapper img,
+  .blog-post-card.touch-active .blog-card-img-wrapper img {
+    transform: scale(1.08) !important;
+  }
+
+  .blog-post-card:hover,
+  .blog-post-card:active,
+  .blog-post-card.touch-active {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(212, 163, 74, 0.4) !important;
+  }
+
+  @media (hover: none) {
+    .blog-post-card:active .blog-card-content h2 span,
+    .blog-post-card.touch-active .blog-card-content h2 span {
+      background-size: 100% 2px !important;
+    }
+    .blog-post-card:active .blog-card-img-wrapper img,
+    .blog-post-card.touch-active .blog-card-img-wrapper img {
+      transform: scale(1.08) !important;
+    }
+  }
+
+  /* Original Luxury Card Hover & Mobile Touch System (Neutral Gold Border + Red Title Underline) */
+  .blog-post-card {
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, border-color 0.4s ease !important;
+  }
+
+  .blog-post-card:hover,
+  .blog-post-card:active,
+  .blog-post-card:focus,
+  .blog-post-card.touch-active {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.4) !important;
+    border-color: rgba(212, 163, 74, 0.4) !important;
+  }
+
+  .blog-post-card:hover .blog-card-content h2 span,
+  .blog-post-card:active .blog-card-content h2 span,
+  .blog-post-card:focus .blog-card-content h2 span,
+  .blog-post-card.touch-active .blog-card-content h2 span {
+    background-size: 100% 2px !important;
+  }
+
+  .blog-post-card:hover .blog-card-img-wrapper img,
+  .blog-post-card:active .blog-card-img-wrapper img,
+  .blog-post-card:focus .blog-card-img-wrapper img,
+  .blog-post-card.touch-active .blog-card-img-wrapper img {
+    transform: scale(1.08) !important;
+  }
+
+  /* Universal Mobile Touch Animation System */
+  .blog-post-card:hover .blog-card-content h2 span,
+  .blog-post-card:active .blog-card-content h2 span,
+  .blog-post-card.touch-active .blog-card-content h2 span {
+    background-size: 100% 2px !important;
+  }
+
+  .blog-post-card:hover .blog-card-img-wrapper img,
+  .blog-post-card:active .blog-card-img-wrapper img,
+  .blog-post-card.touch-active .blog-card-img-wrapper img {
+    transform: scale(1.08) !important;
+  }
+
+  .blog-post-card:hover,
+  .blog-post-card:active,
+  .blog-post-card.touch-active {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4) !important;
+    border-color: rgba(212, 163, 74, 0.4) !important;
+  }
+
+  @media (hover: none) {
+    .blog-post-card:active .blog-card-content h2 span,
+    .blog-post-card.touch-active .blog-card-content h2 span {
+      background-size: 100% 2px !important;
+    }
+    .blog-post-card:active .blog-card-img-wrapper img,
+    .blog-post-card.touch-active .blog-card-img-wrapper img {
+      transform: scale(1.08) !important;
+    }
+  }
+
+  
+    }
+
+  
+    }
+
+  
+    /* --- MOBILE CONTENT VISIBILITY ONLY --- */
+    @media (max-width: 640px) {
+      .wf-reveal, .wf-reveal-child {
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+      }
+    }
+
+  
 .wf-mobile-drawer {
   position: fixed !important;
   inset: 0 !important;
@@ -30,430 +334,6 @@
   transition: opacity 0.28s ease, transform 0.28s ease !important;
 }
 
-/* Feature Grid Cards */
-.wf-features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.4rem;
-    margin: 2.5rem 0 3.5rem;
-}
-.wf-feature-card {
-    background: rgba(26, 22, 19, 0.7);
-    border: 1px solid rgba(212, 163, 74, 0.2);
-    border-radius: 12px;
-    padding: 1.6rem 1.4rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.wf-feature-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent-gold);
-    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
-}
-.wf-feature-icon {
-    font-size: 1.8rem;
-    margin-bottom: 0.8rem;
-    display: inline-block;
-}
-.wf-feature-h4 {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    color: #ffffff;
-    margin: 0 0 0.5rem;
-    font-weight: 600;
-}
-.wf-feature-p {
-    font-size: 0.88rem;
-    color: var(--text-dim);
-    line-height: 1.55;
-    margin: 0;
-}
-
-/* Subcategories 14 Showcase Grid */
-.subtypes-showcase-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 1.5rem;
-    margin: 2.5rem 0 4rem;
-}
-.subtype-card {
-    background: rgba(22, 19, 16, 0.9);
-    border: 1px solid rgba(212, 163, 74, 0.22);
-    border-radius: 14px;
-    padding: 1.8rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-}
-.subtype-card-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-}
-.subtype-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
-    opacity: 0;
-    transition: opacity 0.35s ease;
-}
-.subtype-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--accent-gold);
-    box-shadow: 0 14px 30px rgba(0,0,0,0.5);
-}
-.subtype-card:hover::before {
-    opacity: 1;
-}
-.subtype-num-badge {
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--accent-gold);
-    background: rgba(212, 163, 74, 0.12);
-    border: 1px solid rgba(212, 163, 74, 0.3);
-    padding: 0.25rem 0.6rem;
-    border-radius: 4px;
-    display: inline-block;
-    margin-bottom: 0.8rem;
-    text-transform: uppercase;
-}
-.subtype-card-h3 {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    color: #ffffff;
-    margin: 0 0 0.6rem;
-    font-weight: 600;
-    line-height: 1.3;
-}
-.subtype-card-h3 a {
-    color: #ffffff;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-.subtype-card-h3 a:hover {
-    color: var(--accent-gold);
-}
-.subtype-card-p {
-    font-size: 0.9rem;
-    color: var(--text-dim);
-    line-height: 1.6;
-    margin-bottom: 1.3rem;
-}
-.subtype-card-footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-    margin-top: auto;
-    padding-top: 1.2rem;
-    border-top: 1px solid rgba(212, 163, 74, 0.15);
-    width: 100%;
-    text-align: center;
-}
-.subtype-price-badge {
-    font-size: 0.75rem;
-    color: var(--accent-gold);
-    font-weight: 500;
-}
-.subtype-card-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #ffffff;
-    text-decoration: none;
-    background: rgba(212, 163, 74, 0.15);
-    padding: 0.6rem 1.2rem;
-    width: 100%;
-    box-sizing: border-box;
-    border-radius: 6px;
-    border: 1px solid rgba(212, 163, 74, 0.35);
-    transition: all 0.25s ease;
-}
-.subtype-card-btn:hover {
-    background: var(--accent-gold);
-    color: #100D0B;
-    border-color: var(--accent-gold);
-}
-
-/* Related Blogs Grid */
-.subcat-related-blogs {
-    padding-block: 3.5rem 4rem;
-    background: rgba(20, 17, 15, 0.95);
-    border-top: 1px solid rgba(212, 163, 74, 0.25);
-    border-radius: 12px;
-    margin-block: 3.5rem;
-}
-.subcat-blogs-container {
-    width: min(1240px, 100% - 2 * var(--gutter));
-    margin-inline: auto;
-}
-.subcat-blogs-header {
-    text-align: center;
-    margin-bottom: 2.2rem;
-}
-.subcat-blogs-eyebrow {
-    font-family: var(--font-serif);
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--accent-gold);
-    display: block;
-    margin-bottom: 0.4rem;
-}
-.subcat-blogs-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    color: #ffffff;
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-.subcat-blogs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    padding-inline: 1rem;
-}
-.subcat-blog-card {
-    background: rgba(34, 30, 27, 0.75);
-    border: 1px solid rgba(212, 163, 74, 0.2);
-    border-radius: 10px;
-    overflow: hidden;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-}
-.subcat-blog-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 14px 28px rgba(0,0,0,0.45);
-    border-color: var(--accent-gold);
-}
-.subcat-blog-img-box {
-    width: 100%;
-    height: 180px;
-    overflow: hidden;
-    position: relative;
-}
-.subcat-blog-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-.subcat-blog-card:hover .subcat-blog-img {
-    transform: scale(1.06);
-}
-.subcat-blog-content {
-    padding: 1.4rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    flex-grow: 1;
-}
-.subcat-blog-cat {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--accent-gold);
-    text-transform: uppercase;
-    margin-bottom: 0.4rem;
-}
-.subcat-blog-card-h3 {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    color: #ffffff !important;
-    line-height: 1.35;
-    margin: 0 0 0.5rem;
-}
-.subcat-blog-desc {
-    font-size: 0.84rem;
-    color: var(--text-dim);
-    line-height: 1.5;
-    margin: 0;
-}
-
-.header-nav-desktop a {
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--text-dim) !important;
-  white-space: nowrap;
-  flex: none;
-  text-decoration: none !important;
-  position: relative;
-  padding-block: 0.25rem;
-  transition: color 0.25s ease, transform 0.25s ease;
-}
-.header-nav-desktop a:hover {
-  color: #FFFFFF !important;
-  transform: translateY(-1px);
-}
-
-@media (max-width: 900px) {
-  .subcat-blogs-grid { grid-template-columns: repeat(2, 1fr) !important; }
-}
-@media (max-width: 640px) {
-  .subcat-blogs-grid { grid-template-columns: 1fr !important; }
-  .subtypes-showcase-grid { grid-template-columns: 1fr !important; }
-  .wf-features-grid { grid-template-columns: 1fr !important; }
-}
-/* 14 Types Grid Cards - Centered */
-.subtypes-showcase-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)) !important;
-    gap: 1.6rem !important;
-    margin: 2.5rem 0 4rem !important;
-}
-.subtype-card {
-    background: rgba(22, 19, 16, 0.9) !important;
-    border: 1px solid rgba(212, 163, 74, 0.22) !important;
-    border-radius: 14px !important;
-    padding: 1.8rem 1.5rem !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    text-align: center !important;
-    position: relative !important;
-    overflow: hidden !important;
-    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important;
-}
-.subtype-card::before {
-    content: '' !important;
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 3px !important;
-    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent) !important;
-    opacity: 0 !important;
-    transition: opacity 0.35s ease !important;
-}
-.subtype-card:hover {
-    transform: translateY(-6px) !important;
-    border-color: var(--accent-gold) !important;
-    box-shadow: 0 14px 30px rgba(0,0,0,0.5) !important;
-}
-.subtype-card:hover::before {
-    opacity: 1 !important;
-}
-.subtype-card-content {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-    width: 100% !important;
-}
-.subtype-num-badge {
-    font-family: var(--font-display) !important;
-    font-size: 0.72rem !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.12em !important;
-    color: var(--accent-gold) !important;
-    background: rgba(212, 163, 74, 0.12) !important;
-    border: 1px solid rgba(212, 163, 74, 0.3) !important;
-    padding: 0.25rem 0.65rem !important;
-    border-radius: 4px !important;
-    display: inline-block !important;
-    margin: 0 auto 0.8rem !important;
-    text-transform: uppercase !important;
-    text-align: center !important;
-}
-.subtype-card-h3 {
-    font-family: var(--font-display) !important;
-    font-size: 1.25rem !important;
-    color: #ffffff !important;
-    margin: 0 auto 0.6rem !important;
-    font-weight: 600 !important;
-    line-height: 1.3 !important;
-    text-align: center !important;
-}
-.subtype-card-h3 a {
-    color: #ffffff !important;
-    text-decoration: none !important;
-    transition: color 0.2s ease !important;
-    display: inline-block !important;
-    text-align: center !important;
-}
-.subtype-card-h3 a:hover {
-    color: var(--accent-gold) !important;
-}
-.subtype-card-p {
-    font-size: 0.9rem !important;
-    color: var(--text-dim) !important;
-    line-height: 1.6 !important;
-    margin: 0 auto 1.3rem !important;
-    text-align: center !important;
-}
-.subtype-card-footer {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 0.7rem !important;
-    margin-top: auto !important;
-    padding-top: 1.2rem !important;
-    border-top: 1px solid rgba(212, 163, 74, 0.15) !important;
-    width: 100% !important;
-    text-align: center !important;
-}
-.subtype-price-badge {
-    font-size: 0.78rem !important;
-    color: var(--accent-gold) !important;
-    font-weight: 500 !important;
-    text-align: center !important;
-    display: block !important;
-}
-.subtype-card-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 0.4rem !important;
-    font-size: 0.78rem !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.08em !important;
-    text-transform: uppercase !important;
-    color: #ffffff !important;
-    text-decoration: none !important;
-    background: rgba(212, 163, 74, 0.15) !important;
-    padding: 0.65rem 1.2rem !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    border-radius: 6px !important;
-    border: 1px solid rgba(212, 163, 74, 0.35) !important;
-    transition: all 0.25s ease !important;
-    text-align: center !important;
-}
-.subtype-card-btn:hover {
-    background: var(--accent-gold) !important;
-    color: #100D0B !important;
-    border-color: var(--accent-gold) !important;
-}
 
 
 /* Page loader */
@@ -494,11 +374,13 @@
 
 </style>
 <link rel="stylesheet" href="assets/css/collection-editorial.css?v=5">
-<link rel="stylesheet" href="assets/css/turnkey-catalogue.css?v=1">
+<link rel="stylesheet" href="assets/css/seo-planning.css?v=1">
+<link rel="stylesheet" href="assets/css/product-detail.css?v=1">
+<link rel="stylesheet" href="assets/css/turnkey-catalogue.css?v=2">
 <link rel="stylesheet" href="assets/css/privacy-controls.css?v=analytics1">
 <script src="gtm-config.js?v=analytics1" defer></script>
 <link rel="alternate" type="text/markdown" href="https://www.wallnfloor.com/read/contemporary-furniture.markdown">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","HomeAndConstructionBusiness"],"@id":"https://www.wallnfloor.com/#organization","name":"Wall & Floor Home Interior","url":"https://www.wallnfloor.com/","logo":"https://www.wallnfloor.com/assets/mark-light.webp","image":"https://www.wallnfloor.com/assets/mark-light.webp","telephone":"+923002444460","email":"info@wallnfloor.com","address":{"@type":"PostalAddress","streetAddress":"Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road","addressLocality":"Rawalpindi","addressRegion":"Punjab","addressCountry":"PK","postalCode":"46000"},"areaServed":[{"@type":"City","name":"Rawalpindi"},{"@type":"City","name":"Islamabad"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"21:00"}],"sameAs":["https://www.facebook.com/wallnfloor16/","https://www.instagram.com/wallnfloor_lnterior/","https://www.linkedin.com/company/wallnfloor"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.wallnfloor.com/contemporary-furniture.html#webpage","url":"https://www.wallnfloor.com/contemporary-furniture.html","name":"Contemporary Furniture","description":"Coordinated sofas, seating, tables and storage selected around room proportions and daily use.","image":"https://www.wallnfloor.com/assets/turnkey-products/contemporary-furniture.webp","isPartOf":{"@id":"https://www.wallnfloor.com/#website"},"publisher":{"@id":"https://www.wallnfloor.com/#organization"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.wallnfloor.com/"},{"@type":"ListItem","position":2,"name":"Turnkey Products","item":"https://www.wallnfloor.com/turnkey-products.html"},{"@type":"ListItem","position":3,"name":"Contemporary Furniture","item":"https://www.wallnfloor.com/contemporary-furniture.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can furniture be made to fit a specific room?","acceptedAnswer":{"@type":"Answer","text":"Discuss custom dimensions and materials with the team and confirm an approved drawing and lead time before ordering."}},{"@type":"Question","name":"Does the quotation include delivery?","acceptedAnswer":{"@type":"Answer","text":"Ask for itemised furniture, finish, delivery, installation or assembly charges, and any site-access conditions."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","HomeAndConstructionBusiness"],"@id":"https://www.wallnfloor.com/#organization","name":"Wall & Floor Home Interior","url":"https://www.wallnfloor.com/","logo":"https://www.wallnfloor.com/assets/mark-light.webp","image":"https://www.wallnfloor.com/assets/mark-light.webp","telephone":"+923002444460","email":"info@wallnfloor.com","address":{"@type":"PostalAddress","streetAddress":"Shop # 1, Ashraf Plaza, Opposite Meezan Bank, Adyala Road","addressLocality":"Rawalpindi","addressRegion":"Punjab","addressCountry":"PK","postalCode":"46000"},"areaServed":[{"@type":"City","name":"Rawalpindi"},{"@type":"City","name":"Islamabad"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"21:00"}],"sameAs":["https://www.facebook.com/wallnfloor16/","https://www.instagram.com/wallnfloor_lnterior/","https://www.linkedin.com/company/wallnfloor"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.wallnfloor.com/contemporary-furniture.html#webpage","url":"https://www.wallnfloor.com/contemporary-furniture.html","name":"Contemporary Furniture","description":"Coordinated sofas, seating, tables and storage selected around room proportions and daily use.","image":"https://www.wallnfloor.com/assets/turnkey-products/contemporary-furniture-concept-wide.webp","isPartOf":{"@id":"https://www.wallnfloor.com/#website"},"publisher":{"@id":"https://www.wallnfloor.com/#organization"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.wallnfloor.com/"},{"@type":"ListItem","position":2,"name":"Turnkey Products","item":"https://www.wallnfloor.com/turnkey-products.html"},{"@type":"ListItem","position":3,"name":"Contemporary Furniture","item":"https://www.wallnfloor.com/contemporary-furniture.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can furniture be made to fit a specific room?","acceptedAnswer":{"@type":"Answer","text":"Discuss custom dimensions and materials with the team and confirm an approved drawing and lead time before ordering."}},{"@type":"Question","name":"Does the quotation include delivery?","acceptedAnswer":{"@type":"Answer","text":"Ask for itemised furniture, finish, delivery, installation or assembly charges, and any site-access conditions."}}]}</script>
 </head><body class="wf-turnkey-static"><a class="wf-catalogue-skip" href="#main-content">Skip to content</a><header style="position:fixed; inset:0 0 auto; z-index:40; background:rgba(16,13,11,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:background 0.3s ease, border-color 0.3s ease;">
     <div class="wf-split-header" style="width:min(1320px, 100% - 2 * var(--gutter)); margin-inline:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.2rem; padding-block:1rem;">
       <nav class="header-nav-desktop wf-nav-left" aria-label="Main navigation"><a href="/">Home</a>
@@ -561,17 +443,32 @@
     </div>
   </div>
 
-  <main id="main-content"><section class="wf-turnkey-product-hero" aria-labelledby="product-title"><div class="wf-collection-wrap"><nav aria-label="Breadcrumb" class="wf-collection-breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="turnkey-products.html">Turnkey Products</a><span aria-hidden="true">/</span><span aria-current="page">Contemporary Furniture</span></nav><div class="wf-turnkey-product-layout"><figure><img src="assets/turnkey-products/contemporary-furniture.webp" alt="Contemporary beige sofa and walnut coffee table in a well-proportioned living room" width="508" height="508" fetchpriority="high" decoding="async"><figcaption>Illustrative design concept. Confirm the actual sample and finish when enquiring.</figcaption></figure><div class="wf-turnkey-product-intro"><h1 id="product-title">Contemporary Furniture</h1><p>Coordinated sofas, seating, tables and storage selected around room proportions and daily use.</p><p class="wf-turnkey-availability">Options, dimensions and pricing are confirmed for your project.</p><a class="wf-collection-hero-cta" href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Contemporary%20Furniture.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges." target="_blank" rel="noopener noreferrer">Get product quote</a><a class="wf-turnkey-back" href="turnkey-products.html">Back to all products</a></div></div></div></section>
-<nav class="wf-collection-nav" aria-label="Product sections"><div class="wf-collection-wrap"><a href="#selection">Selection</a><a href="#measure">Measurement</a><a href="#installation">Installation</a><a href="#care">Care</a><a href="#faq">FAQs</a><a href="#related">Related products</a></div></nav>
-<div class="wf-info-flow"><div class="wf-collection-wrap wf-turnkey-details">
-<section class="wf-info-section" id="selection"><div class="wf-info-heading"><h2 id="select-heading">Choosing the right specification</h2><p>Compare frame and joinery, upholstery or surface material, seat depth, dimensions and hardware. Select by actual use and cleaning needs rather than appearance alone. Confirm whether the item is ready-made or made to order, along with lead time, assembly and warranty terms.</p></div></section>
-<section class="wf-info-section" id="measure"><div class="wf-info-heading"><h2 id="measure-heading">Measurement &amp; quotation example</h2><p>A proposed 7 ft sofa on a 10 ft wall leaves 3 ft before side furniture and access. Mark the furniture footprint, door swing and pathways on a floor plan; measure the narrowest delivery doorway, stairs and lift. Check the actual assembled dimensions before approving the order.</p></div><p class="wf-info-note">Example quantities are illustrative, not a confirmed product size or price. Ask for an itemised supply and fitting quotation.</p></section>
-<section class="wf-info-section" id="installation"><div class="wf-info-heading"><h2 id="install-heading">Installation considerations</h2><p>Confirm the delivered pieces, finish samples, assembly method and protection for flooring. Position furniture to keep circulation and vents clear. Where tall storage requires anti-tip restraint, have it secured to a suitable substrate according to manufacturer instructions.</p></div></section>
-<section class="wf-info-section" id="care"><div class="wf-info-heading"><h2 id="care-heading">Care &amp; maintenance</h2><p>Use the material-specific cleaning guide. Protect wood and veneer from standing water and direct heat, check hardware periodically and avoid aggressive cleaners on upholstery. Ask about replacement parts and aftercare.</p></div></section>
-<section class="wf-info-section" id="faq"><div class="wf-info-heading"><h2 id="faq-heading">Frequently asked questions</h2></div><div class="wf-info-faq"><details><summary>Can furniture be made to fit a specific room?<span class="wf-faq-plus" aria-hidden="true"></span></summary><div class="wf-faq-answer"><p>Discuss custom dimensions and materials with the team and confirm an approved drawing and lead time before ordering.</p></div></details><details><summary>Does the quotation include delivery?<span class="wf-faq-plus" aria-hidden="true"></span></summary><div class="wf-faq-answer"><p>Ask for itemised furniture, finish, delivery, installation or assembly charges, and any site-access conditions.</p></div></details></div></section>
-<section class="wf-info-section" id="related"><div class="wf-info-heading"><h2 id="related-heading">Related products</h2></div><div class="wf-collection-grid"><article class="wf-collection-card"><a class="wf-collection-link" href="wall-cushioning.html"><div class="wf-collection-photo"><img src="assets/turnkey-products/wall-cushioning.webp" alt="Taupe upholstered wall panels behind a bed with stitched geometric seams" width="508" height="508" loading="lazy" decoding="async"></div><div class="wf-collection-copy"><h3>Wall Cushioning</h3><p>Upholstered wall panels for headboards, seating areas and softly textured feature walls.</p><span class="wf-collection-action">View product details</span></div></a></article><article class="wf-collection-card"><a class="wf-collection-link" href="artificial-planters.html"><div class="wf-collection-photo"><img src="assets/turnkey-products/artificial-planters.webp" alt="Tall artificial green foliage in a rectangular charcoal planter in a refined interior" width="508" height="508" loading="lazy" decoding="async"></div><div class="wf-collection-copy"><h3>Artificial Planters</h3><p>Decorative artificial plants and coordinated containers for interiors with minimal routine plant care.</p><span class="wf-collection-action">View product details</span></div></a></article><article class="wf-collection-card"><a class="wf-collection-link" href="sensor-profile-lights.html"><div class="wf-collection-photo"><img src="assets/turnkey-products/sensor-profile-lights.webp" alt="Warm under-cabinet linear LED profile with a small motion sensor in walnut joinery" width="508" height="508" loading="lazy" decoding="async"></div><div class="wf-collection-copy"><h3>Sensor Profile Lights</h3><p>Linear LED profiles with compatible sensors for cabinetry, wardrobes and selected accent-lighting details.</p><span class="wf-collection-action">View product details</span></div></a></article></div></section>
-<section class="wf-info-cta" id="quote" aria-labelledby="quote-heading"><div><h2 id="quote-heading">Request a tailored quotation</h2><p>Share your dimensions, preferred material or finish, project location and intended application. Ask the team to confirm availability, specification, delivery and installation.</p></div><div class="wf-info-cta-actions"><a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Contemporary%20Furniture.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges." target="_blank" rel="noopener noreferrer" class="wf-btn wf-btn--primary">Get Quote on WhatsApp</a><a href="contact-us.html" class="wf-info-secondary">Contact our team</a></div></section>
-</div></div></main><footer class="wf-footer" style="background:var(--bg-deep); border-top:1px solid var(--border); padding-block:1.2rem 1.2rem;">
+  <main id="main-content">
+<section class="wf-collection-hero wf-detail-hero" aria-labelledby="wf-detail-title">
+<img src="assets/turnkey-products/contemporary-furniture-concept-wide.webp" alt="Contemporary beige sofa, lounge chairs and walnut coffee table in a warm interior" class="wf-collection-hero-image" loading="eager" fetchpriority="high" decoding="async" width="1217" height="644">
+<div class="wf-collection-hero-inner">
+<nav class="wf-collection-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="turnkey-products.html">Turnkey Products</a></nav>
+<span class="wf-collection-kicker">Turnkey Products / Islamabad &amp; Rawalpindi</span><h1 id="wf-detail-title">Contemporary Furniture</h1>
+<p>Coordinated sofas, seating, tables and storage selected around room proportions and daily use.</p>
+<div class="wf-detail-hero-actions"><a href="#wf-detail-overview" class="wf-collection-hero-cta">Explore product details <span aria-hidden="true">↓</span></a><a class="wf-detail-outline" href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Contemporary%20Furniture.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges." target="_blank" rel="noopener noreferrer">Get a quote</a></div></div></section>
+<nav class="wf-collection-nav wf-detail-nav" aria-label="Product page sections"><div class="wf-collection-wrap"><a href="#wf-detail-overview">Overview</a><a href="#wf-detail-benefits">Selection</a><a href="#wf-detail-design">Example</a><a href="#wf-detail-specs">Details</a><a href="#wf-detail-applications">Applications</a><a href="#wf-detail-installation">Installation</a><a href="#wf-detail-care">Care</a><a href="#wf-detail-gallery">Inspiration</a><a href="#wf-detail-planning">Planning</a><a href="#wf-detail-faq">FAQs</a></div></nav>
+<div class="wf-info-flow wf-detail-flow"><div class="wf-collection-wrap">
+<section class="wf-detail-section wf-detail-overview" id="selection" aria-labelledby="wf-detail-overview"><div class="wf-info-heading"><h2 id="wf-detail-overview">Choosing contemporary furniture</h2></div><div class="wf-detail-content"><p>Compare frame and joinery, upholstery or surface material, seat depth, dimensions and hardware. Select by actual use and cleaning needs rather than appearance alone. Confirm whether the item is ready-made or made to order, along with lead time, assembly and warranty terms.</p></div></section>
+<section class="wf-detail-section wf-detail-benefits" aria-labelledby="wf-detail-benefits"><div class="wf-info-heading"><h2 id="wf-detail-benefits">What to consider</h2></div><div class="wf-detail-content"><ul class="wf-detail-benefits"><li>Check actual room dimensions, clear routes and delivery access.</li><li>Compare frames, upholstery, hardware and maintenance in real use.</li><li>Agree ready-made or custom scope, finish sample, lead time and warranty.</li></ul></div></section>
+<section class="wf-detail-section wf-detail-design" id="measure" aria-labelledby="wf-detail-design"><div class="wf-info-heading"><h2 id="wf-detail-design">Measurement &amp; quotation example</h2></div><div class="wf-detail-content"><p>A proposed 7 ft sofa on a 10 ft wall leaves 3 ft before side furniture and access. Mark the furniture footprint, door swing and pathways on a floor plan; measure the narrowest delivery doorway, stairs and lift. Check the actual assembled dimensions before approving the order.</p><p>These are illustrative quantities, not a confirmed product size or price. <a href="room-measurement-guide.html">Record your measurements</a> or <a href="compare-interior-quotes.html">compare quotations</a>.</p></div></section>
+<section class="wf-detail-section wf-detail-specs" aria-labelledby="wf-detail-specs"><div class="wf-info-heading"><h2 id="wf-detail-specs">Details to confirm in writing</h2></div><div class="wf-detail-content"><div><table class="wf-detail-table"><tbody><tr><th scope="row">Construction</th><td>Frame, joinery, panels and support material specified by item.</td></tr><tr><th scope="row">Finish and upholstery</th><td>Approved fabric, veneer or surface sample and cleaning instructions.</td></tr><tr><th scope="row">Dimensions</th><td>Exact assembled width, depth, height and clearances.</td></tr><tr><th scope="row">Delivery and assembly</th><td>Access, assembly, installation, securing and protection requirements.</td></tr><tr><th scope="row">Quotation unit</th><td>Individual item or approved custom assembly with clear scope.</td></tr></tbody></table></div><p>Confirm the actual material, available options, product specification and installation scope in the quotation.</p></div></section>
+<section class="wf-detail-section wf-detail-applications" aria-labelledby="wf-detail-applications"><div class="wf-info-heading"><h2 id="wf-detail-applications">Where to consider it</h2></div><div class="wf-detail-content"><div class="wf-detail-applications"><div class="wf-app-item"><span aria-hidden="true">✓</span><span>Living-room seating</span></div><div class="wf-app-item"><span aria-hidden="true">✓</span><span>Bedroom and study furniture</span></div><div class="wf-app-item"><span aria-hidden="true">✓</span><span>Reception and lounge furnishings</span></div></div></div></section>
+<section class="wf-detail-section wf-detail-installation" id="installation" aria-labelledby="wf-detail-installation"><div class="wf-info-heading"><h2 id="wf-detail-installation">Contemporary Furniture fitting checks</h2></div><div class="wf-detail-content"><ol class="wf-detail-steps"><li>Confirm the delivered pieces, finish samples, assembly method and protection for flooring.</li><li>Position furniture to keep circulation and vents clear.</li><li>Where tall storage requires anti-tip restraint, have it secured to a suitable substrate according to manufacturer instructions.</li></ol></div></section>
+<section class="wf-detail-section wf-detail-care" id="care" aria-labelledby="wf-detail-care"><div class="wf-info-heading"><h2 id="wf-detail-care">Looking after the finish</h2></div><div class="wf-detail-content"><ul class="wf-detail-care"><li>Use the material-specific cleaning guide.</li><li>Protect wood and veneer from standing water and direct heat, check hardware periodically and avoid aggressive cleaners on upholstery. Ask about replacement parts and aftercare.</li></ul></div></section>
+<section class="wf-detail-section" aria-labelledby="wf-detail-gallery"><div class="wf-info-heading"><h2 id="wf-detail-gallery">Design inspiration</h2><p>Illustrative design concepts. Confirm the actual product sample and finish when enquiring.</p></div><div class="wf-info-gallery wf-turnkey-product-gallery"><figure data-description="Contemporary beige sofa, lounge chairs and walnut coffee table in a warm interior"><img src="assets/turnkey-products/contemporary-furniture-concept-wide.webp" alt="Contemporary beige sofa, lounge chairs and walnut coffee table in a warm interior" class="wf-gallery-img" loading="lazy" decoding="async" width="1217" height="644"><figcaption>Contemporary Furniture — room application concept</figcaption></figure><figure data-description="Contemporary beige sofa and walnut coffee table in a well-proportioned living room"><img src="assets/turnkey-products/contemporary-furniture.webp" alt="Contemporary beige sofa and walnut coffee table in a well-proportioned living room" class="wf-gallery-img" loading="lazy" decoding="async" width="508" height="508"><figcaption>Contemporary Furniture — material and finish concept</figcaption></figure></div></section>
+<section class="wf-seo-planning wf-collection-planning wf-detail-planning" id="wf-detail-planning" aria-labelledby="wf-detail-plan-title"><div class="wf-plan-intro"><h2 id="wf-detail-plan-title">Plan your selection</h2><p>Use the preliminary room estimate to plan your scope; confirm the exact supply and fitting quotation for contemporary furniture.</p></div><div class="wf-plan-grid">
+<a class="wf-plan-card" href="interior-cost-calculator.html"><span class="wf-plan-label">ESTIMATE</span><h3>Room renovation &amp; interior cost calculator</h3><span class="wf-plan-action">Calculate estimate <span aria-hidden="true">↗</span></span></a>
+<a class="wf-plan-card" href="blog-bedroom-villa-tv.html"><span class="wf-plan-label">DESIGN GUIDE</span><h3>Bedroom, Villa and TV Lounge Ideas: Create Rooms That Feel Like Home</h3><span class="wf-plan-action">Read the guide <span aria-hidden="true">↗</span></span></a>
+<a class="wf-plan-card" href="contact-us.html"><span class="wf-plan-label">CONSULTATION</span><h3>Discuss samples and installation in Islamabad or Rawalpindi</h3><span class="wf-plan-action">Contact our team <span aria-hidden="true">↗</span></span></a></div><a class="wf-detail-back" href="turnkey-products.html">Explore the wider Turnkey Products collection</a></section>
+<section class="wf-detail-section wf-detail-faq" id="faq" aria-labelledby="wf-detail-faq"><div class="wf-info-heading"><h2 id="wf-detail-faq">Frequently asked questions</h2></div><div class="wf-detail-content"><details class="wf-faq-item"><summary class="wf-faq-summary">Can furniture be made to fit a specific room?<span class="wf-faq-plus" aria-hidden="true"></span></summary><div class="wf-faq-answer">Discuss custom dimensions and materials with the team and confirm an approved drawing and lead time before ordering.</div></details><details class="wf-faq-item"><summary class="wf-faq-summary">Does the quotation include delivery?<span class="wf-faq-plus" aria-hidden="true"></span></summary><div class="wf-faq-answer">Ask for itemised furniture, finish, delivery, installation or assembly charges, and any site-access conditions.</div></details></div></section>
+<section class="wf-detail-section" id="related" aria-labelledby="wf-detail-related"><div class="wf-info-heading"><h2 id="wf-detail-related">Related products</h2></div><div class="wf-collection-grid"><article class="wf-collection-card"><a class="wf-collection-link" href="wall-cushioning.html"><div class="wf-collection-photo"><img src="assets/turnkey-products/wall-cushioning.webp" alt="Taupe upholstered wall panels behind a bed with stitched geometric seams" width="508" height="508" loading="lazy" decoding="async"></div><div class="wf-collection-copy"><h3>Wall Cushioning</h3><p>Upholstered wall panels for headboards, seating areas and softly textured feature walls.</p><span class="wf-collection-action">View product details</span></div></a></article><article class="wf-collection-card"><a class="wf-collection-link" href="artificial-planters.html"><div class="wf-collection-photo"><img src="assets/turnkey-products/artificial-planters.webp" alt="Tall artificial green foliage in a rectangular charcoal planter in a refined interior" width="508" height="508" loading="lazy" decoding="async"></div><div class="wf-collection-copy"><h3>Artificial Planters</h3><p>Decorative artificial plants and coordinated containers for interiors with minimal routine plant care.</p><span class="wf-collection-action">View product details</span></div></a></article><article class="wf-collection-card"><a class="wf-collection-link" href="sensor-profile-lights.html"><div class="wf-collection-photo"><img src="assets/turnkey-products/sensor-profile-lights.webp" alt="Warm under-cabinet linear LED profile with a small motion sensor in walnut joinery" width="508" height="508" loading="lazy" decoding="async"></div><div class="wf-collection-copy"><h3>Sensor Profile Lights</h3><p>Linear LED profiles with compatible sensors for cabinetry, wardrobes and selected accent-lighting details.</p><span class="wf-collection-action">View product details</span></div></a></article></div></section>
+<section class="wf-info-section wf-info-related" aria-labelledby="wf-detail-guides"><div class="subcat-related-blogs"><div class="wf-info-heading"><h2 id="wf-detail-guides">Related design guides</h2></div><div class="subcat-blogs-grid"><a href="blog-bedroom-villa-tv.html" class="subcat-blog-card"><div class="subcat-blog-img-box"><img class="subcat-blog-img" src="assets/modern_bedroom.webp" alt="Contemporary bedroom with layered curtains, warm ceiling lighting and neutral bedding" decoding="async" loading="lazy"></div><div class="subcat-blog-content"><h3 class="subcat-blog-card-h3">Bedroom, Villa and TV Lounge Ideas: Create Rooms That Feel Like Home</h3><p class="subcat-blog-desc">Explore comfortable layouts, thoughtful lighting and materials that complement daily routines rather than chasing a showroom look.</p></div></a><a href="blog-interior-trends.html" class="subcat-blog-card"><div class="subcat-blog-img-box"><img class="subcat-blog-img" src="assets/interior_trends.webp" alt="Contemporary apartment lounge with indirect light and dark wood-look finishes" decoding="async" loading="lazy"></div><div class="subcat-blog-content"><h3 class="subcat-blog-card-h3">Beautiful Interior Design Ideas That Work in Real Pakistani Homes</h3><p class="subcat-blog-desc">Explore timeless, practical ways to make rooms feel warmer, more spacious and more personal through materials, lighting and thoughtful layout.</p></div></a><a href="blog-office-complete-commercial.html" class="subcat-blog-card"><div class="subcat-blog-img-box"><img class="subcat-blog-img" src="assets/wf-turnkey.webp" alt="Open-plan home design with coordinated living, dining and kitchen finishes" decoding="async" loading="lazy"></div><div class="subcat-blog-content"><h3 class="subcat-blog-card-h3">Planning a Complete Home or Office Interior: Where to Spend, Save and Start</h3><p class="subcat-blog-desc">Learn how to break a turnkey interior into manageable decisions, coordinate trades and compare quotations without hidden scope gaps.</p></div></a></div></div></section>
+<section class="wf-info-cta" id="quote" aria-labelledby="wf-detail-quote"><div><h2 id="wf-detail-quote">Discuss contemporary furniture</h2><p>Share dimensions, the intended application and preferred finish. Ask us to confirm product availability, material, fitting and delivery costs.</p></div><div class="wf-info-cta-actions"><a href="https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Contemporary%20Furniture.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges." target="_blank" rel="noopener noreferrer" class="wf-btn wf-btn--primary">Get a quote</a><a href="turnkey-products.html" class="wf-info-secondary">Back to Turnkey Products</a></div></section></div></div></main><footer class="wf-footer" style="background:var(--bg-deep); border-top:1px solid var(--border); padding-block:1.2rem 1.2rem;">
     <div class="wf-footer-container">
       <div class="wf-footer-brand">
         <img loading="lazy" src="assets/mark-dark.webp?v=10" alt="Wall & Floor Logo" style="width:22px; height:22px; object-fit:contain;"  width="150" height="151" decoding="async" />
@@ -611,4 +508,5 @@
     </div>
   </footer>
 <script src="assets/js/turnkey-catalogue.js?v=1" defer></script>
+<script src="assets/js/collection-navigation.js?v=content-3" defer></script>
 </body></html>

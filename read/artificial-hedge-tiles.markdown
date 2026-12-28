@@ -39,3 +39,23 @@ Module pattern, foliage density and layout affect seams. Review a joined sample 
 - [Wall Cushioning](https://www.wallnfloor.com/wall-cushioning.html)
 
 [Turnkey Products](https://www.wallnfloor.com/turnkey-products.html) · [Turnkey Services](https://www.wallnfloor.com/turnkey-interior-works.html) · [Request a quote](https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Artificial%20Hedge%20Tiles.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges.)
+
+## Product details to confirm
+
+- **Foliage:** Synthetic leaf type, density and colour tone as approved.
+- **Module and backing:** Actual tile dimensions, mesh and connection/fastener system.
+- **Exposure:** Confirm specific outdoor or UV suitability if required.
+- **Fire performance:** Request documentation appropriate to the intended location, especially public interiors.
+- **Quotation unit:** Number of modules, perimeter cuts, fixings and fitting.
+
+## Where to consider it
+
+- Indoor greenery feature walls
+- Decorative screens
+- Suitable outdoor accent walls
+
+## Related design guides
+
+- [From Kitchen Floors to Garden Terraces: Choosing Vinyl, PVC, Decking and Artificial Grass](https://www.wallnfloor.com/blog-vinyl-pvc-outdoor.html)
+- [Beautiful Interior Design Ideas That Work in Real Pakistani Homes](https://www.wallnfloor.com/blog-interior-trends.html)
+- [Office Fit-Outs in Islamabad: How to Build a Workplace That Actually Works](https://www.wallnfloor.com/blog-commercial-office-interior-fitouts.html)

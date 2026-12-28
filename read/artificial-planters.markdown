@@ -39,3 +39,23 @@ Check circulation, tipping risk, fire requirements and suitable securing details
 - [Contemporary Furniture](https://www.wallnfloor.com/contemporary-furniture.html)
 
 [Turnkey Products](https://www.wallnfloor.com/turnkey-products.html) · [Turnkey Services](https://www.wallnfloor.com/turnkey-interior-works.html) · [Request a quote](https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Artificial%20Planters.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges.)
+
+## Product details to confirm
+
+- **Foliage:** Plant style, leaf materials and approved colour/finish.
+- **Container:** Planter material, dimensions, weight and base details.
+- **Arrangement:** Overall height, spread and approved composition.
+- **Exposure:** Confirm indoor/outdoor rating and any required fire performance.
+- **Quotation unit:** Complete arrangement or separately specified foliage, container and placement.
+
+## Where to consider it
+
+- Residential entrance corners
+- Reception and waiting areas
+- Decorative lounge accents
+
+## Related design guides
+
+- [Beautiful Interior Design Ideas That Work in Real Pakistani Homes](https://www.wallnfloor.com/blog-interior-trends.html)
+- [Office Fit-Outs in Islamabad: How to Build a Workplace That Actually Works](https://www.wallnfloor.com/blog-commercial-office-interior-fitouts.html)
+- [Hiring an Interior Designer in Islamabad or Rawalpindi? Here’s What to Ask First](https://www.wallnfloor.com/blog-best-interior-designer-islamabad-rawalpindi.html)

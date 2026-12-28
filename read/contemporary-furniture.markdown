@@ -39,3 +39,23 @@ Ask for itemised furniture, finish, delivery, installation or assembly charges, 
 - [Sensor Profile Lights](https://www.wallnfloor.com/sensor-profile-lights.html)
 
 [Turnkey Products](https://www.wallnfloor.com/turnkey-products.html) · [Turnkey Services](https://www.wallnfloor.com/turnkey-interior-works.html) · [Request a quote](https://wa.me/923002444460?text=Hi%20Wall%20%26%20Floor%2C%20I%20would%20like%20a%20quotation%20for%20Contemporary%20Furniture.%20Please%20confirm%20available%20options%2C%20specifications%20and%20fitting%20charges.)
+
+## Product details to confirm
+
+- **Construction:** Frame, joinery, panels and support material specified by item.
+- **Finish and upholstery:** Approved fabric, veneer or surface sample and cleaning instructions.
+- **Dimensions:** Exact assembled width, depth, height and clearances.
+- **Delivery and assembly:** Access, assembly, installation, securing and protection requirements.
+- **Quotation unit:** Individual item or approved custom assembly with clear scope.
+
+## Where to consider it
+
+- Living-room seating
+- Bedroom and study furniture
+- Reception and lounge furnishings
+
+## Related design guides
+
+- [Bedroom, Villa and TV Lounge Ideas: Create Rooms That Feel Like Home](https://www.wallnfloor.com/blog-bedroom-villa-tv.html)
+- [Beautiful Interior Design Ideas That Work in Real Pakistani Homes](https://www.wallnfloor.com/blog-interior-trends.html)
+- [Planning a Complete Home or Office Interior: Where to Spend, Save and Start](https://www.wallnfloor.com/blog-office-complete-commercial.html)
