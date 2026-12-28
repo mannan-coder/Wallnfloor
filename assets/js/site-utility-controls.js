@@ -84,7 +84,7 @@ function init(){
     const section=document.createElement('div');section.className='wf-drawer-categories-static';
     const heading=document.createElement('h2');heading.className='wf-drawer-categories-title';heading.textContent='Categories';
     const grid=document.createElement('div');grid.className='wf-drawer-categories-grid';
-    for(const [name,href] of [['Wallpapers','wallpapers.html'],['Wall Panels','wall-panels.html'],['Wall Blinds','wall-blinds.html'],['Ceiling','ceiling.html'],['Moulding','moulding.html'],['Flooring','flooring.html'],['Motorized Curtains','motorized-curtains.html'],['Turnkey Interior','turnkey-interior-works.html']]){
+    for(const [name,href] of [['Wallpapers','wallpapers.html'],['Wall Panels','wall-panels.html'],['Wall Blinds','wall-blinds.html'],['Ceiling','ceiling.html'],['Moulding','moulding.html'],['Flooring','flooring.html'],['Motorized Curtains','motorized-curtains.html'],['Turnkey Services','turnkey-interior-works.html'],['Turnkey Products','turnkey-products.html']]){
      const link=document.createElement('a');link.href=href;link.textContent=name;grid.append(link);
     }
     section.append(heading,grid);quote.before(section);
