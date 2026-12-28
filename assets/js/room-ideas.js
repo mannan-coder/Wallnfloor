@@ -38,6 +38,8 @@
         const styleMatches = settings.style === "all" || card.dataset.style === settings.style;
         const hidden = !(roomMatches && budgetMatches && styleMatches);
         if (card.hidden !== hidden) card.hidden = hidden;
+        const section = card.closest(".wf-room-section");
+        if (section && section.hidden !== hidden) section.hidden = hidden;
         if (!hidden) n++;
       });
       const ordered = [...currentCards].sort((a,b) => {
@@ -48,8 +50,9 @@
       });
       // Do not mutate the React-rendered list again if already in the desired order.
       if (ordered.some((card,i) => card !== currentCards[i])) {
-        const parent = currentCards[0].parentElement;
-        ordered.forEach(card => parent.append(card));
+        const nodes = ordered.map(card => card.closest(".wf-room-section") || card);
+        const parent = nodes[0].parentElement;
+        nodes.forEach(node => parent.append(node));
       }
       currentFilters.forEach(a => {
         const on = a.dataset.roomFilter === settings.room;
