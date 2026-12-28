@@ -20,6 +20,14 @@ Manual controls may be adequate for accessible individual windows. Motorization 
 
 Vertical blinds can suit broad sliding doors if slats stack clear of the opening. Wooden slats can add warmth to an executive room but require material-specific humidity and cleaning checks. In hot sunny climates compare documented solar-control performance; exterior shading requires weather-rated equipment. See the [office and outdoor blind guide](blog-office-outdoor-wooden.html). For every format check handles, mounting support and safe controls.
 
+## Compare daylight, glare and privacy before choosing fabric
+
+For screen fabrics, openness describes the proportion of open area in the weave; it is not the same as visible light transmission or solar heat gain. Two fabrics with the same openness can perform differently because of colour and construction. Request the actual fabric data and test a sample against the existing glazing.
+
+For example, a reception facing a busy street may need privacy after sunset, while a workstation needs glare control during daylight. Test both conditions: a screen that preserves an outward view during the day may reveal the interior when indoor lights are brighter than outside. For child-accessible areas, prefer cordless or appropriately designed inaccessible controls and follow the installation instructions.
+
+Compare the documented fabric and mechanism with your window schedule. Use the [office blinds collection](../office-blinds.html) and the [smart curtain guide](../blog-smart-motorized-curtains-home-automation.html) to coordinate shading and automation without assuming that different motors share a controller.
+
 ## Build a window schedule and compare actual costs
 
 Four 5 × 6 ft windows total 120 sq ft (about 11.15 m²). If a supplier applies a minimum charge per window, calculate it individually rather than on the combined area. Record opening dimensions at several points, mounting position, fabric, mechanism and fitting. Compare motor, wiring and hardware costs separately in your local currency. Use the [blinds calculator](blinds-calculator.html) for preliminary quantities.
