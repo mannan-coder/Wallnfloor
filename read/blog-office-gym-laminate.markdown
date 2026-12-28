@@ -22,6 +22,8 @@ A 4 × 5 m training room has 20 m² of floor. Allocating a 2 × 3 m lifting bay 
 
 A moisture-resistant plank does not repair a damp slab or prevent water entering every joint. Choose an assembly documented for expected exposure and cleaning chemicals, and address leaks first. Check slip requirements and transitions. For an entrance exposed to weather, consult the [outdoor flooring guide](blog-vinyl-pvc-outdoor.html) instead of assuming indoor flooring is suitable.
 
+For the illustrative 6 m² lifting bay, 500 × 500 mm rubber tiles each cover 0.25 m², giving a theoretical 24 tiles before cuts or spares. Confirm actual tile dimensions, edge treatment and equipment layout. Thickness alone does not establish impact protection or suitability for dropped weights; request tested performance for the intended activity and substrate. Heavy equipment and concentrated loads may require structural assessment. Agree cleaning products, transition details and replacement stock before accepting the installation.
+
 ## Compare installed cost and downtime by zone
 
 A 300 sq ft office and 180 sq ft gym need separate specifications. A provisional 10% allowance gives 330 and 198 sq ft before stock rounding. At a hypothetical 22 sq ft per office pack, 330 sq ft requires 15 packs; rubber tiles must be calculated using their own dimensions. Compare preparation, fitting, equipment moves, transitions and spare stock separately. Use the [flooring calculator](flooring-calculator.html) with local supplier rates. Agree reopening conditions and maintenance instructions before accepting the work.
