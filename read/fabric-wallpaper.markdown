@@ -32,13 +32,15 @@ Inspect adjoining samples and ask how seams, adhesive marks and fraying are mana
 
 ## Details to confirm in writing
 
-- Material · Cotton, Linen, Silk, Polyester blends on non-woven backing
+- Material · Confirm face fibre and backing separately
 
-- Thickness · 0.5 mm – 1.2 mm (varies by weave)
+- Thickness · Confirm actual thickness
 
-- Width · 90 cm – 137 cm (wider than standard wallpaper)
+- Width · Confirm usable roll width
 
 Check the backing, recommended adhesive and sensitivity to moisture or staining. Inspect a sample under side lighting, where seams and texture are more visible. Confirm whether the material can be spot cleaned before using it in a busy room.
+
+Textile appearance does not establish natural fibre content, acoustic performance or washability.
 
 ## Where to consider it
 
