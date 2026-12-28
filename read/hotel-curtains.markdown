@@ -34,11 +34,13 @@ Request documented fire performance where required, spare carriers, cleaning pro
 
 - Type · Commercial & Hospitality Hotel Drapery
 
-- Track Hardware · Commercial anodized aluminum dual-track + baton draw / motor
+- Track Hardware · Confirm track construction, load and operating method
 
-- Heading Style · Uniform S-Wave Ripple Fold or reinforced Pinch Pleat
+- Heading Style · Confirm heading and track compatibility
 
 Specify privacy, light control and ease of operation for each room type. Check the track fixing, lining and cleaning arrangements, and request relevant fire-performance documentation for commercial use. Approve a sample room before repeating the specification.
+
+Approve a sample room and request fire-performance documentation applicable to the selected fabric, lining and local building requirements.
 
 ## Where to consider it
 
