@@ -64,6 +64,17 @@ Choose a cleanable finish on a sound wall. Investigate condensation, leaking pip
 
 Check whether the specific system is approved for humidity, occasional splashes or direct water exposure. These are different conditions. Follow the documented joint, corner and penetration details, and keep the product away from heat sources unless the manufacturer explicitly permits the location.
 
+### Compare your wall finish options
+
+Choose by room requirements, not appearance aloneMaterial | When to consider it | What to verify
+PVC | Lightweight decorative cladding and wipeable finishes. | Joint quality, impact resistance and heat limits.
+WPC | Wood-look profiles and deeper decorative relief. | Composition, weight, fixing and moisture suitability.
+PS | Decorative moulded or fluted feature walls. | Impact resistance, heat limits and compatible adhesive.
+MDF | Painted or veneered joinery-style finishes in dry interiors. | Board grade, edge sealing and moisture exposure.
+Choose PVC when its documented performance matches the room and the installed cost suits your budget. Avoid using decorative cladding to conceal active damp, provide structural support or substitute for a required fire-rated or waterproofing system.
+
+<h3
+
 ### When to consider another material
 
 Decorative PVC is not a waterproofing assembly. If you need a different relief, resistance to impact or a particular wet-area system, compare the documented properties of [WPC panels](https://www.wallnfloor.com/wpc-panel.html) and other [wall panel materials](https://www.wallnfloor.com/wall-panels.html). Our [moisture suitability guide](https://www.wallnfloor.com/blog-waterproof-pvc-wpc-marble.html) explains the difference between a water-resistant face and a protected wall.
@@ -180,6 +191,30 @@ Indicative subtotal — Approximately PKR 12,500–17,900
 
 Additional costs — Trims, fixings, preparation, delivery and any taxes or other charges: confirm separately.
 
+### From sample to installation
+
+
+### 01. Select a sample
+
+Share your preferred finish and room photographs with Wall & Floor. Confirm the physical sample, available model and batch before committing.
+
+
+### 02. Confirm measurements
+
+Provide wall width, height, openings and project location in Islamabad or Rawalpindi. Ask whether a site survey is needed and whether it carries a charge.
+
+
+### 03. Approve the quotation
+
+Request a written breakdown of panels, trims, labour, preparation and delivery. Confirm service availability, lead time, payment terms and warranty before ordering.
+
+
+### 04. Arrange fitting
+
+Agree the installation date, access and responsibilities for wall preparation, electrical work and final inspection.
+
+<h3 class="pvc-guide-subheading" id="wf-detail-benefits"
+
 ### Your order checklist
 
 ### Product & finish
@@ -217,6 +252,20 @@ Use the substrate preparation, adhesive or mechanical support system specified f
 ### 5. Finish the edges and inspect
 
 Fit the compatible edge and corner trims and complete any required sealing. Check the wall in normal room lighting for alignment, damaged surfaces, uneven joints and unfinished edges. Confirm access to services and keep the written care and warranty instructions.
+
+### Accessories that complete the installation
+
+
+### End trims & corners
+
+End caps cover exposed cut edges; internal and external corner profiles finish changes in wall direction. Confirm matching colours and profile thickness before ordering.
+
+
+### Joining profiles & fixings
+
+Where required by the system, joining profiles connect panel runs. Adhesive, screws or support battens must suit both the selected panel and the substrate. Ask for quantities and costs separately in the quotation.
+
+<h3
 
 ### What to agree at handover
 
