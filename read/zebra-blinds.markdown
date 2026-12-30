@@ -6,6 +6,14 @@ Explore alternating-band zebra blinds for adjustable daylight. Compare fabric, o
 
 Two overlapping bands let you change the view without lifting the whole blind. Try the fabric with the lights on after dark.
 
+## Product specifications and market pricing
+
+- Construction: Two moving layers of striped fabric
+- Finish: Alternating sheer and opaque bands
+- Measurement: Check stripe alignment and cassette clearance
+- Published reference: PKR 380–530 per sq.ft., checked 30 December 2026. Independent supplier rates, not a Wall & Floor quotation.
+- Sources: https://decorita.pk/window-blinds/ and https://vectorsnscalars.com/products/blinds
+
 ## Choosing zebra blinds
 
 A zebra blind moves two layers of striped cloth past each other. When the translucent bands align, daylight and a view pass through. Overlapping the opaque bands improves privacy, but the fabric grade, side gaps and alignment still affect the result.
