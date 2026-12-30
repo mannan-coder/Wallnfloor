@@ -26,6 +26,7 @@ root_files=set(pages)|{'rss.xml', 'feeds/blog.xml', 'feeds/products.xml', 'feeds
 root_files.add('room-planner.html')
 root_files |= {'interior-ideas.html','idea-warm-modern-living-room.html','idea-minimalist-bedroom.html','idea-rental-home-office.html'}
 root_files|={p.name for p in ROOT.glob('google*.html')}
+root_files.add('pinterest-4128b.html')
 files={ROOT/p for p in root_files}
 # Public Markdown representations and MCP discovery endpoints are part of the release.
 files.update(p for p in (ROOT/'read').glob('*.markdown') if p.is_file())
