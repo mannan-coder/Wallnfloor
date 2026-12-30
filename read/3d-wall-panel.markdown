@@ -6,11 +6,11 @@ Create depth with sculpted wall panel patterns. Consider lighting, profile dimen
 
 Judge a relief panel from both ends of the room. A shallow pattern can cast strong shadows under side lighting.
 
-## Choosing 3D wall panels
+## Understanding 3D Wall Panels
 
 Gypsum, plant fibre and formed PVC reliefs differ in weight, finish and moisture tolerance. Ask to see four tiles together. A small alignment error is easiest to spot where their raised lines meet.
 
-## Questions about 3D Wall Panels
+### Questions about 3D Wall Panels
 
 - Do four relief corners meet neatly?
 
@@ -18,19 +18,17 @@ Gypsum, plant fibre and formed PVC reliefs differ in weight, finish and moisture
 
 - Can a damaged tile be matched and replaced?
 
-## Planning for 3D Wall Panels
-
-A 3 × 2.5 m wall fits a nominal grid of six by five 500 mm tiles. That is 30 pieces before cuts. Moving the grid by half a tile may improve symmetry around a doorway but creates more cut edges.
-
-Record your measurements · Buyer’s Guide
-
-## Test the relief under actual lighting
+### Test the relief under actual lighting
 
 Three-dimensional panels can produce strong shadows and visible joins under grazing light. A flat marble-look sheet may be easier to clean in a narrow passage.
 
 For a hypothetical 12 sq.m wall and 0.25 sq.m usable panel coverage, the theoretical minimum is 48 panels before cuts. Dry-lay a sample group and check pattern alignment, socket clearance and edge finishing.
 
-## Details to confirm in writing
+## Room suitability
+
+
+
+## Materials, dimensions & specifications
 
 - Material · Confirm panel composition
 
@@ -44,23 +42,7 @@ Inspect the relief depth and repeat pattern under lighting similar to the intend
 
 A 500 mm square tile covers a nominal 0.25 square metre before joints and cuts. Do not assume all relief panels accept the same paint or adhesive.
 
-## Where to consider it
-
-## 3D Wall Panels fitting checks
-
-- Test the light angle on two adjoining modules.
-
-- Check the fixing and joint finish for the selected relief material and wall.
-
-- Approve the first complete pattern repeat before the fitter closes the perimeter.
-
-## Looking after the finish
-
-- Use a soft brush in recessed shapes.
-
-- Retain one matching module for local impact damage.
-
-## Design inspiration
+## Choosing the finish & design
 
 Illustrative images. Look at the shadow where four relief tiles meet under a side light.
 
@@ -70,19 +52,45 @@ Relief tile layout
 
 Warm backlit marble-look wall with vertical wood-look borders and a television
 
-## Plan your selection
+## Pricing, quantity & order planning
+
+### Planning for 3D Wall Panels
+
+A 3 × 2.5 m wall fits a nominal grid of six by five 500 mm tiles. That is 30 pieces before cuts. Moving the grid by half a tile may improve symmetry around a doorway but creates more cut edges.
+
+Record your measurements · Buyer’s Guide
+
+### Published market pricing examples
+
+PKR 160–250 / sq ft. Example rigid embossed PVC supply rates; foam, MDF and gypsum are priced separately. Rates are supply references only, checked 30 December 2026, and not a Wall & Floor quotation. Compare actual usable dimensions, quantity, installation and delivery.
+
+### Plan your selection
 
 Lay out whole tiles from the centre. A cut through the raised motif can leave an awkward edge.
 
-### wall panel quantity & cost calculator
+#### wall panel quantity & cost calculator
 
-### PVC, WPC, PS and PU Wall Panels: Which Material Makes Sense for Your Home?
+#### PVC, WPC, PS and PU Wall Panels: Which Material Makes Sense for Your Home?
 
-### Discuss samples and installation in Islamabad or Rawalpindi
+#### Discuss samples and installation in Islamabad or Rawalpindi
 
-## Use relief where shadows enhance the room
+### Use relief where shadows enhance the room
 
 A large reception can accommodate a stronger relief pattern, while a compact bedroom may benefit from a shallow accent behind the headboard. In a TV lounge, test reflections and shadows from the seating position. Avoid deep profiles in narrow circulation routes if they obstruct use or complicate cleaning. Request the actual material, fire documentation and fixing instructions; decorative relief does not establish acoustic performance. Read the [related design and buying guide](blog-tv-fluted-pu-panels.html) for further planning.
+
+## Installation & surface preparation
+
+- Test the light angle on two adjoining modules.
+
+- Check the fixing and joint finish for the selected relief material and wall.
+
+- Approve the first complete pattern repeat before the fitter closes the perimeter.
+
+## Care & maintenance
+
+- Use a soft brush in recessed shapes.
+
+- Retain one matching module for local impact damage.
 
 ## Frequently asked questions
 
@@ -93,6 +101,22 @@ Find and fix the source first. Gypsum and plant-fibre finishes in particular nee
 ### Can it be repainted?
 
 Check whether the face is paintable and test a spare tile. Excess coating can soften fine detail.
+
+### How do I avoid mismatched patterns?
+
+Dry-lay several modules in their intended orientation. For continuous patterns, keep internal joining edges intact and trim the perimeter.
+
+### Are all 3D panels made from the same material?
+
+No. Relief panels may use different substrates, including polymers, gypsum and fibre. Confirm the selected substrate before choosing adhesive or paint.
+
+### Will joints disappear after installation?
+
+Not necessarily. Some designs intentionally show seams; others require an approved filling and finishing system.
+
+### How does lighting affect the relief?
+
+Side lighting emphasizes shadows and surface depth. Inspect a sample under the intended lighting before ordering.
 
 ## Related design guides
 
