@@ -6,11 +6,15 @@ Explore timber and wood-effect wall finishes for warm interiors. Compare constru
 
 Wood veneer, slats on felt and wood-look WPC can have similar colours but very different edges and moisture limits.
 
-## Choosing wooden wall panels
+## Understanding Wooden Wall Panels
 
 Ask for a cut piece showing the face, core and backing. A veneered MDF slat exposes a different material when cut. Plan the return at the end of the wall before ordering a dark stain that will make every pale cut visible.
 
-## Questions about Wooden Wall Panels
+### Understand the construction
+
+Distinguish solid timber, veneer over MDF or plywood, and printed wood-look composites. They differ in movement, repair options, finish and sensitivity to moisture. A felt-backed slat product is another construction, not necessarily solid wood.
+
+### Questions about Wooden Wall Panels
 
 - Is the face real veneer or a wood print?
 
@@ -18,21 +22,17 @@ Ask for a cut piece showing the face, core and backing. A veneered MDF slat expo
 
 - What sits behind the slats?
 
-## Approve the grain across a door
-
-On a 3 m wide study wall, five modules of 600 mm cover the nominal width. Check the effective overlap and an out-of-square corner first. The last slat should meet a deliberate return rather than leave a narrow exposed backing strip.
-
-Set out veneer sheets in their intended order and mark the door leaf on the layout. If the grain must continue over the door, include the frame and reveal widths. Keep a photo of the approved sequence with the cutting list.
-
-Record your measurements · Buyer’s Guide
-
-## Choose between real timber and wood-look finishes
+### Choose between real timber and wood-look finishes
 
 Natural timber may vary in grain and respond to humidity; engineered wood-look products can have more consistent patterns. Compare WPC panels where a composite finish is appropriate.
 
 Ask whether the quote covers solid wood, veneer or printed finish. Check the substrate, acclimatization requirements, expansion gaps and finishing costs, particularly where seasonal humidity changes.
 
-## Details to confirm in writing
+## Room suitability
+
+
+
+## Materials, dimensions & specifications
 
 - Surface Finish · Matte natural oil/PU lacquer or textured embossed woodgrain film
 
@@ -46,23 +46,7 @@ Compare veneer, solid timber and wood-look panels using physical samples, includ
 
 Decorative timber or wood-look cladding is not a structural mounting surface. Check heat clearances and electrical access.
 
-## Where to consider it
-
-## Wooden Wall Panels fitting checks
-
-- Record the wall moisture condition and the edge visible from the entrance.
-
-- Lay out the grain across adjacent panels and specify matching trim for cut ends.
-
-- Have the installer select fixings for the actual backing. Check corners and openings before handover.
-
-## Looking after the finish
-
-- Lift dust out of the grooves with a soft brush.
-
-- Protect exposed veneer edges from moisture and use the finish maker’s recommended treatment.
-
-## Design inspiration
+## Choosing the finish & design
 
 Illustrative images. Follow the grain across cabinet doors and adjoining fixed panels.
 
@@ -72,19 +56,55 @@ Five nominal modules
 
 Dark vertical flutes with a floating media console and concealed lighting
 
-## Plan your selection
+### Inspect samples before choosing
+
+Approve grain direction, acceptable shade variation and end treatment using full-size samples. Real veneer may change naturally with light exposure; avoid assuming all pieces match perfectly.
+
+## Pricing, quantity & order planning
+
+### Approve the grain across a door
+
+On a 3 m wide study wall, five modules of 600 mm cover the nominal width. Check the effective overlap and an out-of-square corner first. The last slat should meet a deliberate return rather than leave a narrow exposed backing strip.
+
+Set out veneer sheets in their intended order and mark the door leaf on the layout. If the grain must continue over the door, include the frame and reveal widths. Keep a photo of the approved sequence with the cutting list.
+
+Record your measurements · Buyer’s Guide
+
+### Pricing and quotation checks
+
+Compare solid timber by species, thickness and finish; veneer panels by substrate and usable area; felt-backed slats by panel cover and backing. A hypothetical PKR 5,000 panel covering 15 sq ft costs about PKR 333 per nominal sq ft before cuts. This is an arithmetic example only, not a market quotation.
+
+### Plan your selection
 
 Approve a numbered sheet layout before cutting a continuous grain feature.
 
-### wall panel quantity & cost calculator
+#### wall panel quantity & cost calculator
 
-### PVC, WPC, PS and PU Wall Panels: Which Material Makes Sense for Your Home?
+#### PVC, WPC, PS and PU Wall Panels: Which Material Makes Sense for Your Home?
 
-### Discuss samples and installation in Islamabad or Rawalpindi
+#### Discuss samples and installation in Islamabad or Rawalpindi
 
-## Choose timber character without overlooking the core
+### Choose timber character without overlooking the core
 
 In a formal drawing room, natural veneer can provide grain variation and a warm focal point. In a busy family lounge, compare a documented cleanable wood-look finish instead. Ask whether the face is timber, veneer or printed film and how exposed edges are finished. Keep spare matching pieces for repairs. Avoid covering active dampness; compare installed costs including backing, trims and preparation. Read the [related design and buying guide](blog-wooden-ps-charcoal-panels.html) for further planning.
+
+## Installation & surface preparation
+
+- Record the wall moisture condition and the edge visible from the entrance.
+
+- Lay out the grain across adjacent panels and specify matching trim for cut ends.
+
+- Have the installer select fixings for the actual backing. Check corners and openings before handover.
+
+### Model-specific fitting checks
+
+For felt-backed slats, secure any loose slat ends after cutting and follow the maker's specified mounting method. Keep the joint pitch consistent; fix brackets and shelves into suitable structural backing rather than decorative slats.
+
+## Care & maintenance
+
+- Lift dust out of the grooves with a soft brush.
+
+- Protect exposed veneer edges from moisture and use the finish maker’s recommended treatment.
 
 ## Frequently asked questions
 
@@ -95,6 +115,14 @@ Treat veneered MDF as a dry-room finish unless explicitly rated otherwise. Check
 ### Will felt-backed slats stop neighbour noise?
 
 A surface treatment can affect room reflections. Sound transmission through a partition requires a different assessment.
+
+### Can veneer be sanded like solid timber?
+
+Only if the manufacturer permits it. Thin veneer or decorative film can be permanently damaged by sanding.
+
+### Will felt backing soundproof a room?
+
+It may help reduce reflected sound in a tested assembly, but blocking sound transmission requires a different wall design.
 
 ## Related design guides
 
