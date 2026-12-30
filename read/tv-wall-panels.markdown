@@ -6,11 +6,15 @@ Plan fluted, stone-look or wood-effect media walls. Coordinate screen support, c
 
 Set the screen, bracket and access openings on a drawing before choosing the decorative surround.
 
-## Choosing TV wall panels
+## Understanding TV Wall Panels
 
 A media wall combines finishes with equipment that may change. Record the actual television body width and each connector position. The bracket needs independent support for its load. Leave ventilation and access according to the equipment instructions.
 
-## Questions about TV Wall Panels
+### Understand the construction
+
+A television feature wall is a design assembly rather than a single material. The cladding, mounting structure, lighting, cable route and removable access points should be planned together.
+
+### Questions about TV Wall Panels
 
 - Where does the screen bracket carry its load?
 
@@ -18,19 +22,17 @@ A media wall combines finishes with equipment that may change. Record the actual
 
 - Will the console doors clear the lower trim?
 
-## Planning for TV Wall Panels
-
-On a 3.6 m wall with a 2.0 m central slab, two equal fluted side bays are 800 mm each before trims. Lay out those bays with the actual profile width and check that the console does not block the service opening.
-
-Record your measurements · Buyer’s Guide
-
-## Plan service access before finishing the TV wall
+### Plan service access before finishing the TV wall
 
 A fluted finish creates shadows while flat sheets offer a quieter background. Neither decorative finish should be assumed to support a television bracket.
 
 Mark the bracket, cable routes, sockets and ventilation before ordering. Request separate costs for structural backing, removable access panels, electrical work and decorative cladding.
 
-## Details to confirm in writing
+## Room suitability
+
+
+
+## Materials, dimensions & specifications
 
 - Material Combo · Select compatible decorative finishes
 
@@ -44,23 +46,7 @@ Locate the structural television fixing, cable routes and ventilation before ins
 
 The television bracket must be fixed to suitable structural support, not decorative cladding alone. Confirm ventilation and equipment clearances.
 
-## Where to consider it
-
-## TV Wall Panels fitting checks
-
-- Mark the seated view and try a screen outline with removable tape.
-
-- Have qualified trades coordinate support, outlets and accessible cable routes before covering the wall.
-
-- Test every input and demonstrate how to replace a cable with the panels in place.
-
-## Looking after the finish
-
-- Keep equipment openings clear of dust.
-
-- Photograph concealed routes before closure and save the drawing for future changes.
-
-## Design inspiration
+## Choosing the finish & design
 
 Illustrative images. Look for a removable route to cables behind the screen.
 
@@ -70,19 +56,53 @@ Centred media wall
 
 Marble-effect feature wall framed with dark vertical profiles and warm lighting
 
-## Plan your selection
+### Inspect samples before choosing
+
+Mark the TV outline and bracket centre on the unfinished wall. Decide where the panel joints, console and socket plate sit so they do not collide with the mounting arrangement.
+
+## Pricing, quantity & order planning
+
+### Planning for TV Wall Panels
+
+On a 3.6 m wall with a 2.0 m central slab, two equal fluted side bays are 800 mm each before trims. Lay out those bays with the actual profile width and check that the console does not block the service opening.
+
+Record your measurements · Buyer’s Guide
+
+### Pricing and quotation checks
+
+Separate the panel quantities by material and quote the framework, bracket backing, electrical work, lighting, access panels, edge finishes and fitting separately. A single per-square-foot rate can hide a large difference in project scope; request an itemised drawing and quote.
+
+### Plan your selection
 
 Locate the mounting support and cable exits before deciding where panel joints will fall.
 
-### wall panel quantity & cost calculator
+#### wall panel quantity & cost calculator
 
-### PVC, WPC, PS and PU Wall Panels: Which Material Makes Sense for Your Home?
+#### PVC, WPC, PS and PU Wall Panels: Which Material Makes Sense for Your Home?
 
-### Discuss samples and installation in Islamabad or Rawalpindi
+#### Discuss samples and installation in Islamabad or Rawalpindi
 
-## Design around the screen and equipment
+### Design around the screen and equipment
 
 For a compact lounge, a matte central field and narrow fluted accents can frame the screen without crowding it. In a larger room, coordinate the panel widths with the console and seating axis. Provide independent structural support for the screen, ventilation and accessible cable routes. For a 3.6 m wall with a 2 m centre, each side field is 800 mm wide; calculate each finish separately. Read the [related design and buying guide](blog-tv-fluted-pu-panels.html) for further planning.
+
+## Installation & surface preparation
+
+- Mark the seated view and try a screen outline with removable tape.
+
+- Have qualified trades coordinate support, outlets and accessible cable routes before covering the wall.
+
+- Test every input and demonstrate how to replace a cable with the panels in place.
+
+### Model-specific fitting checks
+
+Use the mount and television maker's specified fasteners, load capacity and ventilation clearances. A competent installer should verify the substrate and cable route; never rely on decorative panels alone to carry a television.
+
+## Care & maintenance
+
+- Keep equipment openings clear of dust.
+
+- Photograph concealed routes before closure and save the drawing for future changes.
 
 ## Frequently asked questions
 
@@ -93,6 +113,14 @@ Use a support solution specified for the screen and structural background. Decor
 ### How wide should the centre panel be?
 
 Work from the screen body, planned upgrade size and margins. The diagonal size alone does not give the required width.
+
+### Should cable connections be permanently concealed?
+
+No. Plan accessible connections and follow the equipment and electrical installation requirements so that cables can be serviced safely.
+
+### Can LED strips sit directly against any panel?
+
+Check heat limits, ventilation and the lighting manufacturer's mounting guidance; use suitable channels and accessible drivers where required.
 
 ## Related design guides
 
