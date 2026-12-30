@@ -250,3 +250,45 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+/* Product thumbnail controller: delegated to survive React/template remounts. */
+(function () {
+  "use strict";
+  if (window.__wfProductThumbnailController) return;
+  window.__wfProductThumbnailController = true;
+  document.addEventListener('click', function (event) {
+    const button = event.target instanceof Element && event.target.closest('.wf-floor-thumbs button[data-preview-src], .pdp-gallery-controls button[data-photo], .pdp-gallery-controls button[data-preview-src]');
+    if (!button) return;
+    const root = button.closest('#pdp-product-details');
+    if (!root) return;
+    const group = button.closest('.wf-floor-thumbs, .pdp-gallery-controls');
+    const photo = root.querySelector(group.classList.contains('wf-floor-thumbs') ? '.wf-floor-preview img' : '#pdp-stage img');
+    const source = button.dataset.previewSrc || button.dataset.photo;
+    if (!photo || !source) return;
+    // Preserve dedicated finish controllers (including PVC colour selectors).
+    // Apply after their synchronous handlers, using the currently mounted DOM.
+    const update = function () {
+      if (!button.isConnected || !photo.isConnected) return;
+      const picture = photo.closest('picture');
+      if (picture) picture.querySelectorAll('source').forEach(function (node) { node.removeAttribute('srcset'); node.removeAttribute('sizes'); });
+      photo.removeAttribute('srcset');
+      photo.removeAttribute('sizes');
+      photo.src = source;
+      photo.alt = button.dataset.previewAlt || button.dataset.finish || button.querySelector('img')?.alt || button.getAttribute('aria-label') || photo.alt;
+      photo.hidden = false;
+      const profile = root.querySelector('#pdp-profile');
+      if (profile) profile.hidden = true;
+      group.querySelectorAll('button[aria-pressed]').forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
+      const caption = root.querySelector('#pdp-gallery-caption');
+      if (caption && !button.dataset.finish && button.dataset.index !== undefined) {
+        const label = button.getAttribute('aria-label');
+        if (label) caption.textContent = label.replace(/^View /, '') + ' — illustrative sample';
+      } else if (caption && button.dataset.finish) {
+        caption.textContent = button.dataset.finish + ' — representative finish';
+      }
+    };
+    // Capture observes the click even if a page-specific handler stops propagation.
+    // A microtask runs after the original click handlers without blocking them.
+    queueMicrotask(update);
+  }, true);
+})();
