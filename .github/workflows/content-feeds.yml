@@ -1,0 +1,39 @@
+name: Content distribution feeds
+on:
+  push:
+    branches: ['improvements/faq-recovery-completion-20261226']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  feeds:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/generate_pinterest_rss.py
+      - name: Verify feed coverage and package
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from zipfile import ZipFile
+          paths = ['rss.xml', 'feeds/blog.xml', 'feeds/products.xml', 'feeds/room-ideas.xml']
+          sets = []
+          for path in paths:
+              items = ET.parse(path).findall('./channel/item')
+              urls = [i.findtext('link') for i in items]
+              assert items and len(urls) == len(set(urls)), path
+              assert all(i.findtext('title') and i.findtext('description') and i.findtext('guid') == i.findtext('link') for i in items), path
+              sets.append(set(urls))
+          assert sets[0] == set.union(*sets[1:])
+          with ZipFile('WallnFloor-RSS.zip', 'w') as z:
+              for path in paths:
+                  z.write(path)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WallnFloor-RSS
+          path: WallnFloor-RSS.zip
+          if-no-files-found: error
