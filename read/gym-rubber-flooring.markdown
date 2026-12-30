@@ -6,6 +6,35 @@ Plan rubber floor zones for exercise spaces. Check product impact suitability, e
 
 A treadmill and a deadlift platform put very different demands on the same room. Price the two zones separately.
 
+## Product details and published market reference
+
+Rubber tiles and rolls for exercise floors, specified separately for cardio, circulation and lifting zones. Use a documented impact-rated assembly where weights may be dropped.
+
+- **Material:** Rubber; confirm exact SBR/EPDM composition
+- **Reference tile:** 20 × 20 in (2.78 sq ft nominal coverage)
+- **Reference thickness:** 16 mm listed tile; other models 15, 18 or 20 mm
+- **Edges:** Interlocking or other approved joint type
+- **Performance:** Request impact, emissions and load suitability documentation
+- **Base:** Check flatness, structural loads and vibration requirements
+
+### Colours and finishes
+
+Compare dark rubber, coloured flecks and contrasting training-zone edges. Use a sample to check texture and cleaning before buying.
+
+### Measurement and quantity example
+
+A 10 × 10 ft rectangular zone using nominal 20 × 20 in tiles fits six tiles in each direction: 36 tiles. Add spares as agreed; a mixed-thickness layout needs separate quantities and transitions.
+
+### Published market reference
+
+**PKR 1,850 / tile**
+
+A Pakistan supplier lists a 16 mm, 20 × 20 in tile at PKR 1,850 (approximately PKR 666 / sq ft). Other 20 × 20 in variants list PKR 2,500–3,200 per piece. These are specific retail examples, not an installed rate.
+
+Reference checked 30 December 2026. Third-party market information, not a Wall & Floor offer. Confirm current supplier price, quantity, stock, installation, accessories, taxes and delivery in writing.
+
+Sources: [Life Fitness PK 16 mm tile listing](https://lifefitnesspk.com/product/gym-rubber-tiles/); [Life Fitness PK size options](https://lifefitnesspk.com/product/gym-rubber-tiles-2/).
+
 ## Choosing gym / rubber flooring
 
 List the equipment, its support points and whether weights will be dropped. A rubber surface can protect a finish, but it cannot establish what the slab will carry or how much vibration the room below will receive. Have those conditions reviewed before placing a heavy lifting area upstairs.

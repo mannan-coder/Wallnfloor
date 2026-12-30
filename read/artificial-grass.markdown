@@ -6,6 +6,35 @@ Explore artificial turf for terraces, gardens and balconies. Compare backing, dr
 
 A terrace lawn needs somewhere for rainwater to go. Start at the drain and work back to the balcony door.
 
+## Product details and published market reference
+
+Landscape turf for balconies, terraces and garden seating. Compare backing drainage, pile construction and layout before choosing colour or height.
+
+- **Material:** Synthetic landscape turf; confirm yarn composition
+- **Reference pile:** 25–30 mm residential examples
+- **Backing:** Check drainage performance and compatible base
+- **Stock format:** Rolls; confirm usable width and cut length
+- **Appearance:** Pile density, shade variation and grain direction
+- **Fitting:** Seam layout, edge fixing and drain access
+
+### Colours and finishes
+
+Compare olive, natural green and mixed-tone yarns. Check density and pile direction in daylight. Decorative turf is not automatically suitable for sports or impact-rated applications.
+
+### Measurement and quantity example
+
+A 3 × 5 m terrace has 15 m² net. Cutting a 4 m-wide roll to 5 m uses 20 m² (about 215 sq ft). Plan the 1 m-wide offcut and keep the pile direction consistent.
+
+### Published market reference
+
+**PKR 180–250 / sq ft**
+
+Published retail guide range for 25–30 mm residential landscape turf. A separate Pakistani listing shows a 30 mm product at PKR 215 / sq ft. Quote actual roll cuts, backing preparation, seam finishing and fitting separately.
+
+Reference checked 30 December 2026. Third-party market information, not a Wall & Floor offer. Confirm current supplier price, quantity, stock, installation, accessories, taxes and delivery in writing.
+
+Sources: [Home and Garden artificial grass price guide](https://homeandgarden.pk/artificial-grass-price-pakistan/); [JFHomes 30 mm turf listing](https://jfhomes.pk/product/artificial-grass-30mm/).
+
 ## Choosing artificial grass
 
 Lift a sample and look at the backing. Perforations let water pass through the turf, but any dip beneath it can still hold water. On a roof, ask the building manager about permitted fixings, loads and access to inspection points before agreeing to a layout.

@@ -6,6 +6,35 @@ Compare floor surfaces for reception areas, workstations and meeting rooms. Chec
 
 A reception desk, a bank of rolling chairs and a pantry rarely wear a floor in the same way.
 
+## Product details and published market reference
+
+Select carpet tiles, SPC or suitable commercial vinyl by workplace zone rather than one universal office-floor specification. Plan maintenance and phased installation around occupied desks.
+
+- **Modular option:** Carpet tiles; reference 50 × 50 cm format
+- **Hard surface:** Commercial-suitable SPC or vinyl; verify use classification
+- **Chairs:** Obtain castor suitability for the chosen product
+- **Entrance:** Specify grit-control matting and suitable transition
+- **Access:** Keep floor boxes and removable panels accessible
+- **Fitting:** Agree downtime, furniture movement and patch repair
+
+### Colours and finishes
+
+Use low-contrast carpet tiles in desk areas for flexible replacement and documented hard flooring in reception or other appropriate zones. Approve colours under office lighting.
+
+### Measurement and quantity example
+
+For a 1,000 sq ft workplace, price 200 sq ft of reception, 100 sq ft of pantry and 700 sq ft of desk area separately. Add each product’s cut allowance and pack rounding independently.
+
+### Published market reference
+
+**PKR 320 / sq ft**
+
+A listed Karachi carpet-tile collection is PKR 320 / sq ft. For a separate material comparison, an Islamabad-oriented supplier lists SPC from PKR 330 / sq ft. Confirm commercial rating and fitting cost for each zone; neither listing establishes suitability for all offices.
+
+Reference checked 30 December 2026. Third-party market information, not a Wall & Floor offer. Confirm current supplier price, quantity, stock, installation, accessories, taxes and delivery in writing.
+
+Sources: [Surfaces carpet tiles](https://surfacescarpets.com/products/boutique-carpet-tiles?variant=44433866620979); [Interior Solutions Islamabad flooring listings](https://interiorsolutions.pk/vinyl-flooring/islamabad).
+
 ## Choosing office flooring
 
 Walk the office at opening time. Mark the entrance grit line, the turn at the printer and where chairs roll back. Check the castor rating for the proposed product and decide whether individual damaged areas can be replaced without moving a full row of desks.

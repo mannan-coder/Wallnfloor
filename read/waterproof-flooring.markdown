@@ -6,6 +6,35 @@ Compare flooring products for moisture exposure. Review documented installation 
 
 A water-resistant plank can still leave water beneath the floor. Choose the system according to where the water comes from.
 
+## Product details and published market reference
+
+Choose a floor system for occasional spills, damp substrates or a designated wet area. Water resistance of an individual board is different from waterproofing of the entire floor assembly.
+
+- **Options:** SPC, sheet vinyl or other documented moisture-suitable system
+- **Reference SPC:** 4 mm basic; 5 mm standard sample specification
+- **Reference sheet:** 1–2 mm supplier example; check exact product
+- **Joints:** Verify whether seams, edges or a sealed system are specified
+- **Subfloor:** Investigate leaks and check allowable moisture before fitting
+- **Warranty:** Ask for written spill, flooding and wet-area exclusions
+
+### Colours and finishes
+
+Wood-look rigid planks and sheet vinyl offer different joint patterns. Choose a wet-area system only if its documentation covers the proposed exposure and complete installation.
+
+### Measurement and quantity example
+
+A 12 × 10 ft kitchen is 120 sq ft. An illustrative 10% allowance gives 132 sq ft before pack rounding; also price thresholds and any specified seam or perimeter work. Repair moisture sources before fitting.
+
+### Published market reference
+
+**From PKR 165 / sq ft**
+
+Published Islamabad shop starting prices: sheet vinyl PKR 165 / sq ft, SPC plank PKR 330 / sq ft. These refer to different products, not a certified wet-room system; request a system-specific quote and written exposure limits.
+
+Reference checked 30 December 2026. Third-party market information, not a Wall & Floor offer. Confirm current supplier price, quantity, stock, installation, accessories, taxes and delivery in writing.
+
+Sources: [Interior Solutions Islamabad vinyl and SPC listings](https://interiorsolutions.pk/vinyl-flooring/islamabad).
+
 ## Choosing waterproof flooring
 
 An occasional kitchen spill, moisture rising from a ground floor and a shower wet area call for different checks. Ask which parts of the proposed assembly are covered, from the surface and joints to the edges, adhesive and substrate. Repair leaks before a new finish conceals the problem.

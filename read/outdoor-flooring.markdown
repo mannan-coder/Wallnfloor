@@ -6,6 +6,35 @@ Explore exterior surface options for terraces and balconies. Consider drainage, 
 
 Choose terrace decking around drainage, direct sun and the height available under the door.
 
+## Product details and published market reference
+
+Compare outdoor-rated composite decking, treated timber and landscape turf around drainage, threshold height and actual weather exposure. They are different assemblies with different support and maintenance costs.
+
+- **Surface options:** Outdoor-rated WPC boards, treated wood or landscape turf
+- **Format:** Boards or modules; confirm installed dimensions
+- **Support:** Approved joist or tile base; product-specific spacing
+- **Drainage:** Open drainage routes and access to existing outlets
+- **Exposure:** Verify wet slip performance and outdoor UV/use rating
+- **Edging:** Confirm perimeter trims, movement clearance and door height
+
+### Colours and finishes
+
+Compare timber tones, textured finishes and turf as an alternative for seating zones. A sample outdoors reveals colour and texture more reliably than showroom lighting.
+
+### Measurement and quantity example
+
+A 12 × 10 ft terrace covers 120 sq ft. For actual 1 × 1 ft deck modules, an unobstructed rectangle needs 120 modules before cuts, edges and spares. Check installed coverage, drainage and door clearance.
+
+### Published market reference
+
+**PKR 300–600 / sq ft**
+
+Published real-wood deck/parquet tile material reference, before fitting; only products approved for outdoor exposure should be used on terraces. This is not a WPC rate. Request a separate WPC quote including supports, fasteners, edges and delivery.
+
+Reference checked 30 December 2026. Third-party market information, not a Wall & Floor offer. Confirm current supplier price, quantity, stock, installation, accessories, taxes and delivery in writing.
+
+Sources: [Finishes.pk wood tile price guide](https://finishes.pk/flooring/wooden-tiles-price-in-pakistan/).
+
 ## Choosing outdoor flooring
 
 A sample outdoors can feel quite different from one in an air-conditioned showroom. Compare surface temperature and texture in the part of the terrace you actually use. Ask for the specified support system, drainage paths and permitted exposure for each board or tile.

@@ -6,6 +6,35 @@ Explore carpet finishes for bedrooms and offices. Consider texture, traffic, cle
 
 Choose a carpet by how the room will be used, how it will be cleaned and where a visible join would bother you.
 
+## Product details and published market reference
+
+Compare fitted broadloom and modular carpet tiles for bedrooms, offices and prayer rooms. Choose the construction around traffic, maintenance and the seam layout.
+
+- **Format:** Broadloom roll or modular tiles
+- **Fibre:** Polypropylene, polyester, nylon or wool blends
+- **Reference tile:** 50 × 50 cm; about 2.69 sq ft per tile
+- **Pile & backing:** Request pile type, backing and traffic classification
+- **Fitting:** Roll width, seams, underlay and edge finish
+- **Maintenance:** Check cleaning method and replacement availability
+
+### Colours and finishes
+
+Compare loop pile for defined circulation routes and cut pile for a softer bedroom feel. Examine a larger sample for colour variation, seam visibility and pile direction.
+
+### Measurement and quantity example
+
+A 3.6 × 4.2 m room needs 15.12 m² net (about 163 sq ft). A 4 m-wide roll cut to 4.2 m uses 16.8 m² (about 181 sq ft) before trimming. Allow for repeats and seams.
+
+### Published market reference
+
+**PKR 100–250 / sq ft**
+
+Indicative standard synthetic carpet material; modular tiles are listed at PKR 120–400 / sq ft and heavier nylon or wool blends at PKR 250–500 / sq ft. One Karachi supplier lists a specific modular collection at PKR 320 / sq ft.
+
+Reference checked 30 December 2026. Third-party market information, not a Wall & Floor offer. Confirm current supplier price, quantity, stock, installation, accessories, taxes and delivery in writing.
+
+Sources: [Finishes.pk carpet price guide](https://finishes.pk/flooring/carpets-and-rugs/); [Surfaces carpet tile listing](https://surfacescarpets.com/products/boutique-carpet-tiles?variant=44433866620979).
+
 ## Choosing carpet flooring
 
 Broadloom can give a bedroom a quiet, uninterrupted surface. Carpet tiles let a busy reception replace a worn route without lifting the entire floor. Check the fibre, pile, backing and permitted cleaning process together. A soft sample tells you little about how a chair will roll across it.
