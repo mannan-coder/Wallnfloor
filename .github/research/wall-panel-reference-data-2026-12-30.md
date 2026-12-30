@@ -22,3 +22,16 @@ Internal editorial reference only. This is not a product page or a supplier endo
 ## Visual asset provenance
 
 All new sample collections are original generated illustrations (not supplier photographs, installed project evidence or verified SKUs). They show appearance and construction concepts only. The actual finish, core, scale, joint geometry, performance and local stock need physical or supplier verification. The 9 new images are 1200 × 800 WebP files. Approved PVC and WPC pages were preserved. Each new gallery has four selectable views, collection reset, an accessible caption, and a quote preference. Do not change finish labels or source images independently without validating the four quadrant order.
+
+## Gallery and guide correction — 30 December 2026
+
+The twelve newly updated galleries now use four separately composed illustrative finish photographs per product, generated as independent frames and exported to distinct WebP files. The collection image shows the four frames in reading order. None is a verified supplier SKU or installed customer project. Finish cards and thumbnail controls reference the same single-image destination. PVC and WPC were not modified.
+
+Additional technical references for editorial guidance (model-specific, not a certification of site inventory):
+
+- https://decoline.org/en/information/installation-of-3d-panels/ — differences between expressed and filled joints, first-panel alignment.
+- https://support.decorativeceilingtiles.net/installing-seamless-wall-panels — substrate preparation, pattern layout and polystyrene-compatible adhesive for relevant models.
+- https://blog.dmnewmaterials.ca/materials/pu-stone/pu-stone-installation-guide/ — orientation, substrate, cutting and joint finishing.
+- https://www.tritanbp.co.uk/pages/installation — PU-compatible fixing and sealant requirements.
+- https://thewoodwallpanelco.co.uk/wp-content/uploads/2023/08/Full-Install-Instructions.pdf — wood veneer batch variation and layout.
+- https://idas.au/wp-content/uploads/2024/08/Acoustic-Slatted-Panels-Install-Guide-1.pdf — mounting arrangement affects documented acoustic performance.

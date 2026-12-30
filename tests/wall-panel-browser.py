@@ -36,13 +36,29 @@ with sync_playwright() as p:
                     assert sample.ok, "Sample collection did not load"
                     controls = page.locator(".pdp-gallery-controls button[data-index]")
                     assert controls.count() == 5, "Gallery control count"
+                    sources = set()
                     for idx in range(1, 5):
                         controls.nth(idx).click()
                         assert controls.nth(idx).get_attribute("aria-pressed") == "true", "Finish selection failed"
+                        expected = f"assets/{slug}-finish-{idx}.webp"
+                        assert stage.get_attribute("src") == expected, "Main image did not change"
+                        assert stage.evaluate("(i) => i.decode().then(() => i.naturalWidth > 0)"), "Selected image did not load"
+                        sources.add(stage.get_attribute("src"))
+                        finish = page.locator(f'#pvc-finish-selector button[data-index="{idx-1}"]')
+                        assert finish.get_attribute("aria-pressed") == "true", "Swatch selection did not sync"
+                        finish.click()
+                        assert stage.get_attribute("src") == expected, "Swatch failed to select image"
+                    assert len(sources) == 4
                     controls.first.click()
                     assert controls.first.get_attribute("aria-pressed") == "true"
+                    assert stage.get_attribute("src") == f"assets/{slug}-sample-collection.webp"
                     planner = page.locator("#wf-inline-quantity, .wf-sheet-planner, .wf-final-planner").first
                     assert planner.is_visible(), "Quantity controls not rendered"
+                    output = planner.locator("output")
+                    before = output.inner_text()
+                    assert before.strip(), "Quantity output is blank"
+                    planner.locator("input").first.fill("9000")
+                    assert output.inner_text() != before, "Quantity output did not update"
                 else:
                     controls = page.locator("button[data-photo][data-finish]")
                     assert controls.count() >= 4, "Missing finish controls"

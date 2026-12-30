@@ -23,33 +23,34 @@ function scripts(html) {
 function calculator(html, kind, values) {
   const source = scripts(html).find(s=>s.includes(kind==='run' ? "const ids=['wf-run-wall'" : kind==='sheet' ? "querySelector('.wf-sheet-planner')" : "querySelector('.wf-final-planner')"));
   assert(source, 'calculator script exists');
-  const inputs = values.map((n)=>({value:String(n),validity:{valid:true},addEventListener(_,fn){this.change=fn;}}));
+  const inputs = values.map((n)=>({value:String(n),validity:{valid:true},closest:()=>true}));
   const output = {};
   const holder = {querySelectorAll:()=>inputs,querySelector:()=>output};
   const ids = {'wf-run-wall':inputs[0],'wf-run-width':inputs[1],'wf-run-spare':inputs[2],'wf-run-result':output};
-  vm.runInNewContext(source,{document:{querySelector:()=>holder,getElementById:id=>ids[id]},Number,Math});
+  let onInput; vm.runInNewContext(source,{document:{querySelector:()=>holder,getElementById:id=>ids[id],addEventListener(type,fn){if(type==='input')onInput=fn;}},window:{addEventListener(){}},Number,Math}); inputs.forEach(x=>x.change=()=>onInput({target:x}));
   return {output,inputs,set(v){v.forEach((n,i)=>{inputs[i].value=String(n);inputs[i].validity.valid=true;});inputs[0].change();}};
 }
-function gallery(html) {
-  const source=scripts(html).find(s=>s.includes("const stage=document.querySelector('#pdp-stage .wf-product-photo')"));
-  assert(source, 'sample-gallery script');
-  const mk=i=>({dataset:{index:String(i)},attrs:{},setAttribute(k,v){this.attrs[k]=v;},addEventListener(_,fn){this.click=fn;}});
-  const buttons=[4,0,1,2,3,0,1,2,3].map(mk);
-  const stage={style:{setProperty(k,v){this[k]=v;}},setAttribute(k,v){this[k]=v;}};
-  const caption={},quote={};
-  vm.runInNewContext(source,{document:{querySelector:()=>stage,getElementById:id=>id==='pdp-gallery-caption'?caption:quote,querySelectorAll:()=>buttons},Number,String,encodeURIComponent});
-  assert.equal(buttons[0].attrs['aria-pressed'],'true');
+function gallery(html,page) {
+  const source=scripts(html).find(s=>s.includes("getElementById('wf-product-image')"));
+  assert(source,'independent gallery script');
+  const mk=i=>({dataset:{index:String(i)},attrs:{},setAttribute(k,v){this.attrs[k]=v;},closest(){return this;}});
+  const buttons=[4,0,1,2,3,0,1,2,3].map(mk),photo={},caption={},quote={};
+  let click;
+  vm.runInNewContext(source,{document:{getElementById:id=>({'wf-product-image':photo,'pdp-gallery-caption':caption,'pvc-quote-link':quote})[id],querySelectorAll:()=>buttons,addEventListener(type,fn,capture){assert.equal(type,'click');assert.equal(capture,true);click=fn;}},Number,String,encodeURIComponent});
+  const select=b=>click({target:b,preventDefault(){},stopPropagation(){}});
   const selected=[];
   for(let i=1;i<=4;i++){
-    buttons[i].click();
+    select(buttons[i]);
     assert.equal(buttons[i].attrs['aria-pressed'],'true');
     assert.equal(buttons[i+4].attrs['aria-pressed'],'true');
     assert(decodeURIComponent(quote.href).includes('finish preference:'));
-    selected.push(caption.textContent.split(' · ')[0]);
+    assert.equal(photo.src,'assets/'+page+'-finish-'+i+'.webp');
+    selected.push(photo.src);
+    assert(html.includes('src="'+photo.src+'"'));
   }
   assert.equal(new Set(selected).size,4);
-  buttons[0].click();
-  assert.equal(stage.style['--sample-size'],'contain');
+  select(buttons[0]);
+  assert.equal(photo.src,'assets/'+page+'-sample-collection.webp');
   assert(!decodeURIComponent(quote.href).includes('finish preference:'));
 }
 for(const [page,[kind,values,expected]] of Object.entries(cases)){
@@ -64,7 +65,7 @@ for(const [page,[kind,values,expected]] of Object.entries(cases)){
   if(kind==='sheet'||page==='waterproof-panels'){c.set([1000,1000,100,100,10]);assert.match(c.output.textContent,/100 units(?: before spare)?; 110 including spare/);c.set([1000,1000,100,100,0]);assert.match(c.output.textContent,/100 units(?: before spare)?; 100 including spare/);}
   if(page==='tv-wall-panels'){c.set([1000,1200]);assert.match(c.output.textContent,/must not exceed/);}
   if(page==='classic-wall-frames'){assert(!html.includes('href="wall-panel-calculator.html">Calculate quantity'));assert(html.includes('href="moulding-calculator.html">Calculate quantity'));}
-  gallery(html);
+  gallery(html,page);
   const url='https://www.wallnfloor.com/assets/'+page+'-sample-collection.webp';
   assert(html.includes('property="og:image" content="'+url+'"'));
   assert(html.includes('name="twitter:image" content="'+url+'"'));
