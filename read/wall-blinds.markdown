@@ -52,19 +52,19 @@ Choose cordless operation where young children may be present. Ask to see how th
 
 ## Window Blind Specs & Indicative Prices (PKR)
 
-Compare the existing material specifications and indicative price ranges before estimating your project.
+Compare selected systems and published product references; exact materials and supply-and-fit costs depend on the selected specification.
 
 - Category Type · Material / Substrate · Specs / Thickness · Indicative Prices (PKR) · Ideal Application
 
-- Zebra Blinds · 100% Polyester Woven · 0.35mm · PKR 180 – 380 / sqft · Living Rooms, Lounges & Offices
+- Zebra Blinds · Confirm fabric composition · Confirm fabric thickness · PKR 380–530 / sq.ft. · Living Rooms, Lounges & Offices
 
-- Blackout Roller · 3-Ply PVC / Polyester · 0.45mm · PKR 160 – 320 / sqft · Bedrooms & Conference Rooms
+- Blackout Roller · Confirm backing and opacity · Confirm fabric thickness · PKR 250–290 / sq.ft. · Bedrooms & Conference Rooms
 
-- Wooden Venetian · Natural Basswood / Faux Wood · 50mm Slats · PKR 320 – 650 / sqft · Executive Offices & Libraries
+- Wooden Venetian · Natural Basswood / Faux Wood · Confirm slat width · PKR 480–670 / sq.ft. · Executive Offices & Libraries
 
-- Vertical Blinds · Polyester · 89mm / 127mm · PKR 120 – 240 / sqft · Large Glass Windows & Offices
+- Vertical Blinds · Polyester · Confirm louver width · PKR 220–290 / sq.ft. · Large Glass Windows & Offices
 
-At a sample rate of PKR 200 per sq ft a 5 by 4 ft shade costs PKR 4,000 before rounding, fitting and any motor. Check the billed size with the supplier. These rates are indicative. Confirm availability, tax and fitting in a dated quotation. Buyer’s Guide · Measuring · Guide standards
+At a sample rate of PKR 200 per sq ft a 5 by 4 ft shade costs PKR 4,000 before rounding, fitting and any motor. Check the billed size with the supplier. These are product-page market references or quote-only items, not fixed Wall & Floor offers. Check the exact model, dimensions, included materials, tax and installation in a dated quotation. Product details and references: [Zebra Blinds](https://www.wallnfloor.com/zebra-blinds.html) · [Blackout Blinds](https://www.wallnfloor.com/blackout-blinds.html) · [Wooden Blinds](https://www.wallnfloor.com/wooden-blinds.html) · [Vertical Blinds](https://www.wallnfloor.com/vertical-blinds.html). Buyer’s Guide · Measuring · Guide standards
 
 ## Window blinds applications
 

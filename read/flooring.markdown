@@ -56,17 +56,17 @@ Compare the complete assembly with the threshold, including levelling, adhesive 
 
 ## Flooring Material Specs & Indicative Prices (PKR)
 
-Compare the existing material specifications and indicative price ranges before estimating your project.
+Compare selected systems and published product references; exact materials and supply-and-fit costs depend on the selected specification.
 
 - Category Type · Material / Substrate · Specs / Thickness · Indicative Prices (PKR) · Ideal Application
 
-- SPC Rigid Core Floor · Stone plastic composite, pad varies · 4mm – 6.5mm · PKR 195 – 380 / sqft · Homes, Kitchens, Offices & Basements
+- SPC Rigid Core Floor · Stone plastic composite, pad varies · Confirm total thickness and wear layer · PKR 250–500 / sq.ft. · Homes, Kitchens, Offices & Basements
 
-- Laminate Wooden Floor · HDF High Density Fiberboard · 8mm – 12mm AC4 · PKR 150 – 290 / sqft · Bedrooms, Lounges & Executive Cabins
+- Laminate Wooden Floor · HDF High Density Fiberboard · Confirm thickness and abrasion class · PKR 255–395 / sq.ft. · Bedrooms, Lounges & Executive Cabins
 
-- Herringbone SPC · Rigid Stone Polymer Parquet · 5mm Click-Lock · PKR 240 – 450 / sqft · Luxury Drawing Rooms & Master Suites
+- Herringbone SPC · Rigid Stone Polymer Parquet · Confirm thickness and click system · Approx. PKR 360 / sq.ft. · Luxury Drawing Rooms & Master Suites
 
-Nine 22 sq ft packs at an illustrative PKR 250 per sq ft cost PKR 49,500 for material. Ask which area the installer bills for labour. These rates are indicative. Confirm availability, tax and fitting in a dated quotation. Buyer’s Guide · Measuring · Guide standards
+Nine 22 sq ft packs at an illustrative PKR 250 per sq ft cost PKR 49,500 for material. Ask which area the installer bills for labour. These are product-page market references or quote-only items, not fixed Wall & Floor offers. Check the exact model, dimensions, included materials, tax and installation in a dated quotation. Product details and references: [Spc Flooring](https://www.wallnfloor.com/spc-flooring.html) · [Laminate Flooring](https://www.wallnfloor.com/laminate-flooring.html) · [Herringbone Flooring](https://www.wallnfloor.com/herringbone-flooring.html). Buyer’s Guide · Measuring · Guide standards
 
 ## Flooring applications
 

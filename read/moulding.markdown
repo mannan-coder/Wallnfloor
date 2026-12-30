@@ -52,17 +52,17 @@ Look at a primed and painted corner sample in side light. Verify coatings for th
 
 ## Wall Moulding Specs & Indicative Prices (PKR)
 
-Compare the existing material specifications and indicative price ranges before estimating your project.
+Compare selected systems and published product references; exact materials and supply-and-fit costs depend on the selected specification.
 
 - Category Type · Material / Substrate · Specs / Thickness · Indicative Prices (PKR) · Ideal Application
 
-- PU Wall Moulding · High-Density Polyurethane · 15mm – 40mm Width · PKR 80 – 220 / rft · Drawing Rooms, Bedrooms & Hallways
+- PU Wall Moulding · High-Density Polyurethane · Confirm profile width · Quote by selected profile and length · Drawing Rooms, Bedrooms & Hallways
 
-- PU Skirting Boards · Polystyrene / PU · 75mm – 150mm Height · PKR 95 – 240 / rft · Floor Baseboards & Perimeter Protection
+- PU Skirting Boards · Polystyrene / PU · Confirm height and projection · Quote by selected skirting length · Floor Baseboards & Perimeter Protection
 
-- Gold Accent Trims · Anodized Aluminum / Stainless Steel · 6mm – 20mm T-Profile · PKR 140 – 350 / rft · Wall Panels & Marble Sheet Inlays
+- Gold Accent Trims · Anodized Aluminum / Stainless Steel · Confirm profile and stock length · PKR 1,650–1,950 / listed stainless T-profile option · Wall Panels & Marble Sheet Inlays
 
-Three 3 by 5 ft frames have 48 running feet of outside perimeter. At PKR 120 per running foot, the theoretical material value is PKR 5,760 before cutting and stock rounding. These rates are indicative. Confirm availability, tax and fitting in a dated quotation. Buyer’s Guide · Measuring · Guide standards
+Three 3 by 5 ft frames have 48 running feet of outside perimeter. At PKR 120 per running foot, the theoretical material value is PKR 5,760 before cutting and stock rounding. These are product-page market references or quote-only items, not fixed Wall & Floor offers. Check the exact model, dimensions, included materials, tax and installation in a dated quotation. Product details and references: [Wall Moulding](https://www.wallnfloor.com/wall-moulding.html) · [Skirting](https://www.wallnfloor.com/skirting.html) · [Gold Accent Trims](https://www.wallnfloor.com/gold-accent-trims.html). Buyer’s Guide · Measuring · Guide standards
 
 ## Moulding applications
 

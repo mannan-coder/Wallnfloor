@@ -60,25 +60,25 @@ Distinguish a spongeable surface from a scrubbable one before ordering for a bus
 
 ## Wallpaper Material Specs & Indicative Prices (PKR)
 
-Compare the existing material specifications and indicative price ranges before estimating your project.
+Compare selected systems and published product references; exact materials and supply-and-fit costs depend on the selected specification.
 
 - Wallpaper Material · Price per roll or stated unit · Roll or print size · Check on the label
 
-- Heavy-Duty Vinyl · PKR 1,800 – 3,800 · 53 cm × 10 m example · Scrub rating
+- Heavy-Duty Vinyl · Quote by exact vinyl roll · 53 cm × 10 m example · Scrub rating
 
-- Non-Woven Breathable · PKR 2,500 – 5,500 · 53 cm × 10 m example · Adhesive method
+- Non-Woven Breathable · Quote by exact non-woven roll · 53 cm × 10 m example · Adhesive method
 
-- Silk Texture & Fabric · PKR 3,500 – 7,500 · 53 cm × 10 m example · Seam direction
+- Silk Texture & Fabric · Quote by selected texture or textile · 53 cm × 10 m example · Seam direction
 
-- Suede & Velvet Flock · PKR 4,500 – 9,500 · 53 cm × 10 m example · Pile care
+- Suede & Velvet Flock · Quote by selected suede finish · 53 cm × 10 m example · Pile care
 
-- Premium Metallic Foil · PKR 4,500 – 12,000 · 53 cm × 10 m example · Light reflection
+- Premium Metallic Foil · Quote by selected metallic roll · 53 cm × 10 m example · Light reflection
 
-- Grasscloth & Jute · PKR 7,500 – 16,000 · 53 cm × 10 m example · Shade variation
+- Grasscloth & Jute · Quote by exact woven collection · 53 cm × 10 m example · Shade variation
 
-- 3D Custom Photo Murals · PKR 120 – 250 / sq.ft · Custom Sized Wall · Print and panel order
+- 3D Custom Photo Murals · PKR 330 / sq.ft. listed print · Custom Sized Wall · Print and panel order
 
-For the eight-drop example in the FAQs, one extra roll at PKR 3,000 changes the material total from PKR 9,000 to PKR 12,000. Confirm the actual repeat on the label. These rates are indicative. Confirm availability, tax and fitting in a dated quotation. Buyer’s Guide · Measuring · Guide standards
+For the eight-drop example in the FAQs, one extra roll at PKR 3,000 changes the material total from PKR 9,000 to PKR 12,000. Confirm the actual repeat on the label. These are product-page market references or quote-only items, not fixed Wall & Floor offers. Check the exact model, dimensions, included materials, tax and installation in a dated quotation. Product details and references: [Vinyl Paper](https://www.wallnfloor.com/vinyl-paper.html) · [Non Woven](https://www.wallnfloor.com/non-woven.html) · [Wall Murals](https://www.wallnfloor.com/wall-murals.html). Buyer’s Guide · Measuring · Guide standards
 
 ## Wallpaper applications
 

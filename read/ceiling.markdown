@@ -52,17 +52,17 @@ Match board, frame, edge treatment and finish to the room exposure. Check the se
 
 ## False Ceiling Specs & Indicative Prices (PKR)
 
-Compare the existing material specifications and indicative price ranges before estimating your project.
+Compare selected systems and published product references; exact materials and supply-and-fit costs depend on the selected specification.
 
 - Category Type · Material / Substrate · Specs / Thickness · Indicative Prices (PKR) · Ideal Application
 
-- Gypsum Board Ceiling · Elephant / Knauf Gypsum 12mm · 12mm Board + GI Frame · PKR 110 – 240 / sqft · Living Rooms, Bedrooms & Drawing Rooms
+- Gypsum Board Ceiling · Gypsum board; confirm brand and grade · Verify board and suspension system · PKR 170–350 / sq.ft. plain gypsum · Living Rooms, Bedrooms & Drawing Rooms
 
-- PVC Ceiling Panels · Laminated PVC · 7mm – 8mm Planks · PKR 75 – 150 / sqft · Bathrooms, Kitchens & Balconies
+- PVC Ceiling Panels · Laminated PVC · Confirm panel thickness and fixing · Quote by selected PVC system · Bathrooms, Kitchens & Balconies
 
-- Wooden Baffle Ceiling · WPC / MDF Veneered Slats · 50mm x 100mm Slats · PKR 220 – 550 / sqft · Luxury Foyers, Executive Offices
+- Wooden Baffle Ceiling · WPC / MDF Veneered Slats · Confirm slat section and substrate · PKR 800–1,500 / sq.ft. wooden slat or MDF example · Luxury Foyers, Executive Offices
 
-At an example PKR 150 per sq ft the 180 sq ft flat face costs PKR 27,000. Price framing changes, coves, access panels and fittings explicitly. These rates are indicative. Confirm availability, tax and fitting in a dated quotation. Buyer’s Guide · Measuring · Guide standards
+At an example PKR 150 per sq ft the 180 sq ft flat face costs PKR 27,000. Price framing changes, coves, access panels and fittings explicitly. These are product-page market references or quote-only items, not fixed Wall & Floor offers. Check the exact model, dimensions, included materials, tax and installation in a dated quotation. Product details and references: [Gypsum Ceiling](https://www.wallnfloor.com/gypsum-ceiling.html) · [Wooden Ceiling](https://www.wallnfloor.com/wooden-ceiling.html) · [Pvc Ceiling Panels](https://www.wallnfloor.com/pvc-ceiling-panels.html). Buyer’s Guide · Measuring · Guide standards
 
 ## Ceiling applications
 

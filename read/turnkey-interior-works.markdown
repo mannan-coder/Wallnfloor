@@ -64,17 +64,17 @@ Request a room-by-room schedule, payment milestones, exclusions, change approval
 
 ## Turnkey Interior Package Specs & Indicative Prices (PKR)
 
-Compare the existing material specifications and indicative price ranges before estimating your project.
+Compare selected systems and published product references; exact materials and supply-and-fit costs depend on the selected specification.
 
 - Category Type · Material / Substrate · Specs / Thickness · Indicative Prices (PKR) · Ideal Application
 
-- Complete Home Turnkey · Civil + Woodwork + Ceiling + Floor · Agree room schedule · PKR 450 – 950 / sqft · New Houses, Villas & Complete Remodels
+- Complete Home Turnkey · Civil + Woodwork + Ceiling + Floor · Agree room schedule · Room-by-room BOQ quotation · New Houses, Villas & Complete Remodels
 
-- Corporate Office Fitout · Glass Partitions + Grid Ceiling + Flooring · Commercial Standard · PKR 380 – 850 / sqft · Executive Offices & Commercial Workspaces
+- Corporate Office Fitout · Glass Partitions + Grid Ceiling + Flooring · Agree drawings, scope and finish · Zone-based fit-out quotation · Executive Offices & Commercial Workspaces
 
-- TV Lounge Media Wall · WPC Fluted + UV Marble Sheet + LED · Custom Console Setup · PKR 120,000 – 320,000 / setup · Feature Walls in Lounges & Bedrooms
+- TV Lounge Media Wall · WPC Fluted + UV Marble Sheet + LED · Custom Console Setup · Measured media wall quotation · Feature Walls in Lounges & Bedrooms
 
-For a 1,000 sq ft apartment with only 600 sq ft of new flooring, record the flooring area separately. Compare costs against the rooms included, even when the headline rate uses total apartment area. These rates are indicative. Confirm availability, tax and fitting in a dated quotation. Buyer’s Guide · Measuring · Guide standards
+For a 1,000 sq ft apartment with only 600 sq ft of new flooring, record the flooring area separately. Compare costs against the rooms included, even when the headline rate uses total apartment area. These are product-page market references or quote-only items, not fixed Wall & Floor offers. Check the exact model, dimensions, included materials, tax and installation in a dated quotation. Product details and references: [Complete Home Interior](https://www.wallnfloor.com/complete-home-interior.html) · [Office Interior](https://www.wallnfloor.com/office-interior.html) · [Tv Lounge Interior](https://www.wallnfloor.com/tv-lounge-interior.html). Buyer’s Guide · Measuring · Guide standards
 
 ## Interior applications
 

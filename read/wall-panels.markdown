@@ -60,21 +60,21 @@ A washable face does not repair leaking masonry. Check the backing, fixings and 
 
 ## Wall Panel Material Specs & Indicative Prices (PKR)
 
-Compare the existing material specifications and indicative price ranges before estimating your project.
+Compare selected systems and published product references; exact materials and supply-and-fit costs depend on the selected specification.
 
 - Category Type · Material / Substrate · Specs / Thickness · Indicative Prices (PKR) · Ideal Application
 
-- WPC Fluted Panels · Wood Plastic Composite · 12mm – 24mm · PKR 850 – 2,200 / panel · TV Lounges, Bedrooms & Offices
+- WPC Fluted Panels · Wood Plastic Composite · Confirm profile dimensions · PKR 850 – 2,200 / panel · TV Lounges, Bedrooms & Offices
 
-- PVC Wall Panels · Virgin PVC Resin · 7mm – 9mm · PKR 450 – 1,200 / panel · Bedrooms, Hallways & Ceiling
+- PVC Wall Panels · Confirm PVC composition · Confirm panel thickness · PKR 95–130 / sq.ft. material example · Bedrooms, Hallways & Ceiling
 
-- PU Charcoal Slats · Polyurethane + Charcoal · 12mm – 18mm · PKR 1,500 – 3,800 / panel · Acoustic Walls & Executive Lounges
+- PU Charcoal Slats · Polyurethane + Charcoal · Confirm panel construction · PKR 850–3,300 / panel · Decorative feature walls & lounges
 
-- UV Marble Sheets · PVC + Calcium Carbonate · 3.0mm · PKR 3,200 – 6,500 / sheet · TV Console, Bath & Feature Walls
+- UV Marble Sheets · PVC + Calcium Carbonate · Confirm sheet thickness · PKR 6,000–15,500 / 4 × 8 ft sheet · TV Console, Bath & Feature Walls
 
-- Bamboo Charcoal Sheets · Bamboo Fiber Composite · 5mm – 8mm · PKR 4,000 – 8,500 / sheet · Luxury Villa & Commercial Fitouts
+- Bamboo Charcoal Sheets · Bamboo Fiber Composite · Confirm sheet thickness · PKR 360–580 / sq.ft. · Luxury Villa & Commercial Fitouts
 
-A 3.2 m wall can take 20 profiles at 160 mm or 22 at 150 mm of cover. Compare the cost of the whole run with edges and fixing included. These rates are indicative. Confirm availability, tax and fitting in a dated quotation. Buyer’s Guide · Measuring · Guide standards
+A 3.2 m wall can take 20 profiles at 160 mm or 22 at 150 mm of cover. Compare the cost of the whole run with edges and fixing included. These are product-page market references or quote-only items, not fixed Wall & Floor offers. Check the exact model, dimensions, included materials, tax and installation in a dated quotation. Product details and references: [Wpc Panel](https://www.wallnfloor.com/wpc-panel.html) · [Pvc Panel](https://www.wallnfloor.com/pvc-panel.html) · [Charcoal Panels](https://www.wallnfloor.com/charcoal-panels.html) · [Marble Sheet](https://www.wallnfloor.com/marble-sheet.html) · [Bamboo Charcoal Sheets](https://www.wallnfloor.com/bamboo-charcoal-sheets.html). Buyer’s Guide · Measuring · Guide standards
 
 ## Wall panel applications
 
