@@ -6,6 +6,24 @@ Explore timber and wood-effect flooring options. Compare construction, finish ca
 
 Look at a board edge before choosing a timber floor. A real wood face can sit over very different constructions.
 
+## Product details and published market reference
+
+Compare solid timber and engineered boards for natural grain, finish quality and future refinishing. Wood-look vinyl and laminate are separate constructions.
+
+- **Solid timber:** Timber through the board
+- **Engineered timber:** Timber face over a supporting core
+- **Thickness:** Confirm overall thickness and usable timber layer
+- **Dimensions:** Confirm board width, length and pack coverage
+- **Finish:** Factory-applied or site-applied coating
+- **Installation:** Model-specific moisture checks and acclimation
+
+**Colour and finish selection:** Compare natural grain, light and dark stains, and sheen using full boards; natural variation is expected.
+
+**Market reference:** PKR 450–900 / sq ft. Published engineered hardwood material guide; solid hardwood is listed separately at PKR 900–2,000+ per sq ft. Source: [Finishes.pk flooring price guide](https://finishes.pk/flooring/). Reference checked 30 December 2026. Not a Wall & Floor offer; confirm stock, fitting, taxes, accessories and delivery separately.
+
+**Measurement example:** A 3 m wide room needs roughly 20 rows of 150 mm face-width boards before edge clearances. Calculate the total order from room area, actual board coverage and grade-related cuts.
+
+
 ## Choosing wooden flooring
 
 Solid wood uses timber through the board. Engineered boards carry a timber wear layer over a supporting structure. Ask for the face thickness, finish and approved base. Those details matter if you want to repair scratches or refresh the room years later.

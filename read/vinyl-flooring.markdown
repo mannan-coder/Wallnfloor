@@ -6,6 +6,24 @@ Compare vinyl flooring finishes and formats for home and commercial interiors. C
 
 Compare sheet vinyl and individual planks by seam position, repair access and the smoothness of the existing base.
 
+## Product details and published market reference
+
+Flexible vinyl sheets, planks and tiles provide different layout and repair options. Choose according to substrate condition, joint placement and product-specific use classification.
+
+- **Formats:** Sheet, glue-down plank or tile
+- **Reference LVT thickness:** 2–3 mm in the cited glue-down example
+- **Reference wear layer:** 0.2–0.3 mm in the same example
+- **Dimensions:** Confirm roll width or actual plank/tile size
+- **Bonding:** Confirm approved adhesive and substrate preparation
+- **Care:** Follow the surface and seam cleaning instructions
+
+**Colour and finish selection:** Compare close-up texture, colour variation and seam visibility in the actual room lighting.
+
+**Market reference:** PKR 180–300 / sq ft. Published glue-down LVT material example; sheet vinyl and rigid SPC have different price bands. Source: [Interior Solutions vinyl price guide](https://interiorsolutions.pk/products/vinyl-plank-flooring-spc-per-sq-ft). Reference checked 30 December 2026. Not a Wall & Floor offer; confirm stock, fitting, taxes, accessories and delivery separately.
+
+**Measurement example:** A 2.7 × 4 m room is 10.8 m². A 3 m-wide roll cut to 4 m consumes 12 m² before trimming. Compare with carton-based coverage if using planks.
+
+
 ## Choosing vinyl flooring
 
 Vinyl describes a family of surfaces. A flexible glued plank can show uneven grout lines through the finish. A wide sheet can reduce joints in a small room but can leave a larger offcut. Ask the supplier to identify the exact format on the quote.

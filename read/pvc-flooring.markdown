@@ -6,6 +6,24 @@ Explore PVC floor finishes and sheet or tile options. Review suitable applicatio
 
 When specifying PVC flooring for a corridor or clinic, put the seam layout and cleaning requirements on the quotation.
 
+## Product details and published market reference
+
+PVC sheet and tile flooring for selected interior applications. Specify the exact format and seam treatment before comparing prices or cleaning requirements.
+
+- **Material:** Flexible PVC; homogeneous or layered construction
+- **Format:** Roll sheet or tile/plank, depending on model
+- **Thickness:** Confirm technical sheet for exact product
+- **Wear surface:** Confirm wear-layer construction and treatment
+- **Seams:** Confirm adhesive, seam method and wet-area suitability
+- **Installation:** Smooth, sound base and compatible bonding system
+
+**Colour and finish selection:** Review plain, wood-look and patterned samples; check seam appearance and slip characteristics for the planned use.
+
+**Market reference:** PKR 165–330 / sq ft. Published Islamabad starting prices: sheet roll PKR 165 and vinyl/PVC tile PKR 330 per sq ft; these are different formats, not interchangeable grades. Source: [Interior Solutions Islamabad price list](https://interiorsolutions.pk/vinyl-flooring/islamabad). Reference checked 30 December 2026. Not a Wall & Floor offer; confirm stock, fitting, taxes, accessories and delivery separately.
+
+**Measurement example:** A 1.8 × 12 m corridor measures 21.6 m². A continuous 2 m-wide roll uses 24 m² before doorway cuts; confirm the actual roll width.
+
+
 ## Choosing PVC flooring
 
 PVC is also called vinyl. Here the focus is sheet goods and tiles for spaces that need regular cleaning. Ask the person responsible for maintenance which products and machines are used. The supplier should confirm compatibility with the exact surface and joint treatment.

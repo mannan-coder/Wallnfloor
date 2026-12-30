@@ -6,6 +6,24 @@ Explore SPC plank designs for homes and offices. Compare wear information, moist
 
 Check the locking edge, pack coverage and condition of the slab before settling on an SPC colour.
 
+## Product details and published market reference
+
+Rigid-core click-lock flooring for residential and selected commercial interiors. Compare the wear surface, locking profile and subfloor requirements rather than thickness alone.
+
+- **Core:** Rigid mineral-filled vinyl composite
+- **Reference thickness:** 4 mm basic; 5 mm standard example
+- **Wear layer:** 0.3–0.5 mm on the cited standard example
+- **Format:** Individual click-lock planks; pack coverage varies
+- **Underlay:** Check whether attached pad is included and approved
+- **Installation:** Floating system on a flat, dry, sound base
+
+**Colour and finish selection:** Compare pale oak, warm timber tones and stone effects. Joint quality and print repetition should be checked on several boards.
+
+**Market reference:** PKR 250–500 / sq ft. Published basic and standard SPC examples: 4 mm at PKR 250–350; 5 mm at PKR 350–500. Source: [Interior Solutions SPC guide](https://interiorsolutions.pk/products/vinyl-plank-flooring-spc-per-sq-ft). Reference checked 30 December 2026. Not a Wall & Floor offer; confirm stock, fitting, taxes, accessories and delivery separately.
+
+**Measurement example:** A 15 × 12 ft room is 180 sq ft. With 10% for cuts, allow 198 sq ft; nine 22 sq ft cartons cover that amount. Confirm actual carton coverage.
+
+
 ## Choosing SPC flooring
 
 SPC is a rigid-core vinyl product. The wear surface takes foot traffic, the core provides stiffness and the joint connects adjacent planks. Ask to see a cut end. Two planks of equal total thickness may have different wear surfaces and different attached pads.

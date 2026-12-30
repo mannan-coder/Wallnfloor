@@ -6,6 +6,24 @@ Plan a herringbone floor with a balanced layout. Compare plank format, direction
 
 Herringbone describes a pattern. The material beneath it determines the fitting and care.
 
+## Product details and published market reference
+
+A staggered parquet pattern that can be formed in SPC or engineered timber. The selected construction determines how it is fitted and maintained.
+
+- **Layout:** Staggered perpendicular blocks, not chevron
+- **Construction:** SPC or engineered wood, depending on product
+- **Dimensions:** Confirm block width, length and thickness
+- **Joint:** Verify paired A/B planks or universal locking system
+- **Coverage:** Check pack area and left/right distribution
+- **Installation:** Dry-lay the centreline and confirm edge cuts
+
+**Colour and finish selection:** Inspect the full pattern, shade variation and border alignment rather than judging a single block.
+
+**Market reference:** Approx. PKR 360 / sq ft. One published selected herringbone SPC listing example; timber parquet is a separate cost category. Source: [Euro SPC Flooring guide](https://eurospcflooring.com/blogs/news/euro-spc-vinyl-flooring-pakistan). Reference checked 30 December 2026. Not a Wall & Floor offer; confirm stock, fitting, taxes, accessories and delivery separately.
+
+**Measurement example:** 18 m² plus an illustrative 15% cutting allowance gives 20.7 m². At 1.8 m² per carton, round up to 12 cartons; confirm A/B quantities.
+
+
 ## Choosing herringbone flooring
 
 Look down the main sight line through the entrance. A centred run of V shapes can make a narrow room feel orderly. A layout centred on a sofa instead may leave small triangular cuts at the doorway. Decide which view matters before the first cut.

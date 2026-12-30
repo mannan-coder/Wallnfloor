@@ -6,6 +6,24 @@ Explore wood-look laminate floors for dry interiors. Check traffic ratings, expa
 
 For laminate, compare the wear class and the rules for wet cleaning alongside the wood pattern.
 
+## Product details and published market reference
+
+Wood-look laminate with a printed decorative layer over a fibreboard core. Select the model for expected traffic, spills and the manufacturer's fitting conditions.
+
+- **Core:** Typically HDF; confirm the model
+- **Published model:** 8 mm, AC4 / class 32
+- **Plank size:** 191 × 1,200 mm (reference model)
+- **Carton coverage:** 8 planks / 1.8336 m² (about 19.74 sq ft)
+- **Edges:** Click joint; check bevel and expansion instructions
+- **Room suitability:** Dry interiors; spill warranty varies by model
+
+**Colour and finish selection:** Compare light oak, medium brown and cool grey wood effects. Examine several planks together for repeating grain.
+
+**Market reference:** PKR 255–395 / sq ft. Published material-only laminate range; separate model specification is an example, not a promise of stock. Source: [Finishes.pk flooring price guide](https://finishes.pk/flooring/); [Milano Toros PRK901 specifications](https://milano.pk/products/toros-prk901-ac4-laminate-flooring). Reference checked 30 December 2026. Not a Wall & Floor offer; confirm stock, fitting, taxes, accessories and delivery separately.
+
+**Measurement example:** For a 120 sq ft room with a 10% cut allowance, plan 132 sq ft. At 19.74 sq ft per reference carton, round up to seven cartons; verify the selected pack.
+
+
 ## Choosing laminate flooring
 
 Try two or three planks together in daylight. A convincing sample can look repetitive across a long lounge. Check how frequently the printed pattern repeats, whether the bevel collects visible dust and which room uses the warranty covers.
