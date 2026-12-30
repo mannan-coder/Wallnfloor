@@ -6,6 +6,17 @@ Explore coated vinyl wallcoverings for everyday rooms. Compare cleaning ratings,
 
 Read the cleaning symbol before choosing vinyl for a busy wall. Similar surfaces can tolerate very different cleaning methods.
 
+## Product details
+
+- **Material:** Confirm vinyl face and backing construction
+- **Thickness:** Confirm actual thickness
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm roll length
+
+**Quotation basis:** Quote by selected vinyl roll. Confirm vinyl face, backing, cleaning classification, moisture condition and paste method. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 53 cm × 10 m illustrative roll covers 5.3 m² gross; actual usable coverage decreases with repeat, trimming and joins.
+
 ## Choosing vinyl wallpapers
 
 A vinyl face can help with routine marks, while the backing determines the hanging and removal method. Compare a flat texture with a deep emboss near a dining chair. Inspect any existing damp before covering the wall.

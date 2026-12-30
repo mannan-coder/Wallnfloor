@@ -6,6 +6,16 @@ Plan a full-wall artwork for a lounge or bedroom. Compare print scale, substrate
 
 Start with a scaled view of the whole wall. A mural has one composition, so a misplaced crop is hard to disguise.
 
+## Product details
+
+- **Material:** Confirm print substrate and adhesive system
+- **Sizing:** Agree measured dimensions and trimming allowances
+- **Panel Width:** Confirm printed panel widths and overlap requirements
+
+**Published market reference:** PKR 330 / sq.ft. listed print. Interior Solutions lists this custom 5D mural product; choose print grade, panel layout and proof, then confirm fitting. Checked 30 December 2026; not a Wall & Floor quotation. [Interior Solutions](https://interiorsolutions.pk/products/5d-mural-wallpaper-per-sq-ft).
+
+**Measurement & quantity example:** A 12 × 8 ft mural is 96 sq.ft.; at the cited product rate the print reference is PKR 31,680.
+
 ## Choosing wall murals
 
 Draw the sofa, bed, openings and switches over the artwork. Ask to see the exact panel map and the proposed trimming margin. The most important detail should survive both a slight wall variation and the furniture sitting in front of it.

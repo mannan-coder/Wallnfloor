@@ -6,6 +6,17 @@ Explore metallic-look accent strips for decorative interiors. Compare shade, fin
 
 A narrow gold line reflects more light than a wide matte border. Compare finishes against the adjoining surface.
 
+## Product details
+
+- **Finish:** Confirm base metal and coating process
+- **Shape:** Flat strip, T-profile, U-channel or edge trim
+- **Dimensions:** Face width, projection, return depth and stock length
+- **Approval sample:** Finished corner and adjoining material
+
+**Published market reference:** PKR 1,650–1,950 / listed T-profile option. Janan Homes lists PVD-coated 304 stainless steel T-profile options, including gold colours; confirm stock length and exact variant. Checked 30 December 2026; not a Wall & Floor quotation. [Janan Homes](https://jananhomes.com/product/t-shape-8mm-stainless-steel-wall-trims/).
+
+**Measurement & quantity example:** For a feature wall requiring four equal strips, approve the cut lengths and stock size first; the quoted price is for the listed option, not per foot.
+
 ## Choosing gold accent trims
 
 PVD-coated stainless steel and anodised aluminium have different edge and colour options. Compare a flat strip, a T-profile between surfaces and an L-profile wrapping an exposed edge. Ask for the true visible face width once the trim is fitted.

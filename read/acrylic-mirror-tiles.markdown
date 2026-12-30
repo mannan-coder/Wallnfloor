@@ -6,6 +6,17 @@ Lightweight decorative reflective tiles for geometric wall arrangements and acce
 
 Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
 
+## Product details
+
+- **Mirror material:** Decorative acrylic mirror substrate; confirm thickness and reflective backing.
+- **Tile geometry:** Shape, actual dimensions, pattern, edge and joint spacing.
+- **Fixing:** Manufacturer-approved adhesive or mounting method.
+- **Location:** Check heat exposure, flatness and suitability; not a substitute for safety glazing.
+
+**Quotation basis:** Quote per tile or set. Confirm tile size, acrylic thickness, edge treatment, adhesive and installation. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 3 × 4 ft feature needs 12 sq.ft. of coverage; lay out the chosen tile and joint spacing before counting pieces.
+
 ## Selection
 
 Check the acrylic thickness, surface quality, mirror backing, shape, adhesive compatibility and likely reflection distortion. Acrylic mirror tiles are decorative, not automatically equivalent to flat glass mirrors or safety glazing.

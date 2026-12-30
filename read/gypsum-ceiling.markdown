@@ -6,6 +6,17 @@ Explore smooth and shaped gypsum ceilings for dry interior spaces. Plan support,
 
 Decide where future access will be needed before approving a smooth gypsum ceiling.
 
+## Product details
+
+- **Type:** Gypsum Board False Ceiling
+- **Board Core:** Confirm board type and facing
+- **Framing:** Confirm framing spacing and suspension from approved system design
+- **Finish:** Confirm compatible joint treatment and finish specification
+
+**Published market reference:** PKR 170–350 / sq.ft. plain gypsum reference. Blackstone lists this Islamabad supplied-and-fixed range; verify board specification, framing, paint and electrical exclusions. Checked 30 December 2026; not a Wall & Floor quotation. [Blackstone](https://www.blackstonefitout.com/resources/false-ceiling-rates-islamabad.html).
+
+**Measurement & quantity example:** A 10 × 12 ft room is 120 sq.ft.; the reference is PKR 20,400–42,000.
+
 ## Choosing gypsum ceiling designs
 
 A joint-free appearance depends on the support, board selection and the finishing work under the final light. A long window can reveal small surface changes. Discuss the finish standard with the painter and installer together.

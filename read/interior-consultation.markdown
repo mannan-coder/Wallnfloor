@@ -6,6 +6,17 @@ Prepare a room brief with dimensions, preferred materials, budget and practical 
 
 Bring a room photo, rough dimensions and one problem you want the visit to solve.
 
+## Service details
+
+- **Scope:** Interior Consultation — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Confirm visit, measurement, design options, drawings, revisions and whether purchasing supervision is included.
+
+**Quotation basis:** Quote by agreed deliverables. Confirm visit, measurement, design options, drawings, revisions and whether purchasing supervision is included. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** For a single living room, supply a plan, daylight photos and budget, then agree whether one concept or multiple revisions are required.
+
 ## Planning your project
 
 A useful design conversation starts with what stays. Mark the existing sofa, flooring, doors and fixed outlets on a sketch. Share a budget range and tell the adviser whether it covers material only or preparation, delivery and fitting as well.

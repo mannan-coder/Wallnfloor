@@ -6,6 +6,17 @@ Explore profiles for ceiling-to-wall junctions. Compare scale, corners, surface 
 
 A ceiling outline should leave room for lights, fans and the view through adjoining doors.
 
+## Product details
+
+- **Material:** Confirm profile composition
+- **Profile Size:** Confirm wall drop and ceiling projection
+- **Length:** Confirm stock length
+- **Detail Quality:** Inspect actual relief and joint finish
+
+**Quotation basis:** Quote by profile and length. Specify drop, projection, stock length, corner returns and preparation. POP cornice pricing is not a PU profile quote. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 10 × 12 ft ceiling has 44 running ft of perimeter; measure each straight run and internal corner.
+
 ## Choosing ceiling moulding
 
 A flat applied rail creates an inset frame. A cornice occupies the wall junction. Compare both in a corner sample and decide whether the outline should follow the whole ceiling or just a dining zone.

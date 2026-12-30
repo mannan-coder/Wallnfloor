@@ -6,6 +6,17 @@ Plan suspended and decorative ceiling layouts around height, lighting, services 
 
 The important height is the clearance below the lowest finished point, including any perimeter drop.
 
+## Product details
+
+- **Type:** Suspended False Ceiling System
+- **Framing Hardware:** Confirm channel gauge, spacing, anchors and suspension design
+- **Cavity Drop:** Confirm required service clearance and finished height
+- **Pelmet Integration:** Coordinate independent track support and electrical provision
+
+**Published market reference:** PKR 170–350 / sq.ft. plain gypsum reference. Blackstone's Islamabad supplied-and-fixed plain gypsum range; layered or illuminated designs require separate scope. Checked 30 December 2026; not a Wall & Floor quotation. [Blackstone](https://www.blackstonefitout.com/resources/false-ceiling-rates-islamabad.html).
+
+**Measurement & quantity example:** A 12 × 14 ft room is 168 sq.ft.; plain gypsum reference is PKR 28,560–58,800.
+
 ## Choosing false ceiling designs
 
 A suspended ceiling can conceal service runs or define a seating zone. Start with the deepest obstruction. If only one duct crosses a room, a local bulkhead may preserve more height than a uniform drop.

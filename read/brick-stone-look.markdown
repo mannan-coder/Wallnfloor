@@ -6,6 +6,17 @@ Explore brick and stone-look printed wallcoverings for accent walls. Check reali
 
 Judge a brick print against a real door or a shelf. The scale of the blocks can make or break the illusion.
 
+## Product details
+
+- **Material:** Confirm face material and backing
+- **Texture:** Confirm printed or embossed relief
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm roll length
+
+**Quotation basis:** Quote by selected roll. Confirm printed or embossed surface, block scale, repeat and matching; general roll prices do not establish the exact pattern price. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** For a 10 ft wide wall, compare a full-size block motif beside a door; count full-height drops before ordering.
+
 ## Choosing brick & stone effect wallpaper
 
 A warm brick course can frame a dining table, while a quieter stone print may suit a reading corner. Ask for two adjoining drops to see how the mortar lines meet. A single small swatch hides the frequency of repeated stones.

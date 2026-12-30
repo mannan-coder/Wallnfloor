@@ -6,6 +6,17 @@ Modular artificial foliage for green feature walls, screens and selected decorat
 
 Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
 
+## Product details
+
+- **Foliage:** Synthetic leaf type, density and colour tone as approved.
+- **Module and backing:** Actual tile dimensions, mesh and connection/fastener system.
+- **Exposure:** Confirm specific outdoor or UV suitability if required.
+- **Fire performance:** Request documentation appropriate to the intended location, especially public interiors.
+
+**Published market reference:** PKR 1,560 / 50 × 50 cm example tile. Hatimi Interiors lists A001-1-R in this size; confirm outdoor rating and fasteners for the chosen model. Checked 30 December 2026; not a Wall & Floor quotation. [Hatimi Interiors](https://www.hatimiinteriors.pk/wall-aesthetics/artificial-grass-tiles/artificial-grass-wall-tiles-a001-1-r).
+
+**Measurement & quantity example:** A 2 × 2 m wall takes 16 of those modules before trimming; listed tile cost is PKR 24,960.
+
 ## Selection
 
 Compare foliage density, backing mesh, module dimensions, join visibility and colour variation. Ask for documented UV suitability for outdoor use and any required fire performance for indoor public areas. Decorative foliage does not provide the environmental benefits of living plants.

@@ -6,6 +6,17 @@ Discuss measured installation requirements for wallpaper, flooring, panels, curt
 
 Already have the material? Start with its label, quantity and fitting instructions.
 
+## Service details
+
+- **Scope:** Professional Installation Services — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Separate substrate repairs, fitting, materials supplied by client, transport, protection and waste handling.
+
+**Quotation basis:** Labour and preparation quotation. Separate substrate repairs, fitting, materials supplied by client, transport, protection and waste handling. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** For 200 sq.ft. of floor and 40 running ft of skirting, request two distinct fitting lines plus preparation and thresholds.
+
 ## Planning your project
 
 Owner-supplied materials need an agreed inspection point. Photograph batch codes and damaged packs, identify missing accessories and confirm who is responsible for shortages. Keep supplier defects separate from the installer’s workmanship scope.

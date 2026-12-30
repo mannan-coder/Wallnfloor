@@ -6,6 +6,17 @@ Explore subtle sheen and silk-look wallcoverings for drawing rooms and bedrooms.
 
 A silk-effect finish is easiest to judge in the light that runs along the wall.
 
+## Product details
+
+- **Material:** Confirm face construction and backing
+- **Surface Finish:** Inspect actual texture and directional sheen
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm roll length
+
+**Quotation basis:** Quote by approved textured roll. Compare real textile, coated or printed texture; confirm backing, seam direction and care. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** For an 8 ft tall wall, compare three adjacent full-height swatches under side lighting before placing an order.
+
 ## Choosing silk & texture wallpapers
 
 A printed slub, an embossed vinyl and a real textile can all be sold as silk looks. Check the composition and examine adjacent drops. Directional sheen can make one width appear darker even where the colour code matches.

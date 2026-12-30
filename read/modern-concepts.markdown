@@ -6,6 +6,17 @@ Explore restrained ceiling forms, simple recesses and contemporary lighting. Pla
 
 A floating ceiling panel can define a dining table without lowering the whole room.
 
+## Product details
+
+- **Feature:** Suspended island or stepped ceiling
+- **Edges:** Shadow gap or illuminated reveal
+- **Acoustic option:** Baffles or an approved acoustic assembly
+- **Drawing to request:** Plan, section and maintenance access
+
+**Quotation basis:** Design and system quotation. Specify suspended islands, shadow gaps, structure, lighting, finishes and service access. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 6 × 8 ft suspended island has 48 sq.ft. plan area; a perimeter shadow gap or fascia is measured separately.
+
 ## Choosing modern ceiling concepts
 
 Choose a single organising line, such as the kitchen island or the edge of the seating area. A suspended feature, shadow gap and acoustic baffles solve different problems. Have the designer coordinate supports, clearances and service access with the building team.

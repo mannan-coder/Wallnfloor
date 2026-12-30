@@ -6,6 +6,17 @@ Find botanical and floral patterns for living rooms and bedrooms. Compare motif 
 
 Choose the flower you want to see from the doorway, then check how often it repeats.
 
+## Product details
+
+- **Material:** Confirm face material and backing
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm roll length
+- **Pattern Repeat:** Confirm repeat and match type
+
+**Published market reference:** From PKR 5,300 / roll, general collection reference. Vectors n Scalars lists Chinese wallpaper rolls from this price and offers floral designs; confirm the selected floral SKU. Checked 30 December 2026; not a Wall & Floor quotation. [Vectors n Scalars](https://vectorsnscalars.com/products/wallpapers).
+
+**Measurement & quantity example:** If a specific floral layout needs three rolls at that starting rate, the example material cost is PKR 15,900; repeat can increase quantity.
+
 ## Choosing floral wallpapers
 
 A large botanical print can work in a small space when the main flower has room to read. Check whether the first full motif sits behind a headboard or above it. A narrow return wall often benefits from a calmer companion colour.

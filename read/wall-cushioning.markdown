@@ -6,6 +6,17 @@ Upholstered wall panels for headboards, seating areas and softly textured featur
 
 Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
 
+## Product details
+
+- **Facing:** Fabric or suitable faux leather; confirm exact textile and cleaning guidance.
+- **Core and backing:** Padding, board and attachment specified together.
+- **Dimensions:** Panel width, height, thickness and seam spacing from approved elevation.
+- **Performance:** Request documented fire or acoustic performance only where needed.
+
+**Quotation basis:** Quote per panel or fitted feature. Confirm facing, foam, backing, panel geometry, seam layout and attachment; request documented performance if required. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 6 × 4 ft headboard feature is 24 sq.ft.; six 2 × 2 ft modules cover that area before any joint gaps.
+
 ## Selection
 
 Choose the upholstery, backing, padding depth and panel layout together. Fabric can give a soft textured look; suitable faux leather may be easier to wipe. Compare seam details, edge finish, removable panels and the manufacturer's cleaning instructions. Upholstery is not automatically soundproof or fire-rated.

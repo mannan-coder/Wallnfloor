@@ -6,6 +6,17 @@ Explore structured patterns for modern feature walls and offices. Consider patte
 
 A straight printed grid makes a leaning door frame easy to see. Choose the main sight line before cutting.
 
+## Product details
+
+- **Material:** Confirm face material and backing
+- **Print Quality:** Approve a full-scale print sample
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm roll length
+
+**Published market reference:** From PKR 5,300 / roll, general collection reference. Vectors n Scalars offers geometric patterns and lists entry Chinese rolls from this rate; exact geometric SKU may differ. Checked 30 December 2026; not a Wall & Floor quotation. [Vectors n Scalars](https://vectorsnscalars.com/products/wallpapers).
+
+**Measurement & quantity example:** A design needing four rolls at that starting rate references PKR 21,200 before paste and fitting; check the repeat.
+
 ## Choosing geometric wallpapers
 
 Compare the motif against both the ceiling and the nearest tall cabinet. If they are out of parallel, identify the edge that matters most visually. A quieter colour contrast can make a small irregularity much less noticeable.

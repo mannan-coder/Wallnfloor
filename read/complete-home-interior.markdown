@@ -6,6 +6,17 @@ Plan room-by-room home finishes, wall treatments, flooring and window coverings.
 
 Build the house quotation room by room so you can move money between finishes without losing track of essential work.
 
+## Service details
+
+- **Scope:** Complete Home Interior — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Include agreed drawing scope, finishes, labour, protection, sequencing and exclusions.
+
+**Quotation basis:** Room-by-room BOQ quotation. Include agreed drawing scope, finishes, labour, protection, sequencing and exclusions. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** For a three-bedroom home, record each room's floor, ceiling and selected walls separately; do not price from plot area alone.
+
 ## Planning your project
 
 Decide which surfaces should continue through the house and which rooms need their own specification. A common skirting height can simplify transitions. Bathrooms, entrances and quiet rooms may still need different performance. Keep a separate allowance for preparing existing surfaces.

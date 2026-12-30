@@ -6,6 +6,17 @@ Plan indirect perimeter lighting for ceilings and feature areas. Consider shadow
 
 The glow depends on where the strip sits and what it lights. Price the cove by its actual route.
 
+## Product details
+
+- **Type:** Perimeter & Architectural Cove Lighting
+- **Trough Construction:** Confirm substrate and profile construction
+- **Cove Dimensions:** Approve dimensions using an illuminated mock-up
+- **Heat Management:** Confirm thermal requirements for selected LED strip
+
+**Published market reference:** PKR 240 / ft example channel. TheLightStore lists its U-shaped aluminium profile with diffuser; LED strip, driver, dimmer, wiring and cove are not included. Checked 30 December 2026; not a Wall & Floor quotation. [TheLightStore](https://thelightstore.pk/product/u-type-profile-1-1-3-in/).
+
+**Measurement & quantity example:** A 12 ft illuminated run gives a nominal channel reference of PKR 2,880; stock lengths and cut waste can increase the bill.
+
 ## Choosing cove lighting
 
 A light source reflected off a pale ceiling can give soft ambient light. Glossy paint may reveal points or a bright line. Request a short mock-up from the seated and standing views and decide whether you need independent task lights.

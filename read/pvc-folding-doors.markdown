@@ -6,6 +6,17 @@ Space-saving accordion doors for internal openings where a swinging door would o
 
 Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
 
+## Product details
+
+- **Panels:** Confirm PVC panel construction, colour and actual thickness.
+- **Opening:** Supplier-approved minimum and maximum width and height.
+- **Track and hardware:** Track, guides, hinges, handle and latch specified as a complete system.
+- **Clearance:** Folded stack, floor clearance and access width.
+
+**Quotation basis:** Quote per complete opening. Confirm panel thickness, track, guide, latch, stack width, opening measurements and fitting. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 3 × 7 ft doorway has 21 sq.ft. nominal area; usable passage will be narrower with folded panels, so check the stack.
+
 ## Selection
 
 Compare the assembled width, height range, track type, handle and latch, panel finish, and closed and folded widths. A folding door is useful for a pantry or internal divider, but privacy, sealing and sound reduction vary. It is not a substitute for a specified fire-rated, security or external door.

@@ -6,6 +6,16 @@ Explore timber-look ceiling finishes for warm interiors. Consider lighting, moun
 
 Use the gap between timber slats to control how much of the backing remains visible.
 
+## Product details
+
+- **Type:** Timber & Slatted Wooden Ceiling
+- **Material Options:** Confirm timber species, veneer substrate or composite composition
+- **Protective Finish:** Confirm compatible coating and maintenance requirements
+
+**Published market reference:** PKR 800–1,500 / sq.ft. published reference. Finishes.pk lists wooden slat or MDF ceiling supply-and-fit rates; solid timber and bespoke construction may differ. Checked 30 December 2026; not a Wall & Floor quotation. [Finishes.pk](https://finishes.pk/blog/false-ceiling-installation-guide/).
+
+**Measurement & quantity example:** A 100 sq.ft. feature references PKR 80,000–150,000 for that published system; confirm exact framing and finish.
+
 ## Choosing wooden ceiling designs
 
 Solid timber, veneer-faced panels and wood-look composites differ in weight and movement. Compare the edge, grain range and backing colour. Ask for a ceiling-rated fixing design for the selected construction.

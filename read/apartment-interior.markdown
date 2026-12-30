@@ -6,6 +6,17 @@ Plan compact room layouts, coordinated materials, storage and window treatments.
 
 Measure the lift and stair turn before ordering full-height panels for an apartment.
 
+## Service details
+
+- **Scope:** Complete Apartment Interior — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Separate retained surfaces, floor finish, ceiling, blinds, cabinetry, access and lift restrictions.
+
+**Quotation basis:** Room-by-room quotation. Separate retained surfaces, floor finish, ceiling, blinds, cabinetry, access and lift restrictions. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** A 12 × 15 ft lounge has 180 sq.ft. of floor; list the other rooms separately and check panel delivery clearances.
+
 ## Planning your project
 
 In buildings across DHA and Bahria Town, access arrangements can vary even between neighbouring blocks. Ask management for current work hours, lift bookings, debris routes and any deposit rules in writing. Check the landlord’s consent where relevant.

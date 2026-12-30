@@ -6,6 +6,17 @@ Plan cohesive finishes, lighting and window treatments across villa rooms. Coord
 
 Make one finish schedule for connected spaces and a separate access plan for high areas.
 
+## Service details
+
+- **Scope:** Complete Villa Interior — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Separate rooms, double-height access, finishes, electrical coordination and site supervision.
+
+**Quotation basis:** Floor-by-floor BOQ quotation. Separate rooms, double-height access, finishes, electrical coordination and site supervision. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** Record ground and upper-floor room quantities separately; list double-height curtains and stair finishes as separate line items.
+
 ## Planning your project
 
 Double-height windows look straightforward on an elevation. The difficult part is reaching the track later for cleaning or repair. Ask how the curtain weight, service access and fixing support will be assessed. Carry one trim finish through the foyer and landing to connect the floors.

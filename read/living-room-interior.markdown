@@ -6,6 +6,17 @@ Plan a family lounge with coordinated seating, feature walls, curtains, floor fi
 
 Walk from the entrance to the seating area with the proposed furniture marked on the floor.
 
+## Service details
+
+- **Scope:** Living Room Interior — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Specify media wall, flooring, ceiling, curtains, lighting and existing furniture to retain.
+
+**Quotation basis:** Room-specific quotation. Specify media wall, flooring, ceiling, curtains, lighting and existing furniture to retain. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** For a 14 × 18 ft lounge, floor area is 252 sq.ft.; measure feature walls and window treatments independently.
+
 ## Planning your project
 
 A formal drawing room and an everyday lounge place different demands on flooring and walls. Decide which seat gets the best daylight and keep the main route clear when guests arrive. Check samples against the sofa fabric instead of choosing every surface in isolation.

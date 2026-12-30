@@ -6,6 +6,17 @@ Explore natural-look textured wallcoverings, pattern variation and care requirem
 
 Expect visible seams and tonal shifts in a natural woven wall. They are part of the selection decision.
 
+## Product details
+
+- **Material:** Confirm face fibre and backing
+- **Texture:** Confirm woven or printed construction
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm roll length
+
+**Quotation basis:** Quote for exact woven collection. Confirm natural fibre versus printed imitation, backing, batch shading and cleaning method. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** For a 12 ft wide feature, mark each vertical joint in the elevation; compare adjacent strips for weave and tone before fitting.
+
 ## Choosing grasscloth & jute wallpaper
 
 Look at three widths together. A tightly woven sisal can read as a fine horizontal line, while coarse jute makes shadows more obvious. If consistent colour is essential, compare a printed grasscloth effect alongside the natural sample.

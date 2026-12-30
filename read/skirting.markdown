@@ -6,6 +6,17 @@ Compare skirting profiles by room proportions, floor junction, door casing and c
 
 A skirting board has to cover the floor junction while leaving the door casing and any movement space clear.
 
+## Product details
+
+- **Material:** Confirm profile composition
+- **Heights Available:** Confirm available heights
+- **Thickness:** Confirm projection sufficient for the flooring manufacturer's required expansion gap
+- **Length:** Confirm stock length
+
+**Quotation basis:** Quote per running foot or stock piece. Specify height, projection, material and corners; ensure coverage of the flooring expansion gap without trapping the floor. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 12 × 14 ft room has 52 ft perimeter; subtract a 3 ft doorway to obtain 49 ft before cuts and returns.
+
 ## Choosing skirting boards
 
 Take a floor offcut and the proposed skirting to a doorway. Compare the projection of the casing and the height of any existing socket. A taller board may hide an old paint line but can make an awkward step beside a shallow trim.

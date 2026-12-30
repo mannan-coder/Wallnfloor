@@ -6,6 +6,17 @@ Plan a renovation in phases, including preparation, surface finishes, installati
 
 Identify what has failed before spending the renovation allowance on finishes.
 
+## Service details
+
+- **Scope:** Full Renovation — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Separate demolition, disposal, repairs, retained elements, new finishes and change approvals.
+
+**Quotation basis:** Survey-based quotation. Separate demolition, disposal, repairs, retained elements, new finishes and change approvals. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** For two existing rooms, record removal and replacement quantities independently; do not assume every wall and floor needs replacing.
+
 ## Planning your project
 
 Separate active defects from cosmetic wear. A stain below a bathroom or loose plaster on an external wall deserves investigation before a new lining is ordered. Record what has been inspected and what remains hidden until opening up.

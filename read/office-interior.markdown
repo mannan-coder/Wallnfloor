@@ -6,6 +6,17 @@ Plan workspaces, receptions and meeting rooms around function, circulation, ligh
 
 Plan a working day on paper before choosing the boardroom finish.
 
+## Service details
+
+- **Scope:** Corporate Office Interior — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Separate workstation finishes, reception, meeting rooms, services, glare control and handover.
+
+**Quotation basis:** Zone-based fit-out quotation. Separate workstation finishes, reception, meeting rooms, services, glare control and handover. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** For a 600 sq.ft. office, mark desk, meeting and circulation zones and list window treatments by opening.
+
 ## Planning your project
 
 Map calls, visitors, quiet tasks and movement to printers or meeting rooms. A glass partition can admit light while creating a new reflection. Review sound privacy, screen glare and service routes with the facilities team before ordering decorative work.

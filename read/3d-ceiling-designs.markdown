@@ -6,6 +6,17 @@ Explore sculpted ceiling geometry for lounges and drawing rooms. Consider height
 
 A raised border looks different from the sofa than it does on a top-down drawing.
 
+## Product details
+
+- **Type:** 3D Sculpted False Ceiling
+- **Core Materials:** Confirm board and decorative relief materials
+- **Suspension Grid:** Confirm engineered support and fixing specification
+- **Drop Depth:** Confirm deepest drop from dimensioned section
+
+**Quotation basis:** Site-specific quotation. Price the relief, framing, levels and lighting separately; a flat ceiling rate is not a sculpted ceiling rate. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 12 × 14 ft room has 168 sq.ft. of plan area; measure each dropped vertical face and curve separately.
+
 ## Choosing 3D ceiling designs
 
 Choose a simple depth change and test how it frames the room from the door. Curves and stepped edges need additional finishing. Confirm that lights and return grilles have a place inside the design before approving a render.

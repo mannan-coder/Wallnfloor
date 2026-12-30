@@ -6,6 +6,17 @@ Explore kitchen finishing choices around cleaning, moisture, storage and coordin
 
 Map the hob, sink and appliances before choosing a kitchen wall finish.
 
+## Service details
+
+- **Scope:** Kitchen Finishing — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Separate cabinet fronts, countertop, splashback, hardware, lighting and access to plumbing.
+
+**Quotation basis:** Measured kitchen quotation. Separate cabinet fronts, countertop, splashback, hardware, lighting and access to plumbing. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** For an L-shaped kitchen with 8 ft and 6 ft legs, measure usable runs and subtract the shared corner only once; record appliance cutouts.
+
 ## Planning your project
 
 Heat, splashes and grease occur in different places. Check the appliance maker’s clearances and the documented use of the proposed splashback. A decorative panel suitable behind a dining shelf may be unsuitable beside a cooker.

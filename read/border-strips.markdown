@@ -6,6 +6,17 @@ Explore slim borders and accent strips for walls and panels. Plan alignment, tra
 
 Choose a border strip after the two adjoining finishes are known.
 
+## Product details
+
+- **Material:** Confirm profile composition
+- **Profile Width:** Confirm actual face width
+- **Standard Length:** Confirm stock length
+- **Surface Finish:** Confirm supplied coating
+
+**Quotation basis:** Quote per running foot or stock length. Confirm material, face width, profile projection, lengths, joints and paint. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** Two 10 ft and two 8 ft runs total 36 ft; prepare a cut list rather than rounding only the combined length.
+
 ## Choosing border strips
 
 A narrow strip may divide two wallpaper patterns, cover a panel edge or form a contrasting line. Mark its visible width and check the transition from the side. A flat decorative face cannot hide every difference in depth.

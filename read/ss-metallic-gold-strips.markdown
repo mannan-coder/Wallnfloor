@@ -6,6 +6,17 @@ Gold-finish stainless-steel decorative strips and profiles for crisp joints, inl
 
 Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
 
+## Product details
+
+- **Base material:** Confirm stainless-steel grade for the application.
+- **Finish:** Gold-colour coating or other supplier-specified finish; not solid gold.
+- **Profile:** Flat, U-shaped or compatible design; confirm section drawing and width.
+- **Length and cutting:** Stock length, cut list, end conditions and allowance.
+
+**Published market reference:** PKR 1,650–1,950 / listed T-profile option. Janan Homes lists 304 PVD-coated stainless steel T-profile in multiple colours; price depends on variant, not a per-foot rate. Checked 30 December 2026; not a Wall & Floor quotation. [Janan Homes](https://jananhomes.com/product/t-shape-8mm-stainless-steel-wall-trims/).
+
+**Measurement & quantity example:** For five 6 ft inlays, the installed length is 30 ft; confirm each stock length and cut plan before comparing prices.
+
 ## Selection
 
 Select flat, U-shaped or other compatible profiles by the joint or panel edge being finished. Confirm the stainless-steel grade, finish process, dimensions, thickness and fixing method. Gold colour is a finish, not solid gold; colour variation and corrosion resistance depend on the exact product.

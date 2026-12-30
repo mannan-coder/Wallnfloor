@@ -6,6 +6,17 @@ Explore metallic and reflective wallpaper accents for feature walls. Check sampl
 
 Look at the sample from the door and from the sofa. Foil can change from a quiet highlight to a mirror-like patch as you move.
 
+## Product details
+
+- **Material:** Confirm metallic finish construction and backing
+- **Finish Types:** Brushed, Polished, Oxidized, Hammered, Textured
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm roll length
+
+**Quotation basis:** Quote by approved metallic roll. Confirm foil or metallic-print construction, substrate, pattern and reflection under actual lighting. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** For a 12 ft feature wall, inspect a full drop under the installed lighting before approving the roll count.
+
 ## Choosing metallic wallpapers
 
 Compare a printed metallic ink, a mica effect and actual foil on the wall under side lighting. A reflective surface reveals small ridges. Ask for the backing label and any electrical precautions before planning work around outlets.

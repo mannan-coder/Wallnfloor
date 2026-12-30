@@ -6,6 +6,17 @@ Plan business interiors around traffic, finishes, lighting and work areas. Discu
 
 Design the customer route and staff work area together so the finished space can stay usable during busy hours.
 
+## Service details
+
+- **Scope:** Complete Commercial Interior — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Define public and staff areas, occupancy constraints, service coordination, approved finishes and handover.
+
+**Quotation basis:** Itemised fit-out quotation. Define public and staff areas, occupancy constraints, service coordination, approved finishes and handover. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** For a 400 sq.ft. shop, split reception, display, storage and circulation into separately measured zones.
+
 ## Planning your project
 
 A shop, café and clinic each have different operational requirements. Identify the surfaces that meet trolleys, wet cleaning or frequent touch. Have the responsible project professionals confirm any access, hygiene and fire requirements before specifying the finishes.

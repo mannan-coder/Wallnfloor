@@ -6,6 +6,17 @@ Coordinated garden surfaces, planted features, planters and pathway lighting for
 
 Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
 
+## Service details
+
+- **Scope:** Landscaping — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Separate base preparation, drainage, paving, plants, containers, irrigation and lighting.
+
+**Quotation basis:** Site and section quotation. Separate base preparation, drainage, paving, plants, containers, irrigation and lighting. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** A 10 × 15 ft patio is 150 sq.ft.; measure paths, planting beds and edging separately after checking surface falls.
+
 ## Selection
 
 Plan the surface materials, planting strategy, drainage, irrigation if required, lighting and maintenance. Choose outdoor-rated products appropriate to exposure, foot traffic and site conditions. Landscaping is a site-dependent scope; confirm which materials and works are included.

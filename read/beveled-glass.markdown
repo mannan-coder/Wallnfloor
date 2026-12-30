@@ -6,6 +6,17 @@ Decorative glass or mirror with angled polished edges for reflective feature pan
 
 Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
 
+## Product details
+
+- **Glass type:** Clear or mirrored decorative glazing, as selected.
+- **Thickness and bevel:** Supplier-confirmed thickness, bevel width, polish and exact cuts.
+- **Backing and support:** Compatible mirror-safe backing, adhesive or mechanical support as required.
+- **Safety:** Glazier to confirm safety glazing classification and suitability for the application.
+
+**Quotation basis:** Quote per cut panel. Specify glass thickness, bevel width, polishing, backing, handling and safe attachment. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 4 × 6 ft feature is 24 sq.ft.; draw the individual panel joints and have the glazier account for edge work.
+
 ## Selection
 
 Decide whether the design needs clear decorative glass or mirrored glass. Confirm the glass thickness, bevel width, edge treatment, backing and required safety glazing classification for the location. A bevel is an edge detail; it does not make ordinary glass impact-safe.

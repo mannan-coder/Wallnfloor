@@ -6,6 +6,17 @@ Find soft suede-look wallcoverings for quieter rooms and feature walls. Review t
 
 A flock surface feels soft but records pressure. Plan its distance from chairs, hands and headboards.
 
+## Product details
+
+- **Material:** Confirm face coating and backing
+- **Surface Finish:** Ultra-matte velvet/suede texture
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm roll length
+
+**Quotation basis:** Quote by exact suede-look collection. Confirm flocked or printed construction, handling, seam direction and cleaning; avoid assumptions about washability. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** For a 10 ft accent wall, inspect pile orientation on two samples and count drops using actual width and repeat.
+
 ## Choosing suede wallpapers
 
 Raised fibres catch light differently when their direction changes. Look at a paired sample from each side of the room. A framed inset above furniture can keep the richest part of the pattern out of everyday contact.

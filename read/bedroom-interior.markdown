@@ -6,6 +6,17 @@ Plan a restful bedroom with coordinated feature walls, lighting, floor finishes 
 
 Locate the bed, bedside tables and wardrobe swing before drawing a feature wall.
 
+## Service details
+
+- **Scope:** Bedroom Interior — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Separate floor area, headboard wall, curtains, lighting, storage and retained furniture.
+
+**Quotation basis:** Room-specific quotation. Separate floor area, headboard wall, curtains, lighting, storage and retained furniture. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** A 12 × 14 ft bedroom has 168 sq.ft. of floor; a 10 × 8 ft headboard wall is another 80 sq.ft. measured independently.
+
 ## Planning your project
 
 A headboard panel can hide a socket or leave a reading light in the wrong place when the mattress size changes. Mark the actual outside bed width including the frame and leave space to make the bed without brushing an abrasive finish.

@@ -6,6 +6,17 @@ Explore decorative corner details for wall and ceiling finishes. Compare joints,
 
 An inside corner, a projecting column and a decorative corner block need different pieces.
 
+## Product details
+
+- **Corner Types:** 90° External Wall Guards, Decorative Frame Corners, & Ceiling Corners
+- **Matching Rail Sizes:** Confirm exact matching rail dimensions
+- **Surface:** Confirm supplied finish
+- **Weight:** Confirm actual weight and approved fixing
+
+**Quotation basis:** Quote per corner or cut length. Match rail profile and projection; distinguish cut mitres from manufactured corners and guards. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A rectangular frame has four corner joints; four frames require sixteen joints, with actual rails measured separately.
+
 ## Choosing corner moulding
 
 Check whether the profile turns a physical corner or decorates a flat frame. Ask for a sample of each condition because a patterned rail can end awkwardly against a preformed block.

@@ -6,6 +6,17 @@ Explore accent trim profiles for walls, panels and decorative transitions. Revie
 
 Use a trim to resolve a real junction, such as the change from painted plaster to a thicker wall panel.
 
+## Product details
+
+- **Material:** Confirm profile and finish composition
+- **Profile Widths:** Confirm actual width and projection
+- **Length:** Confirm stock length
+- **Applications:** Door casing surrounds, Wall niches, Media units, & Ceiling transitions
+
+**Quotation basis:** Quote by profile and run. Compare PU, PS, MDF or other material as specified, face size, finish, stock and return cuts. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** Two 8 ft verticals and one 4 ft header require 20 ft of trim before individual cut waste.
+
 ## Choosing decorative trims
 
 A painted polymer bead can blend with the wall. A brushed metal inlay makes the joint visible. Check a sample section that includes the adhesive thickness and backing as well as the two finished faces.

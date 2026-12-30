@@ -6,6 +6,16 @@ Plan restrained wall patterns for receptions, meeting rooms and workspaces. Cons
 
 A reception wall is often photographed. Check the pattern behind the logo on a phone screen as well as in person.
 
+## Product details
+
+- **Material:** Confirm construction and documented commercial suitability
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm available roll length
+
+**Published market reference:** From PKR 5,300 / roll, general collection reference. Vectors n Scalars publishes an entry roll price; commercial grade, cleaning and fire documentation require an exact product quote. Checked 30 December 2026; not a Wall & Floor quotation. [Vectors n Scalars](https://vectorsnscalars.com/products/wallpapers).
+
+**Measurement & quantity example:** A three-roll reception layout at that entry rate references PKR 15,900 before fitting; confirm the required rating.
+
 ## Choosing office wallpapers
 
 Review glare from the glass front, wear near chairs and cleaning practices. A commercial brief may require fire or durability documentation for the complete wallcovering system. Request the applicable report for the exact selected reference.

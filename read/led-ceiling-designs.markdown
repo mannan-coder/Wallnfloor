@@ -6,6 +6,17 @@ Explore layered ceiling lighting and accent designs. Coordinate task lighting, d
 
 A continuous line of light needs a route, a control plan and a way to reach the driver.
 
+## Product details
+
+- **Type:** Integrated LED Profile Ceiling
+- **Ceiling Substrate:** Confirm substrate and compatible profile installation
+- **LED Options:** Confirm colour temperature, output and control compatibility
+- **Serviceability:** Confirm diffuser removal and driver access
+
+**Published market reference:** PKR 200–550 / sq.ft. gypsum cove reference. Blackstone lists gypsum with cove and LED channel; ask which strips, drivers, wiring and finish are included. Checked 30 December 2026; not a Wall & Floor quotation. [Blackstone](https://www.blackstonefitout.com/resources/false-ceiling-rates-islamabad.html).
+
+**Measurement & quantity example:** A 10 × 14 ft ceiling is 140 sq.ft.; the reference is PKR 28,000–77,000 subject to the lighting scope.
+
 ## Choosing LED ceiling designs
 
 A recessed profile reads as part of the architecture, while a surface unit can suit a finished ceiling. Ask for a sample of the complete strip, cover and channel. Check it for glare at the desk or in the television screen.

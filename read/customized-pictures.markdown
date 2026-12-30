@@ -6,6 +6,16 @@ Plan personalized printed artwork for feature walls. Discuss image dimensions, p
 
 Start with the original file. A picture forwarded through a messaging app may have lost detail needed for a full wall.
 
+## Product details
+
+- **Material:** Confirm print substrate and adhesive
+- **Sizing:** Agree measured dimensions and trimming allowances
+- **Substrate Options:** Confirm available surface finishes
+
+**Published market reference:** PKR 330 / sq.ft. listed print. Interior Solutions lists a custom 5D mural rate; confirm print grade, crop, rights to artwork, proof and installation. Checked 30 December 2026; not a Wall & Floor quotation. [Interior Solutions](https://interiorsolutions.pk/products/5d-mural-wallpaper-per-sq-ft).
+
+**Measurement & quantity example:** A 10 × 8 ft photo wall is 80 sq.ft.; the listed print reference equals PKR 26,400.
+
 ## Choosing custom picture wallpaper
 
 Set the finished wall shape before choosing the crop. Include furniture, switches and door openings on a proof. Ask for a small section printed at the final scale so you can assess softness, skin tones and dark areas from the normal viewing distance.

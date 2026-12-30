@@ -6,6 +6,17 @@ Plan a comfortable media lounge with a balanced TV feature wall, wiring access, 
 
 Test the television reflection from the seats people use most before ordering a dark feature wall.
 
+## Service details
+
+- **Scope:** Modern TV Lounge Interior — agree included rooms and work
+- **Measurements:** Site condition and verified quantities by trade
+- **Deliverables:** Written scope, selected materials and exclusions
+- **Quote basis:** Separate TV backing, cable access, panel finishes, storage, lighting and window glare control.
+
+**Quotation basis:** Measured lounge quotation. Separate TV backing, cable access, panel finishes, storage, lighting and window glare control. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Project planning example:** A 12 × 8 ft media wall is 96 sq.ft. gross; measure each panel zone and verify TV mount support and access independently.
+
 ## Planning your project
 
 Take a photograph of the blank screen in the afternoon. A reflected window may be better addressed with a blind than with a different wall colour. List every device that needs power, airflow and a reachable connector.

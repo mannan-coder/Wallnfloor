@@ -6,6 +6,17 @@ Coordinated sofas, seating, tables and storage selected around room proportions 
 
 Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
 
+## Product details
+
+- **Construction:** Frame, joinery, panels and support material specified by item.
+- **Finish and upholstery:** Approved fabric, veneer or surface sample and cleaning instructions.
+- **Dimensions:** Exact assembled width, depth, height and clearances.
+- **Delivery and assembly:** Access, assembly, installation, securing and protection requirements.
+
+**Quotation basis:** Quote per approved furniture item. Specify dimensions, frame, upholstery, hardware, assembly, delivery and warranty. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 7 ft sofa in a 10 ft wall bay leaves 3 ft of combined clearance; check door access and usable walking space before approval.
+
 ## Selection
 
 Compare frame and joinery, upholstery or surface material, seat depth, dimensions and hardware. Select by actual use and cleaning needs rather than appearance alone. Confirm whether the item is ready-made or made to order, along with lead time, assembly and warranty terms.

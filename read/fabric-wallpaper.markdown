@@ -6,6 +6,16 @@ Explore textile-look wall finishes for bedrooms and formal interiors. Compare to
 
 Look along a textile wallcovering as well as straight at it. The weave can shift in tone as you move.
 
+## Product details
+
+- **Material:** Confirm face fibre and backing separately
+- **Thickness:** Confirm actual thickness
+- **Width:** Confirm usable roll width
+
+**Quotation basis:** Quote per selected roll or metre. Confirm textile face, backing, seam treatment, stain care and installation requirements. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** For a 9 ft wall height, check that each full drop includes trimming and any repeat allowance; avoid estimating only from nominal area.
+
 ## Choosing fabric wallpaper
 
 A textile laminated to a backing has different handling needs from a printed linen effect. Compare the stated fibre, backing and edge preparation. In a dining area, think about how close the chairs and serving surface sit to the wall.

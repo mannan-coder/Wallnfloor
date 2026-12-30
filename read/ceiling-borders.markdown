@@ -6,6 +6,17 @@ Explore perimeter ceiling details that frame a room. Compare profile dimensions,
 
 Select a border by how far it projects over the ceiling and how far it drops down the wall.
 
+## Product details
+
+- **Material:** Confirm profile composition
+- **Cornice Height:** Confirm actual drop and projection
+- **Standard Length:** Confirm stock length
+- **Cove Lighting Option:** Confirm lighting compatibility and support
+
+**Published market reference:** PKR 150–300 / running ft reference. Blackstone lists POP cornice at this rate; other profile materials and lighting are separately quoted. Checked 30 December 2026; not a Wall & Floor quotation. [Blackstone](https://www.blackstonefitout.com/resources/false-ceiling-rates-islamabad.html).
+
+**Measurement & quantity example:** A 12 × 14 ft room has a 52 ft perimeter; the POP reference is PKR 7,800–15,600 before scope adjustments.
+
 ## Choosing ceiling borders
 
 A shallow border can tidy the wall junction. A deeper cornice can crowd a wardrobe door or a curtain rail. Hold an actual corner sample against both walls and check the view from the room entrance.

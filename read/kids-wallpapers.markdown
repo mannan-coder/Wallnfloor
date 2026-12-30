@@ -6,6 +6,17 @@ Explore playful nursery and children's bedroom wall designs. Check washability, 
 
 Pick a pattern that can outlast the current bed size and check the cleaning symbol on the actual roll.
 
+## Product details
+
+- **Material:** Confirm backing, face material and documented cleaning method
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm roll length
+- **Removability:** Confirm removal method for the selected covering
+
+**Published market reference:** From PKR 5,300 / roll, general collection reference. Local Vectors n Scalars entry wallpaper rate, not a verified children's print price; confirm finish, cleaning and design. Checked 30 December 2026; not a Wall & Floor quotation. [Vectors n Scalars](https://vectorsnscalars.com/products/wallpapers).
+
+**Measurement & quantity example:** For a design needing two rolls at the reference rate, material is PKR 10,600; confirm the actual repeat and reserve matching batch.
+
 ## Choosing kids wallpapers
 
 A scene behind a cot can disappear behind a taller bed later. Place the key details above the anticipated furniture line. Ask for the finish and adhesive documentation, including any emission information relevant to the room.

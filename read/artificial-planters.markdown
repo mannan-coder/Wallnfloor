@@ -6,6 +6,17 @@ Decorative artificial plants and coordinated containers for interiors with minim
 
 Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
 
+## Product details
+
+- **Foliage:** Plant style, leaf materials and approved colour/finish.
+- **Container:** Planter material, dimensions, weight and base details.
+- **Arrangement:** Overall height, spread and approved composition.
+- **Exposure:** Confirm indoor/outdoor rating and any required fire performance.
+
+**Quotation basis:** Quote per complete arrangement. Specify foliage height and spread, pot diameter, ballast if required, finish and delivery. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** For a reception with two 1.5 m arrangements, confirm whether the stated height includes the planter and that both bases fit their alcoves.
+
 ## Selection
 
 Choose the overall height, plant spread, leaf finish, planter material, base weight and colour. Artificial foliage can suit interiors with limited natural light, but dust, sunlight and public-space fire requirements still matter. Confirm the exact arrangement and dimensions using a sample or approved photo.

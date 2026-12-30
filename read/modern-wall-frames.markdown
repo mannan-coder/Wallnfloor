@@ -6,6 +6,17 @@ Explore simple rectangular wall-frame compositions for modern rooms. Plan lines 
 
 A slim frame draws attention to spacing. Check the lines beside windows and tall cabinets.
 
+## Product details
+
+- **Material:** Confirm profile composition
+- **Profile Geometry:** Confirm face width and projection
+- **Length:** Confirm stock length
+- **Design Style:** Monochrome flush-painted contemporary boxes & vertical grids
+
+**Quotation basis:** Quote by frame layout and profile. Confirm equal margins, rail width, projection, joints and painting. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** Three 2 × 4 ft frames require 36 running ft of profile before mitre allowance; measure clear spacing between frames.
+
 ## Choosing modern wall frames
 
 Compare a smooth narrow rail painted in the wall colour with a contrasting edge. The first becomes visible through shadow, while the second emphasises every change in spacing. Try both near the strongest daylight.

@@ -6,6 +6,17 @@ Linear LED profiles with compatible sensors for cabinetry, wardrobes and selecte
 
 Illustrative design concept. Confirm product specifications, available options and quotation at enquiry.
 
+## Product details
+
+- **Profile and diffuser:** Channel dimensions, diffuser type and fixed or recessed installation.
+- **LED strip:** Specified voltage, watts per metre, colour temperature and compatible cut lengths.
+- **Sensor and controls:** Sensor type, operating range, control and driver compatibility.
+- **Electrical safety:** Qualified electrician to confirm circuit, supply, heat dissipation and ingress protection.
+
+**Published market reference:** PKR 240 / ft example bare channel. TheLightStore lists a U-shaped profile with diffuser, not a complete sensor light. Confirm strip, driver, sensor and installation separately. Checked 30 December 2026; not a Wall & Floor quotation. [TheLightStore](https://thelightstore.pk/product/u-type-profile-1-1-3-in/).
+
+**Measurement & quantity example:** For two 3 ft cabinet runs, nominal channel reference is PKR 1,440; allow for stock cut lengths and compatible controls.
+
 ## Selection
 
 Compare channel and diffuser, LED strip voltage and wattage, driver, sensor type, sensor detection range, colour temperature and control compatibility. Obtain the actual electrical ratings and installation instructions. Confirm appropriate ingress protection where exposed to moisture.

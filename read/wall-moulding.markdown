@@ -6,6 +6,17 @@ Plan wall frame layouts and decorative profiles. Compare proportions, finish, ju
 
 Mark the frames at full size with low-tack tape before choosing a profile.
 
+## Product details
+
+- **Material:** Confirm polymer composition
+- **System Elements:** Wall Box Rails, Dado Chair Rails, Corner Blocks, & Skirting
+- **Profile Widths:** Confirm actual profile dimensions
+- **Length:** Confirm stock length
+
+**Quotation basis:** Quote by running length and profile. Specify rails, corners, layout, preparation, primer and final coating. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** Two 3 × 5 ft rectangular frames need 32 running ft of profile before cuts and waste.
+
 ## Choosing wall moulding
 
 A wall hidden behind a sofa needs a different layout from a clear hallway. Align one rail with an existing architectural line and check that the switches remain comfortably inside or outside each frame.

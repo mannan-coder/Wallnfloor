@@ -6,6 +6,17 @@ Compare non-woven wallcovering patterns and backing types. Check cleaning and ad
 
 The backing tells you how to hang a roll. Its face determines how it can be cleaned.
 
+## Product details
+
+- **Material:** Confirm fibre composition and backing
+- **Thickness:** Confirm actual thickness
+- **Width:** Confirm usable roll width
+- **Roll Length:** Confirm roll length
+
+**Quotation basis:** Quote by exact non-woven roll. Confirm composition, paste instructions, actual roll dimensions and removal method; general wallpaper prices are not material-specific. No verified fixed rate for this exact specification; request a dated itemised quotation.
+
+**Measurement & quantity example:** A 10 m roll with 2.6 m full drops yields three drops before any pattern repeat; confirm actual roll label.
+
 ## Choosing non-woven wallpapers
 
 Many non-woven papers use a paste-the-wall method. Always check the actual label and adhesive code because a vinyl face or special coating changes the handling and cleaning instructions. Test the wall for weak paint before ordering.
