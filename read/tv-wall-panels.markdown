@@ -86,6 +86,14 @@ Locate the mounting support and cable exits before deciding where panel joints w
 
 For a compact lounge, a matte central field and narrow fluted accents can frame the screen without crowding it. In a larger room, coordinate the panel widths with the console and seating axis. Provide independent structural support for the screen, ventilation and accessible cable routes. For a 3.6 m wall with a 2 m centre, each side field is 800 mm wide; calculate each finish separately. Read the [related design and buying guide](blog-tv-fluted-pu-panels.html) for further planning.
 
+### Published market rates and worked estimate
+
+One published Pakistani rate for a built and fitted media wall includes backing, facing and finishing, but excludes the television, console and electrical work. Panel-only projects have a different cost basis.
+
+For a 10 ft × 9 ft media wall, the example fitted-wall rate gives PKR 108,000–135,000 before excluded items. A panel-only option may cost substantially less; obtain separate figures for cladding, mounting reinforcement, cable access, lighting, electrical work and joinery. This is an illustrative calculation, not a fixed quotation.
+
+Market references are illustrative, not confirmed Wall & Floor prices.
+
 ## Installation & surface preparation
 
 - Mark the seated view and try a screen outline with removable tape.
