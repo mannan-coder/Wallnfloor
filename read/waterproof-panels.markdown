@@ -6,11 +6,15 @@ Compare panel finishes for moisture-prone areas. Confirm documented application 
 
 Start with the water source. A wipeable panel can handle splashes without solving damp behind the wall.
 
-## Choosing waterproof panels
+## Understanding Waterproof Panels
 
 Mark where staining starts and whether it changes after rain or bathroom use. Have leaks and persistent moisture investigated before closing the wall. A dry vanity splashback and a shower enclosure place different demands on seals, fixings and the surface behind them.
 
-## Questions about Waterproof Panels
+### Understand the construction
+
+Distinguish a water-resistant decorative surface from a wet-area system that includes suitable joints, edges, waterproofing and penetrations. Do not rely on a material name to prevent water reaching the wall.
+
+### Questions about Waterproof Panels
 
 - What caused the original stain?
 
@@ -18,21 +22,17 @@ Mark where staining starts and whether it changes after rain or bathroom use. Ha
 
 - How can a pipe connection be inspected later?
 
-## Follow a splash down to the worktop
-
-For a vanity between two side walls, mark the tap outlets and corners on the sheet layout. Compare one wide sheet with several strips. The wide sheet removes field joints but still needs a documented detail at each pipe and return.
-
-Ask where the lower edge terminates, which sealant touches the surface and how it can be renewed without lifting the panel. A removable trim can be useful when the worktop is due for replacement before the wall finish.
-
-Record your measurements · Buyer’s Guide
-
-## Distinguish waterproof material from a waterproof wall
+### Distinguish waterproof material from a waterproof wall
 
 A water-resistant panel face does not guarantee sealed joints, corners or penetrations. Compare PVC panels by documented wet-area suitability.
 
 Before covering a damp wall, identify leaks or condensation. Ask for approved sealants, edge details and substrate preparation, and whether the warranty covers the installed assembly.
 
-## Details to confirm in writing
+## Room suitability
+
+
+
+## Materials, dimensions & specifications
 
 - Material Options · Hollow/Solid PVC, Wood-Plastic Composite (WPC), & UV Marble Sheet
 
@@ -48,23 +48,7 @@ Check whether the panel system is approved for direct water exposure or only occ
 
 A water-resistant face does not establish watertight joints or penetrations. Obtain written wet-area approval for the complete assembly.
 
-## Where to consider it
-
-## Waterproof Panels fitting checks
-
-- Resolve seepage and check that the base meets the chosen product requirements.
-
-- Ask for a sketch showing edges, penetrations and any separate waterproof layer.
-
-- Review the system instructions and inspect accessible junctions before accepting the work.
-
-## Looking after the finish
-
-- Use a surface-compatible cleaner around taps and trims.
-
-- Check for staining or movement at joints and investigate before resealing.
-
-## Design inspiration
+## Choosing the finish & design
 
 Illustrative images. Inspect the corners and sealed joints around fittings.
 
@@ -74,19 +58,55 @@ Lounge featuring flat wood-look panels and dark vertical flutes
 
 Warm backlit marble-look wall with vertical wood-look borders and a television
 
-## Plan your selection
+### Inspect samples before choosing
+
+Draw the junctions at bath rims, shower trays, corners, pipe openings and worktops. Fewer joints may simplify detailing but only when the system is approved for the intended exposure.
+
+## Pricing, quantity & order planning
+
+### Follow a splash down to the worktop
+
+For a vanity between two side walls, mark the tap outlets and corners on the sheet layout. Compare one wide sheet with several strips. The wide sheet removes field joints but still needs a documented detail at each pipe and return.
+
+Ask where the lower edge terminates, which sealant touches the surface and how it can be renewed without lifting the panel. A removable trim can be useful when the worktop is due for replacement before the wall finish.
+
+Record your measurements · Buyer’s Guide
+
+### Pricing and quotation checks
+
+A published Pakistani supplier guide lists wet-area or large-sheet products at PKR 140–490 per sq ft supply, with fitting listed separately. This is a broad market reference and does not establish shower suitability or a complete waterproofing cost; confirm the specified system and sealing accessories.
+
+### Plan your selection
 
 Identify the source of moisture first. Surface panels cannot resolve a leaking pipe behind the wall.
 
-### wall panel quantity & cost calculator
+#### wall panel quantity & cost calculator
 
-### PVC, WPC, PS and PU Wall Panels: Which Material Makes Sense for Your Home?
+#### PVC, WPC, PS and PU Wall Panels: Which Material Makes Sense for Your Home?
 
-### Discuss samples and installation in Islamabad or Rawalpindi
+#### Discuss samples and installation in Islamabad or Rawalpindi
 
-## Distinguish a water-resistant finish from a waterproof assembly
+### Distinguish a water-resistant finish from a waterproof assembly
 
 A splash-prone utility wall may benefit from a documented washable panel, but a shower requires an appropriate complete waterproofing system. Check corners, penetrations and joints as well as the face material. Investigate existing dampness before covering the wall. In a dry lounge, compare the same panel with other decorative finishes by appearance, repairability and installed cost rather than paying for an unnecessary performance claim. Read the [related design and buying guide](blog-waterproof-pvc-wpc-marble.html) for further planning.
+
+## Installation & surface preparation
+
+- Resolve seepage and check that the base meets the chosen product requirements.
+
+- Ask for a sketch showing edges, penetrations and any separate waterproof layer.
+
+- Review the system instructions and inspect accessible junctions before accepting the work.
+
+### Model-specific fitting checks
+
+Use the selected wet-area system's prescribed sealant, joint detail and curing time. Check the surrounding waterproofing and repair leaks before installing a decorative finish; inspect and maintain seals over time.
+
+## Care & maintenance
+
+- Use a surface-compatible cleaner around taps and trims.
+
+- Check for staining or movement at joints and investigate before resealing.
 
 ## Frequently asked questions
 
@@ -97,6 +117,14 @@ Covering the mark can conceal continuing damage. Address the cause first and con
 ### Is a splashback suitable for a shower?
 
 Only if the entire installation has documented approval for that exposure. Ask to see the junction details and exclusions.
+
+### Is a waterproof face sufficient around a pipe opening?
+
+No. The cutout and surrounding joint need an approved penetration detail that prevents water moving behind the facing.
+
+### When should perimeter sealant be renewed?
+
+Inspect it regularly and repair deterioration according to the system instructions before water reaches the substrate.
 
 ## Related design guides
 
