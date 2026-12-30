@@ -6,11 +6,15 @@ Explore marble-effect sheet designs for feature walls. Compare dimensions, joins
 
 A marble-look wall sheet looks most convincing when the vein continues across the joint. Approve the layout before anyone trims an edge.
 
-## Choosing marble effect wall sheets
+## Understanding Marble Effect Wall Sheets
 
 These decorative PVC composite sheets are intended for walls. Start with the most visible joint and ask to see two actual sheets side by side. A printed vein can repeat, and a gloss finish can reveal a hollow or ridge under side lighting.
 
-## Questions about Marble Effect Wall Sheets
+### Understand the construction
+
+A decorative sheet is a manufactured facing, not a slab of quarried stone. Check the core, printed layer and surface coating separately; the thickness of the whole sheet does not tell you how resistant the printed surface is to scratches.
+
+### Questions about Marble Effect Wall Sheets
 
 - Which sheet edges carry the vein across?
 
@@ -18,19 +22,17 @@ These decorative PVC composite sheets are intended for walls. Start with the mos
 
 - Is the entire system approved for the exposure?
 
-## Planning for Marble Effect Wall Sheets
-
-A 10 ft wide by 8 ft high wall needs three 4 × 8 ft sheets in a vertical layout before trimming. A centred full sheet leaves two 3 ft side pieces. Check the actual ceiling height at both ends because there is very little spare length.
-
-Record your measurements · Buyer’s Guide
-
-## Compare decorative sheets with real stone
+### Compare decorative sheets with real stone
 
 Marble-look sheets reproduce a stone appearance without necessarily matching natural stone's heat, scratch or structural performance. Compare PU relief panels when texture matters more than a flat veined finish.
 
 Lay out adjacent sheet samples to check vein direction and repetition. Ask for the price of full sheets, cutouts, joint profiles and wall preparation; verify heat clearances near appliances.
 
-## Details to confirm in writing
+## Room suitability
+
+
+
+## Materials, dimensions & specifications
 
 - Material · Confirm composite core and surface coating
 
@@ -44,23 +46,7 @@ Plan sheet joints and vein direction on a measured wall elevation. Check substra
 
 Marble-effect sheets are not necessarily natural stone. Bookmatching requires compatible artwork and does not eliminate physical seams.
 
-## Where to consider it
-
-## Marble Effect Wall Sheets fitting checks
-
-- Check that the base is sound and dry. Investigate staining before cladding.
-
-- Number the sheets and approve joins, cut-outs and edge trims in a dry layout.
-
-- Use the specified sheet bonding method and inspect the finished surface in raking light.
-
-## Looking after the finish
-
-- Use a soft cloth and a cleaner suitable for the UV topcoat.
-
-- Check perimeter joints near sinks and deal with any loose seal promptly.
-
-## Design inspiration
+## Choosing the finish & design
 
 Illustrative images. Trace the vein across adjacent sheet edges.
 
@@ -70,19 +56,53 @@ Centred marble-look sheet
 
 Television wall with a marble-look surround, vertical wood-look panels and accent light
 
-## Plan your selection
+### Inspect samples before choosing
+
+Dry-fit adjacent sheets under the lighting you intend to use. On a glossy wall, check for reflected ripples with a straightedge; agree on joint trim, vein direction and whether the perimeter has exposed cut edges.
+
+## Pricing, quantity & order planning
+
+### Planning for Marble Effect Wall Sheets
+
+A 10 ft wide by 8 ft high wall needs three 4 × 8 ft sheets in a vertical layout before trimming. A centred full sheet leaves two 3 ft side pieces. Check the actual ceiling height at both ends because there is very little spare length.
+
+Record your measurements · Buyer’s Guide
+
+### Pricing and quotation checks
+
+For a four-by-eight-foot sheet, nominal coverage is 32 sq ft. A published Pakistani supplier guide listed PKR 6,000–15,500 per sheet for UV marble-look finishes, equivalent to about PKR 188–484 per nominal sq ft before waste. This is a market reference, not Wall & Floor pricing; compare core, coating and thickness on the quotation.
+
+### Plan your selection
 
 Ask to see the sheets together before cutting. A matching colour code does not ensure vein continuity.
 
-### wall panel quantity & cost calculator
+#### wall panel quantity & cost calculator
 
-### PVC, WPC, PS and PU Wall Panels: Which Material Makes Sense for Your Home?
+#### PVC, WPC, PS and PU Wall Panels: Which Material Makes Sense for Your Home?
 
-### Discuss samples and installation in Islamabad or Rawalpindi
+#### Discuss samples and installation in Islamabad or Rawalpindi
 
-## Compare marble appearance with actual service requirements
+### Compare marble appearance with actual service requirements
 
 A marble-effect sheet can provide a continuous-looking focal surface behind a console or in a dry reception. Check pattern scale, seams and reflections under the actual lighting. Near a vanity or kitchen, verify moisture and heat suitability for the exact assembly; do not substitute decorative sheets for waterproofing or rated splashback systems. Compare installed cost, edge treatment and repairability with tile or natural stone. Read the [related design and buying guide](blog-waterproof-pvc-wpc-marble.html) for further planning.
+
+## Installation & surface preparation
+
+- Check that the base is sound and dry. Investigate staining before cladding.
+
+- Number the sheets and approve joins, cut-outs and edge trims in a dry layout.
+
+- Use the specified sheet bonding method and inspect the finished surface in raking light.
+
+### Model-specific fitting checks
+
+Ask whether the adhesive is compatible with both the backing and the wall finish. Do not bridge loose paint or large hollows with adhesive; plan a test bond before installing a full sheet.
+
+## Care & maintenance
+
+- Use a soft cloth and a cleaner suitable for the UV topcoat.
+
+- Check perimeter joints near sinks and deal with any loose seal promptly.
 
 ## Frequently asked questions
 
@@ -93,6 +113,14 @@ This page covers a decorative wall product. For a stone look underfoot, ask for 
 ### Can it line a shower?
 
 Only use a complete system expressly documented for that exposure. Check the substrate, corners, penetrations and waterproofing together.
+
+### Can a printed marble pattern be book-matched?
+
+Only when the specific design and consecutive sheet sequence support it. Ask to see both sheets in the intended orientation before ordering.
+
+### Why does a glossy sheet show unevenness?
+
+Reflected light highlights changes in the substrate and adhesive contact. Check flatness and the proposed joint treatment before fixing.
 
 ## Related design guides
 
