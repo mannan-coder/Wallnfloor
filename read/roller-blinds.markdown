@@ -6,6 +6,14 @@ Choose roller shade fabrics and fitting options for homes and offices. Check opa
 
 The fabric is narrower than the bracket assembly. Ask for both widths before accepting a roller blind measurement.
 
+## Product specifications and market pricing
+
+- Construction: Single fabric on a roller tube
+- Finish: Light-filtering, sunscreen or opaque fabric
+- Measurement: Measure bracket width separately from fabric width
+- Published reference: PKR 230–370 per sq.ft., checked 30 December 2026. Independent supplier rates, not a Wall & Floor quotation.
+- Sources: https://decorita.pk/window-blinds/ and https://vectorsnscalars.com/products/blinds
+
 ## Choosing roller blinds
 
 A sunscreen mesh can soften glare and leave a view, while an opaque roller is useful when privacy matters. The openness percentage describes the fabric weave. It does not tell you how much light will pass around the edges.
