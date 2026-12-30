@@ -1034,6 +1034,6 @@ class Component extends DCLogic {
 </audio>
 
 <script src="assets/js/collection-navigation.js?v=content-2" defer></script>
-<script>(function(){document.addEventListener('click',function(e){var b=e.target.closest('#pdp-product-details [data-preview-src]');if(!b)return;var root=b.closest('#pdp-product-details'),img=root.querySelector('.wf-floor-preview img');if(!img)return;img.src=b.dataset.previewSrc;img.alt=b.dataset.previewAlt;root.querySelectorAll('[data-preview-src]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});});})();</script>
+<script>(function(){document.addEventListener('click',function(e){var b=e.target.closest('#pdp-product-details [data-preview-src]');if(!b)return;var root=b.closest('#pdp-product-details'),img=root.querySelector('.wf-floor-preview img');if(!img)return;if(!img||!b.dataset.previewSrc)return;img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=b.dataset.previewSrc;img.alt=b.dataset.previewAlt||'';root.querySelectorAll('[data-preview-src]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});});})();</script>
 </body>
 </html>
