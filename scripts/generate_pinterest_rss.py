@@ -157,6 +157,13 @@ def write_feed(path: Path, entries: list[dict], title: str, description: str):
 
 def main():
     groups = collect()
+    # Validate before publishing any feed.
+    for kind, entries in groups.items():
+        if not entries:
+            raise RuntimeError(f"Empty content feed: {kind}")
+        urls = [entry["url"] for entry in entries]
+        if len(urls) != len(set(urls)):
+            raise RuntimeError(f"Duplicate canonical URLs: {kind}")
     write_feed(ROOT / "feeds/blog.xml", groups["blog"],
                "Wall & Floor Design Guides", "Practical interior design guides.")
     write_feed(ROOT / "feeds/products.xml", groups["products"],
