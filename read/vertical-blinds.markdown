@@ -6,6 +6,14 @@ Explore vertical slat coverings for wider windows and glazed doors. Check stacki
 
 Decide where the vanes will gather while the door is in use.
 
+## Product specifications and market pricing
+
+- Construction: Rotating vertical fabric vanes
+- Finish: 127 mm (5 inch) vane example
+- Measurement: Allow side stacking space and clear the sill
+- Published reference: PKR 220–290 per sq.ft., checked 30 December 2026. Independent supplier rates, not a Wall & Floor quotation.
+- Sources: https://decorita.pk/window-blinds/ and https://vectorsnscalars.com/products/blinds
+
 ## Choosing vertical blinds
 
 A vertical system can draw to one side or split in the centre. The stack should park away from the main walking route. Compare a wider vane’s rotation space with the clearance between glass, handles and nearby furniture.
