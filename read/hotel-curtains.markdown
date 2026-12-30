@@ -6,6 +6,35 @@ Explore layered drapery and window treatments for hospitality-inspired bedrooms.
 
 Specify one complete sample room before ordering curtains for an entire floor.
 
+## Product details and published market reference
+
+Hospitality-style layered curtains for consistent privacy, light control and maintenance across rooms. Approve a complete sample room before repeat orders.
+
+- **Layers:** Sheer plus documented room-darkening lining
+- **Fabric:** Request repeatable batch and cleaning specification
+- **Hardware:** Commercial-suitable track, load and control choice
+- **Fullness:** Agree heading and stack in approved sample room
+- **Documentation:** Obtain applicable fire-performance evidence for complete specification
+- **Maintenance:** Removable headings, replacement batch and access plan
+
+### Colours and finishes
+
+Use coordinated neutral sheers and lined drapes. Approve the sample with actual room lighting and check that housekeeping can remove and refit the fabric.
+
+### Measurement and quantity example
+
+Twelve identical rooms with two 2.5 m rails per room start at 60 m of track. Separate corner windows, accessible room layouts and spare components in the schedule.
+
+### Published market reference
+
+**PKR 5,900–6,500 / pair**
+
+General residential custom blackout pair reference only, not a hotel or contract rate. Hotel orders need a scheduled, itemised project price for tested fabrics, tracks, labour, maintenance and repeatable batches.
+
+Reference checked 30 December 2026. Independent published prices, not a Wall & Floor offer. Confirm size, availability, hardware, tailoring, installation, delivery and taxes in a written quotation.
+
+Sources: [Finishes.pk curtain price guide](https://finishes.pk/curtains/curtain-price-in-pakistan/).
+
 ## Choosing hotel curtains
 
 Check a guest’s view from bed, the ease of moving both layers and how housekeeping will remove them. Ask for documentation against the property’s actual fabric and fire performance requirements. Keep the reference for every approved lining and heading.

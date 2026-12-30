@@ -6,6 +6,35 @@ Explore drapery for lounges and wide windows. Plan fabric layers, track placemen
 
 Start with the view you want to keep when the curtains are open.
 
+## Product details and published market reference
+
+Made-to-measure curtains for drawing rooms, lounges and wide glazing. Coordinate the selected fabric, open stack and furniture clearances with the view.
+
+- **Configuration:** Single or double track; one-way or split draw
+- **Heading:** Wave, pleat or eyelet to suit hardware
+- **Fabric:** Sheer, cotton/linen-look or lined drapery
+- **Fullness:** Workroom-dependent; 2× illustrative
+- **Stack:** Measure clear wall either side of glazing
+- **Fitting:** Confirm track capacity and furniture/door clearance
+
+### Colours and finishes
+
+Compare neutral sheers with a deeper lined outer layer; choose the curtains under the room's daytime and evening lighting.
+
+### Measurement and quantity example
+
+A 3 m opening with 400 mm free wall on both sides permits a possible 3.8 m track. At illustrative 2× fullness, specify 7.6 m finished flat width before workroom allowances.
+
+### Published market reference
+
+**PKR 2,300–4,700 / pair**
+
+Published ready-made printed pair reference. A made-to-measure supplier lists finished natural linen/cotton-blend panels at PKR 4,200–9,500; compare dimensions and whether hardware or installation is included.
+
+Reference checked 30 December 2026. Independent published prices, not a Wall & Floor offer. Confirm size, availability, hardware, tailoring, installation, delivery and taxes in a written quotation.
+
+Sources: [Finishes.pk curtain price guide](https://finishes.pk/curtains/curtain-price-in-pakistan/); [The Curtain Cart made-to-measure price guide](https://www.thecurtaincart.com/curtains-price-in-pakistan).
+
 ## Choosing living room curtains
 
 In a lounge the stack competes with sofas, side tables and balcony doors. A split draw looks balanced on a clear wall. A one-way stack can leave a much easier route to a terrace. Compare the fabric with the upholstery under the evening lamps.

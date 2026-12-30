@@ -6,6 +6,35 @@ Explore lined and room-darkening curtain fabrics. Consider track overlap, edge g
 
 Room darkness depends on the top, centre and side edges as much as the lining.
 
+## Product details and published market reference
+
+Room-darkening curtains for bedrooms and media rooms, using dense or lined fabric selected with the track layout. Dim-out and documented blackout fabric are not identical.
+
+- **Construction:** Dense dim-out weave or tested blackout lining
+- **Opacity:** Request face-fabric or lining performance documentation
+- **Track:** Verify load capacity and heading compatibility
+- **Overlap:** Measure centre closure, side returns and top gap
+- **Drop:** Confirm finished drop and floor clearance
+- **Care:** Check cleaning instructions for face and lining
+
+### Colours and finishes
+
+Compare muted stone, charcoal and warmer neutral fabrics with their lining. View a sample against bright daylight and check light leakage at the edges.
+
+### Measurement and quantity example
+
+For a 2 m opening with 200 mm of available wall each side, a 2.4 m rail is a planning option. At 2× fullness this gives 4.8 m of finished flat width before separate returns, hems and joins.
+
+### Published market reference
+
+**PKR 2,350–7,000 / pair**
+
+Published ready-made lined blackout pair reference. A separate retailer lists a two-piece light-blocking set at PKR 6,498. Custom curtains need a size-specific quote, lining and compatible track.
+
+Reference checked 30 December 2026. Independent published prices, not a Wall & Floor offer. Confirm size, availability, hardware, tailoring, installation, delivery and taxes in a written quotation.
+
+Sources: [Finishes.pk curtain price guide](https://finishes.pk/curtains/curtain-price-in-pakistan/); [Dockyard Pakistan blackout listings](https://dockyard.com.pk/product-category/curtains/blackout-curtains/).
+
 ## Choosing blackout curtains
 
 A dim-out weave reduces incoming light. A coated lining may block more light through the face, but a short track or a gap between panels can still create a bright stripe across the bed. Compare the assembled curtain at the time you normally sleep.

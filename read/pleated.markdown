@@ -6,6 +6,35 @@ Explore structured curtain headings for classic and modern rooms. Compare fabric
 
 Compare a stitched pinch pleat with a softer heading on the same fabric before deciding how full the window should look.
 
+## Product details and published market reference
+
+Structured curtain headings with double, triple or pencil pleats create a tailored top edge. Compare the same fabric under different headings before settling on fullness.
+
+- **Heading:** Double, triple or pencil pleat
+- **Fabric:** Cotton blend, linen-look, velvet or suitable drapery
+- **Fullness:** Illustrative 2–2.5×; agree with the workroom
+- **Hardware:** Compatible pole rings or track runners and hooks
+- **Lining:** Specify separately; check finished weight
+- **Finishing:** Agree pleat count, seams and hem length
+
+### Colours and finishes
+
+Use a softer plain weave for a relaxed room or structured velvet for a formal setting; deep pleats increase stack size and fabric demand.
+
+### Measurement and quantity example
+
+For a 2.8 m rail, 2× fullness gives 5.6 m flat finished width, while 2.5× gives 7 m. The 1.4 m difference is before hems and pattern matching.
+
+### Published market reference
+
+**PKR 300–900 / metre**
+
+Published cotton/poly-blend fabric reference for pinch pleats. The same guide lists velvet fabric at PKR 700–2,500 per metre and stitching at PKR 200–1,200 per panel. Hardware, lining and fitting are separate.
+
+Reference checked 30 December 2026. Independent published prices, not a Wall & Floor offer. Confirm size, availability, hardware, tailoring, installation, delivery and taxes in a written quotation.
+
+Sources: [Finishes.pk pinch pleat guide](https://finishes.pk/curtains/pinch-pleat-curtains/).
+
 ## Choosing pleated curtains
 
 A double pleat can keep a heavy curtain manageable. A deeper triple pleat may suit a tall formal window but takes more space when open. Check the hook position against the top of the frame so the hardware sits where intended.

@@ -6,6 +6,35 @@ Explore light-filtering fabrics for living rooms and bedrooms. Compare transpare
 
 Check a sheer curtain after sunset with the lamps on. A weave that looks private in daylight can reveal silhouettes at night.
 
+## Product details and published market reference
+
+Light-filtering voile, net or linen-look curtains soften daylight without the visual weight of an opaque drape. A separate lined layer is useful where nighttime privacy matters.
+
+- **Fabric:** Voile, net or sheer blend; confirm fibre composition
+- **Opacity:** Light filtering; test after dark with lights on
+- **Weight:** Request GSM and drape sample
+- **Heading:** Track-compatible wave, pleat or suitable rod heading
+- **Fullness:** Workroom-approved ratio; 2.2× illustrative
+- **Finish:** Confirm side hems, bottom hem and care instructions
+
+### Colours and finishes
+
+Compare warm white, ivory and oatmeal against the actual window. The weave and gathering affect transparency more than shade alone.
+
+### Measurement and quantity example
+
+For a 2.4 m track at 2.2× fullness, allow 5.28 m of finished flat width. The workroom adds hems, joins and pattern allowance to determine purchased fabric length.
+
+### Published market reference
+
+**PKR 850–1,600 / panel**
+
+Published ready-made sheer net panel reference. A made-to-measure supplier separately lists finished sheer/voile panels at PKR 2,500–4,800. Compare finished dimensions, fabric and fitting rather than panel price alone.
+
+Reference checked 30 December 2026. Independent published prices, not a Wall & Floor offer. Confirm size, availability, hardware, tailoring, installation, delivery and taxes in a written quotation.
+
+Sources: [Finishes.pk curtain price guide](https://finishes.pk/curtains/curtain-price-in-pakistan/); [The Curtain Cart made-to-measure price guide](https://www.thecurtaincart.com/curtains-price-in-pakistan).
+
 ## Choosing sheer curtains
 
 Hold the fabric in loose folds across the actual window. A flat sample looks more transparent than gathered fabric. If the window faces a street or another apartment, allow space for a second layer that closes independently.

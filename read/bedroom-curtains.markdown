@@ -6,6 +6,35 @@ Plan bedroom curtains for calm interiors, privacy and daylight control. Compare 
 
 Check morning light from the pillow and evening privacy from the street before choosing a bedroom lining.
 
+## Product details and published market reference
+
+Coordinate a sheer daytime layer with a lined night curtain for privacy and light control. Select opening direction around wardrobes, beds and window handles.
+
+- **Layers:** Sheer and lined night drape where needed
+- **Hardware:** Independent tracks or suitable dual-track assembly
+- **Light control:** Test side, top and centre light gaps
+- **Fullness:** Agree heading-specific ratio; 2× illustrative
+- **Drop:** Measure from installed track to intended hem
+- **Care:** Request separate face and lining care instructions
+
+### Colours and finishes
+
+Warm neutrals, muted blues and textured solids suit calm rooms. Check blackout lining independently from fabric colour.
+
+### Measurement and quantity example
+
+A 1.8 m track at 2× fullness gives 3.6 m of finished flat curtain width per layer. A 2.4 m finished drop needs additional heading and hem allowances; quote each layer separately.
+
+### Published market reference
+
+**PKR 5,900–6,500 / pair**
+
+Published custom blackout pair reference. A sheer layer, additional track, lining upgrades and installation may add cost. Confirm exact width and drop before comparing bedroom quotations.
+
+Reference checked 30 December 2026. Independent published prices, not a Wall & Floor offer. Confirm size, availability, hardware, tailoring, installation, delivery and taxes in a written quotation.
+
+Sources: [Finishes.pk curtain price guide](https://finishes.pk/curtains/curtain-price-in-pakistan/).
+
 ## Choosing bedroom curtains
 
 A sheer layer can soften daylight while an independently drawn lined curtain handles privacy. If the room has a radiator, deep sill or wardrobe beside the opening, the return and stack may decide which heading fits.

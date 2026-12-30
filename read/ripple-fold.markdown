@@ -6,6 +6,35 @@ Explore smooth wave-fold curtains for a continuous window treatment. Check fabri
 
 The spacing of the carriers shapes a ripple curtain even when the cloth is partly open.
 
+## Product details and published market reference
+
+Continuous S-wave curtains use matched carriers and heading tape to maintain regular folds. Specify the track, carrier spacing and fabric as one system.
+
+- **Heading:** S-wave / ripple fold
+- **Track:** Matched linked carriers and compatible heading tape
+- **Fabric:** Supple sheer or drapery with suitable fold recovery
+- **Fullness:** Carrier-specific; 2× illustrative only
+- **Stack:** Measure open stack and forward projection
+- **Operation:** Manual or compatible motorised track, quoted separately
+
+### Colours and finishes
+
+Soft linen-look textures, sheers and smooth dim-out weaves can form regular waves. Check a working sample on the proposed rail; stiff fabric can distort the folds.
+
+### Measurement and quantity example
+
+For a 3 m rail at 2× fullness, the initial flat width is 6 m. The installer adjusts for carrier count, end returns and centre closure before fabric is cut.
+
+### Published market reference
+
+**PKR 450–2,500 / metre**
+
+Published general curtain-fabric rate, not a ripple-fold assembly quote. Ask for separate wave tape, linked carriers, track, stitching, lining and fitting prices; no verified local ripple-fold kit rate is assumed.
+
+Reference checked 30 December 2026. Independent published prices, not a Wall & Floor offer. Confirm size, availability, hardware, tailoring, installation, delivery and taxes in a written quotation.
+
+Sources: [Finishes.pk curtain price guide](https://finishes.pk/curtains/curtain-price-in-pakistan/).
+
 ## Choosing ripple fold curtains
 
 Wave tape and linked carriers work as a pair. Ask for a working sample on the proposed rail and check how far each fold projects forward and back. A beautiful wave can flatten if it rubs against glass or a second curtain.
