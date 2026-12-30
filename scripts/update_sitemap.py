@@ -1,127 +1,93 @@
-import os
-import re
-from xml.etree import ElementTree as ET
-from xml.dom import minidom
+"""Regenerate canonical page and image sitemaps from the current checkout."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, unquote
+import subprocess
+import xml.etree.ElementTree as ET
 
-project_dir = 'f:/Wallnfloor/project'
-base_url = 'https://www.wallnfloor.com/'
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://www.wallnfloor.com/"
+NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+IMG = "http://www.google.com/schemas/sitemap-image/1.1"
+ET.register_namespace("", NS)
+ET.register_namespace("image", IMG)
 
-category_pages = {
-    'wallpapers.html',
-    'wall-panels.html',
-    'wall-blinds.html',
-    'ceiling.html',
-    'moulding.html',
-    'flooring.html',
-    'motorized-curtains.html',
-    'turnkey-interior-works.html'
-}
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonical = None
+        self.noindex = False
+        self.images = set()
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "link" and "canonical" in a.get("rel", "").lower().split():
+            self.canonical = a.get("href")
+        if tag == "meta":
+            key = (a.get("name") or a.get("property") or "").lower()
+            if key in ("robots", "googlebot") and "noindex" in a.get("content", "").lower():
+                self.noindex = True
+            if key == "og:image":
+                self.images.add(a.get("content", ""))
+        if tag == "img":
+            self.images.add(a.get("src", ""))
+        if tag == "button":
+            self.images.update(a.get(k, "") for k in ("data-photo", "data-preview-src"))
 
-main_pages = {
-    'about-us.html',
-    'contact-us.html',
-    'blog.html'
-}
+def local_url(value):
+    if not value:
+        return None
+    u = urlsplit(urljoin(BASE, value))
+    if u.scheme != "https" or u.netloc not in ("www.wallnfloor.com", "wallnfloor.com"):
+        return None
+    return BASE.rstrip("/") + u.path
 
-# Exclude internal / print / google verification files
-exclude_files = {
-    'index-print.html',
-    'about-us-print-1dprefs.html',
-    'google0dedb0d477b3384b.html'
-}
+def write(root, filename):
+    ET.indent(root, space="  ")
+    ET.ElementTree(root).write(ROOT / filename, encoding="utf-8", xml_declaration=True)
+    ET.parse(ROOT / filename)
 
-# Find all HTML files
-all_files = [f for f in os.listdir(project_dir) if f.endswith('.html') and f not in exclude_files]
+def main():
+    pages = ET.Element(f"{{{NS}}}urlset")
+    images = ET.Element(f"{{{NS}}}urlset")
+    old = {}
+    existing = ROOT / "sitemap.xml"
+    if existing.exists():
+        for item in ET.parse(existing).getroot():
+            old[item.findtext(f"{{{NS}}}loc")] = item.findtext(f"{{{NS}}}lastmod")
+    count = 0
+    for path in sorted(ROOT.glob("*.html"), key=lambda p: (p.name != "index.html", p.name)):
+        name = path.name
+        if name == "404.html" or name.startswith(("preview-", "google", "pinterest-")) or "-print" in name:
+            continue
+        page = Page()
+        page.feed(path.read_text(encoding="utf-8"))
+        loc = BASE if name == "index.html" else BASE + name
+        if page.noindex or (page.canonical and local_url(page.canonical) != loc):
+            continue
+        item = ET.SubElement(pages, f"{{{NS}}}url")
+        ET.SubElement(item, f"{{{NS}}}loc").text = loc
+        try:
+            date = subprocess.check_output(["git", "log", "-1", "--format=%cs", "--", name], cwd=ROOT, text=True).strip()
+        except (OSError, subprocess.CalledProcessError):
+            date = ""
+        dates = [d for d in (date, old.get(loc)) if d]
+        if dates:
+            ET.SubElement(item, f"{{{NS}}}lastmod").text = max(dates)
+        valid = set()
+        for raw in page.images:
+            url = local_url(raw)
+            if url and (ROOT / unquote(urlsplit(url).path).lstrip("/")).is_file():
+                valid.add(url)
+        if valid:
+            node = ET.SubElement(images, f"{{{NS}}}url")
+            ET.SubElement(node, f"{{{NS}}}loc").text = loc
+            for url in sorted(valid):
+                image = ET.SubElement(node, f"{{{IMG}}}image")
+                ET.SubElement(image, f"{{{IMG}}}loc").text = url
+                count += 1
+    write(pages, "sitemap.xml")
+    write(images, "image-sitemap.xml")
+    print(f"{len(pages)} pages; {count} image mappings")
 
-# Sort files alphabetically
-all_files.sort()
-
-# Build sitemap.xml
-urlset = ET.Element('urlset', xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-
-# 1. Homepage
-url_el = ET.SubElement(urlset, 'url')
-ET.SubElement(url_el, 'loc').text = base_url
-ET.SubElement(url_el, 'changefreq').text = 'daily'
-ET.SubElement(url_el, 'priority').text = '1.0'
-ET.SubElement(url_el, 'lastmod').text = '2026-08-07'
-
-for hfile in all_files:
-    if hfile == 'index.html':
-        continue
-    
-    url_el = ET.SubElement(urlset, 'url')
-    ET.SubElement(url_el, 'loc').text = f"{base_url}{hfile}"
-    
-    if hfile in category_pages:
-        ET.SubElement(url_el, 'changefreq').text = 'weekly'
-        ET.SubElement(url_el, 'priority').text = '0.9'
-    elif hfile in main_pages:
-        ET.SubElement(url_el, 'changefreq').text = 'weekly'
-        ET.SubElement(url_el, 'priority').text = '0.8'
-    elif hfile.startswith('blog-'):
-        ET.SubElement(url_el, 'changefreq').text = 'weekly'
-        ET.SubElement(url_el, 'priority').text = '0.7'
-    else:
-        ET.SubElement(url_el, 'changefreq').text = 'weekly'
-        ET.SubElement(url_el, 'priority').text = '0.8'
-        
-    ET.SubElement(url_el, 'lastmod').text = '2026-08-07'
-
-xml_str = minidom.parseString(ET.tostring(urlset, encoding='utf-8')).toprettyxml(indent="  ")
-
-# Remove extra blank lines generated by minidom
-xml_str = "\n".join([line for line in xml_str.split("\n") if line.strip()])
-
-with open(os.path.join(project_dir, 'sitemap.xml'), 'w', encoding='utf-8') as f:
-    f.write(xml_str)
-
-print(f"Updated sitemap.xml with {len(all_files) + 1} URLs!")
-
-# Build image-sitemap.xml
-img_urlset = ET.Element('urlset', {
-    'xmlns': 'http://www.sitemaps.org/schemas/sitemap/0.9',
-    'xmlns:image': 'http://www.google.com/schemas/sitemap-image/1.1'
-})
-
-# Process index.html first
-all_html_files = ['index.html'] + [f for f in all_files if f != 'index.html']
-
-total_images_mapped = 0
-
-for hfile in all_html_files:
-    filepath = os.path.join(project_dir, hfile)
-    with open(filepath, 'r', encoding='utf-8') as f:
-        html_content = f.read()
-
-    # Find all images (src attribute)
-    images = set()
-    img_matches = re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', html_content)
-    for img_path in img_matches:
-        if img_path.startswith('assets/'):
-            # Convert webp to png reference if png exists, or keep original image path
-            img_url = f"{base_url}{img_path}"
-            images.add(img_url)
-
-    # Also extract og:image
-    og_matches = re.findall(r'<meta\s+property=["\']og:image["\']\s+content=["\']([^"\']+)["\']', html_content)
-    for og_url in og_matches:
-        images.add(og_url)
-
-    if images:
-        page_loc = base_url if hfile == 'index.html' else f"{base_url}{hfile}"
-        url_el = ET.SubElement(img_urlset, 'url')
-        ET.SubElement(url_el, 'loc').text = page_loc
-
-        for img_loc in sorted(images):
-            img_el = ET.SubElement(url_el, 'image:image')
-            ET.SubElement(img_el, 'image:loc').text = img_loc
-            total_images_mapped += 1
-
-img_xml_str = minidom.parseString(ET.tostring(img_urlset, encoding='utf-8')).toprettyxml(indent="  ")
-img_xml_str = "\n".join([line for line in img_xml_str.split("\n") if line.strip()])
-
-with open(os.path.join(project_dir, 'image-sitemap.xml'), 'w', encoding='utf-8') as f:
-    f.write(img_xml_str)
-
-print(f"Updated image-sitemap.xml with {total_images_mapped} image mappings across {len(all_html_files)} pages!")
+if __name__ == "__main__":
+    main()
