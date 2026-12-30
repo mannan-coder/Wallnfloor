@@ -84,6 +84,14 @@ Subtract the outer margins and all gaps first. Divide the remaining width by the
 
 #### Discuss samples and installation in Islamabad or Rawalpindi
 
+### Published market rates and worked estimate
+
+A published Pakistani framed-wall guide lists PKR 400–600 per sq ft of wall, or PKR 500–750 when painted. This is a wall-level budget reference, not a running-foot moulding rate.
+
+For an 80 sq ft wall, the painted-frame planning reference corresponds to PKR 40,000–60,000. Confirm whether moulding, cutting, fixing, joint filling, paint and wall preparation are included before comparing quotations. For material-only purchasing, calculate the actual frame perimeter and stock-length cuts and request a rate per running foot.
+
+Market references are illustrative, not confirmed Wall & Floor prices.
+
 ## Installation & surface preparation
 
 - Centre the artwork on the furniture line.
