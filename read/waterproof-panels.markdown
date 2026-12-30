@@ -48,7 +48,19 @@ Check whether the panel system is approved for direct water exposure or only occ
 
 A water-resistant face does not establish watertight joints or penetrations. Obtain written wet-area approval for the complete assembly.
 
+### Published wet-area assembly example
+
+One documented 11 mm laminate wet-area system has a 2,400 × 598 mm nominal panel that finishes at about 2,400 × 580 mm after joint engagement.
+
+That example requires its specified seal at the base, vertical joints and profiles. It demonstrates why net width and junction details matter. Its instructions cannot be applied automatically to generic PVC or WPC panels; verify the whole system for actual exposure.
+
+Published reference data is illustrative and is not a confirmed Wall & Floor stock specification or performance guarantee.
+
 ## Choosing the finish & design
+
+![Illustrative waterproof wall panels samples: Ivory, Beige, Grey, Dark stone](https://www.wallnfloor.com/assets/waterproof-panels-sample-collection.webp)
+
+AI-generated sample collection; confirm actual stock and finishes before ordering.
 
 Illustrative images. Inspect the corners and sealed joints around fittings.
 

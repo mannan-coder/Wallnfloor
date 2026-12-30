@@ -50,7 +50,19 @@ Confirm the intended exterior or interior use, supporting framework and fixing d
 
 Cladding thickness alone does not establish structural capacity. Request system-specific wind, fire and moisture performance and movement details.
 
+### Published exterior-system example
+
+One documented exterior composite system specifies a 25 mm clear ventilation space and temperature-dependent movement gaps. This is a model-specific requirement, not a universal specification.
+
+The support system, drainage, ventilation, clip type, fixing spacing, fire performance and expansion detail should be taken from the selected system's instructions. Ask the installer to itemize access, subframe and corner trims rather than comparing the board rate alone.
+
+Published reference data is illustrative and is not a confirmed Wall & Floor stock specification or performance guarantee.
+
 ## Choosing the finish & design
+
+![Illustrative composite cladding samples: Oak, Walnut, Grey, Charcoal](https://www.wallnfloor.com/assets/composite-cladding-sample-collection.webp)
+
+AI-generated sample collection; confirm actual stock and finishes before ordering.
 
 The room or facade is an AI-generated illustration. The diagrams show planning examples. Confirm dimensions and finishes against the selected sample.
 

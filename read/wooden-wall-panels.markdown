@@ -46,7 +46,19 @@ Compare veneer, solid timber and wood-look panels using physical samples, includ
 
 Decorative timber or wood-look cladding is not a structural mounting surface. Check heat clearances and electrical access.
 
+### Published slat-panel assembly example
+
+2,400 × 600 × 22 mm assembly (1.44 m² nominal area), with 13 mm slats and 9 mm felt backing. This is one manufacturer example, not a Wall & Floor SKU.
+
+Inspect whether the visible surface is solid wood, real veneer or a printed film. Acoustic performance depends on tested backing and mounting configuration. Ask for the actual assembly data if sound absorption is part of the project.
+
+Published reference data is illustrative and is not a confirmed Wall & Floor stock specification or performance guarantee.
+
 ## Choosing the finish & design
+
+![Illustrative wooden wall panels samples: Natural oak, Walnut, Ash, Smoked wood](https://www.wallnfloor.com/assets/wooden-wall-panels-sample-collection.webp)
+
+AI-generated sample collection; confirm actual stock and finishes before ordering.
 
 Illustrative images. Follow the grain across cabinet doors and adjoining fixed panels.
 

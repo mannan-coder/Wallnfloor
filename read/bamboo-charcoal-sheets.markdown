@@ -48,7 +48,19 @@ Request the actual sheet construction and surface finish rather than relying on 
 
 Do not heat or groove a sheet unless the manufacturer specifies a suitable fabrication method. Obtain evidence for environmental and emissions claims.
 
+### Published reference format
+
+1,220 × 2,900 × 5 mm (3.538 m², about 38.1 sq ft per sheet); example decorative wood and metal surface series.
+
+At PKR 360 per sq ft, one reference wood-finish sheet is about PKR 13,700; at PKR 450 per sq ft, a metal-finish sheet is about PKR 17,100. Confirm actual sheet charge, usable width, cutting, handling and delivery. The examples do not prove air-purification performance.
+
+Published reference data is illustrative and is not a confirmed Wall & Floor stock specification or performance guarantee.
+
 ## Choosing the finish & design
+
+![Illustrative bamboo charcoal sheets samples: Natural wood, Soft beige, Metallic grey, Dark walnut](https://www.wallnfloor.com/assets/bamboo-charcoal-sheets-sample-collection.webp)
+
+AI-generated sample collection; confirm actual stock and finishes before ordering.
 
 Illustrative images. Check how the sheet edge meets a return wall or an exposed door jamb.
 

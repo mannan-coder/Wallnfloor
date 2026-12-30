@@ -48,7 +48,19 @@ Measure the effective face width after joining rather than the overall panel wid
 
 Fluting is a decorative profile, not an acoustic rating. Check documented performance if sound absorption is required.
 
+### Published reference profile
+
+170 × 2,900 mm nominal WPC profile; approximately 5.31 sq ft before allowing for the joint. Check effective face width, core and relief depth.
+
+A 3 m-wide wall would need 18 full runs at 170 mm effective cover, provided the stock length reaches the wall height. At PKR 1,650–2,100 per panel, that is PKR 29,700–37,800 before spares and fittings. A narrower effective cover changes the count.
+
+Published reference data is illustrative and is not a confirmed Wall & Floor stock specification or performance guarantee.
+
 ## Choosing the finish & design
+
+![Illustrative fluted wall panels samples: Teak, Walnut, Ash grey, Charcoal](https://www.wallnfloor.com/assets/fluted-wall-panels-sample-collection.webp)
+
+AI-generated sample collection; confirm actual stock and finishes before ordering.
 
 Illustrative images. Follow a single flute across joints and around the final corner.
 

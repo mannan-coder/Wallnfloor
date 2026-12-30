@@ -46,7 +46,19 @@ Locate the structural television fixing, cable routes and ventilation before ins
 
 The television bracket must be fixed to suitable structural support, not decorative cladding alone. Confirm ventilation and equipment clearances.
 
+### Published quotation scope
+
+One Pakistan fitted media-wall example is PKR 1,200–1,500 per sq ft for the wall construction and finish, excluding the TV, console and electrical work.
+
+For a 10 × 9 ft wall, the fitted-wall estimate is PKR 108,000–135,000. A panel-only project is a separate scope. Measure screen size, equipment vents, wall structure and service points before approving the design. Confirm the bracket with the screen and wall manufacturer instructions.
+
+Published reference data is illustrative and is not a confirmed Wall & Floor stock specification or performance guarantee.
+
 ## Choosing the finish & design
+
+![Illustrative tv wall panels samples: Light stone, Warm wood, Dark wood, Charcoal](https://www.wallnfloor.com/assets/tv-wall-panels-sample-collection.webp)
+
+AI-generated sample collection; confirm actual stock and finishes before ordering.
 
 Illustrative images. Look for a removable route to cables behind the screen.
 

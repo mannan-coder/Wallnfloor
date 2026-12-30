@@ -48,7 +48,19 @@ Lay out the frames around the furniture and mirror positions rather than dividin
 
 Specify whether frame dimensions refer to outer edges or internal openings before calculating the cut list.
 
+### Published profile-size example
+
+A manufacturer catalog shows a 2 m polyurethane rail with a 50 mm face and 29 mm projection. Local PS, PU and MDF profiles may differ.
+
+For three 0.8 × 1.2 m frames measured on the moulding centreline, the total perimeter is 12 m, or six 2 m lengths by arithmetic alone. Cutting, mitres and stock optimization may require additional lengths; request a cutting list before buying.
+
+Published reference data is illustrative and is not a confirmed Wall & Floor stock specification or performance guarantee.
+
 ## Choosing the finish & design
+
+![Illustrative classic wall frames samples: Ivory, Warm beige, Walnut, Charcoal](https://www.wallnfloor.com/assets/classic-wall-frames-sample-collection.webp)
+
+AI-generated sample collection; confirm actual stock and finishes before ordering.
 
 Illustrative images. Compare the margins beside doors with the gaps between frames.
 

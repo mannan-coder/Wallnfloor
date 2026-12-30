@@ -48,7 +48,19 @@ Compare the actual panel construction, surface finish and documented suitability
 
 Charcoal appearance or naming does not establish air purification or acoustic performance.
 
+### Published price and size example
+
+A 120 × 15 cm charcoal-coloured WPC decorative profile was listed at PKR 2,500 per piece. Other charcoal-labelled products have different dimensions and formulations.
+
+The nominal area of this example is about 1.94 sq ft, roughly PKR 1,290 per nominal sq ft before cuts. Compare actual joined width and stock length before assuming one charcoal profile is cheaper than another. Colour alone does not establish charcoal content.
+
+Published reference data is illustrative and is not a confirmed Wall & Floor stock specification or performance guarantee.
+
 ## Choosing the finish & design
+
+![Illustrative charcoal panels samples: Matte charcoal, Smoked oak, Bronze tone, Grey](https://www.wallnfloor.com/assets/charcoal-panels-sample-collection.webp)
+
+AI-generated sample collection; confirm actual stock and finishes before ordering.
 
 Illustrative images. Compare the dark grooves under daylight and warm evening light.
 

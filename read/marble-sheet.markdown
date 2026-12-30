@@ -46,7 +46,19 @@ Plan sheet joints and vein direction on a measured wall elevation. Check substra
 
 Marble-effect sheets are not necessarily natural stone. Bookmatching requires compatible artwork and does not eliminate physical seams.
 
+### Published reference format
+
+4 × 8 ft (32 sq ft nominal); UV-finished PVC marble-effect sheet. Actual thickness, core and coating must be confirmed.
+
+For an 80 sq ft wall, three 32 sq ft sheets supply 96 sq ft before cutting; the physical joint layout can demand another sheet. At PKR 6,000–15,500 per sheet, three sheets are PKR 18,000–46,500 before fitting, waste, trims and adhesive. Prices are published market examples, not a Wall & Floor quote.
+
+Published reference data is illustrative and is not a confirmed Wall & Floor stock specification or performance guarantee.
+
 ## Choosing the finish & design
+
+![Illustrative marble effect wall sheets samples: White marble, Beige stone, Grey marble, Dark stone](https://www.wallnfloor.com/assets/marble-sheet-sample-collection.webp)
+
+AI-generated sample collection; confirm actual stock and finishes before ordering.
 
 Illustrative images. Trace the vein across adjacent sheet edges.
 
