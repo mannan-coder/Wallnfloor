@@ -6,6 +6,14 @@ Explore slatted blinds for textured window treatments. Compare finish, stacking 
 
 Tilt a real wood slat and a faux-wood slat in the same light. Compare the grain, weight and stack when raised.
 
+## Product specifications and market pricing
+
+- Construction: Tilting timber slats
+- Finish: 50.8 mm (2 inch) slat example
+- Measurement: Check headrail load and avoid persistent damp
+- Published reference: PKR 480–670 per sq.ft., checked 30 December 2026. Independent supplier rates, not a Wall & Floor quotation.
+- Sources: https://decorita.pk/window-blinds/ and https://vectorsnscalars.com/products/blinds
+
 ## Choosing wooden blinds
 
 Natural timber gives visible grain variation. A polymer alternative may suit a more humid setting if its specification permits it. Wider slats open a different view and need room to rotate clear of the window hardware.
