@@ -112,3 +112,22 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0),{once:true});else setTimeout(init,0);
 })();
+
+/* Footer-only Pinterest profile link, matching the existing Instagram link. */
+(function(){
+ 'use strict';
+ const url='https://www.pinterest.com/wallnfloorinteriors/';
+ function mountPinterest(){
+  document.querySelectorAll('footer a[aria-label="Instagram"]').forEach(instagram=>{
+   if(instagram.closest('x-dc,template,noscript')||instagram.parentElement.querySelector('a[data-wf-pinterest]'))return;
+   const link=instagram.cloneNode(false);
+   link.href=url;
+   link.setAttribute('aria-label','Pinterest');
+   link.setAttribute('data-wf-pinterest','');
+   link.innerHTML='<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 0 0-4.37 23.18c-.06-1.02-.01-2.25.25-3.36l1.55-6.56s-.39-.79-.39-1.96c0-1.84 1.07-3.22 2.4-3.22 1.13 0 1.68.85 1.68 1.87 0 1.14-.73 2.84-1.1 4.42-.31 1.32.66 2.4 1.96 2.4 2.35 0 4.16-2.48 4.16-6.06 0-3.17-2.28-5.39-5.54-5.39-3.77 0-5.98 2.83-5.98 5.75 0 1.14.44 2.36.99 3.03.11.13.12.25.09.38l-.37 1.52c-.06.25-.2.3-.46.18-1.71-.8-2.78-3.31-2.78-5.32 0-4.33 3.15-8.31 9.08-8.31 4.77 0 8.48 3.4 8.48 7.94 0 4.74-2.99 8.55-7.14 8.55-1.4 0-2.72-.73-3.17-1.59l-.86 3.27c-.31 1.2-1.15 2.7-1.71 3.62A12 12 0 1 0 12 0z"/></svg> Pinterest';
+   instagram.after(link);
+  });
+ }
+ function start(){mountPinterest();let pending=false;new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;mountPinterest();});}).observe(document.body,{childList:true,subtree:true});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
