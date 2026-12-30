@@ -88,6 +88,14 @@ Approve a numbered sheet layout before cutting a continuous grain feature.
 
 In a formal drawing room, natural veneer can provide grain variation and a warm focal point. In a busy family lounge, compare a documented cleanable wood-look finish instead. Ask whether the face is timber, veneer or printed film and how exposed edges are finished. Keep spare matching pieces for repairs. Avoid covering active dampness; compare installed costs including backing, trims and preparation. Read the [related design and buying guide](blog-wooden-ps-charcoal-panels.html) for further planning.
 
+### Published market rates and worked estimate
+
+Published wood-panel material examples: veneered MDF PKR 220–350, engineered wood PKR 280–420, and solid hardwood PKR 400–600 per sq ft. These represent different constructions, not interchangeable grades.
+
+A 100 sq ft wall with a planning allowance of 10% needs approximately 110 sq ft of material before rounding to stock sizes. At the example veneered MDF rates, the material subtotal is PKR 24,200–38,500. Real veneer matching, felt backing, framework, edge treatment and fitting can change the total. Request the timber species, core, finish, usable area and installation method in writing.
+
+Market references are illustrative, not confirmed Wall & Floor prices.
+
 ## Installation & surface preparation
 
 - Record the wall moisture condition and the edge visible from the entrance.
