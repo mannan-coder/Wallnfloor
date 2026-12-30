@@ -6,6 +6,14 @@ Explore patterned window shades for bedrooms and feature windows. Check print sc
 
 Approve the artwork at the size it will appear on the window. A small screen proof can hide soft lettering.
 
+## Product specifications and market pricing
+
+- Construction: Printed roller fabric
+- Finish: Custom artwork scaled to finished fabric width
+- Measurement: Approve a colour proof and account for edge cropping
+- Published reference: PKR 299–370 per sq.ft., checked 30 December 2026. Independent supplier rates, not a Wall & Floor quotation.
+- Sources: https://decorita.pk/window-blinds/ and https://vectorsnscalars.com/products/blinds
+
 ## Choosing printed blinds
 
 The tube wrap, hem and working width reduce the useful print area. Decide which side should read correctly from the street and check how backlighting changes the colours. Ask for a printed sample on the chosen base fabric.
