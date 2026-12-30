@@ -21,7 +21,7 @@ for elem in sitemap.findall('.//'+NS+'loc'):
     pages.append(p)
 if len(set(pages))!=len(pages):
     raise ValueError('Duplicate sitemap URLs')
-root_files=set(pages)|{'404.html','.htaccess','ads.txt','robots.txt','llms.txt','sitemap.xml','image-sitemap.xml','favicon.ico','favicon-16.png','favicon-32.png','gtm-config.js','support.js'}
+root_files=set(pages)|{'rss.xml', 'feeds/blog.xml', 'feeds/products.xml', 'feeds/room-ideas.xml', '404.html','.htaccess','ads.txt','robots.txt','llms.txt','sitemap.xml','image-sitemap.xml','favicon.ico','favicon-16.png','favicon-32.png','gtm-config.js','support.js'}
 # Linked preview pages remain noindex until editorial sign-off.
 root_files.add('room-planner.html')
 root_files |= {'interior-ideas.html','idea-warm-modern-living-room.html','idea-minimalist-bedroom.html','idea-rental-home-office.html'}
