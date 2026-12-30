@@ -27,7 +27,7 @@ EXCLUDED = {
     "404.html", "index.html", "about-us.html", "contact-us.html", "blog.html",
     "faq.html", "privacy-policy.html", "cookie-policy.html",
     "terms-conditions.html", "disclaimer.html", "guide-standards.html",
-    "zain-ashraf.html", "gallery.html", "interior-ideas.html",
+    "zain-ashraf.html", "editorial-policy.html", "gallery.html", "interior-ideas.html",
     "turnkey-products.html", "room-planner.html", "room-measurement-guide.html",
     "compare-interior-quotes.html", "installation-services.html",
     "interior-consultation.html", "wallpapers.html", "wall-panels.html",
