@@ -88,6 +88,14 @@ Place a full strip against the intended background. A light joint can show throu
 
 A charcoal-toned feature can frame a screen or pale furniture in a well-lit lounge. In a small bedroom with limited daylight, consider a narrow accent rather than a full dark wall. Charcoal is not a standardized material composition; request the actual core, coating and cleaning instructions. Do not assume air purification or acoustic performance without relevant evidence. Read the [related design and buying guide](blog-wooden-ps-charcoal-panels.html) for further planning.
 
+### Published market rates and worked estimate
+
+Published examples of charcoal-coloured WPC profiles range from an 8-inch brushed charcoal profile listed at PKR 850 to a charcoal-black wave profile listed at PKR 3,300 for a 9.5 ft piece. Dimensions and materials vary.
+
+Do not compare these prices as equal coverage. Check each profile length and effective joined width; divide the unit price by the covered square footage, then multiply by the number of whole profiles needed. Charcoal-coloured WPC is a finish category and does not establish charcoal content or acoustic properties.
+
+Market references are illustrative, not confirmed Wall & Floor prices.
+
 ## Installation & surface preparation
 
 - Hold the finish vertically under the final lamps.
