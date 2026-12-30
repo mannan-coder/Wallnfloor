@@ -118,7 +118,7 @@ def collect():
         elif name.startswith("idea-"):
             kind = "room-ideas"
         elif (name not in EXCLUDED and not name.startswith("preview-")
-              and not name.startswith("google") and "calculator" not in name):
+              and not name.startswith(("google", "pinterest-")) and "calculator" not in name):
             kind = "products"
         else:
             continue
