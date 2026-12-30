@@ -279,6 +279,8 @@
       const profile = root.querySelector('#pdp-profile');
       if (profile) profile.hidden = true;
       group.querySelectorAll('button[aria-pressed]').forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
+      const windowCaption = root.querySelector('#pdp-window-caption');
+      if (windowCaption && button.dataset.windowCaption) windowCaption.textContent = button.dataset.windowCaption;
       const caption = root.querySelector('#pdp-gallery-caption');
       if (caption && !button.dataset.finish && button.dataset.index !== undefined) {
         const label = button.getAttribute('aria-label');

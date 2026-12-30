@@ -173,3 +173,13 @@ html body .wf-detail-section[class*="wf-detail-design"] > .wf-detail-content p:l
 .wf-floor-actions a{display:inline-flex;align-items:center;min-height:42px;padding:10px 14px;border:1px solid var(--border);color:var(--text-strong);text-decoration:none;font-size:.85rem}
 .wf-floor-actions a:first-child,.wf-floor-actions a:hover{background:#c4141b;color:#fff;border-color:#c4141b}
 @media(max-width:760px){.wf-floor-grid{grid-template-columns:minmax(0,1fr)}.wf-floor-info dt,.wf-floor-info dd{padding:9px 4px}.wf-floor-actions a{flex:1 1 auto;justify-content:center}}
+
+/* Window treatment galleries: keep complete diagrams visible, zoom on fine pointers only. */
+.wf-window-preview img { transform-origin: center; }
+.wf-window-caption { min-height: 2.5em; margin: .55rem 0; }
+#pdp-price-example { scroll-margin-top: 110px; }
+.wf-floor-thumbs button:focus-visible { outline: 2px solid var(--accent-gold, #d4a34a); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .wf-window-preview img { transition: transform .25s ease; }
+  .wf-window-preview:hover img { transform: scale(1.12); }
+}
