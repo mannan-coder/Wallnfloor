@@ -6,6 +6,20 @@ Plan powered blind controls for tall or hard-to-reach windows. Confirm motor, sp
 
 Start with the blind that is hardest to reach. Its power and service access will shape the choice of motor.
 
+## Product details
+
+- **Drive:** Tubular motor selected for actual tube and load
+- **Example model:** Tuya TYSH-RB08-6N: 35 mm, AC, 230 V as listed
+- **Controls:** Listed model: 2.4 GHz Wi-Fi and included remote
+- **Power:** Wired or rechargeable, with accessible servicing
+- **Fitting:** Confirm torque, limit settings and qualified electrical work
+
+**Published market reference:** PKR 32,299 / example motor. SmartZone's published tubular motor listing; fabric, compatible tube, brackets and installation are separate unless expressly included. Checked 30 December 2026; not a Wall & Floor quotation.
+
+Source: [SmartZone](https://smartzone.pk/products/tysh-rb08-6n)
+
+**Measurement & cost example:** Two separately powered windows would need two compatible motors. At the listed price, the hardware example is PKR 64,598; add each blind, fittings, power and commissioning.
+
 ## Choosing motorized blinds
 
 A rechargeable motor avoids a permanent feed in some retrofits but still needs accessible charging. A wired system needs electrical coordination. Confirm the fabric weight, tube size and supported travel with the motor supplier.

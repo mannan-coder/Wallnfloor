@@ -6,6 +6,20 @@ Compare opaque blind fabrics for privacy and room darkening. Consider edge gaps,
 
 A blackout fabric can still leave a bright outline around the window. Plan the edges as well as the cloth.
 
+## Product details
+
+- **Fabric:** Opaque coated fabric; compare actual swatches
+- **Mechanism:** Roller tube, bottom bar and bracket set
+- **Light control:** Cassette and side channels where compatible
+- **Mounting:** Recess or face fit; check handles and edge gaps
+- **Operation:** Cordless or child-safe controls
+
+**Published market reference:** PKR 250–290 / sq.ft.. Two published blackout roller rates: Dreams Interior PKR 250 and Decorita PKR 290 per sq.ft. Confirm minimum charge, channels, fitting and taxes. Checked 30 December 2026; not a Wall & Floor quotation.
+
+Sources: [Dreams Interior](https://dreamsinterior.pk/product/blackout-roller-window-blinds-islamabad/) · [Decorita](https://decorita.pk/window-blinds/)
+
+**Measurement & cost example:** A 4 × 5 ft opening is 20 sq.ft.; at those listed rates the blind reference is PKR 5,000–5,800 before extras. Outside mounting may increase billed dimensions.
+
 ## Choosing blackout blinds
 
 Stand in the room when sunlight falls directly on the opening. Note whether the light comes over the roll, down the sides or under the bottom bar. A headbox, side channel or overlapping curtain addresses a different gap.

@@ -60,17 +60,17 @@ Ask for rated curtain weight, track compatibility, manual override and power sup
 
 ## Motorized Curtain Specs & Indicative Prices (PKR)
 
-Compare the existing material specifications and indicative price ranges before estimating your project.
+Compare published motor-and-track kit examples with separately quoted curtain fabric and fitting.
 
 - Category Type · Material / Substrate · Specs / Thickness · Indicative Prices (PKR) · Ideal Application
 
-- Smart motor track (confirm model and platform) · Confirm track and motor construction · Verify load for span · PKR 14,000 – 28,000 / track · Villas, Living Rooms & Master Bedrooms
+- Smart motor track (confirm model and platform) · Confirm track and motor construction · Verify load for span · PKR 26,000–39,000 / example 10 ft motor + track kit · Villas, Living Rooms & Master Bedrooms
 
-- Motorized Sheer Fabrics · Confirm sheer fibre composition · Light Diffusing · PKR 180 – 350 / sqft · Daytime Light Filtration
+- Motorized Sheer Fabrics · Confirm sheer fibre composition · Light Diffusing · Quote by fabric and finished width · Daytime Light Filtration
 
-- Motorized Blackout Drapes · Confirm face fabric and lining performance · Check lining and side gaps · PKR 220 – 480 / sqft · Nighttime Darkening & Home Cinema
+- Motorized Blackout Drapes · Confirm face fabric and lining performance · Check lining and side gaps · Quote by fabric, lining and heading · Nighttime Darkening & Home Cinema
 
-Price fabric, lining, track length, drive, controller, hub and fitting separately. Check whether a quoted fabric area is the opening or the actual cloth used. These are unverified planning estimates, not current supplier quotations. Confirm availability, tax and fitting in a dated quotation. Buyer’s Guide · Measuring · Guide standards
+Price fabric, lining, track length, drive, controller, hub and fitting separately. Check whether a quoted fabric area is the opening or the actual cloth used. The hardware range reflects selected Homepoint listings (Tuya GE82TY at PKR 26,000 and Dooya DT52S smart-switch package at PKR 39,000, each with a listed 10 ft track), checked 30 December 2026. These are not Wall & Floor quotes; confirm availability, contents, tax and fitting in writing. [Supplier price reference](https://homepoint.pk/automatic-gate-motors-in-pakistan/curtain-motors.html) · Buyer’s Guide · Measuring · Guide standards
 
 ## Curtain applications
 

@@ -6,6 +6,20 @@ Compare curtain voice-control options for your smart home. Confirm platform supp
 
 A short, distinct room name makes voice control more useful than a long list of similar devices.
 
+## Product details
+
+- **Example model:** Dooya DT52S 45 W with 10 ft track and smart switch as listed
+- **Assistants:** Listed smart-switch option supports Alexa and Google Home
+- **Compatibility:** Verify exact assistant, account region and commands
+- **Controls:** Keep wall switch or compatible handheld remote
+- **Setup:** Use distinct room names and test shared access
+
+**Published market reference:** PKR 39,000 / listed smart kit. Homepoint lists this smart-switch bundle with a 10 ft track. Confirm account requirements, switch installation and actual included parts; do not assume all motors support voice. Checked 30 December 2026; not a Wall & Floor quotation.
+
+Source: [Homepoint](https://homepoint.pk/automatic-gate-motors-in-pakistan/curtain-motors.html)
+
+**Measurement & cost example:** For a lounge and bedroom with their own compatible kits, the example hardware total is PKR 78,000. Fabric, electrical installation and any additional smart-home equipment are separate.
+
 ## Choosing voice controlled curtains
 
 Check the motor, bridge and voice platform together. A system that accepts open and close commands may not support percentages. Confirm the language and region used by the household and agree a physical control for visitors.

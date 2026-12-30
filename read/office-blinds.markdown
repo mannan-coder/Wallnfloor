@@ -6,6 +6,20 @@ Plan office window coverings around screens, daylight and privacy. Compare fabri
 
 A glare problem at a west-facing desk can persist even when the rest of the office feels dim.
 
+## Product details
+
+- **Fabric:** Sunscreen mesh, dim-out or blackout roller
+- **Light control:** Compare openness and glare at the workstation
+- **Layout:** Independent control for each façade or desk zone
+- **Compliance:** Request any required documented fire rating
+- **Maintenance:** Accessible brackets and replaceable components
+
+**Published market reference:** PKR 370 / sq.ft.. Published local roller-blind reference, including sunscreen/blockout options; not a commercial installation rate. Confirm fabric variant and project quantity. Checked 30 December 2026; not a Wall & Floor quotation.
+
+Source: [Vectors n Scalars](https://vectorsnscalars.com/products/blinds)
+
+**Measurement & cost example:** Four 5 × 6 ft windows total 120 sq.ft. At the cited roller rate, the product reference is PKR 44,400 before fitting, minimum billing adjustments or specialist fabric.
+
 ## Choosing office blinds
 
 Check the screens at the time staff report reflections. Compare mesh samples from a seated position and ask about privacy for meeting rooms after dark. Where the building requires a particular fabric rating, request a traceable report for the selected cloth.

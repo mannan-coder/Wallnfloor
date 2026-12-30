@@ -6,6 +6,20 @@ Plan remote curtain operation for wide or difficult-to-reach windows. Compare tr
 
 Give each rail a clearly named channel before setting up an all-room control.
 
+## Product details
+
+- **System:** Powered sliding rail and compatible remote receiver
+- **Example model:** Dooya DT52E with remote and 10 ft track as listed
+- **Layout:** Single-side or centre opening; confirm compatible rail
+- **Controls:** Assign a separate channel or group where supported
+- **Power:** Confirm supply, limit settings and physical fallback
+
+**Published market reference:** PKR 30,000 / listed kit. Homepoint lists the Dooya DT52E motor with remote and 10 ft railing track. Confirm exact fittings, delivery and installation; fabric is separately specified. Checked 30 December 2026; not a Wall & Floor quotation.
+
+Source: [Homepoint](https://homepoint.pk/automatic-gate-motors-in-pakistan/curtain-motors.html)
+
+**Measurement & cost example:** Two 10 ft windows using separate listed kits would reference PKR 60,000 in hardware. Add the tailored fabric, lining, fitting and electrical work.
+
 ## Choosing remote control curtains
 
 Direct radio control can be useful in a lounge where visitors need a simple way to open curtains. Ask whether the remote pairs directly with the motor and whether its receiver needs a separate bridge. Test from the usual seat.

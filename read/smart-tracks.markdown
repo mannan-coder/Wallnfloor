@@ -6,6 +6,20 @@ Plan motorized track length, fabric weight, power, brackets and service access. 
 
 Choose the rail route, drive position and service opening before the curtain pocket is closed.
 
+## Product details
+
+- **Rail:** Straight or curved route; verify compatible motor
+- **Example kit:** Reliable Electric: adjustable 4.14 m rail and Wi-Fi motor
+- **Power:** Listed example: 220 V AC; installer confirms supply
+- **Load:** Confirm curtain weight, span and bends with supplier
+- **Service:** Allow access to motor, belt, runners and end stops
+
+**Published market reference:** PKR 30,000 / listed rail kit. Reliable Electric advertises the 4.14 m adjustable rail and motor package at this price. Confirm the actual configuration, load, brackets and installation. Checked 30 December 2026; not a Wall & Floor quotation.
+
+Source: [Reliable Electric](https://reliableelectric.com.pk/product/smart-curtain-motor-wifi-motorized-curtains-tuya-wifi-curtain-motor-4-2m-adjustable-track-with-rail-wifi-automation-heavy-duty-by-reliable-electric/)
+
+**Measurement & cost example:** For a 3.6 m straight opening, check whether the listed adjustable rail can be configured to that length and whether the motor supports the curtain load. Add mounting and fabric separately.
+
 ## Choosing smart tracks
 
 A powered track needs space for the motor as well as fabric. A bend can affect the supported load. Ask for the rating for the complete route and the actual curtain weight including lining, rather than relying on the advertised straight-track maximum.

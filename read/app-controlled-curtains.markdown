@@ -6,6 +6,20 @@ Explore curtain automation with mobile controls and schedules. Confirm the actua
 
 Check the exact motor and bridge in the proposed app before buying a connected track.
 
+## Product details
+
+- **System:** App-enabled motor with compatible track
+- **Example model:** Tuya GE82TY motor with 10 ft track as listed
+- **Network:** Confirm 2.4 GHz Wi-Fi, supported app and hub requirements
+- **Setup:** Household account ownership, sharing and schedules
+- **Fallback:** Test physical remote and behaviour during network outages
+
+**Published market reference:** PKR 26,000 / listed kit. Homepoint lists the Tuya GE82TY with a 10 ft track, remote, app and voice control. Confirm current package contents and whether extra network hardware is needed. Checked 30 December 2026; not a Wall & Floor quotation.
+
+Source: [Homepoint](https://homepoint.pk/automatic-gate-motors-in-pakistan/curtain-motors.html)
+
+**Measurement & cost example:** One 10 ft track with 2:1 fullness requires around 20 ft of finished flat cloth width before seam and heading allowances. The cited kit is PKR 26,000 before fabric and installation.
+
 ## Choosing app controlled curtains
 
 A phone interface can mean direct local control, a hub or a cloud account. Ask who owns the account, whether schedules run locally and how another household member can receive access. Keep a physical control where guests can find it.

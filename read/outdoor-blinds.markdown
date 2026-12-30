@@ -6,6 +6,20 @@ Explore exterior shading options for balconies and terraces. Check documented wi
 
 A sheltered veranda and an exposed upper-floor balcony need different wind and fixing checks.
 
+## Product details
+
+- **Screen:** Exterior-rated mesh or weather-resistant fabric
+- **Guide system:** Side guides, tensioned edges or cassette as specified
+- **Wind rating:** Request operating limit for the exact width and installation
+- **Fixing:** Installer checks substrate, fasteners and drainage
+- **Operation:** Manual or powered system with safe retraction plan
+
+**Published market reference:** Quotation by size & exposure. The local supplier lists outdoor blinds by size, without a uniform unit price. Request a site-specific system specification and written quotation. Checked 30 December 2026; not a Wall & Floor quotation.
+
+Source: [Vectors n Scalars](https://vectorsnscalars.com/products/blinds)
+
+**Measurement & cost example:** An 8 × 7 ft veranda opening is 56 sq.ft. Record the clear span, fixing points and exposure; include guide rails, weather-rated hardware and access in the quote. Do not price as an indoor roller.
+
 ## Choosing outdoor blinds
 
 Exterior blinds may use guides, tensioned edges or a cassette. Ask a qualified installer to assess the structure and exposure. Screen fabric can temper sun and glare while still admitting wind-driven rain.

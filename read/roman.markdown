@@ -6,6 +6,20 @@ Explore soft fabric Roman shades for compact windows. Review folds, lining, avai
 
 A Roman blind gathers into folds above the view. Plan for that stack before measuring the drop.
 
+## Product details
+
+- **Construction:** Fabric panels with lifting mechanism and folds
+- **Fabric:** Compare face cloth and cotton or blackout lining
+- **Appearance:** Flat, relaxed or cascading folds
+- **Mounting:** Check headrail depth and raised stack versus sash
+- **Operation:** Cordless or suitable child-safe lifting system
+
+**Published market reference:** PKR 350 / sq.ft. listed example. Dar o Deewar's Roman blind product card displays PKR 350 per sq.ft.; its description gives different pricing. Confirm the selected fabric, lining and final rate before ordering. Checked 30 December 2026; not a Wall & Floor quotation.
+
+Source: [Dar o Deewar](https://darodeewar.com/products/roman-blind)
+
+**Measurement & cost example:** A 3 × 5 ft opening gives 15 sq.ft. At the product-card rate, the reference is PKR 5,250; lining, minimum billing, overlap and fitting may change the final total.
+
 ## Choosing roman blinds
 
 Compare a flat fold with a softer cascading style. A thick lining may improve privacy but increases the bulk at the top. For an inward-opening window the raised stack can determine whether the sash opens at all.
