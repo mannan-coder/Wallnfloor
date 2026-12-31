@@ -6,6 +6,14 @@ Last website implementation: aa8918c55065bdc70be1daf4284422fc840c0bdc
 Current task: I02-REMAINING-PAGES (general/service and unreconciled URLs).
 Next parallel workstream: P01 product PVC-reference acceptance, not closed.
 
+## Short status request protocol — WF-20261231-STATUS-01
+Trigger: any request for Wallnfloor latest branch progress, remaining errors, project status, or equivalent Roman Urdu wording, including "Wallnfloor latest branch progress aur remaining errors batao." No long prompt required. This applies to status-only requests as well as implementation requests.
+1. Resolve the working branch above (unless user explicitly names another). Fetch current HEAD; read PROJECT-STATUS.md, AGENTS.md, RESUME-LEDGER.md, SEO-ADSENSE-TRACKER.md, PROGRESS.md, HANDOVER.md and CHANGELOG.md at that revision. Compare checkpoint and intervening commits; reconcile sitemap and changed paths when applicable. If interrupted, recover evidence before reporting. If access fails, explicitly report stale/unverified state.
+2. If records disagree or lag actual commits, synchronize affected records and master overview using evidence, preserving historical logs and all workstreams. Do not invent counts. Verify readback and final HEAD. Status-only request authorizes tracking reconciliation, not website implementation or deployment.
+3. Return one consolidated report: branch/HEAD, synchronization state, last actual implementation, website inventory, every workstream including PVC product acceptance, original audit issue counts vs completed fixes vs confirmed remaining vs unknown, repository vs live verification, latest changes, active task, next prioritized tasks, blockers. Include exact per-product progress when verified; otherwise say unknown. Never omit a workstream because another is active.
+4. For new audit reports, new pages or changed requirements register stable IDs, date/scope, changed paths, evidence and affected checks. Update all applicable current summaries before READY. No duplicate work or historical errors presented as current. No automatic background execution.
+5. Short implementation trigger: "Wallnfloor agla pending batch complete karo." Follow same reconciliation then implement/test/commit and synchronize. Stay in Instant Chat.
+
 ## All project workstreams
 | ID | Scope | Progress / evidence | Remaining / next |
 |---|---|---|---|
