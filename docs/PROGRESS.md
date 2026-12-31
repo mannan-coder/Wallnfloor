@@ -62,3 +62,20 @@ Remaining: audit remaining pages, meaningful ALT, compression, formats, heading 
 
 
 - 2026-12-31: S03/S04 curtains/blinds heading batch: app-controlled-curtains, bedroom-curtains, hotel-curtains, living-room-curtains, office-blinds and printed-blinds. Six verified H1→H3 measurement example skips corrected to visually equivalent styled H2. Website commits 234e13c, f208205, cb892ce, 1f9ed59, b56699c, 4c3286c. GitHub readback of all six: one static main H1, zero upward heading skips, zero duplicate H2 and scoped style present. Cumulative S03/S04 24/178 pages, 19 corrected skips; 154 not yet checked. Browser/rendered, heading lengths, HTTP links, readability and MIME remain unverified. I02 remains paused at 312 identified fixes; P01/P02/P03 independent product acceptance remains open. No deployment.
+
+
+Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
+
+<!-- RESUME-SYNC START -->
+Batch: WF-RESUME-VALIDATOR-01
+
+Active task: S03/S04 heading audit
+
+Next action: Resume remaining 154 sitemap pages; I02 paused; P01/P02/P03 remain open.
+
+State: READY
+
+Heading audit: 24/178; fixes: 19
+
+Image fixes (reported): 312
+<!-- RESUME-SYNC END -->

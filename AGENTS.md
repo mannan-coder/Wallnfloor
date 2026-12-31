@@ -28,3 +28,21 @@ Mandatory: every chat reads PROJECT-STATUS.md first, then all existing checkpoin
 - WF-20261231-AUDIT-01: master PROJECT-STATUS.md now includes all master issue IDs, original 31 Dec report scores/counts, current repository remediation, unknown remaining counts and separate older content audit findings (21 Dec, 148 pages; 28 Dec URL CSV). 296/296 identified dimensions reported complete, 359 historical live occurrences; 63 arithmetic difference is not a verified remaining count. No new code or live crawl. Current next task unchanged. Every future batch must synchronize baseline/current/fixed/remaining/live status by issue ID in master dashboard and tracker; preserve historical logs.
 
 Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.md and SEO-ADSENSE-TRACKER.md in place after each batch, including baseline, unit, cumulative verified/reported fixes, current known open, unknown remaining, evidence and live status. New audit reports must be registered by date/scope, deduplicated and mapped to existing IDs. Never replace current counts with historical ones or infer remaining by subtraction across snapshots.
+
+
+## Automated resume integrity gate
+Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
+
+<!-- RESUME-SYNC START -->
+Batch: WF-RESUME-VALIDATOR-01
+
+Active task: S03/S04 heading audit
+
+Next action: Resume remaining 154 sitemap pages; I02 paused; P01/P02/P03 remain open.
+
+State: READY
+
+Heading audit: 24/178; fixes: 19
+
+Image fixes (reported): 312
+<!-- RESUME-SYNC END -->
