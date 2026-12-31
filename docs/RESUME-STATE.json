@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-CI-SEO-04",
-  "base_commit": "15178e8f9f0410c7d95aa19a0c105da8f8d784e2",
+  "batch_id": "WF-RESUME-SUMMARY-03",
+  "base_commit": "29920bfc38af9ed84eb1c5e7125f6c78fdbeeadf",
   "active_task": "CI-SEO-01",
   "next_action": "Verify RSS generation before SEO audit; inspect wall panel acceptance failure 53007802518; resume detailed heading audit.",
-  "evidence": "AdSense 53007802480, resume 53007802453 and feeds 53007802444 passed; production in progress; wall panel acceptance failed. RSS generation reordered.",
+  "evidence": "Found stale master Current task and ledger Active task/Next action outside canonical block. Removed duplicate declarations, moved canonical block to top, added validation and regression tests. CI pending.",
   "progress": {
     "heading_checked": 24,
     "sitemap_pages": 178,
@@ -1218,7 +1218,7 @@
     "scripts/replace_emojis_with_gold_svgs.py": "100644:7b88e0a1054772769c14d45b9d32e813ddba274a",
     "scripts/restore_desktop_header_nav.py": "100644:62cdf4a146799ba3c4e4be69a22c100f64a4295c",
     "scripts/restore_original_card_hover.py": "100644:dda01d52de29ce11ceb9780f3e8777a12011cc5c",
-    "scripts/resume_validator.py": "100644:a3b69ad92491336bd69a178cdffa5936609b7403",
+    "scripts/resume_validator.py": "100644:a46661fea33aa5555308b56e1d7b0e10823dca3d",
     "scripts/revert_all_to_original.py": "100644:10d3d611e3b5eb0ad8836d790c377166433a5f51",
     "scripts/room_ideas_audit.py": "100644:9221293c51ee637c99b65f79851311ad662608f2",
     "scripts/room_ideas_browser.py": "100644:8ed39f6fa86d84af5eca91266291fbfe36045552",
@@ -1284,7 +1284,7 @@
     "tests/local-quote.test.cjs": "100644:64e23016618aa163b5bdeefd3b9000e0e477edef",
     "tests/measurement.cjs": "100644:142279550bc8a1de03d3c78c1135a4f3d47abcf5",
     "tests/resume_generator_integration.py": "100644:f5db1b1e4df4ca25683124bead512d83672267b9",
-    "tests/test_resume_validator.py": "100644:dde40568231c50d02674e8cdeb58426d3b16f6dc",
+    "tests/test_resume_validator.py": "100644:442986d938a3c83c60e0bb358f9a0d3b31210bf5",
     "tests/wall-panel-browser.py": "100644:ecd1ecc43a613556261c5a00b7b840ecd470c89f",
     "tests/wall-panel-product-regression.cjs": "100644:3262455dde2b59ccdedf3be59ba4471da93e6bd6",
     "tools/count_page_requests.py": "100644:d6afc0322b4bb54ad99628d8f80c0bd14697520c",
@@ -1399,24 +1399,24 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "88b43fd8c395c99fc971ef5ab88fc5f6482adc83",
-    "docs/CHANGELOG.md": "231cde62b32fd38dc6bde4fe769274e8e77771c2",
-    "docs/HANDOVER.md": "edc2058cdc76941065bd820a09c42a214d78efcb",
-    "docs/PROGRESS.md": "b156b5f4fbc91cce04ec3d90f663f8615ec6f2b7",
-    "docs/PROJECT-STATUS.md": "90ed1a99aec3840b877cac5a58632afdffa33fb8",
-    "docs/RESUME-LEDGER.md": "a93c51418a4793f781d118a999220024b645b7e7",
-    "docs/SEO-ADSENSE-TRACKER.md": "9acb5ff867100c732a582c5abc547837e81aa56f"
+    "AGENTS.md": "db5df7f8b0c54e8349a7793ead19b987ccbd7bab",
+    "docs/CHANGELOG.md": "060cedcea9d7541daabd9a3a0c056de627e3d471",
+    "docs/HANDOVER.md": "f381bb20d34412855a609c3ff03c7ce7ce871fa1",
+    "docs/PROGRESS.md": "7771c9e0dc7eeb7017216c9cb938656f09ed4638",
+    "docs/PROJECT-STATUS.md": "131e4d8eecfb4d4e094ead5893a57400fb826595",
+    "docs/RESUME-LEDGER.md": "bd40a79b78dad0a0066012a78bb3094b7668aaa4",
+    "docs/SEO-ADSENSE-TRACKER.md": "42ee134b9418bb387105f0d744a501c439a328c6"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      ".github/workflows/adsense-content-audit.yml",
-      ".github/workflows/final-production.yml"
+      "scripts/resume_validator.py",
+      "tests/test_resume_validator.py"
     ],
     "deleted": []
   },
   "path_reviews": {
-    ".github/workflows/final-production.yml": "Generate actual RSS files before SEO link audit.",
-    ".github/workflows/adsense-content-audit.yml": "Generate actual RSS files before SEO link audit."
+    "scripts/resume_validator.py": "Reject duplicate or outside-block current declarations; enforce top summary on master and ledger.",
+    "tests/test_resume_validator.py": "Regression tests for stale upper summary, misplaced block and duplicate markers."
   }
 }

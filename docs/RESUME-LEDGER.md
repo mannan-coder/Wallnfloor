@@ -1,5 +1,20 @@
 # Canonical resume ledger
 
+<!-- RESUME-SYNC START -->
+Batch: WF-RESUME-SUMMARY-03
+
+Active task: CI-SEO-01
+
+Next action: Verify RSS generation before SEO audit; inspect wall panel acceptance failure 53007802518; resume detailed heading audit.
+
+State: READY
+
+Heading audit: 24/178; fixes: 19
+
+Image fixes (reported): 312
+<!-- RESUME-SYNC END -->
+
+
 Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
 
 Checkpoint ID: WF-20261231-RESUME-01
@@ -9,8 +24,6 @@ State: READY
 Batch base: 2042613561b118f555aa615cb6c91ccd96780ca7
 Batch paths: app-controlled-curtains.html, bedroom-curtains.html, hotel-curtains.html, living-room-curtains.html, office-blinds.html, printed-blinds.html
 Synchronized documentation checkpoint: finishing current six-page batch; final HEAD verified after docs updates
-Active task: S03/S04 heading audit (owner priority)
-Next action: Continue S03/S04 heading audit on unreviewed sitemap paths; 154 remain; I02 paused.
 Known identified dimension fixes: 312/312 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
 Historical provisional coverage: 147/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
 
@@ -241,19 +254,7 @@ Batch result: 17 pages, 197 images, 18 missing dimension occurrences fixed on 9 
 
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
-<!-- RESUME-SYNC START -->
-Batch: WF-CI-SEO-04
 
-Active task: CI-SEO-01
-
-Next action: Verify RSS generation before SEO audit; inspect wall panel acceptance failure 53007802518; resume detailed heading audit.
-
-State: READY
-
-Heading audit: 24/178; fixes: 19
-
-Image fixes (reported): 312
-<!-- RESUME-SYNC END -->
 
 
 2026-12-31: CI-SEO-01 open: both AdSense and final production QA failed in scripts/batch03_seo.py on unmapped editorial-policy.html. Resume integrity passed (53006734655). Fix audit mapping before heading work. Automatic checkpoint generator: stage changes, prepare reviewed JSON outside repository containing exact changes, path_reviews, batch_id, active_task, next_action, evidence, progress, heading_audited_paths and workstreams; run `python3 scripts/generate_resume_checkpoint.py --review /path/to/review.json`, then validator and tests. Generator updates all seven canonical blocks and hashes and stages state; semantic review remains mandatory.
@@ -269,3 +270,6 @@ CI-SEO-03: generator integration CI passed (53007325922). Full SEO audit reached
 
 
 CI-SEO-04: AdSense, resume integrity and content feeds passed on 15178e8f9f0410c7d95aa19a0c105da8f8d784e2. Generate RSS before SEO audit in production and AdSense workflows; fresh CI pending. Wall panel acceptance failure 53007802518 registered. Heading coverage unchanged.
+
+
+WF-RESUME-SUMMARY-03: canonical machine state is the only current-task declaration. Master and ledger summary moved above first section; duplicate current declarations prohibited by validator. Historical workstream evidence retained. CI pending.

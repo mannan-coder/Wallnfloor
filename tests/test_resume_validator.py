@@ -24,6 +24,18 @@ class ResumeTests(unittest.TestCase):
         self.assertTrue(any("Stale inventory" in e for e in errors))
         self.assertTrue(any("Tracker mismatch" in e for e in errors))
         self.assertTrue(any("deleted" in e for e in errors))
+    @patch("resume_validator.subprocess.run")
+    def test_conflicting_upper_summary(self, run):
+        run.return_value.returncode = 0
+        for path in ("docs/PROJECT-STATUS.md", "docs/RESUME-LEDGER.md"):
+            with self.subTest(path=path):
+                docs = dict(self.docs)
+                docs[path] = "Current task: stale heading audit\n" + docs[path]
+                self.assertTrue(any("Conflicting current-status" in e for e in check(self.s, self.s["inventory"], docs, "head")))
+                docs[path] = "## Historical section\n" + self.docs[path]
+                self.assertTrue(any("precede first section" in e for e in check(self.s, self.s["inventory"], docs, "head")))
+                docs[path] = self.docs[path] + "\n<!-- RESUME-SYNC START -->\nstale\n<!-- RESUME-SYNC END -->"
+                self.assertTrue(any("Tracker mismatch" in e for e in check(self.s, self.s["inventory"], docs, "head")))
     def test_delta(self):
         self.assertEqual(delta({"a":"1","b":"2"},{"b":"3","c":"4"}),
                          {"added":["c"],"deleted":["a"],"modified":["b"]})

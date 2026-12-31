@@ -151,7 +151,7 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-CI-SEO-04
+Batch: WF-RESUME-SUMMARY-03
 
 Active task: CI-SEO-01
 
@@ -178,3 +178,6 @@ CI-SEO-03: generator integration CI passed (53007325922). Full SEO audit reached
 
 
 CI-SEO-04: AdSense, resume integrity and content feeds passed on 15178e8f9f0410c7d95aa19a0c105da8f8d784e2. Generate RSS before SEO audit in production and AdSense workflows; fresh CI pending. Wall panel acceptance failure 53007802518 registered. Heading coverage unchanged.
+
+
+WF-RESUME-SUMMARY-03: canonical machine state is the only current-task declaration. Master and ledger summary moved above first section; duplicate current declarations prohibited by validator. Historical workstream evidence retained. CI pending.

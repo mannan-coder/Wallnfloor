@@ -39,6 +39,22 @@ def block(s):
             + "; fixes: " + str(s["progress"]["heading_fixes"]) + "\n\n"
             + "Image fixes (reported): " + str(s["progress"]["image_fixes_reported"]) + "\n"
             + "<!-- RESUME-SYNC END -->")
+# Only the canonical block may declare current task or next action.
+SYNC_PATTERN = r"<!-- RESUME-SYNC START -->[\s\S]*?<!-- RESUME-SYNC END -->"
+CURRENT_LABEL = re.compile(r"^\s*(?:[-*]\s+)?(?:\*\*)?(?:current task|active task|next action|current priority|next task)(?:\*\*)?\s*:", re.I | re.M)
+def summary_errors(path, content, s):
+    errors = []
+    if len(re.findall(SYNC_PATTERN, content)) != 1 or content.count(block(s)) != 1:
+        errors.append("Tracker mismatch: " + path)
+    outside = re.sub(SYNC_PATTERN, "", content)
+    if CURRENT_LABEL.search(outside):
+        errors.append("Conflicting current-status declaration: " + path)
+    if path in ("docs/PROJECT-STATUS.md", "docs/RESUME-LEDGER.md"):
+        first_section = re.search(r"^## ", content, re.M)
+        if first_section and content.find(block(s)) > first_section.start():
+            errors.append("Canonical summary must precede first section: " + path)
+    return errors
+
 def check(s, current, documents, head):
     errors = []
     if s.get("schema_version") != 1 or s.get("status") != "READY":
@@ -59,8 +75,7 @@ def check(s, current, documents, head):
     if any(changes.values()):
         errors.append("Stale inventory: " + json.dumps(changes))
     for path in DOCS:
-        if documents.get(path, "").count(block(s)) != 1:
-            errors.append("Tracker mismatch: " + path)
+        errors.extend(summary_errors(path, documents.get(path, ""), s))
     if subprocess.run(["git", "merge-base", "--is-ancestor", s["base_commit"], head],
                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
         errors.append("Checkpoint base is not an ancestor of HEAD")

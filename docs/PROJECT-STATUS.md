@@ -1,9 +1,23 @@
 # Wallnfloor — single project status and remaining work
+
+<!-- RESUME-SYNC START -->
+Batch: WF-RESUME-SUMMARY-03
+
+Active task: CI-SEO-01
+
+Next action: Verify RSS generation before SEO audit; inspect wall panel acceptance failure 53007802518; resume detailed heading audit.
+
+State: READY
+
+Heading audit: 24/178; fixes: 19
+
+Image fixes (reported): 312
+<!-- RESUME-SYNC END -->
+
 Revision: WF-20261231-MASTER-01
 Branch: improvements/faq-recovery-completion-20261226
 Evidence base: fa2e7c76d9735b7aa65e7743872b98ed480fa7af
 Last website implementation: 4c3286ce650734d7dd3adfff7b04390e9d066155
-Current task: S03/S04 heading audit (owner priority), next 154 pages; I02 paused.
 Next parallel workstream: P01 product PVC-reference acceptance, not closed.
 
 ## Short status request protocol — WF-20261231-STATUS-01
@@ -199,19 +213,7 @@ This is the single human-readable project overview, not a replacement for exact 
 
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
-<!-- RESUME-SYNC START -->
-Batch: WF-CI-SEO-04
 
-Active task: CI-SEO-01
-
-Next action: Verify RSS generation before SEO audit; inspect wall panel acceptance failure 53007802518; resume detailed heading audit.
-
-State: READY
-
-Heading audit: 24/178; fixes: 19
-
-Image fixes (reported): 312
-<!-- RESUME-SYNC END -->
 
 
 2026-12-31: CI-SEO-01 open: both AdSense and final production QA failed in scripts/batch03_seo.py on unmapped editorial-policy.html. Resume integrity passed (53006734655). Fix audit mapping before heading work. Automatic checkpoint generator: stage changes, prepare reviewed JSON outside repository containing exact changes, path_reviews, batch_id, active_task, next_action, evidence, progress, heading_audited_paths and workstreams; run `python3 scripts/generate_resume_checkpoint.py --review /path/to/review.json`, then validator and tests. Generator updates all seven canonical blocks and hashes and stages state; semantic review remains mandatory.
@@ -227,3 +229,6 @@ CI-SEO-03: generator integration CI passed (53007325922). Full SEO audit reached
 
 
 CI-SEO-04: AdSense, resume integrity and content feeds passed on 15178e8f9f0410c7d95aa19a0c105da8f8d784e2. Generate RSS before SEO audit in production and AdSense workflows; fresh CI pending. Wall panel acceptance failure 53007802518 registered. Heading coverage unchanged.
+
+
+WF-RESUME-SUMMARY-03: canonical machine state is the only current-task declaration. Master and ledger summary moved above first section; duplicate current declarations prohibited by validator. Historical workstream evidence retained. CI pending.
