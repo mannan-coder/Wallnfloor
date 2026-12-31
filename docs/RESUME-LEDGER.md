@@ -5,9 +5,9 @@ Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read 
 Checkpoint ID: WF-20261231-RESUME-01
 Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
 Last website implementation: aa8918c55065bdc70be1daf4284422fc840c0bdc
-State: READY
-Batch base: e9d6bf10aab246c18ba964185846efeb90d55d42
-Batch paths: blinds-calculator.html, ceiling-calculator.html, curtains-calculator.html, flooring-calculator.html, interior-cost-calculator.html, moulding-calculator.html, wall-panel-calculator.html, wallpaper-calculator.html, idea-warm-modern-living-room.html, idea-minimalist-bedroom.html, idea-rental-home-office.html, idea-luxury-tv-lounge.html, idea-modern-dining-room.html, idea-kids-bedroom.html, idea-executive-office.html, idea-modern-apartment.html, idea-premium-reception.html
+State: IN_PROGRESS
+Batch base: 6bd32f606c633fdcdee93279adfda1113f61eb21
+Batch paths: index.html, about-us.html, apartment-interior.html, bedroom-interior.html, blog.html, commercial-interior.html, compare-interior-quotes.html, complete-home-interior.html, contact-us.html, cookie-policy.html, disclaimer.html, faq.html
 Synchronized documentation checkpoint: 6be6fc38f9c3069fff62738055217b7feadf50af
 Active task: I02-REMAINING-PAGES
 Next action: reconcile remaining general/service and other UNRECONCILED sitemap paths; room ideas and calculators attribute pass closed.
