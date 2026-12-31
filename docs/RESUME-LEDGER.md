@@ -4,8 +4,9 @@ Checkpoint ID: WF-20261231-RESUME-01
 Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
 Last website implementation: 64bf36e512e2433a3ec607051587b3cdc4decc1d
 State: READY
+Synchronized documentation checkpoint: 69172e58c92d9bb1e57609db7d3b9bb09d24f6e2
 Active task: I02-REMAINING-PAGES
-Next action: reconcile historical audit evidence for the next sitemap paths, then inspect only unverified room ideas/calculators/general pages; fix actual defects.
+Next action: reconcile historical evidence for idea-warm-modern-living-room.html, idea-minimalist-bedroom.html, idea-modern-dining-room.html, idea-kids-bedroom.html, then remaining idea-* and calculator pages from sitemap; inspect only unverified paths and fix actual defects.
 Known identified dimension fixes: 278/278 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
 Historical provisional coverage: 130/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
 
