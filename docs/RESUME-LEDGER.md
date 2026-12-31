@@ -5,12 +5,12 @@ Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read 
 Checkpoint ID: WF-20261231-RESUME-01
 Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
 Last website implementation: d149e12928194cafeb3aefd122b78b295eeee855
-State: READY
-Batch base: 6bd32f606c633fdcdee93279adfda1113f61eb21
-Batch paths: index.html, about-us.html, apartment-interior.html, bedroom-interior.html, blog.html, commercial-interior.html, compare-interior-quotes.html, complete-home-interior.html, contact-us.html, cookie-policy.html, disclaimer.html, faq.html
+State: IN_PROGRESS
+Batch base: 034cf6b3083e31124f531e46ddb9c3444d0c38b8
+Batch paths: index.html, about-us.html, apartment-interior.html, bedroom-interior.html, commercial-interior.html, complete-home-interior.html, pvc-panel.html, pu-panel.html, wpc-panel.html, spc-flooring.html, zebra-blinds.html, landscaping.html
 Synchronized documentation checkpoint: b8e744e7033fc951a86cce8584ddbe05c6a8eee4
-Active task: I02-REMAINING-PAGES
-Next action: remaining general/service and collection paths; about-us dynamic showcase browser QA deferred. Do not repeat 12 reviewed pages.
+Active task: S03/S04 heading audit (owner priority)
+Next action: inspect headings and correct verified defects; I02 paused, not closed.
 Known identified dimension fixes: 312/312 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
 Historical provisional coverage: 147/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
 
