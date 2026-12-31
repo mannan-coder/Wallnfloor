@@ -14,7 +14,7 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 - Product page changes must pass the checklist below; do not rewrite already-correct content just to reduce audit warnings.
 
 ## Current synchronized checkpoint (2026-12-31)
-- Last website implementation: de4334826aafe9565b1c8e3d7867cd1e1fce80bb.
+- Last website implementation: 4c3286ce650734d7dd3adfff7b04390e9d066155.
 - Sitemap independently counted: 178 unique URLs, including 34 blog articles. Metadata implementation reported 178/178; validation only, no bulk rewriting.
 - I02: 312/312 identified fixes reported complete; no known pending dimension defects.
 - Historical audit checkpoint: 88 pages / 1167 images. Subsequent distinct named audits: 8 turnkey detail pages (112 images), 34 blogs (255 images), 17 room idea/calculator pages (197 images), and turnkey-products collection (13 images). Exclude collection from provisional increment because of possible overlap. Provisional combined coverage 147/178 pages, 1731 images, 31 pages remaining if historical sets are disjoint; exact unique coverage not yet established. Do not treat 88 as current or 147 as independently verified.
@@ -38,8 +38,8 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 | I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
 | S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | [ ] Planned implementation reported 178/178; validation only | Pending |
 | S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | [ ] Planned implementation reported 178/178; validation only | Pending |
-| S03 | P1 | H1 sequence 50; H2 sequence 88 | [ ] 18/178 static pages checked; 13 skips fixed; remaining 160 and rendered QA pending | Pending |
-| S04 | P2 | Duplicate H2 42; long H1 26; long H2 3 | [ ] 18/178 checked, zero duplicate H2 after readback; remaining 160 and length review pending | Pending |
+| S03 | P1 | H1 sequence 50; H2 sequence 88 | [ ] 24/178 static pages checked; 19 skips fixed; remaining 154 and rendered QA pending | Pending |
+| S04 | P2 | Duplicate H2 42; long H1 26; long H2 3 | [ ] 24/178 checked, zero duplicate H2 after readback; remaining 154 and length review pending | Pending |
 | T01 | P1 | Incorrect content type 21 | [ ] JS/MJS MIME mapping added 1af2bef; confirm actual flagged URLs and live headers | Pending |
 | T02 | P2 | External errors 4 | [ ] Check 403/429 before changing links | Pending |
 | T03 | P2 | Readability 20 | [ ] Simplify where helpful, retain technical detail | Pending |
@@ -143,3 +143,6 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 - S03/S04 priority batch (owner requested): audited index, about-us, apartment-interior, bedroom-interior, commercial-interior, complete-home-interior, pvc-panel, pu-panel, wpc-panel, spc-flooring, zebra-blinds, landscaping. Fixed seven H1→H3 skips by promoting planning/measurement example to H2 with scoped style (commits 3cbac28, 0e5f17f, 0e0da0c, 1b4251e, ba92500, 28e8388, 4051e10). Readback all 12: one H1, zero upward heading skips, zero duplicate H2 in main static markup excluding noscript; rendered QA pending. Homepage noscript fallback not counted in main outline. External link counts inspected only, HTTP status/readability/MIME not verified. S03/S04 partial 12/178; 166 not yet checked in this pass. Original counts unchanged, current site-wide remaining unknown. I02 paused at 312 fixes, not closed. Next heading audit remaining sitemap paths then T02/T03/T04/T01; no live deployment.
 
 - S03/S04 blinds/curtains batch: blackout-blinds, roller-blinds, vertical-blinds, roman, pleated, outdoor-blinds; six H1→H3 skips fixed (539922a, 7c8a4df, 18e74e8, 7d5043a, c2b4739, de43348). All six readback: one H1, zero skips, zero duplicate H2 in static main markup. Cumulative 18/178 pages, 13 fixes, 160 pages not checked in this pass. Browser/length/link/readability/MIME checks pending. I02 paused at 312 fixes. No deployment.
+
+
+- 2026-12-31: S03/S04 curtains/blinds heading batch: app-controlled-curtains, bedroom-curtains, hotel-curtains, living-room-curtains, office-blinds and printed-blinds. Six verified H1→H3 measurement example skips corrected to visually equivalent styled H2. Website commits 234e13c, f208205, cb892ce, 1f9ed59, b56699c, 4c3286c. GitHub readback of all six: one static main H1, zero upward heading skips, zero duplicate H2 and scoped style present. Cumulative S03/S04 24/178 pages, 19 corrected skips; 154 not yet checked. Browser/rendered, heading lengths, HTTP links, readability and MIME remain unverified. I02 remains paused at 312 identified fixes; P01/P02/P03 independent product acceptance remains open. No deployment.
