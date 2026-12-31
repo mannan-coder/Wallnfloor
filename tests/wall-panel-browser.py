@@ -52,13 +52,14 @@ with sync_playwright() as p:
                     controls.first.click()
                     assert controls.first.get_attribute("aria-pressed") == "true"
                     assert stage.get_attribute("src") == f"assets/{slug}-sample-collection.webp"
-                    planner = page.locator("#wf-inline-quantity, .wf-sheet-planner, .wf-final-planner").first
-                    assert planner.is_visible(), "Quantity controls not rendered"
-                    output = planner.locator("output")
-                    before = output.inner_text()
-                    assert before.strip(), "Quantity output is blank"
-                    planner.locator("input").first.fill("9000")
-                    assert output.inner_text() != before, "Quantity output did not update"
+                    planner = page.locator("#wf-inline-quantity, .wf-sheet-planner, .wf-final-planner")
+                    assert planner.count() == 0, "Unexpected inline calculator"
+                    planning = page.locator("#wf-detail-planning")
+                    assert planning.is_visible(), "Quantity guidance not visible"
+                    assert len(planning.inner_text().strip()) > 100, "Quantity guidance missing"
+                    assert page.locator('a[href="interior-cost-calculator.html"]').count() > 0, "Separate estimate link missing"
+                    estimate = context.request.get(f"{BASE}/interior-cost-calculator.html")
+                    assert estimate.ok, "Separate estimate page unavailable"
                 else:
                     controls = page.locator("button[data-photo][data-finish]")
                     assert controls.count() >= 4, "Missing finish controls"

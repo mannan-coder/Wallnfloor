@@ -34,11 +34,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-RESUME-SUMMARY-03
+Batch: WF-WALL-PANEL-ACCEPTANCE-01
 
-Active task: CI-SEO-01
+Active task: CI-WALL-PANEL
 
-Next action: Verify RSS generation before SEO audit; inspect wall panel acceptance failure 53007802518; resume detailed heading audit.
+Next action: Verify updated wall panel acceptance and production QA; fix actual remaining failures; resume heading audit.
 
 State: READY
 
@@ -64,3 +64,6 @@ CI-SEO-04: AdSense, resume integrity and content feeds passed on 15178e8f9f0410c
 
 
 WF-RESUME-SUMMARY-03: canonical machine state is the only current-task declaration. Master and ledger summary moved above first section; duplicate current declarations prohibited by validator. Historical workstream evidence retained. CI pending.
+
+
+WF-WALL-PANEL-ACCEPTANCE-01: synchronization, feeds and AdSense CI passed. All 12 non-reference panel pages inspected for removed inline controls, planning and separate estimate links. Acceptance tests updated to reflect owner requirement; gallery and responsive checks retained. Fresh CI pending; headings unchanged.

@@ -67,11 +67,11 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-RESUME-SUMMARY-03
+Batch: WF-WALL-PANEL-ACCEPTANCE-01
 
-Active task: CI-SEO-01
+Active task: CI-WALL-PANEL
 
-Next action: Verify RSS generation before SEO audit; inspect wall panel acceptance failure 53007802518; resume detailed heading audit.
+Next action: Verify updated wall panel acceptance and production QA; fix actual remaining failures; resume heading audit.
 
 State: READY
 
@@ -97,3 +97,6 @@ CI-SEO-04: AdSense, resume integrity and content feeds passed on 15178e8f9f0410c
 
 
 WF-RESUME-SUMMARY-03: canonical machine state is the only current-task declaration. Master and ledger summary moved above first section; duplicate current declarations prohibited by validator. Historical workstream evidence retained. CI pending.
+
+
+WF-WALL-PANEL-ACCEPTANCE-01: synchronization, feeds and AdSense CI passed. All 12 non-reference panel pages inspected for removed inline controls, planning and separate estimate links. Acceptance tests updated to reflect owner requirement; gallery and responsive checks retained. Fresh CI pending; headings unchanged.

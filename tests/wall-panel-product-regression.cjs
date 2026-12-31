@@ -20,16 +20,6 @@ const cases = {
 function scripts(html) {
   return [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 }
-function calculator(html, kind, values) {
-  const source = scripts(html).find(s=>s.includes(kind==='run' ? "const ids=['wf-run-wall'" : kind==='sheet' ? "querySelector('.wf-sheet-planner')" : "querySelector('.wf-final-planner')"));
-  assert(source, 'calculator script exists');
-  const inputs = values.map((n)=>({value:String(n),validity:{valid:true},closest:()=>true}));
-  const output = {};
-  const holder = {querySelectorAll:()=>inputs,querySelector:()=>output};
-  const ids = {'wf-run-wall':inputs[0],'wf-run-width':inputs[1],'wf-run-spare':inputs[2],'wf-run-result':output};
-  let onInput; vm.runInNewContext(source,{document:{querySelector:()=>holder,getElementById:id=>ids[id],addEventListener(type,fn){if(type==='input')onInput=fn;}},window:{addEventListener(){}},Number,Math}); inputs.forEach(x=>x.change=()=>onInput({target:x}));
-  return {output,inputs,set(v){v.forEach((n,i)=>{inputs[i].value=String(n);inputs[i].validity.valid=true;});inputs[0].change();}};
-}
 function gallery(html,page) {
   const source=scripts(html).find(s=>s.includes("getElementById('wf-product-image')"));
   assert(source,'independent gallery script');
@@ -55,19 +45,12 @@ function gallery(html,page) {
 }
 for(const [page,[kind,values,expected]] of Object.entries(cases)){
   const html=fs.readFileSync(path.join(root,page+'.html'),'utf8');
-  const holder=kind==='run'?'id="wf-inline-quantity"':kind==='sheet'?'class="wf-sheet-planner"':'class="wf-final-planner"';
-  assert(html.includes(holder),page+' visible calculator controls');
-  const c=calculator(html,kind,values);
-  assert.equal(c.output.textContent,expected,page+' default');
-  c.inputs[0].validity.valid=false;c.inputs[0].change();
-  assert.match(c.output.textContent,/Enter valid/);
-  if(kind==='run'){c.set([10000,100,10]);assert.equal(c.output.textContent,'100 full-height runs; 110 including spare allowance.');c.set([10000,100,0]);assert.equal(c.output.textContent,'100 full-height runs; 100 including spare allowance.');}
-  if(kind==='sheet'||page==='waterproof-panels'){c.set([1000,1000,100,100,10]);assert.match(c.output.textContent,/100 units(?: before spare)?; 110 including spare/);c.set([1000,1000,100,100,0]);assert.match(c.output.textContent,/100 units(?: before spare)?; 100 including spare/);}
-  if(page==='tv-wall-panels'){c.set([1000,1200]);assert.match(c.output.textContent,/must not exceed/);}
-  if(page==='classic-wall-frames'){assert(!html.includes('href="wall-panel-calculator.html">Calculate quantity'));assert(html.includes('href="moulding-calculator.html">Calculate quantity'));}
+  assert(!/<(?:div|section|form)\b[^>]*(?:id="wf-inline-quantity"|class="[^"]*wf-(?:sheet|final)-planner)/i.test(html),page+' no inline calculator');
+  assert(html.includes('id="wf-detail-planning"'),page+' quantity and budget guidance');
+  assert(html.includes('href="interior-cost-calculator.html"'),page+' separate estimate link');
   gallery(html,page);
   const url='https://www.wallnfloor.com/assets/'+page+'-sample-collection.webp';
   assert(html.includes('property="og:image" content="'+url+'"'));
   assert(html.includes('name="twitter:image" content="'+url+'"'));
-  console.log(page+': calculator, gallery and social preview checks passed');
+  console.log(page+': quantity guidance, gallery and social preview checks passed');
 }
