@@ -1,5 +1,7 @@
 # Canonical resume ledger
 
+Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
+
 Checkpoint ID: WF-20261231-RESUME-01
 Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
 Last website implementation: aa8918c55065bdc70be1daf4284422fc840c0bdc
@@ -16,6 +18,7 @@ Historical provisional coverage: 147/178, not exact. The path ledger below only 
 Queue revision: WF-20261231-QUEUE-01
 | Task ID | Repository state | Exact remaining action | Live state |
 |---|---|---|---|
+| P01/P02/P03 | PENDING | PVC reference layout, research, images/gallery and full acceptance; see PROJECT-STATUS.md per-product inventory | Pending |
 | S01/S02 | IMPLEMENTED_REPORTED | Validate existing metadata against current URL inventory; no bulk rewriting | Pending |
 | I02-BLOG | CLOSED | None for attribute presence; accuracy is separate | Pending |
 | I02-KNOWN | CLOSED_REPORTED | 296 identified fixes complete; reopen only with evidence | Pending |
@@ -219,3 +222,5 @@ New/changed page intake: use stable task ID and URL, change type (ADD/EDIT/RENAM
 Update this ledger before starting a batch (IN_PROGRESS, exact paths, base SHA), after each implementation commit (SHA and validation), and after synchronizing all four documents (READY, exact next paths). On interruption compare source/base SHA with HEAD, recover commits, finish synchronization before new work. Never mark an audit or fix complete without evidence. Keep separate repository and live status; baseline counts are historical only.
 
 Batch result: 17 pages, 197 images, 18 missing dimension occurrences fixed on 9 room ideas; 8 calculators clean. All 17 repository readbacks passed. Implementation commits 7fd0ea8, e6f8b12, c414fb6, 778ccae, 8a9def6, da56e7a, bf30e41, bf60152, aa8918c. No live test. Documentation synchronization complete.
+
+- WF-20261231-MASTER-01: docs/PROJECT-STATUS.md is the single all-workstream overview. Product PVC reference acceptance P01/P02/P03 remains open; conflicting historical counts are not verified acceptance. Current working sitemap classification 89 candidate details + 8 collections, pending catalogue reconciliation. Six sampled pages show PVC/PU/WPC reference headings and SPC/Zebra/Landscaping different headings; visual and full acceptance not established. Preserve all other workstreams. Current I02 general/service task unchanged; next product acceptance must be explicitly tracked. No website edits or deployment.
