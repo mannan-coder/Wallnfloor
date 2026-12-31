@@ -14,3 +14,6 @@
 
 
 - 2026-12-31: I02 batch: blackout.html (3, 77e6286e), ripple-fold.html (3, 67d51234), smart-tracks.html (4, d9d6521e). Ten missing dimension occurrences fixed using five actual WebP headers and one SVG viewBox; static missing-dimension checks and exact repository readback passed. Running reported fixes 230/230 identified; audit coverage remains provisional 88/178. Next audit remaining unaudited turnkey, blog, room idea, calculator and general pages against sitemap; reconcile unique coverage. No live testing or deployment.
+
+
+- 2026-12-31: I02 turnkey batch: audited wall-cushioning, beveled-glass, artificial-hedge-tiles, acrylic-mirror-tiles, artificial-planters, contemporary-furniture (84 img tags, 36 missing dimensions, zero absent ALT). Fixed six each on wall-cushioning (dffc4a43), beveled-glass (d31ef2b9), artificial-hedge-tiles (fb5bf7c8), using actual WebP headers. Static checks and repository readback passed. Running reported fixes 248/266 identified; 18 pending on acrylic-mirror-tiles, artificial-planters, contemporary-furniture. Six pages newly inspected in this batch; historical unique coverage remains provisional pending reconciliation (88 prior + up to 6). Sitemap contains 178 unique URLs. No live testing or deployment.
