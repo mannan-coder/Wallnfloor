@@ -3,3 +3,5 @@
 2026-12-31: Establish persistent resume workflow. Documentation only; no website implementation changes. Future entries must record date, paths, actual counts, implementation commit SHA, validation, blockers and next task.
 
 - 2026-12-31: I02 batch: pvc-folding-doors (6, aaabf577), zebra-blinds (2, a54df7d4), blackout-blinds (2, a014087c), outdoor-blinds (2, 97cdf9d3). 12 occurrences fixed using eight actual WebP headers; static post-edit missing dimension check passed on all four pages. No live testing. Running reported fixes 172/208; 36 identified pending. Next vertical-blinds, motorized-blinds, pleated, roman. Audit coverage unchanged.
+
+- 2026-12-31: I02 batch: vertical-blinds (3, 7353c218), motorized-blinds (3, 279c75a3), pleated (2, 8f4825b3), roman (4, 5914a6eb). 12 occurrences fixed using five WebP headers and three SVG dimensions/viewBox. Static missing-dimension and reverse-patch checks passed on all four pages. Running reported fixes 184/208; 24 identified pending. Next sheer, bedroom-curtains, app-controlled-curtains, hotel-curtains. Audit coverage unchanged; no live testing.
