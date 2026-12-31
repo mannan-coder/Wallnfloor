@@ -3,14 +3,14 @@
 Checkpoint ID: WF-20261231-RESUME-01
 Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
 Last website implementation: aa8918c55065bdc70be1daf4284422fc840c0bdc
-State: IN_PROGRESS
+State: READY
 Batch base: e9d6bf10aab246c18ba964185846efeb90d55d42
 Batch paths: blinds-calculator.html, ceiling-calculator.html, curtains-calculator.html, flooring-calculator.html, interior-cost-calculator.html, moulding-calculator.html, wall-panel-calculator.html, wallpaper-calculator.html, idea-warm-modern-living-room.html, idea-minimalist-bedroom.html, idea-rental-home-office.html, idea-luxury-tv-lounge.html, idea-modern-dining-room.html, idea-kids-bedroom.html, idea-executive-office.html, idea-modern-apartment.html, idea-premium-reception.html
-Synchronized documentation checkpoint: e76861f21875cc22170b3686fdf4dd3a9dccbdc9
+Synchronized documentation checkpoint: d829f66e8e9a9f51db8ac982bcafa45d330c8d9b
 Active task: I02-REMAINING-PAGES
 Next action: reconcile remaining general/service and other UNRECONCILED sitemap paths; room ideas and calculators attribute pass closed.
 Known identified dimension fixes: 296/296 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
-Historical provisional coverage: 130/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
+Historical provisional coverage: 147/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
 
 ## Canonical current work queue
 Queue revision: WF-20261231-QUEUE-01
@@ -18,8 +18,8 @@ Queue revision: WF-20261231-QUEUE-01
 |---|---|---|---|
 | S01/S02 | IMPLEMENTED_REPORTED | Validate existing metadata against current URL inventory; no bulk rewriting | Pending |
 | I02-BLOG | CLOSED | None for attribute presence; accuracy is separate | Pending |
-| I02-KNOWN | CLOSED_REPORTED | 278 identified fixes complete; reopen only with evidence | Pending |
-| I02-REMAINING-PAGES | READY | Reconcile named historical evidence; inspect unverified idea, calculator, general/service and other sitemap paths | Pending |
+| I02-KNOWN | CLOSED_REPORTED | 296 identified fixes complete; reopen only with evidence | Pending |
+| I02-REMAINING-PAGES | READY | Room ideas/calculators closed; reconcile and inspect unverified general/service and other sitemap paths | Pending |
 | I01/I05 | PENDING | Meaningful ALT and clarity; preserve decorative ALT | Pending |
 | I03/I04 | PENDING | Identify current heavy photos and format issues; optimize actual assets | Pending |
 | S03/S04 | PENDING | Verify and correct semantic heading defects | Pending |
@@ -31,7 +31,7 @@ Queue revision: WF-20261231-QUEUE-01
 | DEPLOY | BLOCKED_OWNER_APPROVAL | Deploy approved website changes only; exclude internal docs | Pending |
 | LIVE | BLOCKED_DEPLOY | Fresh crawl, Search Console and AdSense readiness/reapplication decision | Pending |
 
-Current counts: 178 sitemap paths, 84 explicitly named prior audit/fix paths, 94 unreconciled (not confirmed pending defects); provisional historical coverage 130/178. Blog attribute pass 34/34; identified dimensions 278/278 reported. No new or removed sitemap paths in this reconciliation. Baseline warnings (40 heavy images, 4 external links, 20 readability pages, etc.) are historical, not current open counts.
+Current counts: 178 sitemap paths, 84 explicitly named prior audit/fix paths, 94 unreconciled (not confirmed pending defects); provisional historical coverage 147/178. Blog attribute pass 34/34; identified dimensions 278/278 reported. No new or removed sitemap paths in this reconciliation. Baseline warnings (40 heavy images, 4 external links, 20 readability pages, etc.) are historical, not current open counts.
 
 New/changed page intake: use stable task ID and URL, change type (ADD/EDIT/RENAME/REMOVE), source commit, affected checks, dependencies, status and evidence. Only affected checks reopen. Keep unrelated closed work closed. New scope requires user request or verified defect; do not invent new work.
 
@@ -218,4 +218,4 @@ New/changed page intake: use stable task ID and URL, change type (ADD/EDIT/RENAM
 
 Update this ledger before starting a batch (IN_PROGRESS, exact paths, base SHA), after each implementation commit (SHA and validation), and after synchronizing all four documents (READY, exact next paths). On interruption compare source/base SHA with HEAD, recover commits, finish synchronization before new work. Never mark an audit or fix complete without evidence. Keep separate repository and live status; baseline counts are historical only.
 
-Batch result: 17 pages, 197 images, 18 missing dimension occurrences fixed on 9 room ideas; 8 calculators clean. All 17 repository readbacks passed. Implementation commits 7fd0ea8, e6f8b12, c414fb6, 778ccae, 8a9def6, da56e7a, bf30e41, bf60152, aa8918c. No live test. Documentation synchronization pending.
+Batch result: 17 pages, 197 images, 18 missing dimension occurrences fixed on 9 room ideas; 8 calculators clean. All 17 repository readbacks passed. Implementation commits 7fd0ea8, e6f8b12, c414fb6, 778ccae, 8a9def6, da56e7a, bf30e41, bf60152, aa8918c. No live test. Documentation synchronization complete.
