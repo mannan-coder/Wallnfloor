@@ -4,11 +4,11 @@ Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read 
 
 Canonical resume checkpoint: `docs/RESUME-LEDGER.md` — WF-20261231-RESUME-01. Read before work; reconcile interrupted commits before starting next task. Canonical remaining queue and new/changed page intake: WF-20261231-QUEUE-01 in RESUME-LEDGER.md.
 Branch: improvements/faq-recovery-completion-20261226
-Last implementation: d149e12928194cafeb3aefd122b78b295eeee855.
-Next: general/service and other unreconciled sitemap paths; room ideas and calculators attribute audit closed.
+Last implementation: 4051e10317d55b37345ce5e49ae41822cf319f64
+Next: remaining S03/S04 heading audit, then technical links/readability/MIME; I02 paused.
 
 ## Current synchronized checkpoint (2026-12-31)
-- Last website implementation: d149e12928194cafeb3aefd122b78b295eeee855.
+- Last website implementation: 4051e10317d55b37345ce5e49ae41822cf319f64.
 - Sitemap independently counted: 178 unique URLs, including 34 blog articles. Metadata implementation reported 178/178; validation only, no bulk rewriting.
 - I02: 312/312 identified fixes reported complete; no known pending dimension defects.
 - Historical audit checkpoint: 88 pages / 1167 images. Subsequent distinct named audits: 8 turnkey detail pages (112 images), 34 blogs (255 images), 17 room idea/calculator pages (197 images), and turnkey-products collection (13 images). Exclude collection from provisional increment because of possible overlap. Provisional combined coverage 147/178 pages, 1731 images, 31 pages remaining if historical sets are disjoint; exact unique coverage not yet established. Do not treat 88 as current or 147 as independently verified.
@@ -54,3 +54,5 @@ Next: general/service and other unreconciled sitemap paths; room ideas and calcu
 - WF-20261231-STATUS-01: short status requests trigger full branch verification, evidence-based reconciliation and consolidated reporting under AGENTS.md. Status-only does not implement website changes. All workstreams and audit counts preserved.
 
 - General/service I02 batch: 12 pages, 147 img tags, 16 static dimension fixes on apartment-interior (b3f7fbed), bedroom-interior (d6d263ba), commercial-interior (05a8afab), complete-home-interior (d149e129). Eight WebP headers and one SVG viewBox verified. Readback: zero static missing dimensions or absent ALT; one dynamic about-us showcase image has explicit viewport CSS sizing, intrinsic dimensions deferred to browser QA (not falsely fixed). 312 cumulative reported fixes; 95 named closed paths plus one reviewed dynamic exception, 82 unreconciled. Historical provisional coverage not incremented because overlap unknown. Next remaining general/service and collection paths. No live/browser test.
+
+- S03/S04 priority batch (owner requested): audited index, about-us, apartment-interior, bedroom-interior, commercial-interior, complete-home-interior, pvc-panel, pu-panel, wpc-panel, spc-flooring, zebra-blinds, landscaping. Fixed seven H1→H3 skips by promoting planning/measurement example to H2 with scoped style (commits 3cbac28, 0e5f17f, 0e0da0c, 1b4251e, ba92500, 28e8388, 4051e10). Readback all 12: one H1, zero upward heading skips, zero duplicate H2 in main static markup excluding noscript; rendered QA pending. Homepage noscript fallback not counted in main outline. External link counts inspected only, HTTP status/readability/MIME not verified. S03/S04 partial 12/178; 166 not yet checked in this pass. Original counts unchanged, current site-wide remaining unknown. I02 paused at 312 fixes, not closed. Next heading audit remaining sitemap paths then T02/T03/T04/T01; no live deployment.
