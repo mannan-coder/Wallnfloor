@@ -9,6 +9,15 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 - All search snippets must address search intent and a concrete reader benefit, not merely character limits. Use unique natural titles, typically 45–60 characters, and accurate descriptions, typically 130–155 characters. Product snippets emphasize actual prices/size/finish/fitting information and local relevance where supported; blog snippets emphasize useful decisions, comparisons and practical guidance. Avoid clickbait, keyword stuffing and unsupported claims. Measure actual CTR in Search Console after deployment; do not promise improvement.
 - Product page changes must pass the checklist below; do not rewrite already-correct content just to reduce audit warnings.
 
+## Current synchronized checkpoint (2026-12-31)
+- Last website implementation: 64bf36e512e2433a3ec607051587b3cdc4decc1d; reconciliation starts at ebc11eb0f5b98a9fae94eeb9bf17a8d00dc07cf6.
+- Sitemap independently counted: 178 unique URLs, including 34 blog articles. Metadata implementation reported 178/178; validation only, no bulk rewriting.
+- I02: 278/278 cumulatively identified occurrences fixed (reported historical totals); zero known pending. Original live baseline 359 occurrences is a separate measurement, not a current remaining count.
+- Historical audit checkpoint: 88 pages / 1167 images. Subsequent distinct named audits: 8 turnkey detail pages (112 images), 6 blogs (42 images), and turnkey-products collection (13 images). Exclude collection from provisional increment because of possible overlap. Provisional combined coverage 102/178 pages, 1321 images, 76 pages remaining if historical sets are disjoint; exact unique coverage not yet established. Do not treat 88 as current or 102 as independently verified.
+- Current blog pass: 6/34 checked, 28 pending. Checked: blog-3d-moulding-led, blog-apartment-renovation-dha-bahria-islamabad, blog-bedroom-villa-tv, blog-best-interior-designer-islamabad-rawalpindi, blog-border-skirting-interior, blog-brick-silk-customized.
+- Next six main workstreams in order: (1) remaining blog image audit; (2) room ideas, calculators, general/service pages and any other unaudited sitemap entries; (3) I01/I03/I04/I05 meaningful ALT, 40 baseline heavy images, formats and ALT clarity; (4) S03/S04/T02/T03 headings, 4 baseline external errors, 20 baseline readability pages; (5) final technical SEO, schema, sitemap/RSS, MIME and metadata validation; (6) responsive/gallery/performance QA, AdSense A01–A06, owner decisions on CMP/robots, deployment with approval, fresh live crawl and Search Console. Baseline flags are not confirmed current defects.
+- Preserve completed blog rewriting, product design, calculators and room ideas. No live verification or deployment yet.
+
 ## Master issues
 | ID | Priority | Issue / baseline | Repository status | Live verification |
 |---|---|---|---|---|
@@ -19,12 +28,12 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 | A05 | P0 conditional | CMP not detected | [ ] Confirm applicable EEA/UK/CH ad serving and configure certified CMP when required | Pending |
 | A06 | P0 | ads.txt precaution | [x] Repository Google publisher entry matches audit meta | Pending |
 | I01 | P1 | Missing ALT: 123 assets / 281 occurrences | [ ] Review meaningful images; preserve valid decorative empty ALT | Pending |
-| I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] Actual intrinsic sizes or appropriate aspect ratio | Pending |
+| I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] 278/278 identified fixes reported complete; remaining page audit and accuracy validation pending | Pending |
 | I03 | P1 | Images over 100 KB: 40 | [ ] Optimize without visible quality loss | Pending |
 | I04 | P2 | Non-WebP/AVIF: 90 occurrences | [ ] Review photos only; preserve appropriate SVG/logo formats | Pending |
 | I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
-| S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | [ ] Partial: PVC panel and artificial grass titles changed | Pending |
-| S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | [ ] Partial: PVC panel, artificial grass, wooden blinds, roller blinds, vinyl flooring, wooden flooring | Pending |
+| S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | [ ] Planned implementation reported 178/178; validation only | Pending |
+| S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | [ ] Planned implementation reported 178/178; validation only | Pending |
 | S03 | P1 | H1 sequence 50; H2 sequence 88 | [ ] Inspect rendered and static heading hierarchy | Pending |
 | S04 | P2 | Duplicate H2 42; long H1 26; long H2 3 | [ ] Review actual semantic issues | Pending |
 | T01 | P1 | Incorrect content type 21 | [ ] JS/MJS MIME mapping added 1af2bef; confirm actual flagged URLs and live headers | Pending |
