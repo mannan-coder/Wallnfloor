@@ -34,11 +34,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-CI-SEO-03
+Batch: WF-CI-SEO-04
 
 Active task: CI-SEO-01
 
-Next action: Verify social metadata CI; reconcile three generated RSS references; resume headings after SEO gate.
+Next action: Verify RSS generation before SEO audit; inspect wall panel acceptance failure 53007802518; resume detailed heading audit.
 
 State: READY
 
@@ -58,3 +58,6 @@ CI-SEO-02: Pinterest verification file excluded from content audit, retained for
 
 
 CI-SEO-03: generator integration CI passed (53007325922). Full SEO audit reached all 178 pages; corrected social metadata on blog, gallery and interior-ideas. Three missing generated RSS references remain open. Heading coverage unchanged; fresh CI pending.
+
+
+CI-SEO-04: AdSense, resume integrity and content feeds passed on 15178e8f9f0410c7d95aa19a0c105da8f8d784e2. Generate RSS before SEO audit in production and AdSense workflows; fresh CI pending. Wall panel acceptance failure 53007802518 registered. Heading coverage unchanged.

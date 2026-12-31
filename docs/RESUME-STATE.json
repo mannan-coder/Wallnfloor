@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-CI-SEO-03",
-  "base_commit": "34c67166f5646e687ef6b6583b52218b1ca2e171",
+  "batch_id": "WF-CI-SEO-04",
+  "base_commit": "15178e8f9f0410c7d95aa19a0c105da8f8d784e2",
   "active_task": "CI-SEO-01",
-  "next_action": "Verify social metadata CI; reconcile three generated RSS references; resume headings after SEO gate.",
-  "evidence": "Resume integrity integration passed 53007325922; full audit 178 pages, unique titles/descriptions 178, no H1 count or missing ALT violations; three social mismatches corrected; RSS references remain.",
+  "next_action": "Verify RSS generation before SEO audit; inspect wall panel acceptance failure 53007802518; resume detailed heading audit.",
+  "evidence": "AdSense 53007802480, resume 53007802453 and feeds 53007802444 passed; production in progress; wall panel acceptance failed. RSS generation reordered.",
   "progress": {
     "heading_checked": 24,
     "sitemap_pages": 178,
@@ -54,11 +54,12 @@
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "mapping resolved; social metadata fixes committed; RSS references pending investigation"
+    "CI-SEO-01": "AdSense passed; RSS workflow ordering fixed; fresh CI pending",
+    "CI-WALL-PANEL": "open: acceptance run 53007802518 failed; inspect logs"
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
-    ".github/workflows/adsense-content-audit.yml": "100644:c6cbc56e0d1c3637cb6e2d3af5a1533ff23adc4b",
+    ".github/workflows/adsense-content-audit.yml": "100644:4a5400b4064a9b206f77cae69e1c038f4206fc58",
     ".github/workflows/adsense-production.yml": "100644:878aea51d275504b019116af1758b80a4157cba8",
     ".github/workflows/batch02-editorial.yml": "100644:a1114efb9f072829e43542bf584a80f7e3504a60",
     ".github/workflows/batch03-seo.yml": "100644:af3a5c4adf9a0fd7ae1d1fa3a25a656ed8af2d21",
@@ -69,7 +70,7 @@
     ".github/workflows/calculator-acceptance.yml": "100644:7cebe5c9bcb249a9e5ea30376272f7128bb9f21e",
     ".github/workflows/content-feeds.yml": "100644:0c1def75bc275b6cb8dd0d2e79870bc72bc98702",
     ".github/workflows/featured-blog-rotation.yml": "100644:905fec1c569a436d3ca13486d0549766a1ce07fa",
-    ".github/workflows/final-production.yml": "100644:53dd996e9e05b1c11210dda39a5b06097f714c00",
+    ".github/workflows/final-production.yml": "100644:06e9a554b2e62f8a3f03842415e319cf9e2069c7",
     ".github/workflows/functional-acceptance.yml": "100644:79b9f34b74274d44813ab6c295b41953ac7bdc6c",
     ".github/workflows/image-provenance.yml": "100644:66e354d75167a3b6f73019cd50bfe36db5eb9e8c",
     ".github/workflows/mobile-performance-diagnostics.yml": "100644:5ea0c38b7302a163cada1c427c7f8f9882b63612",
@@ -1398,26 +1399,24 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "38f0556bd2bca7005df6170da0559f8ffe496629",
-    "docs/CHANGELOG.md": "e8419fb207d7be89f35d77b4708c3937f2c41f3d",
-    "docs/HANDOVER.md": "f619e98edd6196a628e226ce6ec5675d981e36dd",
-    "docs/PROGRESS.md": "c7a38d0c6f577e65f6cc75bf42e9ba6d91498e80",
-    "docs/PROJECT-STATUS.md": "8fe5dd56ded65c4400f5b5f5b822e16923a44102",
-    "docs/RESUME-LEDGER.md": "4b88bdf2074167142f8df0f0129921d437308d0c",
-    "docs/SEO-ADSENSE-TRACKER.md": "8725bb319adbb7388e053c57b208c0de7e035c22"
+    "AGENTS.md": "88b43fd8c395c99fc971ef5ab88fc5f6482adc83",
+    "docs/CHANGELOG.md": "231cde62b32fd38dc6bde4fe769274e8e77771c2",
+    "docs/HANDOVER.md": "edc2058cdc76941065bd820a09c42a214d78efcb",
+    "docs/PROGRESS.md": "b156b5f4fbc91cce04ec3d90f663f8615ec6f2b7",
+    "docs/PROJECT-STATUS.md": "90ed1a99aec3840b877cac5a58632afdffa33fb8",
+    "docs/RESUME-LEDGER.md": "a93c51418a4793f781d118a999220024b645b7e7",
+    "docs/SEO-ADSENSE-TRACKER.md": "9acb5ff867100c732a582c5abc547837e81aa56f"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "blog.html",
-      "gallery.html",
-      "interior-ideas.html"
+      ".github/workflows/adsense-content-audit.yml",
+      ".github/workflows/final-production.yml"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "blog.html": "Synchronize social metadata; preserve illustrative disclosure.",
-    "gallery.html": "Synchronize social metadata; preserve illustrative disclosure.",
-    "interior-ideas.html": "Synchronize social metadata; preserve illustrative disclosure."
+    ".github/workflows/final-production.yml": "Generate actual RSS files before SEO link audit.",
+    ".github/workflows/adsense-content-audit.yml": "Generate actual RSS files before SEO link audit."
   }
 }

@@ -67,11 +67,11 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-CI-SEO-03
+Batch: WF-CI-SEO-04
 
 Active task: CI-SEO-01
 
-Next action: Verify social metadata CI; reconcile three generated RSS references; resume headings after SEO gate.
+Next action: Verify RSS generation before SEO audit; inspect wall panel acceptance failure 53007802518; resume detailed heading audit.
 
 State: READY
 
@@ -91,3 +91,6 @@ CI-SEO-02: Pinterest verification file excluded from content audit, retained for
 
 
 CI-SEO-03: generator integration CI passed (53007325922). Full SEO audit reached all 178 pages; corrected social metadata on blog, gallery and interior-ideas. Three missing generated RSS references remain open. Heading coverage unchanged; fresh CI pending.
+
+
+CI-SEO-04: AdSense, resume integrity and content feeds passed on 15178e8f9f0410c7d95aa19a0c105da8f8d784e2. Generate RSS before SEO audit in production and AdSense workflows; fresh CI pending. Wall panel acceptance failure 53007802518 registered. Heading coverage unchanged.

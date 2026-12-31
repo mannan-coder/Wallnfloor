@@ -28,12 +28,12 @@ jobs:
           node --check assets/js/calculator-scope.js
           node --check assets/js/calculator-report.js
           node tests/final-calculators.cjs
+      - name: Regenerate Pinterest RSS feeds from site metadata
+        run: python scripts/generate_pinterest_rss.py
       - name: Full-site SEO source audit
         run: python scripts/batch03_seo.py
       - name: Full editorial duplication audit
         run: python scripts/final_editorial_audit.py
-      - name: Regenerate Pinterest RSS feeds from site metadata
-        run: python scripts/generate_pinterest_rss.py
       - name: Build public-only deployment ZIP
         run: python scripts/final_release_package.py
       - uses: actions/upload-artifact@v4
