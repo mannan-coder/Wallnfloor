@@ -34,11 +34,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-CI-SEO-01-MAPPING
+Batch: WF-CI-SEO-02
 
 Active task: CI-SEO-01
 
-Next action: Verify SEO CI after editorial policy mapping; address further failures before heading audit.
+Next action: Verify Pinterest verification exclusion and generator integration CI; resolve further SEO failures before headings.
 
 State: READY
 
@@ -52,3 +52,6 @@ Image fixes (reported): 312
 
 
 CI-SEO-01: editorial-policy.html explicitly mapped as public information and buyer guidance in SEO audit. No page or audit gate removed. Await fresh CI; heading coverage unchanged.
+
+
+CI-SEO-02: Pinterest verification file excluded from content audit, retained for ownership verification. Added disposable Git integration test for checkpoint generator, including incomplete review and stale inventory rejection. CI pending; heading coverage unchanged.

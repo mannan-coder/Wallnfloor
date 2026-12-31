@@ -22,7 +22,7 @@ for parent,group in MANIFEST['groups'].items():
     for slug,topic,desc in group['pages']:
         PRODUCTS[slug+'.html']={'topic':topic,'title':topic+' in Islamabad & Rawalpindi','description':desc+' Available for projects in Islamabad and Rawalpindi.','parent':parent+'.html','calculator':group['calculator']+'.html','pillar':group['pillar']+'.html','intent':'commercial service' if parent=='turnkey-interior-works' else 'commercial product'}
 SPECIAL={p+'.html':{'title':t,'description':d,'topic':t.split(' | ')[0],'intent':'estimation tool' if p.endswith('-calculator') else 'business information'} for p,(t,d) in MANIFEST['special'].items()}
-EXCLUDED={'404.html'} | {p.name for p in ROOT.glob('google*.html')} | {p.name for p in ROOT.glob('preview-*.html')}
+EXCLUDED={'404.html','pinterest-4128b.html'} | {p.name for p in ROOT.glob('google*.html')} | {p.name for p in ROOT.glob('preview-*.html')}
 DRAFTS={'interior-ideas.html','idea-warm-modern-living-room.html','idea-minimalist-bedroom.html','idea-rental-home-office.html'}
 DRAFTS.add('room-planner.html')
 EXCLUDED |= {p for p in DRAFTS if re.search(r'<meta name="robots" content="noindex', (ROOT/p).read_text(encoding='utf-8'))}

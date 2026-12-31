@@ -66,11 +66,11 @@ Next: S03/S04 remaining 154 pages, then technical links/readability/MIME; I02 pa
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-CI-SEO-01-MAPPING
+Batch: WF-CI-SEO-02
 
 Active task: CI-SEO-01
 
-Next action: Verify SEO CI after editorial policy mapping; address further failures before heading audit.
+Next action: Verify Pinterest verification exclusion and generator integration CI; resolve further SEO failures before headings.
 
 State: READY
 
@@ -84,3 +84,6 @@ Image fixes (reported): 312
 
 
 CI-SEO-01: editorial-policy.html explicitly mapped as public information and buyer guidance in SEO audit. No page or audit gate removed. Await fresh CI; heading coverage unchanged.
+
+
+CI-SEO-02: Pinterest verification file excluded from content audit, retained for ownership verification. Added disposable Git integration test for checkpoint generator, including incomplete review and stale inventory rejection. CI pending; heading coverage unchanged.
