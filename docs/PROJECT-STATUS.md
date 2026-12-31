@@ -26,6 +26,56 @@ Next parallel workstream: P01 product PVC-reference acceptance, not closed.
 | A01-A06 | AdSense | Partial repo policy fixes; live approval not established | Privacy, cookie, ads.txt, CMP/robots owner decisions, dashboard, fresh review. |
 | QA/DEPLOY/LIVE | Release | No live verification in current batch | Responsive/browser/performance/accessibility, approved Hostinger deployment, fresh crawl/GSC. |
 
+## Audit report progress — WF-20261231-AUDIT-01
+Sources: Library wallnfloor.com-seo-adsense-audit.md (31 Dec 2026, 178 live pages); duplicate (1) is the same report, not a separate crawl. Other audit baseline counts below are retained from GitHub tracker; original second technical report not independently recovered in this session. Older Library deep content audit (21 Dec, 148 pages) and branch URL audit CSV (28 Dec, source 6ddd114c) are separate historical snapshots.
+Original 31 Dec scores: overall 90, AdSense 92, SEO 79, technical 93, content 100, mobile 91 (all /100). No fresh scores calculated.
+### Detailed original findings and repository progress
+| ID | Priority | Issue / baseline | Repository status | Live verification |
+|---|---|---|---|---|
+| A01 | P0 | Privacy advertising opt-out | [x] Existing Google Ads Settings and AboutAds links inspected | Pending |
+| A02 | P0 | Cookie policy advertising choices | [x] Added advertising disclosure and Google Ads Settings link, 22321b9 | Pending |
+| A03 | P1 | robots.txt Content-Signal | [ ] Nonstandard directive present; Googlebot, AdsBot, Mediapartners explicitly allowed; retain intentional AI policy pending owner decision | Pending |
+| A04 | P0 | AdSense verification; meta detected, script 0/178 | [ ] Confirm dashboard verification method; do not enable ads blindly | Pending |
+| A05 | P0 conditional | CMP not detected | [ ] Confirm applicable EEA/UK/CH ad serving and configure certified CMP when required | Pending |
+| A06 | P0 | ads.txt precaution | [x] Repository Google publisher entry matches audit meta | Pending |
+| I01 | P1 | Missing ALT: 123 assets / 281 occurrences | [ ] Review meaningful images; preserve valid decorative empty ALT | Pending |
+| I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] 296/296 identified fixes reported complete; blogs 34/34, ideas 9/9 and calculators 8/8 attribute audit complete; remaining page audit and accuracy validation pending | Pending |
+| I03 | P1 | Images over 100 KB: 40 | [ ] Optimize without visible quality loss | Pending |
+| I04 | P2 | Non-WebP/AVIF: 90 occurrences | [ ] Review photos only; preserve appropriate SVG/logo formats | Pending |
+| I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
+| S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | [ ] Planned implementation reported 178/178; validation only | Pending |
+| S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | [ ] Planned implementation reported 178/178; validation only | Pending |
+| S03 | P1 | H1 sequence 50; H2 sequence 88 | [ ] Inspect rendered and static heading hierarchy | Pending |
+| S04 | P2 | Duplicate H2 42; long H1 26; long H2 3 | [ ] Review actual semantic issues | Pending |
+| T01 | P1 | Incorrect content type 21 | [ ] JS/MJS MIME mapping added 1af2bef; confirm actual flagged URLs and live headers | Pending |
+| T02 | P2 | External errors 4 | [ ] Check 403/429 before changing links | Pending |
+| T03 | P2 | Readability 20 | [ ] Simplify where helpful, retain technical detail | Pending |
+| T04 | Review | High external links 17 | [ ] Retain relevant references | Pending |
+| N01 | Optional | Image title missing 169; title equals H1 42; multiple H2 178 | [ ] Not automatic errors; no bulk changes | Not required unless actual defect |
+| V01 | Final | Sitemap, image sitemap, RSS, desktop/mobile, fresh crawl | [ ] Verify after batches and deployment | Pending |
+
+
+### Current quantitative progress
+- I02: original live 359 occurrences / 2095 images; 296 cumulative identified repository fixes reported complete, 18 latest on nine Room Ideas. Zero known identified fixes outstanding; actual site-wide remaining unknown until full audit. 359 minus 296 = 63 arithmetic difference only, not a verified remaining count.
+- I01: original 281 occurrences; 19 decorative thumbnail empty ALT occurrences reviewed (PVC 4, PU 5, PS 5, 3D 5), not errors requiring fixes; meaningful ALT remaining unknown.
+- 34 blogs (255 images), 9 Room Ideas (117 images), 8 calculators (80 images) attribute presence verified; no missing width/height/ALT in these 51 pages. Exact ledger 84 named paths, 94 unreconciled; provisional 147/178 and 1731 images if disjoint.
+- S01/S02: planned metadata implementation 178/178 reported; actual remaining title/description flags unknown until independent validation.
+- A01/A02/A06: repository inspected or fixed, live verification pending; T01 mapping added, live MIME remaining unknown.
+- Other counts in baseline column are historical warnings, not confirmed current open defects. Do not subtract overlapping metrics or assign fabricated completion percentages.
+
+### Older content audit findings (21 Dec; 148-page baseline)
+| Finding | Original | Current evidence / remaining |
+|---|---|---|
+| Cross-product contradictions | 27+ | Product rewrite reported; P01/P02 per-page acceptance and exact closure count pending |
+| Shared wording | 73/92 pages; 12/12 flooring FAQs identical | Product-specific content and FAQ recovery reported; independent overlap and FAQ validation pending |
+| Reused galleries | 7 hero/gallery sets across 92 details | P03 gallery updates reported; unique/relevant imagery and browser verification pending |
+| Absolute claims | 49 pages | Editorial corrections reported; exact remaining claims unknown |
+| Author/date | 34 same publication date, zero named human authors | Author/editorial pages exist; verify all blog dates and bylines |
+| Disclaimer | Missing | Present in current sitemap; content and live verification pending |
+| ALT | 16 pages (8 calculators, 8 collections) | 8 calculators now attribute presence verified; collection semantics pending |
+| Homepage | 280 main words; 205 KB HTML | Homepage changes reported; current usefulness and weight not measured |
+| 28 Dec URL audit | Partial acceptance, source 6ddd114c | Product specs/stock/supplier evidence, image rights, browser QA and business records remain verification tasks |
+
 ## PVC product acceptance contract
 Reference pvc-panel.html: eight sections (overview, room suitability, materials/specs, finish/design, pricing/quantity, installation, care, FAQs); matching visual hierarchy and responsive layout, product-specific accurate content and images, hero thumbnails/finish chips/zoom, quote and specification/price links, no unnecessary embedded calculator, metadata/schema and sitemap. Do not invent prices or stock photography. Structural presence alone is not acceptance. Each product needs independent evidence for layout, research, image/gallery, browser QA and final acceptance. Do not infer completion from metadata or image dimensions.
 
