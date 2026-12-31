@@ -4,13 +4,13 @@ Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read 
 
 Checkpoint ID: WF-20261231-RESUME-01
 Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
-Last website implementation: 4051e10317d55b37345ce5e49ae41822cf319f64
+Last website implementation: de4334826aafe9565b1c8e3d7867cd1e1fce80bb
 State: IN_PROGRESS
 Batch base: eb47357b252b6e62a3d24b37b115480769732bb6
 Batch paths: blackout-blinds.html, roller-blinds.html, vertical-blinds.html, roman.html, pleated.html, outdoor-blinds.html
 Synchronized documentation checkpoint: 87c9850211f9759d5addc539a0204de4341f6a8f
 Active task: S03/S04 heading audit (owner priority)
-Next action: S03/S04 remaining 166 sitemap pages; skip 12 reviewed paths listed in batch result. Then technical checks. I02 paused.
+Next action: S03/S04 remaining 160 sitemap pages; exclude both recorded heading batches; then technical checks. I02 paused.
 Known identified dimension fixes: 312/312 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
 Historical provisional coverage: 147/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
 
@@ -25,7 +25,7 @@ Queue revision: WF-20261231-QUEUE-01
 | I02-REMAINING-PAGES | PAUSED | Room ideas/calculators closed; reconcile and inspect unverified general/service and other sitemap paths | Pending |
 | I01/I05 | PENDING | Meaningful ALT and clarity; preserve decorative ALT | Pending |
 | I03/I04 | PENDING | Identify current heavy photos and format issues; optimize actual assets | Pending |
-| S03/S04 | IN_PROGRESS | 12/178 checked; seven skips fixed; next remaining 166 | Pending |
+| S03/S04 | IN_PROGRESS | 18/178 checked; 13 skips fixed; next remaining 160 | Pending |
 | T02/T03/T04 | PENDING | Verify external links and readability; retain useful references | Pending |
 | T01 | IMPLEMENTED | Verify MIME headers after deployment | Pending |
 | V01-SEO | PENDING | Canonicals, indexability, structured data, sitemap/image sitemap/RSS, internal links and metadata validation | Pending |
@@ -232,3 +232,5 @@ Batch result: 17 pages, 197 images, 18 missing dimension occurrences fixed on 9 
 - General/service I02 batch: 12 pages, 147 img tags, 16 static dimension fixes on apartment-interior (b3f7fbed), bedroom-interior (d6d263ba), commercial-interior (05a8afab), complete-home-interior (d149e129). Eight WebP headers and one SVG viewBox verified. Readback: zero static missing dimensions or absent ALT; one dynamic about-us showcase image has explicit viewport CSS sizing, intrinsic dimensions deferred to browser QA (not falsely fixed). 312 cumulative reported fixes; 95 named closed paths plus one reviewed dynamic exception, 82 unreconciled. Historical provisional coverage not incremented because overlap unknown. Next remaining general/service and collection paths. No live/browser test.
 
 - S03/S04 priority batch (owner requested): audited index, about-us, apartment-interior, bedroom-interior, commercial-interior, complete-home-interior, pvc-panel, pu-panel, wpc-panel, spc-flooring, zebra-blinds, landscaping. Fixed seven H1→H3 skips by promoting planning/measurement example to H2 with scoped style (commits 3cbac28, 0e5f17f, 0e0da0c, 1b4251e, ba92500, 28e8388, 4051e10). Readback all 12: one H1, zero upward heading skips, zero duplicate H2 in main static markup excluding noscript; rendered QA pending. Homepage noscript fallback not counted in main outline. External link counts inspected only, HTTP status/readability/MIME not verified. S03/S04 partial 12/178; 166 not yet checked in this pass. Original counts unchanged, current site-wide remaining unknown. I02 paused at 312 fixes, not closed. Next heading audit remaining sitemap paths then T02/T03/T04/T01; no live deployment.
+
+- S03/S04 blinds/curtains batch: blackout-blinds, roller-blinds, vertical-blinds, roman, pleated, outdoor-blinds; six H1→H3 skips fixed (539922a, 7c8a4df, 18e74e8, 7d5043a, c2b4739, de43348). All six readback: one H1, zero skips, zero duplicate H2 in static main markup. Cumulative 18/178 pages, 13 fixes, 160 pages not checked in this pass. Browser/length/link/readability/MIME checks pending. I02 paused at 312 fixes. No deployment.
