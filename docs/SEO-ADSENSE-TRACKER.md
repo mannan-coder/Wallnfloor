@@ -1,0 +1,49 @@
+# Wall & Floor — SEO, AdSense and product QA master tracker
+
+Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add across tools. This is an internal development document, not a public website page. Do not deploy docs/ to hosting.
+
+## Workflow
+- Read this tracker before every product or SEO batch. Reuse IDs; never create duplicate issues for a new crawl.
+- [x] means repository fix or existing configuration inspected; it does NOT mean live verified. Partial work stays [ ]. Mark live verified only after deployment and fresh evidence.
+- Record changed paths, commit, date, latest crawl count and exceptions. Reopen regressions under the same ID. Preserve baseline counts.
+- Product page changes must pass the checklist below; do not rewrite already-correct content just to reduce audit warnings.
+
+## Master issues
+| ID | Priority | Issue / baseline | Repository status | Live verification |
+|---|---|---|---|---|
+| A01 | P0 | Privacy advertising opt-out | [x] Existing Google Ads Settings and AboutAds links inspected | Pending |
+| A02 | P0 | Cookie policy advertising choices | [x] Added advertising disclosure and Google Ads Settings link, 22321b9 | Pending |
+| A03 | P1 | robots.txt Content-Signal | [ ] Nonstandard directive present; Googlebot, AdsBot, Mediapartners explicitly allowed; retain intentional AI policy pending owner decision | Pending |
+| A04 | P0 | AdSense verification; meta detected, script 0/178 | [ ] Confirm dashboard verification method; do not enable ads blindly | Pending |
+| A05 | P0 conditional | CMP not detected | [ ] Confirm applicable EEA/UK/CH ad serving and configure certified CMP when required | Pending |
+| A06 | P0 | ads.txt precaution | [x] Repository Google publisher entry matches audit meta | Pending |
+| I01 | P1 | Missing ALT: 123 assets / 281 occurrences | [ ] Review meaningful images; preserve valid decorative empty ALT | Pending |
+| I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] Actual intrinsic sizes or appropriate aspect ratio | Pending |
+| I03 | P1 | Images over 100 KB: 40 | [ ] Optimize without visible quality loss | Pending |
+| I04 | P2 | Non-WebP/AVIF: 90 occurrences | [ ] Review photos only; preserve appropriate SVG/logo formats | Pending |
+| I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
+| S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | [ ] Partial: PVC panel and artificial grass titles changed | Pending |
+| S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | [ ] Partial: PVC panel, artificial grass, wooden blinds, roller blinds, vinyl flooring, wooden flooring | Pending |
+| S03 | P1 | H1 sequence 50; H2 sequence 88 | [ ] Inspect rendered and static heading hierarchy | Pending |
+| S04 | P2 | Duplicate H2 42; long H1 26; long H2 3 | [ ] Review actual semantic issues | Pending |
+| T01 | P1 | Incorrect content type 21 | [ ] JS/MJS MIME mapping added 1af2bef; confirm actual flagged URLs and live headers | Pending |
+| T02 | P2 | External errors 4 | [ ] Check 403/429 before changing links | Pending |
+| T03 | P2 | Readability 20 | [ ] Simplify where helpful, retain technical detail | Pending |
+| T04 | Review | High external links 17 | [ ] Retain relevant references | Pending |
+| N01 | Optional | Image title missing 169; title equals H1 42; multiple H2 178 | [ ] Not automatic errors; no bulk changes | Not required unless actual defect |
+| V01 | Final | Sitemap, image sitemap, RSS, desktop/mobile, fresh crawl | [ ] Verify after batches and deployment | Pending |
+
+## Product page acceptance checklist (per page)
+- [ ] Preserve PVC reference layout, existing URL, responsive design and useful content.
+- [ ] Product-specific overview, suitability, specifications, finishes, price/quantity, installation, care, FAQs.
+- [ ] Accurate product images; distinguish illustrative images from actual stock; no invented specifications or prices.
+- [ ] Gallery thumbnails switch main image and caption; keyboard and mobile testing.
+- [ ] Meaningful ALT, correct image dimensions/aspect ratio, optimized photo size.
+- [ ] Unique descriptive title/meta, logical heading hierarchy, canonical/indexability.
+- [ ] Quote and specification/price links work; related products relevant; no unnecessary embedded calculator.
+- [ ] Sitemap/image sitemap/RSS synchronized where applicable; verify changed URLs and log evidence.
+
+## Progress log
+- 2026-12-31: Historical product batch coverage reported 88/92; not final QA or verified inventory count. Do not treat as acceptance checklist completion.
+- 2026-12-31: Existing metadata batch commits bb63a18, a0c95e9, e0965f1, db6b2a2, 8692cf5, 7ebf269. MIME commit 1af2bef.
+- 2026-12-31: Inspected privacy policy, robots.txt, ads.txt and MIME mapping. Cookie policy updated in 22321b9. No live deployment or recrawl.
