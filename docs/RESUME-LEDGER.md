@@ -10,6 +10,29 @@ Next action: reconcile historical evidence for idea-warm-modern-living-room.html
 Known identified dimension fixes: 278/278 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
 Historical provisional coverage: 130/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
 
+## Canonical current work queue
+Queue revision: WF-20261231-QUEUE-01
+| Task ID | Repository state | Exact remaining action | Live state |
+|---|---|---|---|
+| S01/S02 | IMPLEMENTED_REPORTED | Validate existing metadata against current URL inventory; no bulk rewriting | Pending |
+| I02-BLOG | CLOSED | None for attribute presence; accuracy is separate | Pending |
+| I02-KNOWN | CLOSED_REPORTED | 278 identified fixes complete; reopen only with evidence | Pending |
+| I02-REMAINING-PAGES | READY | Reconcile named historical evidence; inspect unverified idea, calculator, general/service and other sitemap paths | Pending |
+| I01/I05 | PENDING | Meaningful ALT and clarity; preserve decorative ALT | Pending |
+| I03/I04 | PENDING | Identify current heavy photos and format issues; optimize actual assets | Pending |
+| S03/S04 | PENDING | Verify and correct semantic heading defects | Pending |
+| T02/T03/T04 | PENDING | Verify external links and readability; retain useful references | Pending |
+| T01 | IMPLEMENTED | Verify MIME headers after deployment | Pending |
+| V01-SEO | PENDING | Canonicals, indexability, structured data, sitemap/image sitemap/RSS, internal links and metadata validation | Pending |
+| QA | PENDING | Product specification/pricing evidence, gallery, responsive, accessibility and performance tests | Pending |
+| A01-A06 | PARTIAL | Verify privacy/cookies/ads.txt; owner decisions on robots/CMP and AdSense dashboard | Pending |
+| DEPLOY | BLOCKED_OWNER_APPROVAL | Deploy approved website changes only; exclude internal docs | Pending |
+| LIVE | BLOCKED_DEPLOY | Fresh crawl, Search Console and AdSense readiness/reapplication decision | Pending |
+
+Current counts: 178 sitemap paths, 67 explicitly named prior audit/fix paths, 111 unreconciled (not confirmed pending defects); provisional historical coverage 130/178. Blog attribute pass 34/34; identified dimensions 278/278 reported. No new or removed sitemap paths in this reconciliation. Baseline warnings (40 heavy images, 4 external links, 20 readability pages, etc.) are historical, not current open counts.
+
+New/changed page intake: use stable task ID and URL, change type (ADD/EDIT/RENAME/REMOVE), source commit, affected checks, dependencies, status and evidence. Only affected checks reopen. Keep unrelated closed work closed. New scope requires user request or verified defect; do not invent new work.
+
 | Path | Attribute audit evidence | Next action |
 |---|---|---|
 | index.html | UNRECONCILED | Match historical evidence; audit only if absent |
