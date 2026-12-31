@@ -1,7 +1,7 @@
 # Resume here
 Branch: improvements/faq-recovery-completion-20261226
-Last implementation: fb5bf7c8b07373b2fa78cc5c49a8e7be141c05b5.
-Next: fix six missing dimensions each on acrylic-mirror-tiles, artificial-planters and contemporary-furniture, then audit sensor-profile-lights, landscaping and remaining pages. Verify actual assets and reconcile unique inventory.
+Last implementation: 0ffd72ef8e84df9b62b581a4e7aeacb9bca7b42e.
+Next: fix six missing dimensions each on sensor-profile-lights and landscaping, then audit blogs, room ideas, calculators and general pages. Verify actual assets and reconcile unique inventory.
 
 - 2026-12-31: I02 batch: pvc-folding-doors (6, aaabf577), zebra-blinds (2, a54df7d4), blackout-blinds (2, a014087c), outdoor-blinds (2, 97cdf9d3). 12 occurrences fixed using eight actual WebP headers; static post-edit missing dimension check passed on all four pages. No live testing. Running reported fixes 172/208; 36 identified pending. Next vertical-blinds, motorized-blinds, pleated, roman. Audit coverage unchanged.
 
@@ -18,3 +18,6 @@ Next: fix six missing dimensions each on acrylic-mirror-tiles, artificial-plante
 
 
 - 2026-12-31: I02 turnkey batch: audited wall-cushioning, beveled-glass, artificial-hedge-tiles, acrylic-mirror-tiles, artificial-planters, contemporary-furniture (84 img tags, 36 missing dimensions, zero absent ALT). Fixed six each on wall-cushioning (dffc4a43), beveled-glass (d31ef2b9), artificial-hedge-tiles (fb5bf7c8), using actual WebP headers. Static checks and repository readback passed. Running reported fixes 248/266 identified; 18 pending on acrylic-mirror-tiles, artificial-planters, contemporary-furniture. Six pages newly inspected in this batch; historical unique coverage remains provisional pending reconciliation (88 prior + up to 6). Sitemap contains 178 unique URLs. No live testing or deployment.
+
+
+- 2026-12-31: I02 turnkey batch: acrylic-mirror-tiles (6, 8842edec), artificial-planters (6, 751f4f27), contemporary-furniture (6, 0ffd72ef). Fixed 18 occurrences using 13 actual WebP headers; repository recheck of 42 img tags confirms zero missing dimensions or absent ALT. Additional audit: sensor-profile-lights (14 images, 6 missing), landscaping (14, 6), turnkey-products (13, 0); zero absent ALT. Running reported fixes 266/278 identified, 12 pending. Unique historical coverage remains provisional; do not double-count collection. Next fix sensor-profile-lights and landscaping, then blogs/room ideas/calculators/general pages. No live testing or deployment.
