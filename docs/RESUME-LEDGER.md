@@ -5,9 +5,9 @@ Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read 
 Checkpoint ID: WF-20261231-RESUME-01
 Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
 Last website implementation: 4051e10317d55b37345ce5e49ae41822cf319f64
-State: READY
-Batch base: 034cf6b3083e31124f531e46ddb9c3444d0c38b8
-Batch paths: index.html, about-us.html, apartment-interior.html, bedroom-interior.html, commercial-interior.html, complete-home-interior.html, pvc-panel.html, pu-panel.html, wpc-panel.html, spc-flooring.html, zebra-blinds.html, landscaping.html
+State: IN_PROGRESS
+Batch base: eb47357b252b6e62a3d24b37b115480769732bb6
+Batch paths: blackout-blinds.html, roller-blinds.html, vertical-blinds.html, roman.html, pleated.html, outdoor-blinds.html
 Synchronized documentation checkpoint: 87c9850211f9759d5addc539a0204de4341f6a8f
 Active task: S03/S04 heading audit (owner priority)
 Next action: S03/S04 remaining 166 sitemap pages; skip 12 reviewed paths listed in batch result. Then technical checks. I02 paused.
