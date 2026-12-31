@@ -5,12 +5,12 @@ Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read 
 Checkpoint ID: WF-20261231-RESUME-01
 Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
 Last website implementation: de4334826aafe9565b1c8e3d7867cd1e1fce80bb
-State: READY
-Batch base: eb47357b252b6e62a3d24b37b115480769732bb6
-Batch paths: blackout-blinds.html, roller-blinds.html, vertical-blinds.html, roman.html, pleated.html, outdoor-blinds.html
+State: IN_PROGRESS
+Batch base: 2042613561b118f555aa615cb6c91ccd96780ca7
+Batch paths: app-controlled-curtains.html, bedroom-curtains.html, hotel-curtains.html, living-room-curtains.html, office-blinds.html, printed-blinds.html
 Synchronized documentation checkpoint: 0a0f9a07cc0a37db1dd46182beb6473ad241343e
 Active task: S03/S04 heading audit (owner priority)
-Next action: S03/S04 remaining 160 sitemap pages; exclude both recorded heading batches; then technical checks. I02 paused.
+Next action: Fix six verified H1-to-H3 measurement example skips; readback and synchronize trackers.
 Known identified dimension fixes: 312/312 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
 Historical provisional coverage: 147/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
 
