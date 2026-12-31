@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-CI-SEO-02",
-  "base_commit": "ee912862a1cd93e1f95a0baac306cd18a79df8bd",
+  "batch_id": "WF-CI-SEO-03",
+  "base_commit": "34c67166f5646e687ef6b6583b52218b1ca2e171",
   "active_task": "CI-SEO-01",
-  "next_action": "Verify Pinterest verification exclusion and generator integration CI; resolve further SEO failures before headings.",
-  "evidence": "Run 53007143378 failed on Pinterest verification HTML; resume integrity 53007143333 passed; calculator 46 assertions passed. Explicit exclusion and real Git generator integration test added.",
+  "next_action": "Verify social metadata CI; reconcile three generated RSS references; resume headings after SEO gate.",
+  "evidence": "Resume integrity integration passed 53007325922; full audit 178 pages, unique titles/descriptions 178, no H1 count or missing ALT violations; three social mismatches corrected; RSS references remain.",
   "progress": {
     "heading_checked": 24,
     "sitemap_pages": 178,
@@ -54,7 +54,7 @@
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "editorial mapping passed initial lookup; Pinterest verification exclusion implemented; CI pending"
+    "CI-SEO-01": "mapping resolved; social metadata fixes committed; RSS references pending investigation"
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -731,7 +731,7 @@
     "blog-waterproof-pvc-wpc-marble.html": "100644:bdac46559d78994c9749d45a386f6d3996c30cca",
     "blog-wooden-ps-charcoal-panels.html": "100644:a38718e1282748d9835c6dc31fe733961629e7fb",
     "blog-zebra-roller-motorized-office-blinds.html": "100644:456112097e1d6901e94a3faa1a74cdb47b1a0076",
-    "blog.html": "100644:06cbd881dc536954843877dbece3c5b29ead4d53",
+    "blog.html": "100644:141df4a99081bc51ebfc97f1db9ff035b9546d4a",
     "border-strips.html": "100644:060d65e6efa12983fde26138d8a442533629da5f",
     "brick-stone-look.html": "100644:c076ca851749efd690026da42b6c02bc496a33dd",
     "business-listing-info.txt": "100644:c7df3159d1a1cb15e8e57887dd9201899c845ef0",
@@ -769,7 +769,7 @@
     "floral-wallpapers.html": "100644:2d774e5a79dcaae1707d0fc6964b1cf071022be3",
     "fluted-wall-panels.html": "100644:18fbc42bfa873a1beba06b608d5da438e7e4daa4",
     "full-renovation.html": "100644:0490f5500ddf9d4e34df5c6fd8d58b9df79b1205",
-    "gallery.html": "100644:092348443760093b90c5ebea1f429dd1941daf3c",
+    "gallery.html": "100644:ebc07743a9aadf6055b626086a445b02eefdecf8",
     "geometric-wallpapers.html": "100644:3517d8d50d7b33880e2a59c45af7c7580ae04c19",
     "gold-accent-trims.html": "100644:c5fb0ab3c37c0d561cf0d557d40b17d0ffdb3319",
     "google0dedb0d477b3384b.html": "100644:a7e831f300f5dc3f057941b5b1dbfc4d4f5aa0cb",
@@ -794,7 +794,7 @@
     "installation-services.html": "100644:b7757732af419ebf656c7f698f9244483f3846c9",
     "interior-consultation.html": "100644:b6526aa52a55142b319cff43089ebd30f8d88ae5",
     "interior-cost-calculator.html": "100644:7773b717365c6f103f9a9764e470d2d5c9609e14",
-    "interior-ideas.html": "100644:b50d2ea1aa3ea825fafb0d082863ce09097c35f8",
+    "interior-ideas.html": "100644:428ca000a6b31c07cb1fe3154f3e4f1ae08bff46",
     "kids-wallpapers.html": "100644:07e2363341066792443f6623ab72c89cef210aa7",
     "kitchen-finishing.html": "100644:1bb3cf666f4e61d1075685066ab019db482697fc",
     "laminate-flooring.html": "100644:0a4bfee78264049bc9de9e3c90d74c5cd960b4b8",
@@ -1398,27 +1398,26 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "3c71232e64c91ec06be960c2905396b95100eb84",
-    "docs/CHANGELOG.md": "b17e6bc891256202b207a98fa88c7490f291c8be",
-    "docs/HANDOVER.md": "b517537c6318d1c04292d48099ec72fa1c50d0cc",
-    "docs/PROGRESS.md": "8a0de35818eded888654e718fc2ec96a774588ce",
-    "docs/PROJECT-STATUS.md": "3cc098476a4426c83c6e857cfbe1e542db7c36fe",
-    "docs/RESUME-LEDGER.md": "1ad5624bbc7e8cdde804df6c9e9738a86d18d7a5",
-    "docs/SEO-ADSENSE-TRACKER.md": "03e595c2fd681e8b9980c95f34ae2ca5d4126aee"
+    "AGENTS.md": "38f0556bd2bca7005df6170da0559f8ffe496629",
+    "docs/CHANGELOG.md": "e8419fb207d7be89f35d77b4708c3937f2c41f3d",
+    "docs/HANDOVER.md": "f619e98edd6196a628e226ce6ec5675d981e36dd",
+    "docs/PROGRESS.md": "c7a38d0c6f577e65f6cc75bf42e9ba6d91498e80",
+    "docs/PROJECT-STATUS.md": "8fe5dd56ded65c4400f5b5f5b822e16923a44102",
+    "docs/RESUME-LEDGER.md": "4b88bdf2074167142f8df0f0129921d437308d0c",
+    "docs/SEO-ADSENSE-TRACKER.md": "8725bb319adbb7388e053c57b208c0de7e035c22"
   },
   "last_changes": {
-    "added": [
-      "tests/resume_generator_integration.py"
-    ],
+    "added": [],
     "modified": [
-      ".github/workflows/resume-integrity.yml",
-      "scripts/batch03_seo.py"
+      "blog.html",
+      "gallery.html",
+      "interior-ideas.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "scripts/batch03_seo.py": "Exclude verified non-content ownership file.",
-    ".github/workflows/resume-integrity.yml": "Run generator integration in CI.",
-    "tests/resume_generator_integration.py": "Real Git fixture tests added modified deleted paths and failure cases."
+    "blog.html": "Synchronize social metadata; preserve illustrative disclosure.",
+    "gallery.html": "Synchronize social metadata; preserve illustrative disclosure.",
+    "interior-ideas.html": "Synchronize social metadata; preserve illustrative disclosure."
   }
 }

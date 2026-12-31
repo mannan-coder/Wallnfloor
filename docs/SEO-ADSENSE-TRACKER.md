@@ -151,11 +151,11 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-CI-SEO-02
+Batch: WF-CI-SEO-03
 
 Active task: CI-SEO-01
 
-Next action: Verify Pinterest verification exclusion and generator integration CI; resolve further SEO failures before headings.
+Next action: Verify social metadata CI; reconcile three generated RSS references; resume headings after SEO gate.
 
 State: READY
 
@@ -172,3 +172,6 @@ CI-SEO-01: editorial-policy.html explicitly mapped as public information and buy
 
 
 CI-SEO-02: Pinterest verification file excluded from content audit, retained for ownership verification. Added disposable Git integration test for checkpoint generator, including incomplete review and stale inventory rejection. CI pending; heading coverage unchanged.
+
+
+CI-SEO-03: generator integration CI passed (53007325922). Full SEO audit reached all 178 pages; corrected social metadata on blog, gallery and interior-ideas. Three missing generated RSS references remain open. Heading coverage unchanged; fresh CI pending.
