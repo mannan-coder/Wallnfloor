@@ -4,7 +4,7 @@ Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read 
 
 Checkpoint ID: WF-20261231-RESUME-01
 Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
-Last website implementation: d149e12928194cafeb3aefd122b78b295eeee855
+Last website implementation: 4051e10317d55b37345ce5e49ae41822cf319f64
 State: IN_PROGRESS
 Batch base: 034cf6b3083e31124f531e46ddb9c3444d0c38b8
 Batch paths: index.html, about-us.html, apartment-interior.html, bedroom-interior.html, commercial-interior.html, complete-home-interior.html, pvc-panel.html, pu-panel.html, wpc-panel.html, spc-flooring.html, zebra-blinds.html, landscaping.html
@@ -22,10 +22,10 @@ Queue revision: WF-20261231-QUEUE-01
 | S01/S02 | IMPLEMENTED_REPORTED | Validate existing metadata against current URL inventory; no bulk rewriting | Pending |
 | I02-BLOG | CLOSED | None for attribute presence; accuracy is separate | Pending |
 | I02-KNOWN | CLOSED_REPORTED | 312 identified fixes complete; reopen only with evidence | Pending |
-| I02-REMAINING-PAGES | READY | Room ideas/calculators closed; reconcile and inspect unverified general/service and other sitemap paths | Pending |
+| I02-REMAINING-PAGES | PAUSED | Room ideas/calculators closed; reconcile and inspect unverified general/service and other sitemap paths | Pending |
 | I01/I05 | PENDING | Meaningful ALT and clarity; preserve decorative ALT | Pending |
 | I03/I04 | PENDING | Identify current heavy photos and format issues; optimize actual assets | Pending |
-| S03/S04 | PENDING | Verify and correct semantic heading defects | Pending |
+| S03/S04 | IN_PROGRESS | 12/178 checked; seven skips fixed; next remaining 166 | Pending |
 | T02/T03/T04 | PENDING | Verify external links and readability; retain useful references | Pending |
 | T01 | IMPLEMENTED | Verify MIME headers after deployment | Pending |
 | V01-SEO | PENDING | Canonicals, indexability, structured data, sitemap/image sitemap/RSS, internal links and metadata validation | Pending |
@@ -230,3 +230,5 @@ Batch result: 17 pages, 197 images, 18 missing dimension occurrences fixed on 9 
 - WF-20261231-STATUS-01: short status requests trigger full branch verification, evidence-based reconciliation and consolidated reporting under AGENTS.md. Status-only does not implement website changes. All workstreams and audit counts preserved.
 
 - General/service I02 batch: 12 pages, 147 img tags, 16 static dimension fixes on apartment-interior (b3f7fbed), bedroom-interior (d6d263ba), commercial-interior (05a8afab), complete-home-interior (d149e129). Eight WebP headers and one SVG viewBox verified. Readback: zero static missing dimensions or absent ALT; one dynamic about-us showcase image has explicit viewport CSS sizing, intrinsic dimensions deferred to browser QA (not falsely fixed). 312 cumulative reported fixes; 95 named closed paths plus one reviewed dynamic exception, 82 unreconciled. Historical provisional coverage not incremented because overlap unknown. Next remaining general/service and collection paths. No live/browser test.
+
+- S03/S04 priority batch (owner requested): audited index, about-us, apartment-interior, bedroom-interior, commercial-interior, complete-home-interior, pvc-panel, pu-panel, wpc-panel, spc-flooring, zebra-blinds, landscaping. Fixed seven H1→H3 skips by promoting planning/measurement example to H2 with scoped style (commits 3cbac28, 0e5f17f, 0e0da0c, 1b4251e, ba92500, 28e8388, 4051e10). Readback all 12: one H1, zero upward heading skips, zero duplicate H2 in main static markup excluding noscript; rendered QA pending. Homepage noscript fallback not counted in main outline. External link counts inspected only, HTTP status/readability/MIME not verified. S03/S04 partial 12/178; 166 not yet checked in this pass. Original counts unchanged, current site-wide remaining unknown. I02 paused at 312 fixes, not closed. Next heading audit remaining sitemap paths then T02/T03/T04/T01; no live deployment.
