@@ -1,8 +1,17 @@
 # Progress checkpoint — 2026-12-31
 Implementation checkpoint: 64bf36e512e2433a3ec607051587b3cdc4decc1d.
 Planned metadata coverage reported 178/178 (34 blogs); independent inventory and live verification pending. Do not rewrite completed metadata without evidence.
-Image audit reported 88/178 pages, 1167 img tags, 278 fixed occurrences; 90 pages not yet audited (provisional unique count). Original 16-page check: 190 img tags, 0 absent ALT attributes, 48 missing dimension occurrences across 15 pages before subsequent fixes. 278/278 = 100% of identified fixes, not whole-site completion. Prior cumulative counts are reported, not independently recounted. Empty ALT semantics and existing dimension accuracy pending.
+Image audit: see synchronized checkpoint below for historical and provisional coverage; 278/278 identified fixes, zero known pending.
 Remaining: audit remaining pages, meaningful ALT, compression, formats, heading hierarchy, readability, external links, MIME live verification, sitemap/RSS, responsive/gallery/performance testing, AdSense readiness and deployment verification. See master tracker for issue IDs and baseline counts.
+
+## Current synchronized checkpoint (2026-12-31)
+- Last website implementation: 64bf36e512e2433a3ec607051587b3cdc4decc1d; reconciliation starts at ebc11eb0f5b98a9fae94eeb9bf17a8d00dc07cf6.
+- Sitemap independently counted: 178 unique URLs, including 34 blog articles. Metadata implementation reported 178/178; validation only, no bulk rewriting.
+- I02: 278/278 cumulatively identified occurrences fixed (reported historical totals); zero known pending. Original live baseline 359 occurrences is a separate measurement, not a current remaining count.
+- Historical audit checkpoint: 88 pages / 1167 images. Subsequent distinct named audits: 8 turnkey detail pages (112 images), 6 blogs (42 images), and turnkey-products collection (13 images). Exclude collection from provisional increment because of possible overlap. Provisional combined coverage 102/178 pages, 1321 images, 76 pages remaining if historical sets are disjoint; exact unique coverage not yet established. Do not treat 88 as current or 102 as independently verified.
+- Current blog pass: 6/34 checked, 28 pending. Checked: blog-3d-moulding-led, blog-apartment-renovation-dha-bahria-islamabad, blog-bedroom-villa-tv, blog-best-interior-designer-islamabad-rawalpindi, blog-border-skirting-interior, blog-brick-silk-customized.
+- Next six main workstreams in order: (1) remaining blog image audit; (2) room ideas, calculators, general/service pages and any other unaudited sitemap entries; (3) I01/I03/I04/I05 meaningful ALT, 40 baseline heavy images, formats and ALT clarity; (4) S03/S04/T02/T03 headings, 4 baseline external errors, 20 baseline readability pages; (5) final technical SEO, schema, sitemap/RSS, MIME and metadata validation; (6) responsive/gallery/performance QA, AdSense A01–A06, owner decisions on CMP/robots, deployment with approval, fresh live crawl and Search Console. Baseline flags are not confirmed current defects.
+- Preserve completed blog rewriting, product design, calculators and room ideas. No live verification or deployment yet.
 
 - 2026-12-31: I02 batch: pvc-folding-doors (6, aaabf577), zebra-blinds (2, a54df7d4), blackout-blinds (2, a014087c), outdoor-blinds (2, 97cdf9d3). 12 occurrences fixed using eight actual WebP headers; static post-edit missing dimension check passed on all four pages. No live testing. Running reported fixes 172/208; 36 identified pending. Next vertical-blinds, motorized-blinds, pleated, roman. Audit coverage unchanged.
 
