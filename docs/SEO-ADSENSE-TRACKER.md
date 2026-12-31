@@ -47,3 +47,6 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 - 2026-12-31: Historical product batch coverage reported 88/92; not final QA or verified inventory count. Do not treat as acceptance checklist completion.
 - 2026-12-31: Existing metadata batch commits bb63a18, a0c95e9, e0965f1, db6b2a2, 8692cf5, 7ebf269. MIME commit 1af2bef.
 - 2026-12-31: Inspected privacy policy, robots.txt, ads.txt and MIME mapping. Cookie policy updated in 22321b9. No live deployment or recrawl.
+
+- 2026-12-31: S01/S02: updated PU, PS solid, 3D wall and WPC titles plus descriptions; bamboo charcoal, marble sheet, charcoal panels and composite cladding descriptions. Commits 239b639, 40da01c, 3bcb4d0, 90bc79e, 8eb27e9, 04533c5, 05c33eb, 822ed33. Still partial, no live crawl.
+- 2026-12-31: I01 review: PVC (4), PU (5), PS solid (5), 3D wall (5) empty ALT thumbnail occurrences inspected; buttons have descriptive aria-labels, so retain decorative empty ALT rather than duplicate accessible names. WPC had no empty ALT images in static inspection. PVC thumbnail dimensions remain to verify against actual assets. Do not count these as unresolved missing meaningful ALT without evidence.
