@@ -2,7 +2,7 @@
 Revision: WF-20261231-MASTER-01
 Branch: improvements/faq-recovery-completion-20261226
 Evidence base: fa2e7c76d9735b7aa65e7743872b98ed480fa7af
-Last website implementation: aa8918c55065bdc70be1daf4284422fc840c0bdc
+Last website implementation: d149e12928194cafeb3aefd122b78b295eeee855
 Current task: I02-REMAINING-PAGES (general/service and unreconciled URLs).
 Next parallel workstream: P01 product PVC-reference acceptance, not closed.
 
@@ -26,7 +26,7 @@ Trigger: any request for Wallnfloor latest branch progress, remaining errors, pr
 | C01 | Calculators | 8/8 pages attribute audit closed; functionality historically implemented | Verify formulas, units, examples, Quick Estimate/Budget Planner, mobile; no separate Room Planner. |
 | E01 | Business/E-E-A-T | About, Zain Ashraf author page and editorial policy exist in sitemap | Verify factual business details, reviews, contact/footer consistency, author/date evidence. |
 | S01/S02 | Metadata and CTR | 178/178 planned implementation reported | Independent title/meta/canonical/duplicate validation; CTR after live deployment. |
-| I02 | Image dimensions | 296/296 identified fixes reported; 84 named paths, 94 unreconciled; 147/178 provisional | General/service and other unreconciled paths, actual dimension accuracy. |
+| I02 | Image dimensions | 312/312 identified fixes reported; 95 named closed paths, one reviewed exception, 82 unreconciled; 147/178 provisional | General/service and other unreconciled paths, actual dimension accuracy. |
 | I01/I03/I04/I05 | ALT, compression, formats | Pending current defect inventory | Meaningful ALT, photo optimization, preserve decorative ALT and SVG. |
 | S03/S04/T02/T03/T04 | Headings, readability, links | Pending current defect inventory | Fix verified semantic/link/content defects. |
 | V01 | Sitemap, schema, RSS/Pinterest | 178 sitemap URLs verified; prior image sitemap/RSS work reported | Validate actual feeds, image sitemap, schema, robots, MIME and internal links. |
@@ -47,7 +47,7 @@ Original 31 Dec scores: overall 90, AdSense 92, SEO 79, technical 93, content 10
 | A05 | P0 conditional | CMP not detected | [ ] Confirm applicable EEA/UK/CH ad serving and configure certified CMP when required | Pending |
 | A06 | P0 | ads.txt precaution | [x] Repository Google publisher entry matches audit meta | Pending |
 | I01 | P1 | Missing ALT: 123 assets / 281 occurrences | [ ] 19 decorative thumbnail empty ALT occurrences reviewed; meaningful ALT remaining unknown; preserve valid decorative empty ALT | Pending |
-| I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] 296/296 identified fixes reported complete; blogs 34/34, ideas 9/9 and calculators 8/8 attribute audit complete; remaining page audit and accuracy validation pending | Pending |
+| I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] 312/312 identified fixes reported complete; blogs 34/34, ideas 9/9 and calculators 8/8 attribute audit complete; remaining page audit and accuracy validation pending | Pending |
 | I03 | P1 | Images over 100 KB: 40 | [ ] Optimize without visible quality loss | Pending |
 | I04 | P2 | Non-WebP/AVIF: 90 occurrences | [ ] Review photos only; preserve appropriate SVG/logo formats | Pending |
 | I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
@@ -64,9 +64,9 @@ Original 31 Dec scores: overall 90, AdSense 92, SEO 79, technical 93, content 10
 
 
 ### Current quantitative progress
-- I02: original live 359 occurrences / 2095 images; 296 cumulative identified repository fixes reported complete, 18 latest on nine Room Ideas. Zero known identified fixes outstanding; actual site-wide remaining unknown until full audit. 359 minus 296 = 63 arithmetic difference only, not a verified remaining count.
+- I02: original live 359 occurrences / 2095 images; 312 cumulative identified repository fixes reported complete, 18 latest on nine Room Ideas. Zero known identified fixes outstanding; actual site-wide remaining unknown until full audit. 359 minus 312 = 47 arithmetic difference only, not a verified remaining count.
 - I01: original 281 occurrences; 19 decorative thumbnail empty ALT occurrences reviewed (PVC 4, PU 5, PS 5, 3D 5), not errors requiring fixes; meaningful ALT remaining unknown.
-- 34 blogs (255 images), 9 Room Ideas (117 images), 8 calculators (80 images) attribute presence verified; no missing width/height/ALT in these 51 pages. Exact ledger 84 named paths, 94 unreconciled; provisional 147/178 and 1731 images if disjoint.
+- 34 blogs (255 images), 9 Room Ideas (117 images), 8 calculators (80 images) attribute presence verified; no missing width/height/ALT in these 51 pages. Exact ledger 95 named closed paths, one reviewed exception, 82 unreconciled; provisional 147/178 and 1731 images if disjoint.
 - S01/S02: planned metadata implementation 178/178 reported; actual remaining title/description flags unknown until independent validation.
 - A01/A02/A06: repository inspected or fixed, live verification pending; T01 mapping added, live MIME remaining unknown.
 - Other counts in baseline column are historical warnings, not confirmed current open defects. Do not subtract overlapping metrics or assign fabricated completion percentages.
@@ -186,3 +186,5 @@ Other pages: index.html, about-us.html, apartment-interior.html, bedroom-interio
 
 ## Synchronization contract
 This is the single human-readable project overview, not a replacement for exact RESUME-LEDGER.md path/checkpoint evidence or master issue IDs. Every chat reads this page first, then AGENTS.md, ledger, tracker, progress, handover, changelog. Every batch updates this page in place with all workstreams, actual counts, exact current task, next task, new/changed/removed pages, evidence and blockers. Never let an SEO batch erase product, editorial, business, social or other requirements. New scope must be registered and synchronized before READY. No automatic background enforcement; no deployment without approval.
+
+- General/service I02 batch: 12 pages, 147 img tags, 16 static dimension fixes on apartment-interior (b3f7fbed), bedroom-interior (d6d263ba), commercial-interior (05a8afab), complete-home-interior (d149e129). Eight WebP headers and one SVG viewBox verified. Readback: zero static missing dimensions or absent ALT; one dynamic about-us showcase image has explicit viewport CSS sizing, intrinsic dimensions deferred to browser QA (not falsely fixed). 312 cumulative reported fixes; 95 named closed paths plus one reviewed dynamic exception, 82 unreconciled. Historical provisional coverage not incremented because overlap unknown. Next remaining general/service and collection paths. No live/browser test.
