@@ -6,6 +6,7 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 - Read this tracker before every product or SEO batch. Reuse IDs; never create duplicate issues for a new crawl.
 - [x] means repository fix or existing configuration inspected; it does NOT mean live verified. Partial work stays [ ]. Mark live verified only after deployment and fresh evidence.
 - Record changed paths, commit, date, latest crawl count and exceptions. Reopen regressions under the same ID. Preserve baseline counts.
+- All search snippets must address search intent and a concrete reader benefit, not merely character limits. Use unique natural titles, typically 45–60 characters, and accurate descriptions, typically 130–155 characters. Product snippets emphasize actual prices/size/finish/fitting information and local relevance where supported; blog snippets emphasize useful decisions, comparisons and practical guidance. Avoid clickbait, keyword stuffing and unsupported claims. Measure actual CTR in Search Console after deployment; do not promise improvement.
 - Product page changes must pass the checklist below; do not rewrite already-correct content just to reduce audit warnings.
 
 ## Master issues
@@ -52,3 +53,5 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 - 2026-12-31: I01 review: PVC (4), PU (5), PS solid (5), 3D wall (5) empty ALT thumbnail occurrences inspected; buttons have descriptive aria-labels, so retain decorative empty ALT rather than duplicate accessible names. WPC had no empty ALT images in static inspection. PVC thumbnail dimensions remain to verify against actual assets. Do not count these as unresolved missing meaningful ALT without evidence.
 
 - 2026-12-31: S01 blog title batch: blog-3d-moulding-led, blog-apartment-renovation-dha-bahria-islamabad, blog-bedroom-villa-tv, blog-best-interior-designer-islamabad-rawalpindi, blog-border-skirting-interior, blog-brick-silk-customized, blog-commercial-office-interior-fitouts, blog-curtain-styles-sheer. All 8 previously over 65 characters in branch; replaced with concise topic-specific titles. Commits df3adbe, ccf3270, 1b0656a, a64a63a, 82e5831, 2e6ee74, b3cf84e, d33996d. S01 remains partial; no live recrawl. Article bodies unchanged.
+
+- 2026-12-31: Owner requested CTR-focused metadata across all pages. Refined the same eight blog titles (49–59 characters) and added unique descriptions (138–151 characters), commits 94be08f, 33cf77f, 52709ea, e1f1c4f, a4afd53, dac0163, a282857, 18f9a21. This supersedes the previous title-only batch; no additional unique pages counted. S01/S02 remain partial; CTR not measured.
