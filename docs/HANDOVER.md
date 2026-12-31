@@ -66,11 +66,11 @@ Next: S03/S04 remaining 154 pages, then technical links/readability/MIME; I02 pa
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-RESUME-GENERATOR-02
+Batch: WF-CI-SEO-01-MAPPING
 
 Active task: CI-SEO-01
 
-Next action: Resolve unmapped editorial-policy.html in SEO audit; verify CI, then resume S03/S04 remaining 154 pages.
+Next action: Verify SEO CI after editorial policy mapping; address further failures before heading audit.
 
 State: READY
 
@@ -81,3 +81,6 @@ Image fixes (reported): 312
 
 
 2026-12-31: CI-SEO-01 open: both AdSense and final production QA failed in scripts/batch03_seo.py on unmapped editorial-policy.html. Resume integrity passed (53006734655). Fix audit mapping before heading work. Automatic checkpoint generator: stage changes, prepare reviewed JSON outside repository containing exact changes, path_reviews, batch_id, active_task, next_action, evidence, progress, heading_audited_paths and workstreams; run `python3 scripts/generate_resume_checkpoint.py --review /path/to/review.json`, then validator and tests. Generator updates all seven canonical blocks and hashes and stages state; semantic review remains mandatory.
+
+
+CI-SEO-01: editorial-policy.html explicitly mapped as public information and buyer guidance in SEO audit. No page or audit gate removed. Await fresh CI; heading coverage unchanged.

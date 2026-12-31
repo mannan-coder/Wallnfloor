@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-RESUME-GENERATOR-02",
-  "base_commit": "0ded747c4fd4db7c22ce992f51c23e7ccccfe12d",
+  "batch_id": "WF-CI-SEO-01-MAPPING",
+  "base_commit": "115857dd24749729787e43e1678e1f94558897e5",
   "active_task": "CI-SEO-01",
-  "next_action": "Resolve unmapped editorial-policy.html in SEO audit; verify CI, then resume S03/S04 remaining 154 pages.",
-  "evidence": "Resume integrity CI 53006734655 passed; SEO regression and final production QA failed on unmapped editorial-policy.html. Generator added; no website edits.",
+  "next_action": "Verify SEO CI after editorial policy mapping; address further failures before heading audit.",
+  "evidence": "Resume integrity run 53007014880 passed. Explicit editorial-policy.html mapping added without altering page or bypassing audit; CI verification pending.",
   "progress": {
     "heading_checked": 24,
     "sitemap_pages": 178,
@@ -54,7 +54,7 @@
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "open: scripts/batch03_seo.py unmapped editorial-policy.html; runs 53006734225 and 53006734259"
+    "CI-SEO-01": "mapping fixed in source; CI pending"
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1056,7 +1056,7 @@
     "scripts/batch02_promote_covers.py": "100644:f82108ee4d57b422eb1b395d35b8614da565c59b",
     "scripts/batch02_unique_heroes.py": "100644:e30d3bd8be15e3c6c94bcb95176c4b84d50a7603",
     "scripts/batch03_browser.py": "100644:cb9eb9626f6834b606dab76545ca46d925c1d647",
-    "scripts/batch03_seo.py": "100644:e05243a161f004590ba4c0306d83bc4a6c8e6273",
+    "scripts/batch03_seo.py": "100644:1e4742691f51ce15c721abcc9bb3526808f48634",
     "scripts/batch04-performance-notes.md": "100644:8c6e0dbf919515f9f50624a96c2c1e2982627e7b",
     "scripts/batch04_measure.py": "100644:cbe4346e603b2e84a8870ff6d28d1ae298617419",
     "scripts/batch04_media_qa.py": "100644:0ca83d2232ef1050eacb607718916bc7ab59cd0c",
@@ -1397,22 +1397,22 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "04d8ea3f4c7c53fc022973dc5fd97554b4ca5fc6",
-    "docs/CHANGELOG.md": "2c180c2ae390931fcca8a656c5d53e24e69ba460",
-    "docs/HANDOVER.md": "84dfe628f260a9a2cf21ea3344c1396eacf59276",
-    "docs/PROGRESS.md": "cd5e0886c8ba9bdf979e4e6bf70ff2261fa95a15",
-    "docs/PROJECT-STATUS.md": "48f26ba6ea2f70988bd3a94aba5e76a5d88e11e3",
-    "docs/RESUME-LEDGER.md": "64ee72270737ccc071fdb545bca0c959d46e5ebf",
-    "docs/SEO-ADSENSE-TRACKER.md": "ca7101887370a73308066864b7cc9a0e5f0b86c2"
+    "AGENTS.md": "bc0e24c6cd477f47c72d02982073cdb186d59e77",
+    "docs/CHANGELOG.md": "d7dfa888aa3da2d68e0332a768a53c30cc7380f2",
+    "docs/HANDOVER.md": "8cdf3025afbf93a71a30b6e7c27c212023388ccb",
+    "docs/PROGRESS.md": "9711c5816a4a01c032b7ac7888740ed2c8619c3a",
+    "docs/PROJECT-STATUS.md": "fc46a2acc4e6d71663ec7df7e45a52a9f9b62995",
+    "docs/RESUME-LEDGER.md": "5b397dc4d56a3ded6176e270cd4ff6af2cf0bf17",
+    "docs/SEO-ADSENSE-TRACKER.md": "f687f8f14e26f79f339e717c5b429820b82e136d"
   },
   "last_changes": {
-    "added": [
-      "scripts/generate_resume_checkpoint.py"
+    "added": [],
+    "modified": [
+      "scripts/batch03_seo.py"
     ],
-    "modified": [],
     "deleted": []
   },
   "path_reviews": {
-    "scripts/generate_resume_checkpoint.py": "Adds reviewed staged change reconciliation and synchronized checkpoint generation."
+    "scripts/batch03_seo.py": "Explicit editorial policy intent mapping; retains all SEO checks."
   }
 }
