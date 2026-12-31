@@ -3,14 +3,14 @@
 Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
 
 Checkpoint ID: WF-20261231-RESUME-01
-Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
-Last website implementation: de4334826aafe9565b1c8e3d7867cd1e1fce80bb
-State: IN_PROGRESS
+Source HEAD: 4c3286ce650734d7dd3adfff7b04390e9d066155
+Last website implementation: 4c3286ce650734d7dd3adfff7b04390e9d066155
+State: READY
 Batch base: 2042613561b118f555aa615cb6c91ccd96780ca7
 Batch paths: app-controlled-curtains.html, bedroom-curtains.html, hotel-curtains.html, living-room-curtains.html, office-blinds.html, printed-blinds.html
-Synchronized documentation checkpoint: 0a0f9a07cc0a37db1dd46182beb6473ad241343e
+Synchronized documentation checkpoint: finishing current six-page batch; final HEAD verified after docs updates
 Active task: S03/S04 heading audit (owner priority)
-Next action: Fix six verified H1-to-H3 measurement example skips; readback and synchronize trackers.
+Next action: Continue S03/S04 heading audit on unreviewed sitemap paths; 154 remain; I02 paused.
 Known identified dimension fixes: 312/312 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
 Historical provisional coverage: 147/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
 
@@ -25,7 +25,7 @@ Queue revision: WF-20261231-QUEUE-01
 | I02-REMAINING-PAGES | PAUSED | Room ideas/calculators closed; reconcile and inspect unverified general/service and other sitemap paths | Pending |
 | I01/I05 | PENDING | Meaningful ALT and clarity; preserve decorative ALT | Pending |
 | I03/I04 | PENDING | Identify current heavy photos and format issues; optimize actual assets | Pending |
-| S03/S04 | IN_PROGRESS | 18/178 checked; 13 skips fixed; next remaining 160 | Pending |
+| S03/S04 | IN_PROGRESS | 24/178 checked; 19 skips fixed; next remaining 154 | Pending |
 | T02/T03/T04 | PENDING | Verify external links and readability; retain useful references | Pending |
 | T01 | IMPLEMENTED | Verify MIME headers after deployment | Pending |
 | V01-SEO | PENDING | Canonicals, indexability, structured data, sitemap/image sitemap/RSS, internal links and metadata validation | Pending |
@@ -234,3 +234,6 @@ Batch result: 17 pages, 197 images, 18 missing dimension occurrences fixed on 9 
 - S03/S04 priority batch (owner requested): audited index, about-us, apartment-interior, bedroom-interior, commercial-interior, complete-home-interior, pvc-panel, pu-panel, wpc-panel, spc-flooring, zebra-blinds, landscaping. Fixed seven H1→H3 skips by promoting planning/measurement example to H2 with scoped style (commits 3cbac28, 0e5f17f, 0e0da0c, 1b4251e, ba92500, 28e8388, 4051e10). Readback all 12: one H1, zero upward heading skips, zero duplicate H2 in main static markup excluding noscript; rendered QA pending. Homepage noscript fallback not counted in main outline. External link counts inspected only, HTTP status/readability/MIME not verified. S03/S04 partial 12/178; 166 not yet checked in this pass. Original counts unchanged, current site-wide remaining unknown. I02 paused at 312 fixes, not closed. Next heading audit remaining sitemap paths then T02/T03/T04/T01; no live deployment.
 
 - S03/S04 blinds/curtains batch: blackout-blinds, roller-blinds, vertical-blinds, roman, pleated, outdoor-blinds; six H1→H3 skips fixed (539922a, 7c8a4df, 18e74e8, 7d5043a, c2b4739, de43348). All six readback: one H1, zero skips, zero duplicate H2 in static main markup. Cumulative 18/178 pages, 13 fixes, 160 pages not checked in this pass. Browser/length/link/readability/MIME checks pending. I02 paused at 312 fixes. No deployment.
+
+
+- 2026-12-31: S03/S04 curtains/blinds heading batch: app-controlled-curtains, bedroom-curtains, hotel-curtains, living-room-curtains, office-blinds and printed-blinds. Six verified H1→H3 measurement example skips corrected to visually equivalent styled H2. Website commits 234e13c, f208205, cb892ce, 1f9ed59, b56699c, 4c3286c. GitHub readback of all six: one static main H1, zero upward heading skips, zero duplicate H2 and scoped style present. Cumulative S03/S04 24/178 pages, 19 corrected skips; 154 not yet checked. Browser/rendered, heading lengths, HTTP links, readability and MIME remain unverified. I02 remains paused at 312 identified fixes; P01/P02/P03 independent product acceptance remains open. No deployment.
