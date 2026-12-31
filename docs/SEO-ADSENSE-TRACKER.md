@@ -1,5 +1,7 @@
 # Wall & Floor — SEO, AdSense and product QA master tracker
 
+Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
+
 Canonical resume checkpoint: `docs/RESUME-LEDGER.md` — WF-20261231-RESUME-01. Read before work; reconcile interrupted commits before starting next task. Canonical remaining queue and new/changed page intake: WF-20261231-QUEUE-01 in RESUME-LEDGER.md.
 
 Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add across tools. This is an internal development document, not a public website page. Do not deploy docs/ to hosting.
@@ -30,7 +32,7 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 | A05 | P0 conditional | CMP not detected | [ ] Confirm applicable EEA/UK/CH ad serving and configure certified CMP when required | Pending |
 | A06 | P0 | ads.txt precaution | [x] Repository Google publisher entry matches audit meta | Pending |
 | I01 | P1 | Missing ALT: 123 assets / 281 occurrences | [ ] Review meaningful images; preserve valid decorative empty ALT | Pending |
-| I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] 278/278 identified fixes reported complete; blog attribute audit 34/34 complete; remaining page audit and accuracy validation pending | Pending |
+| I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] 296/296 identified fixes reported complete; blogs 34/34, ideas 9/9 and calculators 8/8 attribute audit complete; remaining page audit and accuracy validation pending | Pending |
 | I03 | P1 | Images over 100 KB: 40 | [ ] Optimize without visible quality loss | Pending |
 | I04 | P2 | Non-WebP/AVIF: 90 occurrences | [ ] Review photos only; preserve appropriate SVG/logo formats | Pending |
 | I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
@@ -129,3 +131,5 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 - 2026-12-31: WF-20261231-QUEUE-01: canonical remaining work queue and cross-chat change intake synchronized. Sitemap vs ledger independently matched 178/178 paths, no additions/removals. Current next task I02-REMAINING-PAGES unchanged. Blog attribute pass closed; metadata implementation and 278 fixes reported complete, validation separate. All future page/asset/code changes must update affected checks, inventory and tracking records; no unrelated reopen. No website implementation or deployment in this batch.
 
 - 2026-12-31: I02 room ideas/calculators batch: 17 pages, 197 images, 18 dimension fixes on nine ideas (warm-modern-living-room 3, minimalist-bedroom 2, rental-home-office 1, luxury-tv-lounge 2, modern-dining-room 2, kids-bedroom 2, executive-office 2, modern-apartment 2, premium-reception 2). Actual WebP headers used. Commits 7fd0ea8, e6f8b12, c414fb6, 778ccae, 8a9def6, da56e7a, bf30e41, bf60152, aa8918c. Eight calculators (blinds, ceiling, curtains, flooring, interior-cost, moulding, wall-panel, wallpaper) 80 images clean. All 17 readbacks zero missing width/height/ALT. 296/296 identified fixes reported; 84 named paths, 94 unreconciled; historical provisional coverage up to 147/178, 1731 images if disjoint. Next general/service and other unreconciled sitemap paths. No live tests or deployment.
+
+- WF-20261231-MASTER-01: docs/PROJECT-STATUS.md is the single all-workstream overview. Product PVC reference acceptance P01/P02/P03 remains open; conflicting historical counts are not verified acceptance. Current working sitemap classification 89 candidate details + 8 collections, pending catalogue reconciliation. Six sampled pages show PVC/PU/WPC reference headings and SPC/Zebra/Landscaping different headings; visual and full acceptance not established. Preserve all other workstreams. Current I02 general/service task unchanged; next product acceptance must be explicitly tracked. No website edits or deployment.
