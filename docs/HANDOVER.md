@@ -1,7 +1,7 @@
 # Resume here
 Branch: improvements/faq-recovery-completion-20261226
-Last implementation: 0ffd72ef8e84df9b62b581a4e7aeacb9bca7b42e.
-Next: fix six missing dimensions each on sensor-profile-lights and landscaping, then audit blogs, room ideas, calculators and general pages. Verify actual assets and reconcile unique inventory.
+Last implementation: 64bf36e512e2433a3ec607051587b3cdc4decc1d.
+Next: audit blog-commercial-office-interior-fitouts, blog-curtain-styles-sheer, blog-customized-3d-wallpapers-living-room-bedroom, blog-flooring-guide, blog-floral-office-geometric, blog-gypsum-false-pvc, then remaining sitemap blogs. First six blogs audited; no known pending dimension fixes. Verify actual assets and reconcile unique inventory.
 
 - 2026-12-31: I02 batch: pvc-folding-doors (6, aaabf577), zebra-blinds (2, a54df7d4), blackout-blinds (2, a014087c), outdoor-blinds (2, 97cdf9d3). 12 occurrences fixed using eight actual WebP headers; static post-edit missing dimension check passed on all four pages. No live testing. Running reported fixes 172/208; 36 identified pending. Next vertical-blinds, motorized-blinds, pleated, roman. Audit coverage unchanged.
 
@@ -21,3 +21,6 @@ Next: fix six missing dimensions each on sensor-profile-lights and landscaping, 
 
 
 - 2026-12-31: I02 turnkey batch: acrylic-mirror-tiles (6, 8842edec), artificial-planters (6, 751f4f27), contemporary-furniture (6, 0ffd72ef). Fixed 18 occurrences using 13 actual WebP headers; repository recheck of 42 img tags confirms zero missing dimensions or absent ALT. Additional audit: sensor-profile-lights (14 images, 6 missing), landscaping (14, 6), turnkey-products (13, 0); zero absent ALT. Running reported fixes 266/278 identified, 12 pending. Unique historical coverage remains provisional; do not double-count collection. Next fix sensor-profile-lights and landscaping, then blogs/room ideas/calculators/general pages. No live testing or deployment.
+
+
+- 2026-12-31: I02 turnkey batch: sensor-profile-lights (6, eb46a927), landscaping (6, 64bf36e5). Fixed 12 occurrences using 10 actual WebP headers; static missing-dimension and exact repository readback checks passed. Running reported fixes 278/278 identified. Audited six blogs: blog-3d-moulding-led (8 img), blog-apartment-renovation-dha-bahria-islamabad (7), blog-bedroom-villa-tv (7), blog-best-interior-designer-islamabad-rawalpindi (7), blog-border-skirting-interior (6), blog-brick-silk-customized (7): 42 img tags, zero missing dimensions or absent ALT; no edits needed. Historical unique coverage remains provisional. Next audit blog-commercial-office-interior-fitouts, blog-curtain-styles-sheer, blog-customized-3d-wallpapers-living-room-bedroom, blog-flooring-guide, blog-floral-office-geometric, blog-gypsum-false-pvc, then remaining sitemap blogs. No live testing or deployment.
