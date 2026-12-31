@@ -8,7 +8,7 @@ Last website implementation: aa8918c55065bdc70be1daf4284422fc840c0bdc
 State: READY
 Batch base: e9d6bf10aab246c18ba964185846efeb90d55d42
 Batch paths: blinds-calculator.html, ceiling-calculator.html, curtains-calculator.html, flooring-calculator.html, interior-cost-calculator.html, moulding-calculator.html, wall-panel-calculator.html, wallpaper-calculator.html, idea-warm-modern-living-room.html, idea-minimalist-bedroom.html, idea-rental-home-office.html, idea-luxury-tv-lounge.html, idea-modern-dining-room.html, idea-kids-bedroom.html, idea-executive-office.html, idea-modern-apartment.html, idea-premium-reception.html
-Synchronized documentation checkpoint: f855509cb7b7e94327a5d79a3ba94d4ef0fc1cdf
+Synchronized documentation checkpoint: 6be6fc38f9c3069fff62738055217b7feadf50af
 Active task: I02-REMAINING-PAGES
 Next action: reconcile remaining general/service and other UNRECONCILED sitemap paths; room ideas and calculators attribute pass closed.
 Known identified dimension fixes: 296/296 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
