@@ -133,6 +133,7 @@ Options -Indexes
 
 # Public agent resources and cache separation
 <IfModule mod_mime.c>
+    AddType text/javascript .js .mjs
     AddType text/markdown .markdown
     AddCharset UTF-8 .markdown
 </IfModule>
