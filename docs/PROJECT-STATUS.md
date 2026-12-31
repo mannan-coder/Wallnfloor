@@ -38,7 +38,7 @@ Original 31 Dec scores: overall 90, AdSense 92, SEO 79, technical 93, content 10
 | A04 | P0 | AdSense verification; meta detected, script 0/178 | [ ] Confirm dashboard verification method; do not enable ads blindly | Pending |
 | A05 | P0 conditional | CMP not detected | [ ] Confirm applicable EEA/UK/CH ad serving and configure certified CMP when required | Pending |
 | A06 | P0 | ads.txt precaution | [x] Repository Google publisher entry matches audit meta | Pending |
-| I01 | P1 | Missing ALT: 123 assets / 281 occurrences | [ ] Review meaningful images; preserve valid decorative empty ALT | Pending |
+| I01 | P1 | Missing ALT: 123 assets / 281 occurrences | [ ] 19 decorative thumbnail empty ALT occurrences reviewed; meaningful ALT remaining unknown; preserve valid decorative empty ALT | Pending |
 | I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] 296/296 identified fixes reported complete; blogs 34/34, ideas 9/9 and calculators 8/8 attribute audit complete; remaining page audit and accuracy validation pending | Pending |
 | I03 | P1 | Images over 100 KB: 40 | [ ] Optimize without visible quality loss | Pending |
 | I04 | P2 | Non-WebP/AVIF: 90 occurrences | [ ] Review photos only; preserve appropriate SVG/logo formats | Pending |
