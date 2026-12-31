@@ -4,14 +4,14 @@ Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read 
 
 Checkpoint ID: WF-20261231-RESUME-01
 Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
-Last website implementation: aa8918c55065bdc70be1daf4284422fc840c0bdc
+Last website implementation: d149e12928194cafeb3aefd122b78b295eeee855
 State: IN_PROGRESS
 Batch base: 6bd32f606c633fdcdee93279adfda1113f61eb21
 Batch paths: index.html, about-us.html, apartment-interior.html, bedroom-interior.html, blog.html, commercial-interior.html, compare-interior-quotes.html, complete-home-interior.html, contact-us.html, cookie-policy.html, disclaimer.html, faq.html
 Synchronized documentation checkpoint: 6be6fc38f9c3069fff62738055217b7feadf50af
 Active task: I02-REMAINING-PAGES
 Next action: reconcile remaining general/service and other UNRECONCILED sitemap paths; room ideas and calculators attribute pass closed.
-Known identified dimension fixes: 296/296 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
+Known identified dimension fixes: 312/312 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
 Historical provisional coverage: 147/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
 
 ## Canonical current work queue
@@ -21,7 +21,7 @@ Queue revision: WF-20261231-QUEUE-01
 | P01/P02/P03 | PENDING | PVC reference layout, research, images/gallery and full acceptance; see PROJECT-STATUS.md per-product inventory | Pending |
 | S01/S02 | IMPLEMENTED_REPORTED | Validate existing metadata against current URL inventory; no bulk rewriting | Pending |
 | I02-BLOG | CLOSED | None for attribute presence; accuracy is separate | Pending |
-| I02-KNOWN | CLOSED_REPORTED | 296 identified fixes complete; reopen only with evidence | Pending |
+| I02-KNOWN | CLOSED_REPORTED | 312 identified fixes complete; reopen only with evidence | Pending |
 | I02-REMAINING-PAGES | READY | Room ideas/calculators closed; reconcile and inspect unverified general/service and other sitemap paths | Pending |
 | I01/I05 | PENDING | Meaningful ALT and clarity; preserve decorative ALT | Pending |
 | I03/I04 | PENDING | Identify current heavy photos and format issues; optimize actual assets | Pending |
@@ -34,22 +34,22 @@ Queue revision: WF-20261231-QUEUE-01
 | DEPLOY | BLOCKED_OWNER_APPROVAL | Deploy approved website changes only; exclude internal docs | Pending |
 | LIVE | BLOCKED_DEPLOY | Fresh crawl, Search Console and AdSense readiness/reapplication decision | Pending |
 
-Current counts: 178 sitemap paths, 84 explicitly named prior audit/fix paths, 94 unreconciled (not confirmed pending defects); provisional historical coverage 147/178. Blog attribute pass 34/34; identified dimensions 296/296 reported. No new or removed sitemap paths in this reconciliation. Baseline warnings (40 heavy images, 4 external links, 20 readability pages, etc.) are historical, not current open counts.
+Current counts: 178 sitemap paths, 84 explicitly named prior audit/fix paths, 94 unreconciled (not confirmed pending defects); provisional historical coverage 147/178. Blog attribute pass 34/34; identified dimensions 312/312 reported. No new or removed sitemap paths in this reconciliation. Baseline warnings (40 heavy images, 4 external links, 20 readability pages, etc.) are historical, not current open counts.
 
 New/changed page intake: use stable task ID and URL, change type (ADD/EDIT/RENAME/REMOVE), source commit, affected checks, dependencies, status and evidence. Only affected checks reopen. Keep unrelated closed work closed. New scope requires user request or verified defect; do not invent new work.
 
 | Path | Attribute audit evidence | Next action |
 |---|---|---|
-| index.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| index.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
 | 3d-ceiling-designs.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | 3d-wall-panel.html | UNRECONCILED | Match historical evidence; audit only if absent |
-| about-us.html | UNRECONCILED | Match historical evidence; audit only if absent |
-| apartment-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| about-us.html | REVIEWED_EXCEPTION | Static attribute audit 2026-12-31; dynamic showcase browser QA pending |
+| apartment-interior.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
 | app-controlled-curtains.html | CLOSED — named prior audit/fix | Skip unless regression |
 | artificial-grass.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | bamboo-charcoal-sheets.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | bedroom-curtains.html | CLOSED — named prior audit/fix | Skip unless regression |
-| bedroom-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| bedroom-interior.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
 | blackout-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
 | blackout.html | CLOSED — named prior audit/fix | Skip unless regression |
 | blinds-calculator.html | CLOSED — repository attribute audit 2026-12-31 | Skip unless regression |
@@ -87,7 +87,7 @@ New/changed page intake: use stable task ID and URL, change type (ADD/EDIT/RENAM
 | blog-waterproof-pvc-wpc-marble.html | CLOSED — blog pass | Skip unless regression |
 | blog-wooden-ps-charcoal-panels.html | CLOSED — blog pass | Skip unless regression |
 | blog-zebra-roller-motorized-office-blinds.html | CLOSED — blog pass | Skip unless regression |
-| blog.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| blog.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
 | border-strips.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | brick-stone-look.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | carpet-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
@@ -98,21 +98,21 @@ New/changed page intake: use stable task ID and URL, change type (ADD/EDIT/RENAM
 | ceiling.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | charcoal-panels.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | classic-wall-frames.html | UNRECONCILED | Match historical evidence; audit only if absent |
-| commercial-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
-| compare-interior-quotes.html | UNRECONCILED | Match historical evidence; audit only if absent |
-| complete-home-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| commercial-interior.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
+| compare-interior-quotes.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
+| complete-home-interior.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
 | composite-cladding.html | UNRECONCILED | Match historical evidence; audit only if absent |
-| contact-us.html | UNRECONCILED | Match historical evidence; audit only if absent |
-| cookie-policy.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| contact-us.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
+| cookie-policy.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
 | corner-moulding.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | cove-lighting.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | curtains-calculator.html | CLOSED — repository attribute audit 2026-12-31 | Skip unless regression |
 | customized-pictures.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | decorative-trims.html | UNRECONCILED | Match historical evidence; audit only if absent |
-| disclaimer.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| disclaimer.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
 | fabric-wallpaper.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | false-ceiling.html | UNRECONCILED | Match historical evidence; audit only if absent |
-| faq.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| faq.html | CLOSED | Static attribute audit 2026-12-31; zero static missing dimensions or absent ALT |
 | flooring-calculator.html | CLOSED — repository attribute audit 2026-12-31 | Skip unless regression |
 | flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
 | floral-wallpapers.html | UNRECONCILED | Match historical evidence; audit only if absent |
@@ -225,6 +225,8 @@ Batch result: 17 pages, 197 images, 18 missing dimension occurrences fixed on 9 
 
 - WF-20261231-MASTER-01: docs/PROJECT-STATUS.md is the single all-workstream overview. Product PVC reference acceptance P01/P02/P03 remains open; conflicting historical counts are not verified acceptance. Current working sitemap classification 89 candidate details + 8 collections, pending catalogue reconciliation. Six sampled pages show PVC/PU/WPC reference headings and SPC/Zebra/Landscaping different headings; visual and full acceptance not established. Preserve all other workstreams. Current I02 general/service task unchanged; next product acceptance must be explicitly tracked. No website edits or deployment.
 
-- WF-20261231-AUDIT-01: master PROJECT-STATUS.md now includes all master issue IDs, original 31 Dec report scores/counts, current repository remediation, unknown remaining counts and separate older content audit findings (21 Dec, 148 pages; 28 Dec URL CSV). 296/296 identified dimensions reported complete, 359 historical live occurrences; 63 arithmetic difference is not a verified remaining count. No new code or live crawl. Current next task unchanged. Every future batch must synchronize baseline/current/fixed/remaining/live status by issue ID in master dashboard and tracker; preserve historical logs.
+- WF-20261231-AUDIT-01: master PROJECT-STATUS.md now includes all master issue IDs, original 31 Dec report scores/counts, current repository remediation, unknown remaining counts and separate older content audit findings (21 Dec, 148 pages; 28 Dec URL CSV). 312/312 identified dimensions reported complete, 359 historical live occurrences; 63 arithmetic difference is not a verified remaining count. No new code or live crawl. Current next task unchanged. Every future batch must synchronize baseline/current/fixed/remaining/live status by issue ID in master dashboard and tracker; preserve historical logs.
 
 - WF-20261231-STATUS-01: short status requests trigger full branch verification, evidence-based reconciliation and consolidated reporting under AGENTS.md. Status-only does not implement website changes. All workstreams and audit counts preserved.
+
+- General/service I02 batch: 12 pages, 147 img tags, 16 static dimension fixes on apartment-interior (b3f7fbed), bedroom-interior (d6d263ba), commercial-interior (05a8afab), complete-home-interior (d149e129). Eight WebP headers and one SVG viewBox verified. Readback: zero static missing dimensions or absent ALT; one dynamic about-us showcase image has explicit viewport CSS sizing, intrinsic dimensions deferred to browser QA (not falsely fixed). 312 cumulative reported fixes; 95 named closed paths plus one reviewed dynamic exception, 82 unreconciled. Historical provisional coverage not incremented because overlap unknown. Next remaining general/service and collection paths. No live/browser test.
