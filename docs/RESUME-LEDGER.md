@@ -1,0 +1,193 @@
+# Canonical resume ledger
+
+Checkpoint ID: WF-20261231-RESUME-01
+Source HEAD: ae7749ab54a38e4f23744ee73d451455edc69453
+Last website implementation: 64bf36e512e2433a3ec607051587b3cdc4decc1d
+State: READY
+Active task: I02-REMAINING-PAGES
+Next action: reconcile historical audit evidence for the next sitemap paths, then inspect only unverified room ideas/calculators/general pages; fix actual defects.
+Known identified dimension fixes: 278/278 reported; zero known open. Blog attribute pass: 34/34, 255 images, closed. Metadata implementation: 178/178 reported, validation only.
+Historical provisional coverage: 130/178, not exact. The path ledger below only credits explicitly named evidence; UNRECONCILED does not mean defective or never audited. Do not reset historical progress to this lower bound. Live status remains pending.
+
+| Path | Attribute audit evidence | Next action |
+|---|---|---|
+| index.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| 3d-ceiling-designs.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| 3d-wall-panel.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| about-us.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| apartment-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| app-controlled-curtains.html | CLOSED — named prior audit/fix | Skip unless regression |
+| artificial-grass.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| bamboo-charcoal-sheets.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| bedroom-curtains.html | CLOSED — named prior audit/fix | Skip unless regression |
+| bedroom-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| blackout-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
+| blackout.html | CLOSED — named prior audit/fix | Skip unless regression |
+| blinds-calculator.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| blog-3d-moulding-led.html | CLOSED — blog pass | Skip unless regression |
+| blog-apartment-renovation-dha-bahria-islamabad.html | CLOSED — blog pass | Skip unless regression |
+| blog-bedroom-villa-tv.html | CLOSED — blog pass | Skip unless regression |
+| blog-best-interior-designer-islamabad-rawalpindi.html | CLOSED — blog pass | Skip unless regression |
+| blog-border-skirting-interior.html | CLOSED — blog pass | Skip unless regression |
+| blog-brick-silk-customized.html | CLOSED — blog pass | Skip unless regression |
+| blog-commercial-office-interior-fitouts.html | CLOSED — blog pass | Skip unless regression |
+| blog-curtain-styles-sheer.html | CLOSED — blog pass | Skip unless regression |
+| blog-customized-3d-wallpapers-living-room-bedroom.html | CLOSED — blog pass | Skip unless regression |
+| blog-flooring-guide.html | CLOSED — blog pass | Skip unless regression |
+| blog-floral-office-geometric.html | CLOSED — blog pass | Skip unless regression |
+| blog-gypsum-false-pvc.html | CLOSED — blog pass | Skip unless regression |
+| blog-hotel-bedroom-curtains.html | CLOSED — blog pass | Skip unless regression |
+| blog-interior-trends.html | CLOSED — blog pass | Skip unless regression |
+| blog-kids-suede-vinyl.html | CLOSED — blog pass | Skip unless regression |
+| blog-modern-false-ceiling-led-cove-lighting.html | CLOSED — blog pass | Skip unless regression |
+| blog-motorized-vertical-zebra.html | CLOSED — blog pass | Skip unless regression |
+| blog-office-complete-commercial.html | CLOSED — blog pass | Skip unless regression |
+| blog-office-gym-laminate.html | CLOSED — blog pass | Skip unless regression |
+| blog-office-outdoor-wooden.html | CLOSED — blog pass | Skip unless regression |
+| blog-pu-moulding-classic-wall-frames-wainscoting.html | CLOSED — blog pass | Skip unless regression |
+| blog-pvc-wpc-ps-fluted-wall-panel-cost-guide.html | CLOSED — blog pass | Skip unless regression |
+| blog-remote-living-curtains.html | CLOSED — blog pass | Skip unless regression |
+| blog-smart-motorized-curtains-home-automation.html | CLOSED — blog pass | Skip unless regression |
+| blog-spc-herringbone-carpet.html | CLOSED — blog pass | Skip unless regression |
+| blog-spc-vs-laminate-vs-vinyl-flooring.html | CLOSED — blog pass | Skip unless regression |
+| blog-trims-classic-modern.html | CLOSED — blog pass | Skip unless regression |
+| blog-tv-fluted-pu-panels.html | CLOSED — blog pass | Skip unless regression |
+| blog-vinyl-pvc-outdoor.html | CLOSED — blog pass | Skip unless regression |
+| blog-voice-app-curtains.html | CLOSED — blog pass | Skip unless regression |
+| blog-wallpapers-buying-guide-islamabad.html | CLOSED — blog pass | Skip unless regression |
+| blog-waterproof-pvc-wpc-marble.html | CLOSED — blog pass | Skip unless regression |
+| blog-wooden-ps-charcoal-panels.html | CLOSED — blog pass | Skip unless regression |
+| blog-zebra-roller-motorized-office-blinds.html | CLOSED — blog pass | Skip unless regression |
+| blog.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| border-strips.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| brick-stone-look.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| carpet-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| ceiling-borders.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| ceiling-calculator.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| ceiling-moulding.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| ceiling-panels.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| ceiling.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| charcoal-panels.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| classic-wall-frames.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| commercial-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| compare-interior-quotes.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| complete-home-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| composite-cladding.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| contact-us.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| cookie-policy.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| corner-moulding.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| cove-lighting.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| curtains-calculator.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| customized-pictures.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| decorative-trims.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| disclaimer.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| fabric-wallpaper.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| false-ceiling.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| faq.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| flooring-calculator.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| floral-wallpapers.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| fluted-wall-panels.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| full-renovation.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| gallery.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| geometric-wallpapers.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| gold-accent-trims.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| grass-cloth-jute.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| guide-standards.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| gym-rubber-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| gypsum-ceiling.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| herringbone-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| hotel-curtains.html | CLOSED — named prior audit/fix | Skip unless regression |
+| installation-services.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| interior-consultation.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| interior-cost-calculator.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| kids-wallpapers.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| kitchen-finishing.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| laminate-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| led-ceiling-designs.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| living-room-curtains.html | CLOSED — named prior audit/fix | Skip unless regression |
+| living-room-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| marble-sheet.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| modern-concepts.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| modern-wall-frames.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| motorized-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
+| motorized-curtains.html | CLOSED — named prior audit/fix | Skip unless regression |
+| moulding-calculator.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| moulding.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| non-woven.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| office-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
+| office-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| office-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| office-wallpapers.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| outdoor-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
+| outdoor-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| panel-moulding.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| pleated.html | CLOSED — named prior audit/fix | Skip unless regression |
+| premium-metallic.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| printed-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
+| privacy-policy.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| ps-solid-panel.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| pu-panel.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| pvc-ceiling-panels.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| pvc-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| pvc-panel.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| remote-control-curtains.html | CLOSED — named prior audit/fix | Skip unless regression |
+| ripple-fold.html | CLOSED — named prior audit/fix | Skip unless regression |
+| roller-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
+| roman.html | CLOSED — named prior audit/fix | Skip unless regression |
+| room-measurement-guide.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| sheer.html | CLOSED — named prior audit/fix | Skip unless regression |
+| silk-texture.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| skirting.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| smart-tracks.html | CLOSED — named prior audit/fix | Skip unless regression |
+| spc-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| suede-paper.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| terms-conditions.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| turnkey-interior-works.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| tv-lounge-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| tv-wall-panels.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| vertical-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
+| villa-interior.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| vinyl-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| vinyl-paper.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| voice-controlled-curtains.html | CLOSED — named prior audit/fix | Skip unless regression |
+| wall-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
+| wall-moulding.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| wall-murals.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| wall-panel-calculator.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| wall-panels.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| wallpaper-calculator.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| wallpapers.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| waterproof-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| waterproof-panels.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| wooden-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
+| wooden-ceiling.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| wooden-flooring.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| wooden-wall-panels.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| wpc-panel.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| zebra-blinds.html | CLOSED — named prior audit/fix | Skip unless regression |
+| turnkey-products.html | CLOSED — named prior audit/fix | Skip unless regression |
+| wall-cushioning.html | CLOSED — named prior audit/fix | Skip unless regression |
+| pvc-folding-doors.html | CLOSED — named prior audit/fix | Skip unless regression |
+| ss-metallic-gold-strips.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| beveled-glass.html | CLOSED — named prior audit/fix | Skip unless regression |
+| artificial-hedge-tiles.html | CLOSED — named prior audit/fix | Skip unless regression |
+| acrylic-mirror-tiles.html | CLOSED — named prior audit/fix | Skip unless regression |
+| artificial-planters.html | CLOSED — named prior audit/fix | Skip unless regression |
+| contemporary-furniture.html | CLOSED — named prior audit/fix | Skip unless regression |
+| sensor-profile-lights.html | CLOSED — named prior audit/fix | Skip unless regression |
+| landscaping.html | CLOSED — named prior audit/fix | Skip unless regression |
+| interior-ideas.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| idea-warm-modern-living-room.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| idea-minimalist-bedroom.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| idea-rental-home-office.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| idea-luxury-tv-lounge.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| idea-modern-dining-room.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| idea-kids-bedroom.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| idea-executive-office.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| idea-modern-apartment.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| idea-premium-reception.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| zain-ashraf.html | UNRECONCILED | Match historical evidence; audit only if absent |
+| editorial-policy.html | UNRECONCILED | Match historical evidence; audit only if absent |
+
+Update this ledger before starting a batch (IN_PROGRESS, exact paths, base SHA), after each implementation commit (SHA and validation), and after synchronizing all four documents (READY, exact next paths). On interruption compare source/base SHA with HEAD, recover commits, finish synchronization before new work. Never mark an audit or fix complete without evidence. Keep separate repository and live status; baseline counts are historical only.
