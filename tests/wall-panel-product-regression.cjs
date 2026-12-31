@@ -24,7 +24,7 @@ function gallery(html,page) {
   const source=scripts(html).find(s=>s.includes("getElementById('wf-product-image')"));
   assert(source,'independent gallery script');
   const mk=i=>({dataset:{index:String(i)},attrs:{},setAttribute(k,v){this.attrs[k]=v;},closest(){return this;}});
-  const buttons=[4,0,1,2,3,0,1,2,3].map(mk),photo={},caption={},quote={};
+  const buttons=[4,0,1,2,3,0,1,2,3].map(mk),photo={srcset:'old-responsive.webp',sizes:'100vw',removeAttribute(k){delete this[k];}},caption={},quote={};
   let click;
   vm.runInNewContext(source,{document:{getElementById:id=>({'wf-product-image':photo,'pdp-gallery-caption':caption,'pvc-quote-link':quote})[id],querySelectorAll:()=>buttons,addEventListener(type,fn,capture){assert.equal(type,'click');assert.equal(capture,true);click=fn;}},Number,String,encodeURIComponent});
   const select=b=>click({target:b,preventDefault(){},stopPropagation(){}});
@@ -35,6 +35,8 @@ function gallery(html,page) {
     assert.equal(buttons[i+4].attrs['aria-pressed'],'true');
     assert(decodeURIComponent(quote.href).includes('finish preference:'));
     assert.equal(photo.src,'assets/'+page+'-finish-'+i+'.webp');
+    assert.equal(photo.srcset,undefined,'stale responsive source cleared');
+    assert.equal(photo.sizes,undefined,'stale responsive sizes cleared');
     selected.push(photo.src);
     assert(html.includes('src="'+photo.src+'"'));
   }

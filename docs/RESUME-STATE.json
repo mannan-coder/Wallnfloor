@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-WALL-PANEL-ACCEPTANCE-01",
-  "base_commit": "0af7ebd61a901ee3d823db205e7a5accd77a91a9",
+  "batch_id": "WF-WALL-PANEL-ACCEPTANCE-02",
+  "base_commit": "b83ff2b44c21ff7a171ccb3a5b196279bf62600b",
   "active_task": "CI-WALL-PANEL",
   "next_action": "Verify updated wall panel acceptance and production QA; fix actual remaining failures; resume heading audit.",
-  "evidence": "Resume integrity 53008613642, feeds 53008613629 and AdSense 53008613585 passed. Inspected all 12 non-reference panel pages: no inline controls, planning section and separate estimate links present. Updated obsolete acceptance contract; fresh CI pending.",
+  "evidence": "Resume integrity 53008930148, feeds 53008930133 and AdSense 53008930263 passed. Wall panel run 53008930124 failed because mock photo lacked removeAttribute. Added mock method and responsive cleanup assertions. Fresh CI pending.",
   "progress": {
     "heading_checked": 24,
     "sitemap_pages": 178,
@@ -55,7 +55,7 @@
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
     "CI-SEO-01": "AdSense and feeds passed after RSS ordering; production QA pending",
-    "CI-WALL-PANEL": "Acceptance contract reconciled with removed inline calculators; CI pending"
+    "CI-WALL-PANEL": "DOM test mock corrected; fresh CI pending"
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1286,7 +1286,7 @@
     "tests/resume_generator_integration.py": "100644:f5db1b1e4df4ca25683124bead512d83672267b9",
     "tests/test_resume_validator.py": "100644:442986d938a3c83c60e0bb358f9a0d3b31210bf5",
     "tests/wall-panel-browser.py": "100644:156c554116c441c4e74794976992fac72b6b013b",
-    "tests/wall-panel-product-regression.cjs": "100644:0dbaa7bfe2019359a2f81270624adb2d96e2f719",
+    "tests/wall-panel-product-regression.cjs": "100644:a5fe150afd1bfc1de5bac2d8585c35ded4ea370a",
     "tools/count_page_requests.py": "100644:d6afc0322b4bb54ad99628d8f80c0bd14697520c",
     "tools/gtm_review.py": "100644:bd8ec176f013d2be6b1b78dd3642e5e078dd7e78",
     "tools/measurement-release.md": "100644:af4ff3be67f321aee65e80b6da8b43b618e2c673",
@@ -1399,24 +1399,22 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "ed0d0d52ef1e308c12bc677dc8ca95cc2528adfa",
-    "docs/CHANGELOG.md": "7598e62c9d503a13ae9f0efc6f9b8db3d7314302",
-    "docs/HANDOVER.md": "e160b3fab270b7eb58995113b66391f9707c31b9",
-    "docs/PROGRESS.md": "7682dcea060cbd157721878585d660d5675f9df9",
-    "docs/PROJECT-STATUS.md": "7440a98eac387009940d0a29cfaa17f55fac17a9",
-    "docs/RESUME-LEDGER.md": "2f2124e0bf17c9888cea14e81942548ba7964626",
-    "docs/SEO-ADSENSE-TRACKER.md": "5e91f5e093668cce041f842457e8010501f4c2b0"
+    "AGENTS.md": "938bace926f3922ba0d79f4f7c035e1a260a65f7",
+    "docs/CHANGELOG.md": "51ab52071bc91abf929b9b015e6d588998a3ae1c",
+    "docs/HANDOVER.md": "d0700bdd5c5da4be08e12580974528258cbd121f",
+    "docs/PROGRESS.md": "96e5afd7b0bf7ade6309aacddd9db701d4d95b73",
+    "docs/PROJECT-STATUS.md": "91567bc4eaf2ca098372d17927eb586492cfc7cd",
+    "docs/RESUME-LEDGER.md": "2922d09237de9ef3b9fb0af2080c0350180ac260",
+    "docs/SEO-ADSENSE-TRACKER.md": "3989008d377514ab762d56ae8b2788a607e406a9"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "tests/wall-panel-browser.py",
       "tests/wall-panel-product-regression.cjs"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "tests/wall-panel-product-regression.cjs": "Replace obsolete inline calculator contract with separate estimate and planning guidance; retain gallery and social checks.",
-    "tests/wall-panel-browser.py": "Verify visible planning guidance and separate calculator availability instead of removed controls; preserve all gallery, image, section and responsive checks."
+    "tests/wall-panel-product-regression.cjs": "Implement DOM mock removeAttribute and assert responsive source cleanup during finish selection."
   }
 }

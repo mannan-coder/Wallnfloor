@@ -1,7 +1,7 @@
 # Canonical resume ledger
 
 <!-- RESUME-SYNC START -->
-Batch: WF-WALL-PANEL-ACCEPTANCE-01
+Batch: WF-WALL-PANEL-ACCEPTANCE-02
 
 Active task: CI-WALL-PANEL
 
@@ -276,3 +276,6 @@ WF-RESUME-SUMMARY-03: canonical machine state is the only current-task declarati
 
 
 WF-WALL-PANEL-ACCEPTANCE-01: synchronization, feeds and AdSense CI passed. All 12 non-reference panel pages inspected for removed inline controls, planning and separate estimate links. Acceptance tests updated to reflect owner requirement; gallery and responsive checks retained. Fresh CI pending; headings unchanged.
+
+
+WF-WALL-PANEL-ACCEPTANCE-02: CI 53008930124 exposed missing removeAttribute in gallery test mock, not a browser defect. Mock corrected and responsive attribute cleanup asserted. Resume, feeds and AdSense passed. Fresh CI pending; heading coverage unchanged.
