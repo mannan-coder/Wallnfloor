@@ -1,8 +1,8 @@
 # Progress checkpoint — 2026-12-31
-Implementation checkpoint: d9d6521e68c0203e1c25b8bfb548f58147ef6e04.
+Implementation checkpoint: fb5bf7c8b07373b2fa78cc5c49a8e7be141c05b5.
 Planned metadata coverage reported 178/178 (34 blogs); independent inventory and live verification pending. Do not rewrite completed metadata without evidence.
-Image audit reported 88/178 pages, 1167 img tags, 230 fixed occurrences; 90 pages not yet audited (provisional unique count). Original 16-page check: 190 img tags, 0 absent ALT attributes, 48 missing dimension occurrences across 15 pages before subsequent fixes. 230/230 = 100% of identified fixes, not whole-site completion. Prior cumulative counts are reported, not independently recounted. Empty ALT semantics and existing dimension accuracy pending.
-Remaining: audit remaining pages, meaningful ALT, compression, formats, heading hierarchy, readability, external links, MIME live verification, sitemap/RSS, responsive/gallery/performance testing, AdSense readiness and deployment verification. See master tracker for issue IDs and baseline counts.
+Image audit reported 88/178 pages, 1167 img tags, 248 fixed occurrences; 90 pages not yet audited (provisional unique count). Original 16-page check: 190 img tags, 0 absent ALT attributes, 48 missing dimension occurrences across 15 pages before subsequent fixes. 248/266 = 93.2% of identified fixes, not whole-site completion. Prior cumulative counts are reported, not independently recounted. Empty ALT semantics and existing dimension accuracy pending.
+Remaining: fix 18 identified occurrences, audit remaining pages, meaningful ALT, compression, formats, heading hierarchy, readability, external links, MIME live verification, sitemap/RSS, responsive/gallery/performance testing, AdSense readiness and deployment verification. See master tracker for issue IDs and baseline counts.
 
 - 2026-12-31: I02 batch: pvc-folding-doors (6, aaabf577), zebra-blinds (2, a54df7d4), blackout-blinds (2, a014087c), outdoor-blinds (2, 97cdf9d3). 12 occurrences fixed using eight actual WebP headers; static post-edit missing dimension check passed on all four pages. No live testing. Running reported fixes 172/208; 36 identified pending. Next vertical-blinds, motorized-blinds, pleated, roman. Audit coverage unchanged.
 
@@ -16,3 +16,6 @@ Remaining: audit remaining pages, meaningful ALT, compression, formats, heading 
 
 
 - 2026-12-31: I02 batch: blackout.html (3, 77e6286e), ripple-fold.html (3, 67d51234), smart-tracks.html (4, d9d6521e). Ten missing dimension occurrences fixed using actual WebP headers and SVG viewBox; static missing-dimension checks and exact repository readback passed. Running reported fixes 230/230 identified; audit coverage remains provisional 88/178. Next audit remaining unaudited turnkey, blog, room idea, calculator and general pages against sitemap; reconcile unique coverage. No live testing or deployment.
+
+
+- 2026-12-31: I02 turnkey batch: audited wall-cushioning, beveled-glass, artificial-hedge-tiles, acrylic-mirror-tiles, artificial-planters, contemporary-furniture (84 img tags, 36 missing dimensions, zero absent ALT). Fixed six each on wall-cushioning (dffc4a43), beveled-glass (d31ef2b9), artificial-hedge-tiles (fb5bf7c8), using actual WebP headers. Static checks and repository readback passed. Running reported fixes 248/266 identified; 18 pending on acrylic-mirror-tiles, artificial-planters, contemporary-furniture. Six pages newly inspected in this batch; historical unique coverage remains provisional pending reconciliation (88 prior + up to 6). Sitemap contains 178 unique URLs. No live testing or deployment.
