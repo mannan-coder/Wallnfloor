@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-RESUME-VALIDATOR-01",
-  "base_commit": "c9a58147fd134b5d69b778edfd4b277f3b022170",
-  "active_task": "S03/S04 heading audit",
-  "next_action": "Resume remaining 154 sitemap pages; I02 paused; P01/P02/P03 remain open.",
-  "evidence": "Existing 24 named heading audits and 19 fixes; bootstrap from verified repository HEAD; no website changes.",
+  "batch_id": "WF-RESUME-GENERATOR-02",
+  "base_commit": "0ded747c4fd4db7c22ce992f51c23e7ccccfe12d",
+  "active_task": "CI-SEO-01",
+  "next_action": "Resolve unmapped editorial-policy.html in SEO audit; verify CI, then resume S03/S04 remaining 154 pages.",
+  "evidence": "Resume integrity CI 53006734655 passed; SEO regression and final production QA failed on unmapped editorial-policy.html. Generator added; no website edits.",
   "progress": {
     "heading_checked": 24,
     "sitemap_pages": 178,
@@ -53,7 +53,8 @@
     "V01": "pending",
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
-    "QA/DEPLOY/LIVE": "pending; deployment approval required"
+    "QA/DEPLOY/LIVE": "pending; deployment approval required",
+    "CI-SEO-01": "open: scripts/batch03_seo.py unmapped editorial-policy.html; runs 53006734225 and 53006734259"
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1179,6 +1180,7 @@
     "scripts/generate_google_proof_favicon.py": "100644:a4e6bb4d366c16a0a87b1fb274017b3946943f45",
     "scripts/generate_modern_logo_and_favicon.py": "100644:b24926b5507342749e0a91d39c957e9aaa48d6fa",
     "scripts/generate_pinterest_rss.py": "100644:b61d75ee3271964d2d24c256229e666ec86d4c19",
+    "scripts/generate_resume_checkpoint.py": "100644:7efa71991e6f06c75dc489525ab455befe10ea3d",
     "scripts/generate_sleek_favicon.py": "100644:028c8842085dcd4a0062564891f1f1784fc0d0d7",
     "scripts/get_stack.py": "100644:a1bcc088c90a8b6cb27a6fb36a8405c633fea7a0",
     "scripts/get_tail.py": "100644:6cb604bbce38eec5f5d34759eaa52e960211b4c1",
@@ -1395,12 +1397,22 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "aac4cce54682844f716357152e4f632345f00f42",
-    "docs/CHANGELOG.md": "cce1a36096bf57ca94c8c091f83323f775a96308",
-    "docs/HANDOVER.md": "e7de9da3b519cbb6690d9797bd404dc5beab3f8e",
-    "docs/PROGRESS.md": "ff7e112fb9809ac82467cd6bccf1318fe745d8d1",
-    "docs/PROJECT-STATUS.md": "cf3d487042d2f06f89913b1168a6e7dfeda5690c",
-    "docs/RESUME-LEDGER.md": "e6e51a28f646f7e2257b159ba1db26a0e265e8d4",
-    "docs/SEO-ADSENSE-TRACKER.md": "812e65c406c8274760982a820e3c0f5725e41798"
+    "AGENTS.md": "04d8ea3f4c7c53fc022973dc5fd97554b4ca5fc6",
+    "docs/CHANGELOG.md": "2c180c2ae390931fcca8a656c5d53e24e69ba460",
+    "docs/HANDOVER.md": "84dfe628f260a9a2cf21ea3344c1396eacf59276",
+    "docs/PROGRESS.md": "cd5e0886c8ba9bdf979e4e6bf70ff2261fa95a15",
+    "docs/PROJECT-STATUS.md": "48f26ba6ea2f70988bd3a94aba5e76a5d88e11e3",
+    "docs/RESUME-LEDGER.md": "64ee72270737ccc071fdb545bca0c959d46e5ebf",
+    "docs/SEO-ADSENSE-TRACKER.md": "ca7101887370a73308066864b7cc9a0e5f0b86c2"
+  },
+  "last_changes": {
+    "added": [
+      "scripts/generate_resume_checkpoint.py"
+    ],
+    "modified": [],
+    "deleted": []
+  },
+  "path_reviews": {
+    "scripts/generate_resume_checkpoint.py": "Adds reviewed staged change reconciliation and synchronized checkpoint generation."
   }
 }

@@ -34,11 +34,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-RESUME-VALIDATOR-01
+Batch: WF-RESUME-GENERATOR-02
 
-Active task: S03/S04 heading audit
+Active task: CI-SEO-01
 
-Next action: Resume remaining 154 sitemap pages; I02 paused; P01/P02/P03 remain open.
+Next action: Resolve unmapped editorial-policy.html in SEO audit; verify CI, then resume S03/S04 remaining 154 pages.
 
 State: READY
 
@@ -46,3 +46,6 @@ Heading audit: 24/178; fixes: 19
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
+
+
+2026-12-31: CI-SEO-01 open: both AdSense and final production QA failed in scripts/batch03_seo.py on unmapped editorial-policy.html. Resume integrity passed (53006734655). Fix audit mapping before heading work. Automatic checkpoint generator: stage changes, prepare reviewed JSON outside repository containing exact changes, path_reviews, batch_id, active_task, next_action, evidence, progress, heading_audited_paths and workstreams; run `python3 scripts/generate_resume_checkpoint.py --review /path/to/review.json`, then validator and tests. Generator updates all seven canonical blocks and hashes and stages state; semantic review remains mandatory.
