@@ -151,15 +151,15 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-WALL-PANEL-ACCEPTANCE-02
+Batch: WF-HEADINGS-05
 
-Active task: CI-WALL-PANEL
+Active task: S03/S04
 
-Next action: Verify updated wall panel acceptance and production QA; fix actual remaining failures; resume heading audit.
+Next action: Continue remaining 146 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 24/178; fixes: 19
+Heading audit: 32/178; fixes: 22
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -187,3 +187,6 @@ WF-WALL-PANEL-ACCEPTANCE-01: synchronization, feeds and AdSense CI passed. All 1
 
 
 WF-WALL-PANEL-ACCEPTANCE-02: CI 53008930124 exposed missing removeAttribute in gallery test mock, not a browser defect. Mock corrected and responsive attribute cleanup asserted. Resume, feeds and AdSense passed. Fresh CI pending; heading coverage unchanged.
+
+
+WF-HEADINGS-05: reviewed 3d-ceiling-designs.html, 3d-wall-panel.html, artificial-grass.html, bamboo-charcoal-sheets.html, blackout.html, blinds-calculator.html, blog-3d-moulding-led.html, blog-apartment-renovation-dha-bahria-islamabad.html. Three first heading skips corrected. 32/178 checked, 22 fixes, 146 remaining. Rendered and length review pending.

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-WALL-PANEL-ACCEPTANCE-02",
-  "base_commit": "b83ff2b44c21ff7a171ccb3a5b196279bf62600b",
-  "active_task": "CI-WALL-PANEL",
-  "next_action": "Verify updated wall panel acceptance and production QA; fix actual remaining failures; resume heading audit.",
-  "evidence": "Resume integrity 53008930148, feeds 53008930133 and AdSense 53008930263 passed. Wall panel run 53008930124 failed because mock photo lacked removeAttribute. Added mock method and responsive cleanup assertions. Fresh CI pending.",
+  "batch_id": "WF-HEADINGS-05",
+  "base_commit": "ea055e0da56ee35d3db693f96adb86cc31bfe57c",
+  "active_task": "S03/S04",
+  "next_action": "Continue remaining 146 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed at unchanged base; three first H1-to-H3 skips corrected. Alternate noscript fallback excluded. Rendered and length review pending.",
   "progress": {
-    "heading_checked": 24,
+    "heading_checked": 32,
     "sitemap_pages": 178,
-    "heading_fixes": 19,
+    "heading_fixes": 22,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -36,7 +36,15 @@
     "hotel-curtains.html",
     "living-room-curtains.html",
     "office-blinds.html",
-    "printed-blinds.html"
+    "printed-blinds.html",
+    "3d-ceiling-designs.html",
+    "3d-wall-panel.html",
+    "artificial-grass.html",
+    "bamboo-charcoal-sheets.html",
+    "blackout.html",
+    "blinds-calculator.html",
+    "blog-3d-moulding-led.html",
+    "blog-apartment-renovation-dha-bahria-islamabad.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -46,7 +54,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "in progress",
+    "S03/S04": "32/178 static pages reviewed; 22 fixes; 146 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -81,7 +89,7 @@
     ".htaccess": "100644:d269125d5dea5854b398b2d50ebd30da5b8386e4",
     ".image-slots.state.json": "100644:a38093119a4e291c6641ebf64e28001347f7f955",
     ".well-known/mcp/server-card.json": "100644:54a472b6f1f4f14b0ef39afd7ed6701ef4901e93",
-    "3d-ceiling-designs.html": "100644:107d8c5ed104515251004071abf5e116b60ff2ae",
+    "3d-ceiling-designs.html": "100644:7f52eaee41fa94ebce3013b9d0a6bf1d86131fbd",
     "3d-wall-panel.html": "100644:61e3ca9172f3a19b2494e55027f58b3f332a8495",
     "404.html": "100644:97673492c786bc2e470cc7af14592cea54b735fa",
     "FINAL-RELEASE.md": "100644:1fe651198d27e58cb1da24ac169870c2b5f58bed",
@@ -133,7 +141,7 @@
     "ads.txt": "100644:a804f301ccbe1ea8a4fa1543fadc541e3e108f8e",
     "apartment-interior.html": "100644:5139984269d03aa0d402407fcd31b6ee06f91e5d",
     "app-controlled-curtains.html": "100644:653f10057ae5e19600ceeb886fc41c89cfcf4c85",
-    "artificial-grass.html": "100644:b7b2c57d3fb7e8abc39fb95263bfabc32c8ddc26",
+    "artificial-grass.html": "100644:d501a3a7c85a4dcb5a676bb17ecf04e111d5a26d",
     "artificial-hedge-tiles.html": "100644:717a5f5ff18ac17a9f959398beefae5a1ecc4348",
     "artificial-planters.html": "100644:693699a3d23c2ba04a7d5e6b814ff31d5f2eb1e7",
     "assets/3d-wall-panel-finish-1.webp": "100644:890aa2f0d2fd2f17cce6b428e55edefc7d016d9a",
@@ -696,7 +704,7 @@
     "bedroom-interior.html": "100644:f57f0dd65daef2ab654ddb9f0896acd641769533",
     "beveled-glass.html": "100644:27d3ee79b07440094a77f64da09605f11645e5fe",
     "blackout-blinds.html": "100644:217c5bce69161669e13168217d33e94b3ee50118",
-    "blackout.html": "100644:86f5b0eb6f56992a7e43d4c911fa1ce429ce9c37",
+    "blackout.html": "100644:40eb81e9dce95cf00d842bf4a8ef0ca102bb234b",
     "blinds-calculator.html": "100644:9cdd5114d02742e55bb62c4afff3fd83b5a958ff",
     "blog-3d-moulding-led.html": "100644:c70ab051b02e2f985dadfab9000e4e64306f799d",
     "blog-apartment-renovation-dha-bahria-islamabad.html": "100644:0011367f4bbd66ae298bee848f95ca495c93c501",
@@ -1399,22 +1407,26 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "938bace926f3922ba0d79f4f7c035e1a260a65f7",
-    "docs/CHANGELOG.md": "51ab52071bc91abf929b9b015e6d588998a3ae1c",
-    "docs/HANDOVER.md": "d0700bdd5c5da4be08e12580974528258cbd121f",
-    "docs/PROGRESS.md": "96e5afd7b0bf7ade6309aacddd9db701d4d95b73",
-    "docs/PROJECT-STATUS.md": "91567bc4eaf2ca098372d17927eb586492cfc7cd",
-    "docs/RESUME-LEDGER.md": "2922d09237de9ef3b9fb0af2080c0350180ac260",
-    "docs/SEO-ADSENSE-TRACKER.md": "3989008d377514ab762d56ae8b2788a607e406a9"
+    "AGENTS.md": "67ca8402a5612b50fb075de2eed94429ac973e64",
+    "docs/CHANGELOG.md": "6b5a474c1565592d57074ad67dcd19d4d2eced12",
+    "docs/HANDOVER.md": "4d52e5200608db3a9f1791ee64bf5634c84d13eb",
+    "docs/PROGRESS.md": "5ad5635cff493ae81f978a0cbd77d2952dfd8944",
+    "docs/PROJECT-STATUS.md": "b930f79cdd4cacc390a9671be038c5069aa28d43",
+    "docs/RESUME-LEDGER.md": "7bda3accc902762ffcb10a80a401a9a816ae1254",
+    "docs/SEO-ADSENSE-TRACKER.md": "0bf9d66970c976db98e64a822bec86ec6caa6a4b"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "tests/wall-panel-product-regression.cjs"
+      "3d-ceiling-designs.html",
+      "artificial-grass.html",
+      "blackout.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "tests/wall-panel-product-regression.cjs": "Implement DOM mock removeAttribute and assert responsive source cleanup during finish selection."
+    "3d-ceiling-designs.html": "Correct first heading skip, preserve scoped style; static sequence checked.",
+    "artificial-grass.html": "Correct first heading skip, preserve scoped style; static sequence checked.",
+    "blackout.html": "Correct first heading skip, preserve scoped style; static sequence checked."
   }
 }

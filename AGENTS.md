@@ -34,15 +34,15 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-WALL-PANEL-ACCEPTANCE-02
+Batch: WF-HEADINGS-05
 
-Active task: CI-WALL-PANEL
+Active task: S03/S04
 
-Next action: Verify updated wall panel acceptance and production QA; fix actual remaining failures; resume heading audit.
+Next action: Continue remaining 146 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 24/178; fixes: 19
+Heading audit: 32/178; fixes: 22
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -70,3 +70,6 @@ WF-WALL-PANEL-ACCEPTANCE-01: synchronization, feeds and AdSense CI passed. All 1
 
 
 WF-WALL-PANEL-ACCEPTANCE-02: CI 53008930124 exposed missing removeAttribute in gallery test mock, not a browser defect. Mock corrected and responsive attribute cleanup asserted. Resume, feeds and AdSense passed. Fresh CI pending; heading coverage unchanged.
+
+
+WF-HEADINGS-05: reviewed 3d-ceiling-designs.html, 3d-wall-panel.html, artificial-grass.html, bamboo-charcoal-sheets.html, blackout.html, blinds-calculator.html, blog-3d-moulding-led.html, blog-apartment-renovation-dha-bahria-islamabad.html. Three first heading skips corrected. 32/178 checked, 22 fixes, 146 remaining. Rendered and length review pending.
