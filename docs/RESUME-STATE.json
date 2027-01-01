@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-18",
-  "base_commit": "3fecd7d76e2ef4a1988fad6b46b002f4bf40056c",
+  "batch_id": "WF-HEADINGS-19",
+  "base_commit": "15fbb074a221c188ccbb35d46cada2e8b1e92872",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 38 static heading pages; independently verify wall panel browser and production QA.",
+  "next_action": "Continue remaining 30 static heading pages; independently verify wall panel browser and production QA.",
   "evidence": "Eight sitemap pages reviewed; five pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 140,
+    "heading_checked": 148,
     "sitemap_pages": 178,
-    "heading_fixes": 70,
+    "heading_fixes": 75,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -152,7 +152,15 @@
     "turnkey-interior-works.html",
     "tv-lounge-interior.html",
     "tv-wall-panels.html",
-    "villa-interior.html"
+    "villa-interior.html",
+    "vinyl-flooring.html",
+    "vinyl-paper.html",
+    "voice-controlled-curtains.html",
+    "wall-blinds.html",
+    "wall-moulding.html",
+    "wall-murals.html",
+    "wall-panel-calculator.html",
+    "wall-panels.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -162,7 +170,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "140/178 static pages reviewed; 70 page fixes; 38 remaining",
+    "S03/S04": "148/178 static pages reviewed; 75 page fixes; 30 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -1493,13 +1501,13 @@
     "uploads/wallandfloor-7.png": "100644:3eb2edfb260a76ffa9b7d7143dda6c169877ee58",
     "vertical-blinds.html": "100644:d64ce5c82ccea9cbb20ecb1313eb81e602db0e7e",
     "villa-interior.html": "100644:24d96a211464e45182e113074802e1b75a490ca3",
-    "vinyl-flooring.html": "100644:74d4d92d93b2a715487fc5bb55e21adae5339299",
-    "vinyl-paper.html": "100644:e8c0d6dcb2071ec594e56cccf08cdfe5d7b6c63b",
-    "voice-controlled-curtains.html": "100644:08317d4438f0368535eac7feedf7bea366e8ad89",
+    "vinyl-flooring.html": "100644:9628dca34851e8f06212cf50ef850f2ca3aa2af1",
+    "vinyl-paper.html": "100644:7fd8b80d07b4e5d0307eb153e9d1dde92b34c1b1",
+    "voice-controlled-curtains.html": "100644:b8f1ff4ac5fcf17745bc6fbf2a15a2c518d39797",
     "wall-blinds.html": "100644:2550c390807f51186aec11cd755daab0c232485d",
     "wall-cushioning.html": "100644:55233fe200a6efde4ac17e81bb2c2ab163afe2de",
-    "wall-moulding.html": "100644:e6b720ec326b1a14317e202850000a8317e068c1",
-    "wall-murals.html": "100644:9fe68f2e0f207a04f10710582fd0b9f2a8565db5",
+    "wall-moulding.html": "100644:32e2707f9fa026aba544d4c96be9b12598c7b0f3",
+    "wall-murals.html": "100644:762ca7db7beb0bc919059e0b882eadd06a72521e",
     "wall-panel-calculator.html": "100644:c85bd9b87921c0249e21aed8f47fc5d605920dfe",
     "wall-panels.html": "100644:265e0c727e09e16522ed65fe75d08e6518173f6c",
     "wallpaper-calculator.html": "100644:b398bee0e11c340c2cf2b815455faa745bc022e5",
@@ -1515,30 +1523,30 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "9f90cfd76db8c47edfcce5d0d468f5f1a3c767a4",
-    "docs/CHANGELOG.md": "4506a630229669474fba321e174420fec3c23ce7",
-    "docs/HANDOVER.md": "cc0d4c58505c5231c04d49f048cd83dab836bcd1",
-    "docs/PROGRESS.md": "981b87e25b13a6c32b8cee0eb21d016103345835",
-    "docs/PROJECT-STATUS.md": "d0498031829212c8ebd8b745e7eeae3c53547c17",
-    "docs/RESUME-LEDGER.md": "fc790fd3887ec2f45c478c7031464d307fae07b4",
-    "docs/SEO-ADSENSE-TRACKER.md": "8bb50cab0c069f05b83937fdf66b13f3d2590570"
+    "AGENTS.md": "665f8e63a84abc8bde29d2077dfaaa17302731f1",
+    "docs/CHANGELOG.md": "78097d29453b1581e6cad0354e0b1af799f4eca1",
+    "docs/HANDOVER.md": "27824b495b85323282cedb32b1d2b3d3a838d67f",
+    "docs/PROGRESS.md": "a21f1c1d47736dfc9400f6f0259e347edfbc9127",
+    "docs/PROJECT-STATUS.md": "3e83401ddd9f1495761171fc50a6027f6cd460a2",
+    "docs/RESUME-LEDGER.md": "53b4e78204e5a33119adead85a6b62f3d6f69d04",
+    "docs/SEO-ADSENSE-TRACKER.md": "14b6f6e87659e0d9e1e1157dec9a1a2ca7a34c1d"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "skirting.html",
-      "smart-tracks.html",
-      "suede-paper.html",
-      "tv-lounge-interior.html",
-      "villa-interior.html"
+      "vinyl-flooring.html",
+      "vinyl-paper.html",
+      "voice-controlled-curtains.html",
+      "wall-moulding.html",
+      "wall-murals.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "skirting.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "smart-tracks.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "suede-paper.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "tv-lounge-interior.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "villa-interior.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "vinyl-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "vinyl-paper.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "voice-controlled-curtains.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "wall-moulding.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "wall-murals.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }
