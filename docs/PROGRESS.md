@@ -69,11 +69,11 @@ Remaining: audit remaining image attributes, meaningful ALT, compression, format
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEAD-LENGTH-02
+Batch: WF-HEAD-LENGTH-03
 
-Active task: Resolve remaining advisory heading length findings
+Active task: Resolve image dimension inventory
 
-Next action: Review remaining 11 long H1 and 7 long H2 candidates; verify source report and address image dimensions.
+Next action: Verify heading length source report; correct 45 historical image dimension findings using actual asset dimensions.
 
 State: READY
 
@@ -192,3 +192,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-HEAD-LENGTH-02: Ten additional blog H1 headings shortened; cumulative 15 of 26 historical long H1 candidates corrected. Fresh CI pending.
+
+
+2027-01-01 — WF-HEAD-LENGTH-03: Remaining 11 H1 and 7 H2 advisory candidates addressed across 13 pages; cumulative 26 H1 and 7 H2 targeted. Fresh source and CI validation pending.
