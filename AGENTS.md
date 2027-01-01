@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-03A
+Batch: WF-SEO-03C
 
-Active task: Validate sitemap canonical and indexing consistency
+Active task: Review internal links and canonical redirect targets
 
-Next action: Review canonical CI findings, correct exceptions and verify live redirects; then resume mobile performance.
+Next action: Correct verified internal link findings; verify live redirects and resume mobile performance.
 
 State: READY
 
@@ -207,3 +207,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-03A: Added canonical/sitemap/noindex CI gate. Live redirects and Google-selected canonical remain unverified.
+
+
+2027-01-01 — WF-SEO-03C: Canonical CI 53155605722 passed 178/178, zero issues. Added internal link diagnostics; live redirects pending.

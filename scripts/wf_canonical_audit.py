@@ -4,7 +4,7 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "https://www.wallnfloor.com"
@@ -29,6 +29,16 @@ class Head(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "head":
             self.inside = False
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.hrefs.append(href)
 
 def audit():
     urls = [e.text.strip() for e in ET.parse(ROOT / "sitemap.xml").getroot().findall("{*}url/{*}loc")]
@@ -55,10 +65,26 @@ def audit():
             issues.append([url, "canonical mismatch", h.canonicals])
         if h.noindex:
             issues.append([url, "noindex in sitemap"])
+    link_findings = []
+    for url in sorted(seen):
+        path = urlsplit(url).path
+        p = ROOT / (path.lstrip("/") or "index.html")
+        if not p.is_file():
+            continue
+        links = Links()
+        links.feed(p.read_text(encoding="utf-8"))
+        for href in sorted(set(links.hrefs)):
+            target = urlsplit(urljoin(url, href))
+            if target.hostname not in {"wallnfloor.com", "www.wallnfloor.com"}:
+                continue
+            if target.scheme != "https" or target.netloc != "www.wallnfloor.com" or target.path in {"/index.html", "/blog-wallpapers-islamabad.html"}:
+                link_findings.append([url, href, "nonpreferred internal URL"])
+            elif target.path.endswith(".html") and not (ROOT / target.path.lstrip("/")).is_file():
+                link_findings.append([url, href, "missing internal HTML target"])
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if not any(line.strip() == "Sitemap: " + HOST + "/sitemap.xml" for line in robots.splitlines()):
         issues.append(["robots.txt", "missing preferred sitemap declaration"])
-    return {"checked": len(urls), "issues": issues}
+    return {"checked": len(urls), "issues": issues, "internal_link_findings": link_findings}
 
 if __name__ == "__main__":
     result = audit()
