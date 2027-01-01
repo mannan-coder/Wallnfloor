@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-SEO-01C",
-  "base_commit": "88b32c6a3a0ef8683a53acca430c6dbfe6970e28",
-  "active_task": "Validate approved homepage global and local search metadata",
-  "next_action": "Verify fresh CI, retrieve detailed audit inventory and correct confirmed remaining page issues.",
-  "evidence": "Added Pakistan after Islamabad and Rawalpindi in four matching homepage description metadata occurrences as requested; description 151 characters, approved title unchanged. CI pending.",
+  "batch_id": "WF-SEO-01D",
+  "base_commit": "edb2fd69cf26fd9e71f3c3a0013fb9499f6a7e94",
+  "active_task": "Validate local contact metadata and remaining SEO inventory",
+  "next_action": "Retrieve production audit results and correct confirmed remaining page issues.",
+  "evidence": "Contact page description now includes Rawalpindi, Pakistan in three matching metadata occurrences (151 characters); homepage approved metadata preserved. Prior resume, AdSense, feeds and wall-panel CI passed; production QA running.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -902,7 +902,7 @@
     "compare-interior-quotes.html": "100644:e5eb8a6e9c7179d95bd80b5a3facfd046dc411bb",
     "complete-home-interior.html": "100644:0008befaffdda0f2a9d3ac8b4db51099f955aa9b",
     "composite-cladding.html": "100644:47f97b598b6014aca1dcbd1cfc05e74fede1ccea",
-    "contact-us.html": "100644:4358d87635403a0cbe5d55059d7bc26bb41e5c47",
+    "contact-us.html": "100644:ca16bfe69da26d3a19ac4c148dab22304e44d017",
     "contemporary-furniture.html": "100644:4962a382943ad0cf235e03b903be879d33fe2f06",
     "cookie-policy.html": "100644:876fa5988b3de044b210cc002f017f0c9fe6d631",
     "corner-moulding.html": "100644:a5352a41b6fbedb62d389926e83bacaf22fe75e4",
@@ -1553,22 +1553,22 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "2222bc87e5f9182a7c717bc03e84617447aef149",
-    "docs/PROJECT-STATUS.md": "2e34b69856863fd4d59f2498768e0ce0751ce500",
-    "docs/RESUME-LEDGER.md": "bf144d52a93e8fc4eb559f3bde3bf33307f1e3d1",
-    "docs/SEO-ADSENSE-TRACKER.md": "503728e897b8436e917dd22923c825497b900deb",
-    "docs/PROGRESS.md": "3f7296ab8b5fb8f511b8ffdd4fd9d76d390a727c",
-    "docs/HANDOVER.md": "7187c94005472006d892b1d7a6dbc76c50bdf6ec",
-    "docs/CHANGELOG.md": "70ecd6da204d4393bc893f7a66952b3d326cecc0"
+    "AGENTS.md": "7bb07e2b48deab9fee964932c436c7fc7b37417d",
+    "docs/PROJECT-STATUS.md": "690339f461263584d7c0f10af79e54ed391c6425",
+    "docs/RESUME-LEDGER.md": "5a5319890c344b4cb345d6545b08e54e74308173",
+    "docs/SEO-ADSENSE-TRACKER.md": "8ee54bf9b1236bcbc670798e80e032960fb65657",
+    "docs/PROGRESS.md": "8dca14a21e29b637552cb9b80546db8ecd900142",
+    "docs/HANDOVER.md": "383ecc487039a9c7670d9585b013c25d20387473",
+    "docs/CHANGELOG.md": "897171791f4326479581693afe4f3c39d7b4ecad"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "index.html"
+      "contact-us.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "index.html": "Description text only; title and layout unchanged."
+    "contact-us.html": "Contact description text only; title, layout and contact details unchanged."
   }
 }

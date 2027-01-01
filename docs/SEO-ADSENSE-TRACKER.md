@@ -153,11 +153,11 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-01C
+Batch: WF-SEO-01D
 
-Active task: Validate approved homepage global and local search metadata
+Active task: Validate local contact metadata and remaining SEO inventory
 
-Next action: Verify fresh CI, retrieve detailed audit inventory and correct confirmed remaining page issues.
+Next action: Retrieve production audit results and correct confirmed remaining page issues.
 
 State: READY
 
@@ -267,3 +267,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-01C: Added Pakistan after Islamabad and Rawalpindi in four matching homepage description metadata occurrences as requested; description 151 characters, approved title unchanged. CI pending.
+
+
+2027-01-01 — WF-SEO-01D: Contact page description now includes Rawalpindi, Pakistan in three matching metadata occurrences (151 characters); homepage approved metadata preserved. Prior resume, AdSense, feeds and wall-panel CI passed; production QA running.
