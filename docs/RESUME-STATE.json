@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-16",
-  "base_commit": "91499d6c24aa75771395313957af8ec1d707373c",
+  "batch_id": "WF-HEADINGS-17",
+  "base_commit": "024809fe4b724581d38b4288807a3b90f20fd734",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 54 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; seven pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "next_action": "Continue remaining 46 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; six pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 124,
+    "heading_checked": 132,
     "sitemap_pages": 178,
-    "heading_fixes": 59,
+    "heading_fixes": 65,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -136,7 +136,15 @@
     "outdoor-flooring.html",
     "panel-moulding.html",
     "premium-metallic.html",
-    "privacy-policy.html"
+    "privacy-policy.html",
+    "ps-solid-panel.html",
+    "pvc-ceiling-panels.html",
+    "pvc-flooring.html",
+    "remote-control-curtains.html",
+    "ripple-fold.html",
+    "room-measurement-guide.html",
+    "sheer.html",
+    "silk-texture.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -146,7 +154,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "124/178 static pages reviewed; 59 page fixes; 54 remaining",
+    "S03/S04": "132/178 static pages reviewed; 65 page fixes; 46 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -940,8 +948,8 @@
     "privacy-policy.html": "100644:14b31539af2b923dd67810812a36ab39c12c9602",
     "ps-solid-panel.html": "100644:8f46e331fb3fbda117ac9f8b53da9a1a1e84f3c7",
     "pu-panel.html": "100644:5519833e02965c2ca32d72e9ef301b340e6a7db0",
-    "pvc-ceiling-panels.html": "100644:fc4e0ea0536014b6da592fab561ba5cb34afe2c3",
-    "pvc-flooring.html": "100644:7abddd237ee6c48f02416bf7fd6550e1ac295ca5",
+    "pvc-ceiling-panels.html": "100644:9b279f8a2ecba37b1fa68652a75f74495845444b",
+    "pvc-flooring.html": "100644:e26e35a82979b3deb09479aad0a9237b0e62b890",
     "pvc-folding-doors.html": "100644:23594bcc3b6b791d34ed62c8b0998375cb888610",
     "pvc-panel.html": "100644:f76bbe0f57eeb1902f3cbc06474aafdf5656b319",
     "read/3d-ceiling-designs.markdown": "100644:72b16c970fa94eed7d46432aecd309d5cb2a1681",
@@ -1120,8 +1128,8 @@
     "read/wooden-wall-panels.markdown": "100644:0efdae63c8c32ecd54dfd82ab3735d5794643785",
     "read/wpc-panel.markdown": "100644:c1038215a36e817b464403a327221f639116e39c",
     "read/zebra-blinds.markdown": "100644:aa42d87f286a0980f5b8520354fbb5bed1525a7e",
-    "remote-control-curtains.html": "100644:592c97fb19eac9d7707ddbed8f6db327508b936f",
-    "ripple-fold.html": "100644:90c440e7f767d560914abd533a3700bcf7a11c11",
+    "remote-control-curtains.html": "100644:84191462f069df0bd76f9644ef117b0eec33c2f3",
+    "ripple-fold.html": "100644:216e00472feceec96cce8d80155803c3bbd5a085",
     "robots.txt": "100644:c26074d0f2cfd061fc9f6a520be6fabc6ee9667d",
     "roller-blinds.html": "100644:ecfc7d19cb8bc5ac0e894d286e30830f6dede26c",
     "roman.html": "100644:2b325dd04efd29f037051e8e456b1646db6776c7",
@@ -1365,8 +1373,8 @@
     "scripts/write_1500word_deep_articles.py": "100644:2565ae9b42aa99ec481731aec324973189edf446",
     "sensor-profile-lights.html": "100644:ea4c8f3e99666dfcbe5e5e33c7905b33687f5025",
     "server.py": "100644:ac9a82a4de07f6bfc20e892a91ce0cd640b567c8",
-    "sheer.html": "100644:c9da434f7a1a281f766442d76d671fb00b7467c9",
-    "silk-texture.html": "100644:d010f5577a7e3b5be964e6c53888f21242864c3e",
+    "sheer.html": "100644:6e58fd3bc1b24cf25a1e292c9b62ea60db0baf19",
+    "silk-texture.html": "100644:78ac9d42240b199af7be60d260e44adaae224aa3",
     "sitemap.xml": "100644:9b99e240f845c0934ef2874e21caff06bc69546e",
     "skirting.html": "100644:acdfd1935c7104c8788778186a3ac9a411f4cdaf",
     "smart-tracks.html": "100644:b253506645f9d4dd9d9e19e15cad45c22cc49d1c",
@@ -1499,34 +1507,32 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "c511d982275a017214c528898c285dbdbfdcb886",
-    "docs/CHANGELOG.md": "fceb059c1ef8cfd3cd2c6521cf79caf54a8f1492",
-    "docs/HANDOVER.md": "3682bfe2e6ae234d2e8cdd0a8cd0ce087b6efed2",
-    "docs/PROGRESS.md": "524f5eebd39b44104138cfe06a0815d1ac502e35",
-    "docs/PROJECT-STATUS.md": "550386c3d0fcecdaec80ba2ad1c3c007696f5705",
-    "docs/RESUME-LEDGER.md": "740f79107b51d618d346301f727d0619e7715587",
-    "docs/SEO-ADSENSE-TRACKER.md": "ca0a64f010e609dffbb96d6f3adcbafb56ddcbc6"
+    "AGENTS.md": "5c567c661b561f430d6ec816a7b885e8825938cc",
+    "docs/CHANGELOG.md": "18c2a5b6f247290fa19e3195977c03b4bab66aa2",
+    "docs/HANDOVER.md": "2b80a27eb7781329cee23168af48446821cf3633",
+    "docs/PROGRESS.md": "b7a7e4e83b41f742d81dcb3228cd2d26ce90c0d9",
+    "docs/PROJECT-STATUS.md": "73dcd3ef106d54a8844144588d1f6614a215fcfa",
+    "docs/RESUME-LEDGER.md": "b2ca06da6f47f3f1237ff97c7f470a27c78fa0dc",
+    "docs/SEO-ADSENSE-TRACKER.md": "7be3f48f4be64d7b084ddc5454199dc52434a79c"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "non-woven.html",
-      "office-flooring.html",
-      "office-interior.html",
-      "office-wallpapers.html",
-      "outdoor-flooring.html",
-      "panel-moulding.html",
-      "premium-metallic.html"
+      "pvc-ceiling-panels.html",
+      "pvc-flooring.html",
+      "remote-control-curtains.html",
+      "ripple-fold.html",
+      "sheer.html",
+      "silk-texture.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "non-woven.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "office-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "office-interior.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "office-wallpapers.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "outdoor-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "panel-moulding.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "premium-metallic.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "pvc-ceiling-panels.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "pvc-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "remote-control-curtains.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "ripple-fold.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "sheer.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "silk-texture.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }
