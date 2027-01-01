@@ -67,15 +67,15 @@ Remaining: audit remaining pages, meaningful ALT, compression, formats, heading 
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-15
+Batch: WF-HEADINGS-16
 
 Active task: S03/S04
 
-Next action: Continue remaining 62 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 54 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 116/178; fixes: 52
+Heading audit: 124/178; fixes: 59
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -136,3 +136,6 @@ WF-HEADINGS-14: reviewed herringbone-flooring.html, installation-services.html, 
 
 
 WF-HEADINGS-15: reviewed living-room-interior.html, marble-sheet.html, modern-concepts.html, modern-wall-frames.html, motorized-blinds.html, motorized-curtains.html, moulding-calculator.html, moulding.html. Four pages corrected. 116/178 checked, 52 page fixes, 62 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-16: reviewed non-woven.html, office-flooring.html, office-interior.html, office-wallpapers.html, outdoor-flooring.html, panel-moulding.html, premium-metallic.html, privacy-policy.html. Seven pages corrected. 124/178 checked, 59 page fixes, 54 remaining. Rendered and length review pending.

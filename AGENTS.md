@@ -34,15 +34,15 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-15
+Batch: WF-HEADINGS-16
 
 Active task: S03/S04
 
-Next action: Continue remaining 62 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 54 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 116/178; fixes: 52
+Heading audit: 124/178; fixes: 59
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -103,3 +103,6 @@ WF-HEADINGS-14: reviewed herringbone-flooring.html, installation-services.html, 
 
 
 WF-HEADINGS-15: reviewed living-room-interior.html, marble-sheet.html, modern-concepts.html, modern-wall-frames.html, motorized-blinds.html, motorized-curtains.html, moulding-calculator.html, moulding.html. Four pages corrected. 116/178 checked, 52 page fixes, 62 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-16: reviewed non-woven.html, office-flooring.html, office-interior.html, office-wallpapers.html, outdoor-flooring.html, panel-moulding.html, premium-metallic.html, privacy-policy.html. Seven pages corrected. 124/178 checked, 59 page fixes, 54 remaining. Rendered and length review pending.

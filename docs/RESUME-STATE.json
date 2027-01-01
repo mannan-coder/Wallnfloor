@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-15",
-  "base_commit": "569f7a932da378a0ce691031ab506340f02795f3",
+  "batch_id": "WF-HEADINGS-16",
+  "base_commit": "91499d6c24aa75771395313957af8ec1d707373c",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 62 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; four initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "next_action": "Continue remaining 54 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; seven pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 116,
+    "heading_checked": 124,
     "sitemap_pages": 178,
-    "heading_fixes": 52,
+    "heading_fixes": 59,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -128,7 +128,15 @@
     "motorized-blinds.html",
     "motorized-curtains.html",
     "moulding-calculator.html",
-    "moulding.html"
+    "moulding.html",
+    "non-woven.html",
+    "office-flooring.html",
+    "office-interior.html",
+    "office-wallpapers.html",
+    "outdoor-flooring.html",
+    "panel-moulding.html",
+    "premium-metallic.html",
+    "privacy-policy.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -138,7 +146,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "116/178 static pages reviewed; 52 page fixes; 62 remaining",
+    "S03/S04": "124/178 static pages reviewed; 59 page fixes; 54 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -904,17 +912,17 @@
     "motorized-curtains.html": "100644:64191058733409d1b7529377c365ffd475671e0d",
     "moulding-calculator.html": "100644:cf7a5e67a10362e1003c36be7dfa68d2389e4943",
     "moulding.html": "100644:e0de8204fa41208066874ae0b579e6569b4ab95d",
-    "non-woven.html": "100644:f076721c76ee44c5da119570c68d903e26398418",
+    "non-woven.html": "100644:b0afa232d15d7a04034b989612e95bf730558902",
     "office-blinds.html": "100644:3b760a4574258b6c51aed7a0caac516ebeabdf61",
-    "office-flooring.html": "100644:8d6d364baff840c2c458da086ea3b300d946d4ec",
-    "office-interior.html": "100644:2b0a1bd126f7d57864903bd563a5b3ed1ef2bb04",
-    "office-wallpapers.html": "100644:96813c34332298e5187285221ff210e2b7f205e4",
+    "office-flooring.html": "100644:81270faa53fadba126abcf44decea520e6dd5638",
+    "office-interior.html": "100644:f320c28a4c817a586955a71323d8f6ad4d82fe92",
+    "office-wallpapers.html": "100644:95ae876c260fbb3a5ed00a35565a9f04aee45521",
     "outdoor-blinds.html": "100644:861b69ba05d082800627edc35222ac54866c3440",
-    "outdoor-flooring.html": "100644:799bcdb3013bde40a5f1e146f75ba58c7968f0da",
-    "panel-moulding.html": "100644:868f68fe901549f4e5ef4034e28df741fb69c540",
+    "outdoor-flooring.html": "100644:67facf0bb40cdae91fef56050f98370ddc96dfb6",
+    "panel-moulding.html": "100644:691ce57a54e35f6c77296dd4dd75e6d935a061ad",
     "pinterest-4128b.html": "100644:3b0fc821fbefb0ffda5befbb72a8c6a5b4ca0e3f",
     "pleated.html": "100644:7954b2d537814b652094d5caaaa2b0b61e1a30f6",
-    "premium-metallic.html": "100644:4c1c787bd56f2e63dd5ce663d38411a4deb55b36",
+    "premium-metallic.html": "100644:ab318a2f8ea6494793061d35d1696ba9d9612b96",
     "preview-architectural-luxury-v5.html": "100644:b78d626c8b4d35db858739a5a78c15cb6f35242b",
     "preview-editorial-collections.html": "100644:26636db0e31aa7823bff05a8ae2828e09827a1ed",
     "preview-jost-diagonal-hero.html": "100644:0777bd4b700a1da6a7a1d5860ee2ad9b848221f4",
@@ -1491,28 +1499,34 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "fd8b4b96d1d0d3ebf46da1482f5722ea4a20b41c",
-    "docs/CHANGELOG.md": "66cc917e8cd2aa0cd0688c46a17cd5260332e7a7",
-    "docs/HANDOVER.md": "10cfedcb6aa8f1bc4751b3cc8e622882ebb46d10",
-    "docs/PROGRESS.md": "e72617889e41bd9aed7a84da683c89b92c9fde4a",
-    "docs/PROJECT-STATUS.md": "f0b0a5b62c2604c995e105a4e7a5482686441fbb",
-    "docs/RESUME-LEDGER.md": "b8c30bb6713c7e3a9cff961a04baa4ada68df3a4",
-    "docs/SEO-ADSENSE-TRACKER.md": "f196abde8e44e29a1ea6444c4148dacaeee516cc"
+    "AGENTS.md": "c511d982275a017214c528898c285dbdbfdcb886",
+    "docs/CHANGELOG.md": "fceb059c1ef8cfd3cd2c6521cf79caf54a8f1492",
+    "docs/HANDOVER.md": "3682bfe2e6ae234d2e8cdd0a8cd0ce087b6efed2",
+    "docs/PROGRESS.md": "524f5eebd39b44104138cfe06a0815d1ac502e35",
+    "docs/PROJECT-STATUS.md": "550386c3d0fcecdaec80ba2ad1c3c007696f5705",
+    "docs/RESUME-LEDGER.md": "740f79107b51d618d346301f727d0619e7715587",
+    "docs/SEO-ADSENSE-TRACKER.md": "ca0a64f010e609dffbb96d6f3adcbafb56ddcbc6"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "living-room-interior.html",
-      "modern-concepts.html",
-      "modern-wall-frames.html",
-      "motorized-blinds.html"
+      "non-woven.html",
+      "office-flooring.html",
+      "office-interior.html",
+      "office-wallpapers.html",
+      "outdoor-flooring.html",
+      "panel-moulding.html",
+      "premium-metallic.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "living-room-interior.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "modern-concepts.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "modern-wall-frames.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "motorized-blinds.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "non-woven.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "office-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "office-interior.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "office-wallpapers.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "outdoor-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "panel-moulding.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "premium-metallic.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }
