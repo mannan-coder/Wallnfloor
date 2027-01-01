@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-17",
-  "base_commit": "024809fe4b724581d38b4288807a3b90f20fd734",
+  "batch_id": "WF-HEADINGS-18",
+  "base_commit": "3fecd7d76e2ef4a1988fad6b46b002f4bf40056c",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 46 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; six pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "next_action": "Continue remaining 38 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; five pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 132,
+    "heading_checked": 140,
     "sitemap_pages": 178,
-    "heading_fixes": 65,
+    "heading_fixes": 70,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -144,7 +144,15 @@
     "ripple-fold.html",
     "room-measurement-guide.html",
     "sheer.html",
-    "silk-texture.html"
+    "silk-texture.html",
+    "skirting.html",
+    "smart-tracks.html",
+    "suede-paper.html",
+    "terms-conditions.html",
+    "turnkey-interior-works.html",
+    "tv-lounge-interior.html",
+    "tv-wall-panels.html",
+    "villa-interior.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -154,7 +162,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "132/178 static pages reviewed; 65 page fixes; 46 remaining",
+    "S03/S04": "140/178 static pages reviewed; 70 page fixes; 38 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -1376,11 +1384,11 @@
     "sheer.html": "100644:6e58fd3bc1b24cf25a1e292c9b62ea60db0baf19",
     "silk-texture.html": "100644:78ac9d42240b199af7be60d260e44adaae224aa3",
     "sitemap.xml": "100644:9b99e240f845c0934ef2874e21caff06bc69546e",
-    "skirting.html": "100644:acdfd1935c7104c8788778186a3ac9a411f4cdaf",
-    "smart-tracks.html": "100644:b253506645f9d4dd9d9e19e15cad45c22cc49d1c",
+    "skirting.html": "100644:a1d91b6d7d025aa72faac803e5e1d4b474f3a44d",
+    "smart-tracks.html": "100644:2b213bff560284f5eeeb33d3fc457070a0cf56dc",
     "spc-flooring.html": "100644:f48f1a6f91627c8eed3dd23b559173541a275dba",
     "ss-metallic-gold-strips.html": "100644:dfcf4a183f329a71865d6c024b403c2026f0127f",
-    "suede-paper.html": "100644:bdd55835dd3eabaa5ff4d1b9a930f2d381553c87",
+    "suede-paper.html": "100644:3bc34215384f32e28aa1da291823f9ac1f54e53e",
     "support.js": "100644:da1cdea49ea60e9bf5cb187657c6231ad7c34927",
     "terms-conditions.html": "100644:8deb3ab981d5b2a5c543d5a9d15d01b04fb73633",
     "tests/agent-tools.cjs": "100644:c5e4ff378890480b08254ebe41da623f5cfd332b",
@@ -1404,7 +1412,7 @@
     "tools/upgrade-product-detail.js": "100644:06dcc89f629fec8ce70e029d7a1f445917412c5c",
     "turnkey-interior-works.html": "100644:aebdc100a6111ae383210018c4b8a0d3e2b0b483",
     "turnkey-products.html": "100644:088794cab2152772f58995e0d942c4de9f7f44c1",
-    "tv-lounge-interior.html": "100644:9deebc0dc93f2b215027eaad16eb5a6d340674b2",
+    "tv-lounge-interior.html": "100644:10068421a31e0120dc6c3bfa5db849380c8a7877",
     "tv-wall-panels.html": "100644:53385903b901a129329753b8dba9939571a818a3",
     "uploads/Blinds.mp4": "100644:cc73d630e883550ba0e6c139824f5411af1de0a2",
     "uploads/Camera_move_towards_wall_202607080958.mp4": "100644:cc4f596b86bdcfd89709ceebbd808c9342ccd12b",
@@ -1484,7 +1492,7 @@
     "uploads/wallandfloor-6.png": "100644:bff9296f1269a4781b0d967a5a4d9f1bea7f9932",
     "uploads/wallandfloor-7.png": "100644:3eb2edfb260a76ffa9b7d7143dda6c169877ee58",
     "vertical-blinds.html": "100644:d64ce5c82ccea9cbb20ecb1313eb81e602db0e7e",
-    "villa-interior.html": "100644:2dfd6ad81a399663cab01156bbbd710867261e11",
+    "villa-interior.html": "100644:24d96a211464e45182e113074802e1b75a490ca3",
     "vinyl-flooring.html": "100644:74d4d92d93b2a715487fc5bb55e21adae5339299",
     "vinyl-paper.html": "100644:e8c0d6dcb2071ec594e56cccf08cdfe5d7b6c63b",
     "voice-controlled-curtains.html": "100644:08317d4438f0368535eac7feedf7bea366e8ad89",
@@ -1507,32 +1515,30 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "5c567c661b561f430d6ec816a7b885e8825938cc",
-    "docs/CHANGELOG.md": "18c2a5b6f247290fa19e3195977c03b4bab66aa2",
-    "docs/HANDOVER.md": "2b80a27eb7781329cee23168af48446821cf3633",
-    "docs/PROGRESS.md": "b7a7e4e83b41f742d81dcb3228cd2d26ce90c0d9",
-    "docs/PROJECT-STATUS.md": "73dcd3ef106d54a8844144588d1f6614a215fcfa",
-    "docs/RESUME-LEDGER.md": "b2ca06da6f47f3f1237ff97c7f470a27c78fa0dc",
-    "docs/SEO-ADSENSE-TRACKER.md": "7be3f48f4be64d7b084ddc5454199dc52434a79c"
+    "AGENTS.md": "9f90cfd76db8c47edfcce5d0d468f5f1a3c767a4",
+    "docs/CHANGELOG.md": "4506a630229669474fba321e174420fec3c23ce7",
+    "docs/HANDOVER.md": "cc0d4c58505c5231c04d49f048cd83dab836bcd1",
+    "docs/PROGRESS.md": "981b87e25b13a6c32b8cee0eb21d016103345835",
+    "docs/PROJECT-STATUS.md": "d0498031829212c8ebd8b745e7eeae3c53547c17",
+    "docs/RESUME-LEDGER.md": "fc790fd3887ec2f45c478c7031464d307fae07b4",
+    "docs/SEO-ADSENSE-TRACKER.md": "8bb50cab0c069f05b83937fdf66b13f3d2590570"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "pvc-ceiling-panels.html",
-      "pvc-flooring.html",
-      "remote-control-curtains.html",
-      "ripple-fold.html",
-      "sheer.html",
-      "silk-texture.html"
+      "skirting.html",
+      "smart-tracks.html",
+      "suede-paper.html",
+      "tv-lounge-interior.html",
+      "villa-interior.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "pvc-ceiling-panels.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "pvc-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "remote-control-curtains.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "ripple-fold.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "sheer.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "silk-texture.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "skirting.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "smart-tracks.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "suede-paper.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "tv-lounge-interior.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "villa-interior.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }

@@ -34,15 +34,15 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-17
+Batch: WF-HEADINGS-18
 
 Active task: S03/S04
 
-Next action: Continue remaining 46 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 38 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 132/178; fixes: 65
+Heading audit: 140/178; fixes: 70
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -109,3 +109,6 @@ WF-HEADINGS-16: reviewed non-woven.html, office-flooring.html, office-interior.h
 
 
 WF-HEADINGS-17: reviewed ps-solid-panel.html, pvc-ceiling-panels.html, pvc-flooring.html, remote-control-curtains.html, ripple-fold.html, room-measurement-guide.html, sheer.html, silk-texture.html. Six pages corrected. 132/178 checked, 65 page fixes, 46 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-18: reviewed skirting.html, smart-tracks.html, suede-paper.html, terms-conditions.html, turnkey-interior-works.html, tv-lounge-interior.html, tv-wall-panels.html, villa-interior.html. Five pages corrected. 140/178 checked, 70 page fixes, 38 remaining. Rendered and length review pending.
