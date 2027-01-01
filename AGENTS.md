@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02L
+Batch: WF-SEO-02M
 
-Active task: Execute inventory CI and review product metadata and heavy image findings
+Active task: Verify expanded heavy-image source references
 
-Next action: Read inventory workflow logs and artifact; correct verified metadata exceptions and optimize referenced heavy assets.
+Next action: Inspect expanded inventory CI output and mobile network diagnostics before changing image delivery.
 
 State: READY
 
@@ -201,3 +201,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02L: Added inventory CI reporting; runtime results and remediation pending.
+
+
+2027-01-01 — WF-SEO-02M: Inventory CI 53154712477 passed; expanded literal source scan added; runtime pending.

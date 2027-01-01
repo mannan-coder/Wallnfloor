@@ -90,6 +90,17 @@ def audit():
         name = p.relative_to(ROOT).as_posix()
         size = p.stat().st_size
         assets.append({"path": name, "bytes": size, "references": refs.get(name, 0), "page_count": len(referring_pages.get(name, ()))})
+    sources = {}
+    for p in ROOT.rglob("*"):
+        rel = p.relative_to(ROOT)
+        if any(part in {".git", "node_modules", "docs", "reports", "tools", "scripts", ".github"} for part in rel.parts):
+            continue
+        if p.is_file() and p.suffix.lower() in {".html", ".css", ".js", ".json", ".mjs"} and p.stat().st_size <= 10 * 1024 * 1024:
+            sources[rel.as_posix()] = p.read_text(encoding="utf-8", errors="replace")
+    for a in assets:
+        if a["bytes"] > 300 * 1024:
+            pattern = re.compile(r"(?<![\w.-])" + re.escape(Path(a["path"]).name) + r"(?![\w.-])", re.I)
+            a["literal_source_files"] = sorted(name for name, content in sources.items() if pattern.search(content))
     heavy = sorted((a for a in assets if a["bytes"] > 300 * 1024), key=lambda a: (-a["bytes"], a["path"]))
     missing_media = sorted(a for a in refs if a.startswith("assets/") and not (ROOT / a).is_file())
     webp = {p.with_suffix("").relative_to(ROOT).as_posix() for p in images if p.suffix.lower() == ".webp"}

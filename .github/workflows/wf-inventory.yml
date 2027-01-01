@@ -28,8 +28,8 @@ jobs:
                   print(p, d['characters'])
           print('Heavy assets with static references:')
           for a in r['media']['heavy_assets']:
-              if a['references']:
-                  print(a['path'], a['bytes'], a['page_count'])
+              if a['references'] or a.get('literal_source_files'):
+                  print(a['path'], a['bytes'], a['page_count'], a.get('literal_source_files', []))
           PY
       - uses: actions/upload-artifact@v4
         with:

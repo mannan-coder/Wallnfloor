@@ -68,11 +68,11 @@ Next: validate homepage metadata and performance; retrieve audit inventory.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02L
+Batch: WF-SEO-02M
 
-Active task: Execute inventory CI and review product metadata and heavy image findings
+Active task: Verify expanded heavy-image source references
 
-Next action: Read inventory workflow logs and artifact; correct verified metadata exceptions and optimize referenced heavy assets.
+Next action: Inspect expanded inventory CI output and mobile network diagnostics before changing image delivery.
 
 State: READY
 
@@ -233,3 +233,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02L: Added inventory CI reporting; runtime results and remediation pending.
+
+
+2027-01-01 — WF-SEO-02M: Inventory CI 53154712477 passed; expanded literal source scan added; runtime pending.
