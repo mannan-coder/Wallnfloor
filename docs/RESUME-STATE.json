@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-AUDIT-01A",
-  "base_commit": "f086f26e8c79941acd790e7c2acea01a06a6bcc6",
-  "active_task": "WF-AUDIT-01 remaining-error inventory validation",
-  "next_action": "Verify CI and retrieve detailed inventory; extend heading length and external link/readability review.",
-  "evidence": "Previous synchronization CI 4/4 passed. Existing SEO audit extended with advisory title/description lengths, image dimensions, missing/long ALT, heavy image references and legacy raster formats. Fresh CI and counts pending.",
+  "batch_id": "WF-AUDIT-01B",
+  "base_commit": "9e2259476ea9cb716d0ce9667554956c71b48c87",
+  "active_task": "WF-AUDIT-01 inventory execution and validation",
+  "next_action": "Retrieve CI audit artifact, review heading lengths and external URL candidates; validate readability and live link status.",
+  "evidence": "Added advisory H1/H2 length and external URL candidate inventory to existing SEO audit. Previous CI three workflows passed, production QA running at checkpoint. No live HTTP checks or readability results yet.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -1211,7 +1211,7 @@
     "scripts/batch02_promote_covers.py": "100644:f82108ee4d57b422eb1b395d35b8614da565c59b",
     "scripts/batch02_unique_heroes.py": "100644:e30d3bd8be15e3c6c94bcb95176c4b84d50a7603",
     "scripts/batch03_browser.py": "100644:cb9eb9626f6834b606dab76545ca46d925c1d647",
-    "scripts/batch03_seo.py": "100644:c90c222d73276bfa703254280d51cb95086d67fc",
+    "scripts/batch03_seo.py": "100644:daf279d6b41558d5d2f621eabfa092b44a970e21",
     "scripts/batch04-performance-notes.md": "100644:8c6e0dbf919515f9f50624a96c2c1e2982627e7b",
     "scripts/batch04_measure.py": "100644:cbe4346e603b2e84a8870ff6d28d1ae298617419",
     "scripts/batch04_media_qa.py": "100644:0ca83d2232ef1050eacb607718916bc7ab59cd0c",
@@ -1553,13 +1553,13 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "3c5cba0bbb074b40ef844695e64f239cf023ee22",
-    "docs/PROJECT-STATUS.md": "6a3a091724b0c3a95035897d014269c4fcd9f66a",
-    "docs/RESUME-LEDGER.md": "a561867326655140d6fb2b0a0bceaa1008fa8b9e",
-    "docs/SEO-ADSENSE-TRACKER.md": "3301a6b2c95f4e50ca396ae9e1c4be6430dfcef9",
-    "docs/PROGRESS.md": "5e735ca922f57c2d5ec82ffa5b177275a0d5fb5a",
-    "docs/HANDOVER.md": "e1f25b3a444fb89140a653378dbe97834809b153",
-    "docs/CHANGELOG.md": "4ae6f462bc7e0e9d6b3e0376de1636367e6258bc"
+    "AGENTS.md": "cb98569bcbc2ede0e89d3cadf9810e45dc85cd65",
+    "docs/PROJECT-STATUS.md": "3a0c0c65812fdc11e56fbbc3f5385f0d03c47f9a",
+    "docs/RESUME-LEDGER.md": "8c9c65560b329b666c0fad7e1e7500c961e8c2a2",
+    "docs/SEO-ADSENSE-TRACKER.md": "f1675d7669b71d6594ecb3254b29c74327fbf3d4",
+    "docs/PROGRESS.md": "d1693bf4dfe7a95a6091d0bd3a9ad5a25da2edce",
+    "docs/HANDOVER.md": "1d458898fbaa347c018915795557e8443345ce75",
+    "docs/CHANGELOG.md": "9783d32fcf9c21a74db38ea78ae44b498e2a5c19"
   },
   "last_changes": {
     "added": [],
@@ -1569,6 +1569,6 @@
     "deleted": []
   },
   "path_reviews": {
-    "scripts/batch03_seo.py": "Read-only advisory inventory extension; existing acceptance gates preserved; CI pending."
+    "scripts/batch03_seo.py": "Advisory source heading length and external URL candidate inventory; no network requests."
   }
 }

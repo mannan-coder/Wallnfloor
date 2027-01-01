@@ -7,7 +7,7 @@ Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read 
 Canonical resume checkpoint: `docs/RESUME-LEDGER.md` — WF-20261231-RESUME-01. Read before work; reconcile interrupted commits before starting next task. Canonical remaining queue and new/changed page intake: WF-20261231-QUEUE-01 in RESUME-LEDGER.md.
 Branch: improvements/faq-recovery-completion-20261226
 Last implementation: 4c3286ce650734d7dd3adfff7b04390e9d066155
-Next: validate WF-AUDIT-01A inventory and extend remaining checks.
+Next: execute and validate WF-AUDIT-01B inventory.
 
 ## Historical checkpoint (2026-12-31; superseded by RESUME-SYNC above)
 - Last website implementation: 4c3286ce650734d7dd3adfff7b04390e9d066155.
@@ -68,11 +68,11 @@ Next: validate WF-AUDIT-01A inventory and extend remaining checks.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-AUDIT-01A
+Batch: WF-AUDIT-01B
 
-Active task: WF-AUDIT-01 remaining-error inventory validation
+Active task: WF-AUDIT-01 inventory execution and validation
 
-Next action: Verify CI and retrieve detailed inventory; extend heading length and external link/readability review.
+Next action: Retrieve CI audit artifact, review heading lengths and external URL candidates; validate readability and live link status.
 
 State: READY
 
@@ -167,3 +167,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-AUDIT-01A: Previous synchronization CI 4/4 passed. Existing SEO audit extended with advisory title/description lengths, image dimensions, missing/long ALT, heavy image references and legacy raster formats. Fresh CI and counts pending.
+
+
+2027-01-01 — WF-AUDIT-01B: Added advisory H1/H2 length and external URL candidate inventory to existing SEO audit. Previous CI three workflows passed, production QA running at checkpoint. No live HTTP checks or readability results yet.

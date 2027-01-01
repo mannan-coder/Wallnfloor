@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-AUDIT-01A
+Batch: WF-AUDIT-01B
 
-Active task: WF-AUDIT-01 remaining-error inventory validation
+Active task: WF-AUDIT-01 inventory execution and validation
 
-Next action: Verify CI and retrieve detailed inventory; extend heading length and external link/readability review.
+Next action: Retrieve CI audit artifact, review heading lengths and external URL candidates; validate readability and live link status.
 
 State: READY
 
@@ -135,3 +135,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-AUDIT-01A: Previous synchronization CI 4/4 passed. Existing SEO audit extended with advisory title/description lengths, image dimensions, missing/long ALT, heavy image references and legacy raster formats. Fresh CI and counts pending.
+
+
+2027-01-01 — WF-AUDIT-01B: Added advisory H1/H2 length and external URL candidate inventory to existing SEO audit. Previous CI three workflows passed, production QA running at checkpoint. No live HTTP checks or readability results yet.

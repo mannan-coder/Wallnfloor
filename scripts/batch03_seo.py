@@ -351,6 +351,20 @@ def detailed_inventory(pages):
         for code,value,lo,hi in (("title_length",title(raw),45,60),("description_length",meta(raw,"description"),130,155)):
             if not lo <= len(value) <= hi:
                 add(p,code,{"length":len(value),"text":value})
+        for m in re.finditer(r"<(h[12])\b[^>]*>([\s\S]*?)</\1\s*>", re.sub(r"<(?:noscript|script|style)\b[^>]*>[\s\S]*?</(?:noscript|script|style)\s*>", "", raw, flags=re.I), re.I):
+            heading=plain(m[2])
+            if len(heading)>70:
+                add(p,"long_"+m[1].lower(),{"length":len(heading),"text":heading})
+        external=set()
+        for u in page.links:
+            try:
+                v=urlsplit(u)
+            except ValueError:
+                continue
+            if v.scheme in ("http","https") and v.hostname not in ("wallnfloor.com","www.wallnfloor.com"):
+                external.add(u)
+        if external:
+            add(p,"external_urls_for_review",sorted(external))
         for a in page.images:
             src=a.get("src","")
             if any(not re.fullmatch(r"[1-9][0-9]*",a.get(k) or "") for k in ("width","height")):
