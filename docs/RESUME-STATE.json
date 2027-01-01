@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-21",
-  "base_commit": "dba83849977e6e81ccc9d634ab6129cea10a6905",
+  "batch_id": "WF-HEADINGS-22",
+  "base_commit": "c1899e4d1e673d4ef545f25aaa61aea6a8b86d57",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 14 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; seven pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "next_action": "Continue remaining 6 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; five pages with heading skips corrected, including room budget H4 to H3. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 164,
+    "heading_checked": 172,
     "sitemap_pages": 178,
-    "heading_fixes": 86,
+    "heading_fixes": 91,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -176,7 +176,15 @@
     "beveled-glass.html",
     "artificial-hedge-tiles.html",
     "acrylic-mirror-tiles.html",
-    "artificial-planters.html"
+    "artificial-planters.html",
+    "contemporary-furniture.html",
+    "sensor-profile-lights.html",
+    "interior-ideas.html",
+    "idea-warm-modern-living-room.html",
+    "idea-minimalist-bedroom.html",
+    "idea-rental-home-office.html",
+    "idea-luxury-tv-lounge.html",
+    "idea-modern-dining-room.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -186,7 +194,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "164/178 static pages reviewed; 86 page fixes; 14 remaining",
+    "S03/S04": "172/178 static pages reviewed; 91 page fixes; 6 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -889,7 +897,7 @@
     "complete-home-interior.html": "100644:0008befaffdda0f2a9d3ac8b4db51099f955aa9b",
     "composite-cladding.html": "100644:47f97b598b6014aca1dcbd1cfc05e74fede1ccea",
     "contact-us.html": "100644:4358d87635403a0cbe5d55059d7bc26bb41e5c47",
-    "contemporary-furniture.html": "100644:12fa6f8c22e38bcebf472b6455b4a871b9adf2c1",
+    "contemporary-furniture.html": "100644:4962a382943ad0cf235e03b903be879d33fe2f06",
     "cookie-policy.html": "100644:876fa5988b3de044b210cc002f017f0c9fe6d631",
     "corner-moulding.html": "100644:a5352a41b6fbedb62d389926e83bacaf22fe75e4",
     "cove-lighting.html": "100644:9b38128748cfd6f274b1b49cedd58af1871037fc",
@@ -924,12 +932,12 @@
     "idea-executive-office.html": "100644:9baa022fb24175580c20cdfce3dc280fafed27b2",
     "idea-kids-bedroom.html": "100644:4fc12e13ff83346e91cdc02df4dfce83cc43c414",
     "idea-luxury-tv-lounge.html": "100644:55428360ab674e4a78f104baaddcdd4f6af6ca96",
-    "idea-minimalist-bedroom.html": "100644:6911b594f4a06eae0d3871aa54702edbbd56fad4",
+    "idea-minimalist-bedroom.html": "100644:b5e352c6c44923ede70587bd00a8d3ac2ad87804",
     "idea-modern-apartment.html": "100644:f87694b4150a81cffa9de236a4ceb627cbac7466",
     "idea-modern-dining-room.html": "100644:d118e06ad5e878ab87b31fcfc719a904ebf1beb2",
     "idea-premium-reception.html": "100644:822d9a95c660955709ed771f3e39f2261e203aa8",
-    "idea-rental-home-office.html": "100644:14081874017b638bf6c55f07370333143b495740",
-    "idea-warm-modern-living-room.html": "100644:8cc4d9ca2e90fdc60e21b2be2f9cb4f51a7e44df",
+    "idea-rental-home-office.html": "100644:58113f14f595091ba3ee10fe5431c44861d1ade8",
+    "idea-warm-modern-living-room.html": "100644:c3f17db385661e6655bea864d8b783c952662703",
     "image-sitemap.xml": "100644:b08df6e9bcb5338c15243253bdd5db7ef9eb06e2",
     "index.html": "100644:272dc23de60d2bb63cc978f63e165a1f21fe7f80",
     "installation-services.html": "100644:51f6d81cc67f55466949cca312e21af8541eff29",
@@ -1403,7 +1411,7 @@
     "scripts/upgrade_menu_and_drawer.py": "100644:62f779359274869db5d9847b0693a6f198050d1c",
     "scripts/verify_all.py": "100644:de493d0a6845842547fe491d7590f188e8b4e0c6",
     "scripts/write_1500word_deep_articles.py": "100644:2565ae9b42aa99ec481731aec324973189edf446",
-    "sensor-profile-lights.html": "100644:ea4c8f3e99666dfcbe5e5e33c7905b33687f5025",
+    "sensor-profile-lights.html": "100644:1ee12b71aedcb8edb451a17e3653f3739d4c726e",
     "server.py": "100644:ac9a82a4de07f6bfc20e892a91ce0cd640b567c8",
     "sheer.html": "100644:6e58fd3bc1b24cf25a1e292c9b62ea60db0baf19",
     "silk-texture.html": "100644:78ac9d42240b199af7be60d260e44adaae224aa3",
@@ -1539,34 +1547,30 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "9127e7c7209df2d38022014ca89e71f5837ffd75",
-    "docs/CHANGELOG.md": "abad23ccd96b77aba6eabe9d441bc964c67cc909",
-    "docs/HANDOVER.md": "b76b56ca1939b77fb190a3c967f05eb535fdb009",
-    "docs/PROGRESS.md": "702515677f5c3934bbbecc5ef09dd7f9dac259f0",
-    "docs/PROJECT-STATUS.md": "147b02ef9edc4f38a3647c68a2aee231432c7e76",
-    "docs/RESUME-LEDGER.md": "0448baa352331f3c6c148547d12b8ac296ecffde",
-    "docs/SEO-ADSENSE-TRACKER.md": "7f34098472048421572bba4f642ef8a04b17e0a7"
+    "AGENTS.md": "3049357ecfb89c0d2058fa3f49db9c6c58cc1c42",
+    "docs/CHANGELOG.md": "42ca201953449c6788f92322492fac3153bed934",
+    "docs/HANDOVER.md": "2678b04fd98bc8ad9c59d9510c67137254a4e32f",
+    "docs/PROGRESS.md": "0bdbb17bdff6ce14fc56bb85189f42a82d8049ce",
+    "docs/PROJECT-STATUS.md": "0419b5d8a210600f6f4cc6c62cdfbce66ed1827a",
+    "docs/RESUME-LEDGER.md": "a12ac19502715cc34958a46e9bb39abca2858504",
+    "docs/SEO-ADSENSE-TRACKER.md": "fd504d07d94bcf6171281f5543d19d13d91ffc8f"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "acrylic-mirror-tiles.html",
-      "artificial-hedge-tiles.html",
-      "artificial-planters.html",
-      "beveled-glass.html",
-      "pvc-folding-doors.html",
-      "ss-metallic-gold-strips.html",
-      "wall-cushioning.html"
+      "contemporary-furniture.html",
+      "idea-minimalist-bedroom.html",
+      "idea-rental-home-office.html",
+      "idea-warm-modern-living-room.html",
+      "sensor-profile-lights.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "wall-cushioning.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "pvc-folding-doors.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "ss-metallic-gold-strips.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "beveled-glass.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "artificial-hedge-tiles.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "acrylic-mirror-tiles.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "artificial-planters.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "contemporary-furniture.html": "Correct heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "sensor-profile-lights.html": "Correct heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "idea-warm-modern-living-room.html": "Correct heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "idea-minimalist-bedroom.html": "Correct heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "idea-rental-home-office.html": "Correct heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }

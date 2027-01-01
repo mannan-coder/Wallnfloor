@@ -1,15 +1,15 @@
 # Canonical resume ledger
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-21
+Batch: WF-HEADINGS-22
 
 Active task: S03/S04
 
-Next action: Continue remaining 14 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 6 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 164/178; fixes: 86
+Heading audit: 172/178; fixes: 91
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -330,3 +330,6 @@ WF-HEADINGS-20: reviewed wallpaper-calculator.html, wallpapers.html, waterproof-
 
 
 WF-HEADINGS-21: reviewed turnkey-products.html, wall-cushioning.html, pvc-folding-doors.html, ss-metallic-gold-strips.html, beveled-glass.html, artificial-hedge-tiles.html, acrylic-mirror-tiles.html, artificial-planters.html. Seven pages corrected. 164/178 checked, 86 page fixes, 14 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-22: reviewed contemporary-furniture.html, sensor-profile-lights.html, interior-ideas.html, idea-warm-modern-living-room.html, idea-minimalist-bedroom.html, idea-rental-home-office.html, idea-luxury-tv-lounge.html, idea-modern-dining-room.html. Five pages corrected. 172/178 checked, 91 page fixes, 6 remaining. Rendered and length review pending.
