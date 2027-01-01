@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02D
+Batch: WF-SEO-02E
 
-Active task: Resolve remaining description candidates and heavy asset inventory
+Active task: Review unreviewed product descriptions and heavy assets
 
-Next action: Retrieve fresh source report; prioritize unreviewed product descriptions and unique heavy assets.
+Next action: Review next product group and fresh audit; prioritize unique heavy assets.
 
 State: READY
 
@@ -177,3 +177,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02D: Six category/calculator descriptions improved to 149–155 characters; 18 matching metadata occurrences updated. Approved homepage unchanged. Prior resume, feeds and AdSense CI passed; fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02E: Reviewed 11 product descriptions; seven already suitable, four improved to 149–153 characters with 12 matching metadata occurrences. Fresh CI pending.

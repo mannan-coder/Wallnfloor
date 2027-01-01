@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-SEO-02D",
-  "base_commit": "a5eee10271bc2cbffb70f86a405c29f797738738",
-  "active_task": "Resolve remaining description candidates and heavy asset inventory",
-  "next_action": "Retrieve fresh source report; prioritize unreviewed product descriptions and unique heavy assets.",
-  "evidence": "Six category/calculator descriptions improved to 149–155 characters; 18 matching metadata occurrences updated. Approved homepage unchanged. Prior resume, feeds and AdSense CI passed; fresh CI pending.",
+  "batch_id": "WF-SEO-02E",
+  "base_commit": "ed515002966cf408684927e3f72d294c303ed4f4",
+  "active_task": "Review unreviewed product descriptions and heavy assets",
+  "next_action": "Review next product group and fresh audit; prioritize unique heavy assets.",
+  "evidence": "Reviewed 11 product descriptions; seven already suitable, four improved to 149–153 characters with 12 matching metadata occurrences. Fresh CI pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -994,9 +994,9 @@
     "privacy-policy.html": "100644:14b31539af2b923dd67810812a36ab39c12c9602",
     "ps-solid-panel.html": "100644:8f46e331fb3fbda117ac9f8b53da9a1a1e84f3c7",
     "pu-panel.html": "100644:5519833e02965c2ca32d72e9ef301b340e6a7db0",
-    "pvc-ceiling-panels.html": "100644:9b279f8a2ecba37b1fa68652a75f74495845444b",
-    "pvc-flooring.html": "100644:e26e35a82979b3deb09479aad0a9237b0e62b890",
-    "pvc-folding-doors.html": "100644:133cbc920a0a174b9b1b17401ffecce5bde9a964",
+    "pvc-ceiling-panels.html": "100644:15f443c8621d6c657fb44c5740a8a4d4062798dd",
+    "pvc-flooring.html": "100644:f7627e8529e8af928974cb7999f35b261defb156",
+    "pvc-folding-doors.html": "100644:f4620211ab2dddd407691b95576bc325d0e17a34",
     "pvc-panel.html": "100644:f76bbe0f57eeb1902f3cbc06474aafdf5656b319",
     "read/3d-ceiling-designs.markdown": "100644:72b16c970fa94eed7d46432aecd309d5cb2a1681",
     "read/3d-wall-panel.markdown": "100644:20fc29cf91813978f3ecbe89ebf8b0ae97cc60b6",
@@ -1422,7 +1422,7 @@
     "sheer.html": "100644:6e58fd3bc1b24cf25a1e292c9b62ea60db0baf19",
     "silk-texture.html": "100644:78ac9d42240b199af7be60d260e44adaae224aa3",
     "sitemap.xml": "100644:9b99e240f845c0934ef2874e21caff06bc69546e",
-    "skirting.html": "100644:a1d91b6d7d025aa72faac803e5e1d4b474f3a44d",
+    "skirting.html": "100644:b0fb0327516d53b835adbc8dddf021c939a395da",
     "smart-tracks.html": "100644:2b213bff560284f5eeeb33d3fc457070a0cf56dc",
     "spc-flooring.html": "100644:f48f1a6f91627c8eed3dd23b559173541a275dba",
     "ss-metallic-gold-strips.html": "100644:2e807ee38f13dc2f6d2dcbb8b5482620ef9e39db",
@@ -1553,32 +1553,28 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "e85dc0d714a7cdadc197ffd94e8f35d99fe31940",
-    "docs/PROJECT-STATUS.md": "e5bd6b4a9c7e850e82d8c1f33ee17a918a4628c3",
-    "docs/RESUME-LEDGER.md": "e98a5ec3f3cee05516805657502fd4cc3bff53ac",
-    "docs/SEO-ADSENSE-TRACKER.md": "671bfbe023627c7fcb5b4924ee93c186dbfd68be",
-    "docs/PROGRESS.md": "352a15bb0cf79db7fc49ee61e119c4bc4b79e62e",
-    "docs/HANDOVER.md": "ac90828667a6f7cf37a94022b885041d77041670",
-    "docs/CHANGELOG.md": "08082fe88862fda7e67350d43206c6e1d98682ca"
+    "AGENTS.md": "ffcac2ad5552f1a2b9c300c4e869f30c540bee0d",
+    "docs/PROJECT-STATUS.md": "4688fc7bf2cdf8dd452192dd34bb2c4a5d17c8a5",
+    "docs/RESUME-LEDGER.md": "40b9e83f9dec7842c630c2b8a528b2737d6d8420",
+    "docs/SEO-ADSENSE-TRACKER.md": "a46d4d93ca3e8353cac10db6f5c6f08d3af729df",
+    "docs/PROGRESS.md": "d727dcbe4219b0e9b1d1f3a58676b8baaa770fa1",
+    "docs/HANDOVER.md": "c4a0c4fa7f1c66001cacb42200e3ab5498a68e1e",
+    "docs/CHANGELOG.md": "542652275a5a164cf1cecc7c97509815f78adc14"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "ceiling-calculator.html",
-      "curtains-calculator.html",
-      "false-ceiling.html",
-      "flooring.html",
-      "landscaping.html",
-      "wall-panels.html"
+      "pvc-ceiling-panels.html",
+      "pvc-flooring.html",
+      "pvc-folding-doors.html",
+      "skirting.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "ceiling-calculator.html": "Three matching description values updated; title and page content preserved.",
-    "curtains-calculator.html": "Three matching description values updated; title and page content preserved.",
-    "false-ceiling.html": "Three matching description values updated; title and page content preserved.",
-    "flooring.html": "Three matching description values updated; title and page content preserved.",
-    "landscaping.html": "Three matching description values updated; title and page content preserved.",
-    "wall-panels.html": "Three matching description values updated; title and page content preserved."
+    "pvc-ceiling-panels.html": "Three matching description values updated; title and page content preserved.",
+    "pvc-flooring.html": "Three matching description values updated; title and page content preserved.",
+    "pvc-folding-doors.html": "Three matching description values updated; title and page content preserved.",
+    "skirting.html": "Three matching description values updated; title and page content preserved."
   }
 }
