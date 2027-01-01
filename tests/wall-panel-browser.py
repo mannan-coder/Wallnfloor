@@ -54,7 +54,7 @@ with sync_playwright() as p:
                     assert stage.get_attribute("src") == f"assets/{slug}-sample-collection.webp"
                     planner = page.locator("#wf-inline-quantity, .wf-sheet-planner, .wf-final-planner")
                     assert planner.count() == 0, "Unexpected inline calculator"
-                    planning = page.locator("#wf-detail-planning")
+                    planning = page.locator('section[aria-labelledby="wf-detail-planning"]')
                     assert planning.is_visible(), "Quantity guidance not visible"
                     assert len(planning.inner_text().strip()) > 100, "Quantity guidance missing"
                     assert page.locator('a[href="interior-cost-calculator.html"]').count() > 0, "Separate estimate link missing"

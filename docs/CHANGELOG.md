@@ -67,15 +67,15 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-22
+Batch: WF-HEADINGS-23
 
-Active task: S03/S04
+Active task: S03/S04 static audit completed; rendered SEO and wall-panel QA pending
 
-Next action: Continue remaining 6 static heading pages; independently verify wall panel browser and production QA.
+Next action: Verify wall-panel browser CI, desktop/mobile heading styling and heading lengths; then comprehensive technical SEO QA.
 
 State: READY
 
-Heading audit: 172/178; fixes: 91
+Heading audit: 178/178; fixes: 91
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -157,3 +157,6 @@ WF-HEADINGS-21: reviewed turnkey-products.html, wall-cushioning.html, pvc-foldin
 
 
 WF-HEADINGS-22: reviewed contemporary-furniture.html, sensor-profile-lights.html, interior-ideas.html, idea-warm-modern-living-room.html, idea-minimalist-bedroom.html, idea-rental-home-office.html, idea-luxury-tv-lounge.html, idea-modern-dining-room.html. Five pages corrected. 172/178 checked, 91 page fixes, 6 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive-office.html, idea-modern-apartment.html, idea-premium-reception.html, zain-ashraf.html, editorial-policy.html. One H1 per page, heading levels and H2 uniqueness passed; zero HTML fixes. Static heading audit 178/178 completed, 91 pages corrected historically. Sitemap denominator includes / as index.html. Browser-rendered and heading-length QA remain pending. CI-WALL-PANEL-03: browser run 53142089248 failed quantity guidance assertion on 12 products across two viewports because test checked H2 alone; changed assertion to examine enclosing labelled section, preserving other acceptance gates. Fresh CI pending; product acceptance not declared complete.

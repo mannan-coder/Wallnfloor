@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-22",
-  "base_commit": "c1899e4d1e673d4ef545f25aaa61aea6a8b86d57",
-  "active_task": "S03/S04",
-  "next_action": "Continue remaining 6 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; five pages with heading skips corrected, including room budget H4 to H3. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "batch_id": "WF-HEADINGS-23",
+  "base_commit": "80b999a4f7fea6fe851dd5132c337990db258eac",
+  "active_task": "S03/S04 static audit completed; rendered SEO and wall-panel QA pending",
+  "next_action": "Verify wall-panel browser CI, desktop/mobile heading styling and heading lengths; then comprehensive technical SEO QA.",
+  "evidence": "Final six sitemap pages inspected at 80b999a4: one H1 per page, no heading-level jumps or duplicate H2; 178 URLs include homepage / mapped to index.html. No HTML corrections necessary. Prior CI 53142089248 failed quantity guidance test because it selected heading-only H2, rather than labelled section; selector corrected. Fresh CI and visual QA pending.",
   "progress": {
-    "heading_checked": 172,
+    "heading_checked": 178,
     "sitemap_pages": 178,
     "heading_fixes": 91,
     "image_fixes_reported": 312
@@ -184,7 +184,13 @@
     "idea-minimalist-bedroom.html",
     "idea-rental-home-office.html",
     "idea-luxury-tv-lounge.html",
-    "idea-modern-dining-room.html"
+    "idea-modern-dining-room.html",
+    "idea-kids-bedroom.html",
+    "idea-executive-office.html",
+    "idea-modern-apartment.html",
+    "idea-premium-reception.html",
+    "zain-ashraf.html",
+    "editorial-policy.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -194,7 +200,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "172/178 static pages reviewed; 91 page fixes; 6 remaining",
+    "S03/S04": "178/178 static sitemap pages reviewed; 91 pages corrected; visual and heading length QA pending",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -202,8 +208,8 @@
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "AdSense and feeds passed after RSS ordering; production QA pending",
-    "CI-WALL-PANEL": "DOM test mock corrected; fresh CI pending"
+    "CI-SEO-01": "AdSense and content feeds passed on prior HEAD; production QA requires fresh CI verification",
+    "CI-WALL-PANEL": "Quantity guidance browser assertion now targets enclosing labelled section; fresh CI pending, full acceptance not yet closed"
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1433,7 +1439,7 @@
     "tests/measurement.cjs": "100644:142279550bc8a1de03d3c78c1135a4f3d47abcf5",
     "tests/resume_generator_integration.py": "100644:f5db1b1e4df4ca25683124bead512d83672267b9",
     "tests/test_resume_validator.py": "100644:442986d938a3c83c60e0bb358f9a0d3b31210bf5",
-    "tests/wall-panel-browser.py": "100644:156c554116c441c4e74794976992fac72b6b013b",
+    "tests/wall-panel-browser.py": "100644:5124800e33a63db03a23338f75462cbcaa7dd10f",
     "tests/wall-panel-product-regression.cjs": "100644:a5fe150afd1bfc1de5bac2d8585c35ded4ea370a",
     "tools/count_page_requests.py": "100644:d6afc0322b4bb54ad99628d8f80c0bd14697520c",
     "tools/gtm_review.py": "100644:bd8ec176f013d2be6b1b78dd3642e5e078dd7e78",
@@ -1547,30 +1553,22 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "3049357ecfb89c0d2058fa3f49db9c6c58cc1c42",
-    "docs/CHANGELOG.md": "42ca201953449c6788f92322492fac3153bed934",
-    "docs/HANDOVER.md": "2678b04fd98bc8ad9c59d9510c67137254a4e32f",
-    "docs/PROGRESS.md": "0bdbb17bdff6ce14fc56bb85189f42a82d8049ce",
-    "docs/PROJECT-STATUS.md": "0419b5d8a210600f6f4cc6c62cdfbce66ed1827a",
-    "docs/RESUME-LEDGER.md": "a12ac19502715cc34958a46e9bb39abca2858504",
-    "docs/SEO-ADSENSE-TRACKER.md": "fd504d07d94bcf6171281f5543d19d13d91ffc8f"
+    "AGENTS.md": "07a400ccd69127c831ec5e9b0d5a777c6abcb9e0",
+    "docs/PROJECT-STATUS.md": "3b316ee7b77e9595dcf899e0c3ad86da658d19f6",
+    "docs/RESUME-LEDGER.md": "dd76681fba977adc801ca5fc475b92de1ea79b54",
+    "docs/SEO-ADSENSE-TRACKER.md": "b025ff8e16d9114a4be6bdd8a0073343169fb7a9",
+    "docs/PROGRESS.md": "29c9d24e794ae7806fa824290788304dd87a863d",
+    "docs/HANDOVER.md": "03be74749e451a62744d33b6af695da90f10e5f1",
+    "docs/CHANGELOG.md": "7a2fc97644a3468e6da36ca9ab1c62f5ed98eec3"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "contemporary-furniture.html",
-      "idea-minimalist-bedroom.html",
-      "idea-rental-home-office.html",
-      "idea-warm-modern-living-room.html",
-      "sensor-profile-lights.html"
+      "tests/wall-panel-browser.py"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "contemporary-furniture.html": "Correct heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "sensor-profile-lights.html": "Correct heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "idea-warm-modern-living-room.html": "Correct heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "idea-minimalist-bedroom.html": "Correct heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "idea-rental-home-office.html": "Correct heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "tests/wall-panel-browser.py": "CI run 53142089248 failed for 12 products x 2 viewport sizes: assertion checked only H2 with #wf-detail-planning. Updated locator to its enclosing section[aria-labelledby] without removing quantity guidance, gallery or estimate checks. Fresh CI pending."
   }
 }
