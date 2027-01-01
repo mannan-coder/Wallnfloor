@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-11",
-  "base_commit": "9fc36358a3f673bb324742df3fefd3c3a25c6e63",
+  "batch_id": "WF-HEADINGS-12",
+  "base_commit": "a8fb85f8a7233c63d98d53154c4a52b08448bcdb",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 94 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; four pages with first H1-to-H3 skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "next_action": "Continue remaining 86 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; three pages with first H1-to-H3 skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 84,
+    "heading_checked": 92,
     "sitemap_pages": 178,
-    "heading_fixes": 32,
+    "heading_fixes": 35,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -96,7 +96,15 @@
     "cove-lighting.html",
     "curtains-calculator.html",
     "customized-pictures.html",
-    "decorative-trims.html"
+    "decorative-trims.html",
+    "disclaimer.html",
+    "fabric-wallpaper.html",
+    "false-ceiling.html",
+    "faq.html",
+    "flooring-calculator.html",
+    "flooring.html",
+    "floral-wallpapers.html",
+    "fluted-wall-panels.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -106,7 +114,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "84/178 static pages reviewed; 32 page fixes; 94 remaining",
+    "S03/S04": "92/178 static pages reviewed; 35 page fixes; 86 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -818,8 +826,8 @@
     "decorative-trims.html": "100644:1a31cd2f01f199901b8d2298abcedaaa942a9f40",
     "disclaimer.html": "100644:233bb97a63db6063018332034cf2a6b29ba56592",
     "editorial-policy.html": "100644:465d88c3e662d0dc027ecb592407c6b6bf7451b4",
-    "fabric-wallpaper.html": "100644:cb6498486a6cd64cb9b64a51adc6d53c5616152c",
-    "false-ceiling.html": "100644:7c35e76f923d6e9901bd747cdeedcc1083e1d69f",
+    "fabric-wallpaper.html": "100644:56f474c77c82b52a504699ce8c71097c31d52cfd",
+    "false-ceiling.html": "100644:23e487a81e719cb99d6d12bb57e3433c4cc11aa3",
     "faq.html": "100644:045e8930ae1151961183b253fea63e98c482b890",
     "favicon-16.png": "100644:fcf946115f8753a59217e07d1202ddf7ed7a97ca",
     "favicon-32.png": "100644:93f0ba1ba13146cb8bc9af9484d61dc82ef0332f",
@@ -827,7 +835,7 @@
     "fix_encoding.py": "100644:cedd7143ceaaf8e5c96b3f73ee72ea1feca7d79d",
     "flooring-calculator.html": "100644:484511417138034770dc91f7ed87eeb6b632fa8f",
     "flooring.html": "100644:1f591ce6809de8b46764e1a51f16a5064472cb9e",
-    "floral-wallpapers.html": "100644:2d774e5a79dcaae1707d0fc6964b1cf071022be3",
+    "floral-wallpapers.html": "100644:f9b59cf9fb4220f701f568aa5ec9a91b4b8dc79b",
     "fluted-wall-panels.html": "100644:18fbc42bfa873a1beba06b608d5da438e7e4daa4",
     "full-renovation.html": "100644:0490f5500ddf9d4e34df5c6fd8d58b9df79b1205",
     "gallery.html": "100644:ebc07743a9aadf6055b626086a445b02eefdecf8",
@@ -1459,28 +1467,26 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "f3352bd9921d377d2ba9dadfd5afe9132cfdf1cb",
-    "docs/CHANGELOG.md": "05ea887f5907994617ea6bda46982d31f687e18c",
-    "docs/HANDOVER.md": "9361338c27cbd675fb3664e97bd8c76808433e51",
-    "docs/PROGRESS.md": "355a3957df88b81c82d2f3f9db6b587894d21bfd",
-    "docs/PROJECT-STATUS.md": "7b756842af878a585149a79b5d22437d7022fd4a",
-    "docs/RESUME-LEDGER.md": "a66c0468a7dbe4902c69dfdf418df885cdafb730",
-    "docs/SEO-ADSENSE-TRACKER.md": "606e6d5f379e865b62515ffd9c0863e98e0a50bb"
+    "AGENTS.md": "13972f45e3768c49f51b2e23e74c2b6ed8fb4ae4",
+    "docs/CHANGELOG.md": "fea47083fcf638006d7b3285c15b388897b2f472",
+    "docs/HANDOVER.md": "14a16c2155757791877bfec9d40b4e724ce4d9f8",
+    "docs/PROGRESS.md": "9f1eac88ed6716d290b5942bb70d5d5e2feb6ac8",
+    "docs/PROJECT-STATUS.md": "098d1509c120fdec61e40a46e2e4d8503aa0f5f7",
+    "docs/RESUME-LEDGER.md": "990ffac9eb094df03ccce875c07798abe74c6f83",
+    "docs/SEO-ADSENSE-TRACKER.md": "91caf1632c093a1401304551824c711edbc839d4"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "corner-moulding.html",
-      "cove-lighting.html",
-      "customized-pictures.html",
-      "decorative-trims.html"
+      "fabric-wallpaper.html",
+      "false-ceiling.html",
+      "floral-wallpapers.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "corner-moulding.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "cove-lighting.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "customized-pictures.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "decorative-trims.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "fabric-wallpaper.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "false-ceiling.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "floral-wallpapers.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }

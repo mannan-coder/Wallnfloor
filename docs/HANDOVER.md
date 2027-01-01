@@ -66,15 +66,15 @@ Next: S03/S04 remaining 154 pages, then technical links/readability/MIME; I02 pa
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-11
+Batch: WF-HEADINGS-12
 
 Active task: S03/S04
 
-Next action: Continue remaining 94 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 86 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 84/178; fixes: 32
+Heading audit: 92/178; fixes: 35
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -123,3 +123,6 @@ WF-HEADINGS-10: reviewed ceiling-borders.html, ceiling-calculator.html, ceiling-
 
 
 WF-HEADINGS-11: reviewed composite-cladding.html, contact-us.html, cookie-policy.html, corner-moulding.html, cove-lighting.html, curtains-calculator.html, customized-pictures.html, decorative-trims.html. Four pages corrected. 84/178 checked, 32 page fixes, 94 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-12: reviewed disclaimer.html, fabric-wallpaper.html, false-ceiling.html, faq.html, flooring-calculator.html, flooring.html, floral-wallpapers.html, fluted-wall-panels.html. Three pages corrected. 92/178 checked, 35 page fixes, 86 remaining. Rendered and length review pending.

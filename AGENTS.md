@@ -34,15 +34,15 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-11
+Batch: WF-HEADINGS-12
 
 Active task: S03/S04
 
-Next action: Continue remaining 94 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 86 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 84/178; fixes: 32
+Heading audit: 92/178; fixes: 35
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -91,3 +91,6 @@ WF-HEADINGS-10: reviewed ceiling-borders.html, ceiling-calculator.html, ceiling-
 
 
 WF-HEADINGS-11: reviewed composite-cladding.html, contact-us.html, cookie-policy.html, corner-moulding.html, cove-lighting.html, curtains-calculator.html, customized-pictures.html, decorative-trims.html. Four pages corrected. 84/178 checked, 32 page fixes, 94 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-12: reviewed disclaimer.html, fabric-wallpaper.html, false-ceiling.html, faq.html, flooring-calculator.html, flooring.html, floral-wallpapers.html, fluted-wall-panels.html. Three pages corrected. 92/178 checked, 35 page fixes, 86 remaining. Rendered and length review pending.
