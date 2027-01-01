@@ -1,15 +1,15 @@
 # Canonical resume ledger
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-10
+Batch: WF-HEADINGS-11
 
 Active task: S03/S04
 
-Next action: Continue remaining 102 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 94 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 76/178; fixes: 28
+Heading audit: 84/178; fixes: 32
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -297,3 +297,6 @@ WF-HEADINGS-09: reviewed blog-wallpapers-buying-guide-islamabad.html, blog-water
 
 
 WF-HEADINGS-10: reviewed ceiling-borders.html, ceiling-calculator.html, ceiling-moulding.html, ceiling-panels.html, ceiling.html, charcoal-panels.html, classic-wall-frames.html, compare-interior-quotes.html. Three pages corrected (four heading elements). 76/178 checked, 28 page fixes, 102 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-11: reviewed composite-cladding.html, contact-us.html, cookie-policy.html, corner-moulding.html, cove-lighting.html, curtains-calculator.html, customized-pictures.html, decorative-trims.html. Four pages corrected. 84/178 checked, 32 page fixes, 94 remaining. Rendered and length review pending.
