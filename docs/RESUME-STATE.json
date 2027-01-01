@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-12",
-  "base_commit": "a8fb85f8a7233c63d98d53154c4a52b08448bcdb",
+  "batch_id": "WF-HEADINGS-13",
+  "base_commit": "f06aa394df8306a0017c1a2efd9f91db079041fd",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 86 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; three pages with first H1-to-H3 skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "next_action": "Continue remaining 78 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; six pages with first H1-to-H3 skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 92,
+    "heading_checked": 100,
     "sitemap_pages": 178,
-    "heading_fixes": 35,
+    "heading_fixes": 41,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -104,7 +104,15 @@
     "flooring-calculator.html",
     "flooring.html",
     "floral-wallpapers.html",
-    "fluted-wall-panels.html"
+    "fluted-wall-panels.html",
+    "full-renovation.html",
+    "gallery.html",
+    "geometric-wallpapers.html",
+    "gold-accent-trims.html",
+    "grass-cloth-jute.html",
+    "guide-standards.html",
+    "gym-rubber-flooring.html",
+    "gypsum-ceiling.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -114,7 +122,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "92/178 static pages reviewed; 35 page fixes; 86 remaining",
+    "S03/S04": "100/178 static pages reviewed; 41 page fixes; 78 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -837,16 +845,16 @@
     "flooring.html": "100644:1f591ce6809de8b46764e1a51f16a5064472cb9e",
     "floral-wallpapers.html": "100644:f9b59cf9fb4220f701f568aa5ec9a91b4b8dc79b",
     "fluted-wall-panels.html": "100644:18fbc42bfa873a1beba06b608d5da438e7e4daa4",
-    "full-renovation.html": "100644:0490f5500ddf9d4e34df5c6fd8d58b9df79b1205",
+    "full-renovation.html": "100644:cb5697eb0765d3cb1b9ca6324342ef3f58188cb2",
     "gallery.html": "100644:ebc07743a9aadf6055b626086a445b02eefdecf8",
-    "geometric-wallpapers.html": "100644:3517d8d50d7b33880e2a59c45af7c7580ae04c19",
-    "gold-accent-trims.html": "100644:c5fb0ab3c37c0d561cf0d557d40b17d0ffdb3319",
+    "geometric-wallpapers.html": "100644:64def036edac69fb9a1c4c6b6dbab078d7f08cbe",
+    "gold-accent-trims.html": "100644:94bdfd6690bc7c6880a6b77753b7b7e248bc3fe5",
     "google0dedb0d477b3384b.html": "100644:a7e831f300f5dc3f057941b5b1dbfc4d4f5aa0cb",
-    "grass-cloth-jute.html": "100644:abd918576c5fe222c5690fc6813139140533b576",
+    "grass-cloth-jute.html": "100644:704d9f3bc41cd5c84dde349f3b529ddfbfbd0720",
     "gtm-config.js": "100644:696be80f96d88a1a9e928d1a086c64d3425bbd07",
     "guide-standards.html": "100644:7f0e103e208621745d0ba18fef0ef5ea520ebec3",
-    "gym-rubber-flooring.html": "100644:cb2c37500725e79fe700ee912efc1d8ffe2f76e3",
-    "gypsum-ceiling.html": "100644:247b12f4bbd84c51f1811057e20d23df44168e36",
+    "gym-rubber-flooring.html": "100644:ee9f6fcc9a1120f14bfde3caa263c5be8c6cd06f",
+    "gypsum-ceiling.html": "100644:528895766fcec278991081837bc6401d030e1751",
     "herringbone-flooring.html": "100644:3c6251d18d8e0c26090d5d67cb8a6316b4833031",
     "hotel-curtains.html": "100644:fe358f06e83349714abf7bc3d81d7d4f8a4de1b0",
     "idea-executive-office.html": "100644:9baa022fb24175580c20cdfce3dc280fafed27b2",
@@ -1467,26 +1475,32 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "13972f45e3768c49f51b2e23e74c2b6ed8fb4ae4",
-    "docs/CHANGELOG.md": "fea47083fcf638006d7b3285c15b388897b2f472",
-    "docs/HANDOVER.md": "14a16c2155757791877bfec9d40b4e724ce4d9f8",
-    "docs/PROGRESS.md": "9f1eac88ed6716d290b5942bb70d5d5e2feb6ac8",
-    "docs/PROJECT-STATUS.md": "098d1509c120fdec61e40a46e2e4d8503aa0f5f7",
-    "docs/RESUME-LEDGER.md": "990ffac9eb094df03ccce875c07798abe74c6f83",
-    "docs/SEO-ADSENSE-TRACKER.md": "91caf1632c093a1401304551824c711edbc839d4"
+    "AGENTS.md": "1873b9a570f0fdf4536dbaafcc15c47b3bf0398d",
+    "docs/CHANGELOG.md": "e3e585a746c6936d09e1f792382016033f178dc0",
+    "docs/HANDOVER.md": "b11a0c5e28e9040482543aa67a294394dbd9fda2",
+    "docs/PROGRESS.md": "0339e12ebfc3fd3275b8f03547bdcf3921e56ee6",
+    "docs/PROJECT-STATUS.md": "cc7ba391e1e0743b27a0d477fa05878f0392625b",
+    "docs/RESUME-LEDGER.md": "69fb0cfbdbd9e0664809b47f747891c387eded03",
+    "docs/SEO-ADSENSE-TRACKER.md": "a6553e1925d4a73509d0bbfa4ef010b95a640d35"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "fabric-wallpaper.html",
-      "false-ceiling.html",
-      "floral-wallpapers.html"
+      "full-renovation.html",
+      "geometric-wallpapers.html",
+      "gold-accent-trims.html",
+      "grass-cloth-jute.html",
+      "gym-rubber-flooring.html",
+      "gypsum-ceiling.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "fabric-wallpaper.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "false-ceiling.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "floral-wallpapers.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "full-renovation.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "geometric-wallpapers.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "gold-accent-trims.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "grass-cloth-jute.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "gym-rubber-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "gypsum-ceiling.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }
