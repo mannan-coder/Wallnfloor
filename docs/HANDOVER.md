@@ -68,11 +68,11 @@ Next: validate homepage metadata and performance; retrieve audit inventory.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEAD-LENGTH-03
+Batch: WF-IMG-DIM-01
 
-Active task: Resolve image dimension inventory
+Active task: Validate static image dimensions and review dynamic lightbox exceptions
 
-Next action: Verify heading length source report; correct 45 historical image dimension findings using actual asset dimensions.
+Next action: Verify fresh source audit; review two dynamic lightbox images and remaining metadata and heavy assets.
 
 State: READY
 
@@ -194,3 +194,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-HEAD-LENGTH-03: Remaining 11 H1 and 7 H2 advisory candidates addressed across 13 pages; cumulative 26 H1 and 7 H2 targeted. Fresh source and CI validation pending.
+
+
+2027-01-01 — WF-IMG-DIM-01: Source artifact 18406185118 on c3d0c91 confirms zero long H1, two long H2, 45 dimension findings and zero source errors. Corrected both H2 and 43 static image tags on 11 pages using actual raster/SVG dimensions from candidate package 18405995587. Two dynamic lightbox images require separate review. Four prior CI workflows passed; fresh CI pending.
