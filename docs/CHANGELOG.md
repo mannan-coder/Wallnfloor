@@ -69,11 +69,11 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02M
+Batch: WF-SEO-03A
 
-Active task: Verify expanded heavy-image source references
+Active task: Validate sitemap canonical and indexing consistency
 
-Next action: Inspect expanded inventory CI output and mobile network diagnostics before changing image delivery.
+Next action: Review canonical CI findings, correct exceptions and verify live redirects; then resume mobile performance.
 
 State: READY
 
@@ -237,3 +237,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02M: Inventory CI 53154712477 passed; expanded literal source scan added; runtime pending.
+
+
+2027-01-01 — WF-SEO-03A: Added canonical/sitemap/noindex CI gate. Live redirects and Google-selected canonical remain unverified.
