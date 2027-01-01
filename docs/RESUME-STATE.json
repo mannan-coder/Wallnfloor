@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-08",
-  "base_commit": "f8852e5551b032386b8fdca335fce56c13c15591",
+  "batch_id": "WF-HEADINGS-09",
+  "base_commit": "2c1aebf4a1c7c2c645f9aa25e2e335861a123dbb",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 118 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Ten blog pages reviewed at unchanged base; one initial H1 per main markup, no skipped levels or duplicate H2. No HTML changes required. Alternate noscript excluded; length and rendered review pending.",
+  "next_action": "Continue remaining 110 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed at unchanged base; three first H1-to-H3 skips corrected; static main markup sequence and H2 uniqueness passed. Alternate noscript excluded; rendered and length review pending.",
   "progress": {
-    "heading_checked": 60,
+    "heading_checked": 68,
     "sitemap_pages": 178,
-    "heading_fixes": 22,
+    "heading_fixes": 25,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -72,7 +72,15 @@
     "blog-trims-classic-modern.html",
     "blog-tv-fluted-pu-panels.html",
     "blog-vinyl-pvc-outdoor.html",
-    "blog-voice-app-curtains.html"
+    "blog-voice-app-curtains.html",
+    "blog-wallpapers-buying-guide-islamabad.html",
+    "blog-waterproof-pvc-wpc-marble.html",
+    "blog-wooden-ps-charcoal-panels.html",
+    "blog-zebra-roller-motorized-office-blinds.html",
+    "blog.html",
+    "border-strips.html",
+    "brick-stone-look.html",
+    "carpet-flooring.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -82,7 +90,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "60/178 static pages reviewed; 22 fixes; 118 remaining",
+    "S03/S04": "68/178 static pages reviewed; 25 fixes; 110 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -769,10 +777,10 @@
     "blog-wooden-ps-charcoal-panels.html": "100644:a38718e1282748d9835c6dc31fe733961629e7fb",
     "blog-zebra-roller-motorized-office-blinds.html": "100644:456112097e1d6901e94a3faa1a74cdb47b1a0076",
     "blog.html": "100644:141df4a99081bc51ebfc97f1db9ff035b9546d4a",
-    "border-strips.html": "100644:060d65e6efa12983fde26138d8a442533629da5f",
-    "brick-stone-look.html": "100644:c076ca851749efd690026da42b6c02bc496a33dd",
+    "border-strips.html": "100644:bebfb44c4c2e170ab6afa512ffb5c94e784c28a8",
+    "brick-stone-look.html": "100644:df6945b5289a297d5f644bf7e72f1d3cadd59867",
     "business-listing-info.txt": "100644:c7df3159d1a1cb15e8e57887dd9201899c845ef0",
-    "carpet-flooring.html": "100644:df64a76f02129f2b8a203dfeab4d509384fa9885",
+    "carpet-flooring.html": "100644:3a790d7418897afd741e4e3f0f4fbf17e1e91d09",
     "ceiling-borders.html": "100644:1f1b2f109a6a7b0cc14c4003f793ef3321296745",
     "ceiling-calculator.html": "100644:c2727dcfcebb9a581348cf1807a13c56861705c6",
     "ceiling-moulding.html": "100644:ffc8bbd3a5586825ef8892a153312579cf71b025",
@@ -1435,18 +1443,26 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "36007a2455a3ae475ee36f879668ba481b7b6c88",
-    "docs/CHANGELOG.md": "612a97c17160555d8ae20b4bc8ffdf0872e34747",
-    "docs/HANDOVER.md": "9b5a6b8c9a59fae2147f73bb70b3d750d199c326",
-    "docs/PROGRESS.md": "94956868b3f2eb396eea1326512ff51b9b152eb2",
-    "docs/PROJECT-STATUS.md": "cf44e748535b69cac4eb91980f440fa91ce0e175",
-    "docs/RESUME-LEDGER.md": "bfb2618d849975b4b37b76cf889b3d4503dcc15a",
-    "docs/SEO-ADSENSE-TRACKER.md": "b63be38bad1f0582545797bb0b9146dd480dd45e"
+    "AGENTS.md": "83e67341e098b5a79ca64edfd0aac19d4edce82f",
+    "docs/CHANGELOG.md": "bdade8bcdfdfccf08f33f37a8880500e063244ee",
+    "docs/HANDOVER.md": "210ae6842830c7133f546189442729988c434993",
+    "docs/PROGRESS.md": "19a17606afa749943a563de90a368173898b1d24",
+    "docs/PROJECT-STATUS.md": "bd533bd399ed0d8ed93faf3319d66a6a985b9fcc",
+    "docs/RESUME-LEDGER.md": "ad4d0978b20505d40c3598141d182881325ea149",
+    "docs/SEO-ADSENSE-TRACKER.md": "772e17019f10bf48cab8feea00d832309fd06db1"
   },
   "last_changes": {
     "added": [],
-    "modified": [],
+    "modified": [
+      "border-strips.html",
+      "brick-stone-look.html",
+      "carpet-flooring.html"
+    ],
     "deleted": []
   },
-  "path_reviews": {}
+  "path_reviews": {
+    "border-strips.html": "Correct first H1-to-H3 skip; retain scoped heading styles where present; static sequence and H2 uniqueness verified.",
+    "brick-stone-look.html": "Correct first H1-to-H3 skip; retain scoped heading styles where present; static sequence and H2 uniqueness verified.",
+    "carpet-flooring.html": "Correct first H1-to-H3 skip; retain scoped heading styles where present; static sequence and H2 uniqueness verified."
+  }
 }
