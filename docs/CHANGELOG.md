@@ -69,11 +69,11 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEAD-LENGTH-01
+Batch: WF-HEAD-LENGTH-02
 
-Active task: Resolve confirmed advisory heading length findings
+Active task: Resolve remaining advisory heading length findings
 
-Next action: Shorten remaining 21 long H1 and 7 long H2 candidates; verify fresh source report and address 45 image dimension findings.
+Next action: Review remaining 11 long H1 and 7 long H2 candidates; verify source report and address image dimensions.
 
 State: READY
 
@@ -189,3 +189,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-HEAD-LENGTH-01: Source QA artifact 18404637685 at edb2fd6: 26 long H1, 7 long H2, 10 title length, 74 description length, 45 dimensions, 695 heavy image occurrences; zero source errors, missing ALT and near-duplicate blog pairs. Five blog H1 elements shortened to 54–67 characters; fresh CI pending.
+
+
+2027-01-01 — WF-HEAD-LENGTH-02: Ten additional blog H1 headings shortened; cumulative 15 of 26 historical long H1 candidates corrected. Fresh CI pending.
