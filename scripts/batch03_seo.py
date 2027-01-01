@@ -341,6 +341,35 @@ def audit(pages,records):
     broken=sorted({tuple(x) for x in broken});missing_alt=sorted({tuple(x) for x in missing_alt})
     result={'indexable_pages':len(pages),'excluded_files':sorted(EXCLUDED),'unique_titles':len(alltitles),'unique_descriptions':len(alldesc),'pages_reachable_from_home':len(reached),'internal_link_edges':sum(map(len,graph.values())),'planning_sections':planning_links,'sitemap_urls':len(smurls),'image_sitemap_pages':len(imurls),'image_sitemap_images':image_count,'image_tags_audited':image_total,'schema_objects':schemas_total,'heading_issues':heading_issues,'broken_local_references':broken,'missing_alt_attributes':missing_alt,'errors':errors,'warnings':warnings,'pages':report}
     return result
+def detailed_inventory(pages):
+    """Advisory source findings; not Google ranking rules or live HTTP checks."""
+    findings=[]
+    def add(p,code,value):
+        findings.append({"page":p,"check":code,"value":value})
+    for p,raw in sorted(pages.items()):
+        page=Page(raw)
+        for code,value,lo,hi in (("title_length",title(raw),45,60),("description_length",meta(raw,"description"),130,155)):
+            if not lo <= len(value) <= hi:
+                add(p,code,{"length":len(value),"text":value})
+        for a in page.images:
+            src=a.get("src","")
+            if any(not re.fullmatch(r"[1-9][0-9]*",a.get(k) or "") for k in ("width","height")):
+                add(p,"image_dimensions",src)
+            if "alt" not in a:
+                add(p,"missing_alt",src)
+            elif len(a["alt"] or "")>125:
+                add(p,"long_alt",src)
+            q=pathname(src)
+            if q and (ROOT/q).is_file():
+                size=(ROOT/q).stat().st_size
+                if size>100*1024:
+                    add(p,"image_over_100_kib",{"src":src,"bytes":size})
+                if Path(q).suffix.lower() in (".jpg",".jpeg",".png",".gif"):
+                    add(p,"legacy_raster_format",src)
+    return {"scope":"static source; advisory thresholds; no live verification",
+            "counts":dict(sorted(Counter(x["check"] for x in findings).items())),
+            "findings":findings}
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--apply',action='store_true');a=ap.parse_args()
     pages={p:(ROOT/p).read_text(encoding='utf-8') for p in sorted(SITE)}
@@ -352,9 +381,9 @@ def main():
         for p in changed:(ROOT/p).write_text(staged[p],encoding='utf-8')
         sitemaps(staged,set(changed));pages=staged
     else:changed=[]
-    result=audit(pages,records);result['changed_pages']=len(changed)
+    result=audit(pages,records);result['changed_pages']=len(changed);result['detailed_inventory']=detailed_inventory(pages)
     result['before']={k:v for k,v in baseline.items() if k!='pages'}
     (ROOT/'batch03-seo-report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
-    print(json.dumps({k:v for k,v in result.items() if k not in ('pages','before','warnings')},ensure_ascii=False,indent=2))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('pages','before','warnings','detailed_inventory')},ensure_ascii=False,indent=2))
     if result['errors']:raise SystemExit(1)
 if __name__=='__main__':main()

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-AUDIT-01-SYNC",
-  "base_commit": "3b83cf9d49bd1ea1b931f29adc1f932a557da2d5",
-  "active_task": "WF-AUDIT-01 detailed remaining-error inventory",
-  "next_action": "Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.",
-  "evidence": "All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending.",
+  "batch_id": "WF-AUDIT-01A",
+  "base_commit": "f086f26e8c79941acd790e7c2acea01a06a6bcc6",
+  "active_task": "WF-AUDIT-01 remaining-error inventory validation",
+  "next_action": "Verify CI and retrieve detailed inventory; extend heading length and external link/readability review.",
+  "evidence": "Previous synchronization CI 4/4 passed. Existing SEO audit extended with advisory title/description lengths, image dimensions, missing/long ALT, heavy image references and legacy raster formats. Fresh CI and counts pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -1211,7 +1211,7 @@
     "scripts/batch02_promote_covers.py": "100644:f82108ee4d57b422eb1b395d35b8614da565c59b",
     "scripts/batch02_unique_heroes.py": "100644:e30d3bd8be15e3c6c94bcb95176c4b84d50a7603",
     "scripts/batch03_browser.py": "100644:cb9eb9626f6834b606dab76545ca46d925c1d647",
-    "scripts/batch03_seo.py": "100644:6224ba6943cd3b5f231883ff958135182c4397ea",
+    "scripts/batch03_seo.py": "100644:c90c222d73276bfa703254280d51cb95086d67fc",
     "scripts/batch04-performance-notes.md": "100644:8c6e0dbf919515f9f50624a96c2c1e2982627e7b",
     "scripts/batch04_measure.py": "100644:cbe4346e603b2e84a8870ff6d28d1ae298617419",
     "scripts/batch04_media_qa.py": "100644:0ca83d2232ef1050eacb607718916bc7ab59cd0c",
@@ -1553,18 +1553,22 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "aab99b4db81dcbe8f29bda17bb13da0fdf51e77b",
-    "docs/PROJECT-STATUS.md": "e442724f9c7c722a90e16f0c090f3f47665b273a",
-    "docs/RESUME-LEDGER.md": "ac5c5bf2deb7001eb64c487039f33c1150b7c79b",
-    "docs/SEO-ADSENSE-TRACKER.md": "c0595256732fa706a145b2eb41b0550cb1d8fb7d",
-    "docs/PROGRESS.md": "a594466362a734becc8d9b11c35d85ce80692054",
-    "docs/HANDOVER.md": "96463d99e4972bc2472a39f76d19c48a0e497212",
-    "docs/CHANGELOG.md": "bc720decde11e0654484f5ba0cac54fb1df6786c"
+    "AGENTS.md": "3c5cba0bbb074b40ef844695e64f239cf023ee22",
+    "docs/PROJECT-STATUS.md": "6a3a091724b0c3a95035897d014269c4fcd9f66a",
+    "docs/RESUME-LEDGER.md": "a561867326655140d6fb2b0a0bceaa1008fa8b9e",
+    "docs/SEO-ADSENSE-TRACKER.md": "3301a6b2c95f4e50ca396ae9e1c4be6430dfcef9",
+    "docs/PROGRESS.md": "5e735ca922f57c2d5ec82ffa5b177275a0d5fb5a",
+    "docs/HANDOVER.md": "e1f25b3a444fb89140a653378dbe97834809b153",
+    "docs/CHANGELOG.md": "4ae6f462bc7e0e9d6b3e0376de1636367e6258bc"
   },
   "last_changes": {
     "added": [],
-    "modified": [],
+    "modified": [
+      "scripts/batch03_seo.py"
+    ],
     "deleted": []
   },
-  "path_reviews": {}
+  "path_reviews": {
+    "scripts/batch03_seo.py": "Read-only advisory inventory extension; existing acceptance gates preserved; CI pending."
+  }
 }

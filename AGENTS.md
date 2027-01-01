@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-AUDIT-01-SYNC
+Batch: WF-AUDIT-01A
 
-Active task: WF-AUDIT-01 detailed remaining-error inventory
+Active task: WF-AUDIT-01 remaining-error inventory validation
 
-Next action: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.
+Next action: Verify CI and retrieve detailed inventory; extend heading length and external link/readability review.
 
 State: READY
 
@@ -132,3 +132,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-AUDIT-01-SYNC: All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. No website edits or deployment. Next: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.
+
+
+2027-01-01 — WF-AUDIT-01A: Previous synchronization CI 4/4 passed. Existing SEO audit extended with advisory title/description lengths, image dimensions, missing/long ALT, heavy image references and legacy raster formats. Fresh CI and counts pending.

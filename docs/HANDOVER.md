@@ -7,7 +7,7 @@ Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read 
 Canonical resume checkpoint: `docs/RESUME-LEDGER.md` — WF-20261231-RESUME-01. Read before work; reconcile interrupted commits before starting next task. Canonical remaining queue and new/changed page intake: WF-20261231-QUEUE-01 in RESUME-LEDGER.md.
 Branch: improvements/faq-recovery-completion-20261226
 Last implementation: 4c3286ce650734d7dd3adfff7b04390e9d066155
-Next: WF-AUDIT-01 detailed remaining-error inventory; static heading audit closed (178/178).
+Next: validate WF-AUDIT-01A inventory and extend remaining checks.
 
 ## Historical checkpoint (2026-12-31; superseded by RESUME-SYNC above)
 - Last website implementation: 4c3286ce650734d7dd3adfff7b04390e9d066155.
@@ -68,11 +68,11 @@ Next: WF-AUDIT-01 detailed remaining-error inventory; static heading audit close
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-AUDIT-01-SYNC
+Batch: WF-AUDIT-01A
 
-Active task: WF-AUDIT-01 detailed remaining-error inventory
+Active task: WF-AUDIT-01 remaining-error inventory validation
 
-Next action: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.
+Next action: Verify CI and retrieve detailed inventory; extend heading length and external link/readability review.
 
 State: READY
 
@@ -164,3 +164,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-AUDIT-01-SYNC: All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. No website edits or deployment. Next: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.
+
+
+2027-01-01 — WF-AUDIT-01A: Previous synchronization CI 4/4 passed. Existing SEO audit extended with advisory title/description lengths, image dimensions, missing/long ALT, heavy image references and legacy raster formats. Fresh CI and counts pending.
