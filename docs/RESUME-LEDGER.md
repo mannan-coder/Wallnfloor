@@ -1,15 +1,15 @@
 # Canonical resume ledger
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-19
+Batch: WF-HEADINGS-20
 
 Active task: S03/S04
 
-Next action: Continue remaining 30 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 22 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 148/178; fixes: 75
+Heading audit: 156/178; fixes: 79
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -324,3 +324,6 @@ WF-HEADINGS-18: reviewed skirting.html, smart-tracks.html, suede-paper.html, ter
 
 
 WF-HEADINGS-19: reviewed vinyl-flooring.html, vinyl-paper.html, voice-controlled-curtains.html, wall-blinds.html, wall-moulding.html, wall-murals.html, wall-panel-calculator.html, wall-panels.html. Five pages corrected. 148/178 checked, 75 page fixes, 30 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-20: reviewed wallpaper-calculator.html, wallpapers.html, waterproof-flooring.html, waterproof-panels.html, wooden-blinds.html, wooden-ceiling.html, wooden-flooring.html, wooden-wall-panels.html. Four pages corrected. 156/178 checked, 79 page fixes, 22 remaining. Rendered and length review pending.

@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-19",
-  "base_commit": "15fbb074a221c188ccbb35d46cada2e8b1e92872",
+  "batch_id": "WF-HEADINGS-20",
+  "base_commit": "2906aca4ca22ea3f769a090ea4c91e12d77b8901",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 30 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; five pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "next_action": "Continue remaining 22 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; four pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 148,
+    "heading_checked": 156,
     "sitemap_pages": 178,
-    "heading_fixes": 75,
+    "heading_fixes": 79,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -160,7 +160,15 @@
     "wall-moulding.html",
     "wall-murals.html",
     "wall-panel-calculator.html",
-    "wall-panels.html"
+    "wall-panels.html",
+    "wallpaper-calculator.html",
+    "wallpapers.html",
+    "waterproof-flooring.html",
+    "waterproof-panels.html",
+    "wooden-blinds.html",
+    "wooden-ceiling.html",
+    "wooden-flooring.html",
+    "wooden-wall-panels.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -170,7 +178,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "148/178 static pages reviewed; 75 page fixes; 30 remaining",
+    "S03/S04": "156/178 static pages reviewed; 79 page fixes; 22 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -1512,41 +1520,39 @@
     "wall-panels.html": "100644:265e0c727e09e16522ed65fe75d08e6518173f6c",
     "wallpaper-calculator.html": "100644:b398bee0e11c340c2cf2b815455faa745bc022e5",
     "wallpapers.html": "100644:3b8091d96c0efde2887bba189b47f2bd9fe29bf9",
-    "waterproof-flooring.html": "100644:9d8f80f65a244f8f6ef62a6b14b3ffddc0485cee",
+    "waterproof-flooring.html": "100644:9abb3cb1e51a92e6b9c5c39174e6c4d5c5712262",
     "waterproof-panels.html": "100644:2e0c011dfe0006f3dd73783f276359b549f7fd76",
-    "wooden-blinds.html": "100644:fbea45b906adf1875de1532ac7394779547c8077",
-    "wooden-ceiling.html": "100644:1dbe480e84044d14a7b3dafb6a0efca66f1091f0",
-    "wooden-flooring.html": "100644:472661bc7c2a3d3affe1dc17f16841c041e862ed",
+    "wooden-blinds.html": "100644:878fb732172d974f56a758b3b2c79711ac48160f",
+    "wooden-ceiling.html": "100644:89e37851ab65d5aa082f2b5a6fac1d0fd3f75666",
+    "wooden-flooring.html": "100644:fa5ffa7f2b5fa2d5061edcc5cba2819f1a58f929",
     "wooden-wall-panels.html": "100644:7e791cfb9b39dcd2d4ea1490cf3c7e8e30628de5",
     "wpc-panel.html": "100644:20838aaad3dd3f32b20b454060278a8840f4d2dd",
     "zain-ashraf.html": "100644:547f2c3fc5ec8b2b4a95a94622e271683808f3db",
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "665f8e63a84abc8bde29d2077dfaaa17302731f1",
-    "docs/CHANGELOG.md": "78097d29453b1581e6cad0354e0b1af799f4eca1",
-    "docs/HANDOVER.md": "27824b495b85323282cedb32b1d2b3d3a838d67f",
-    "docs/PROGRESS.md": "a21f1c1d47736dfc9400f6f0259e347edfbc9127",
-    "docs/PROJECT-STATUS.md": "3e83401ddd9f1495761171fc50a6027f6cd460a2",
-    "docs/RESUME-LEDGER.md": "53b4e78204e5a33119adead85a6b62f3d6f69d04",
-    "docs/SEO-ADSENSE-TRACKER.md": "14b6f6e87659e0d9e1e1157dec9a1a2ca7a34c1d"
+    "AGENTS.md": "49c31fadcc84e42f8a6a575843bdc0babe2b0235",
+    "docs/CHANGELOG.md": "b469c268889bd51a418fd97645019b27bea4c2dd",
+    "docs/HANDOVER.md": "297070668ddbafc99f6d0b0fe23b73e832f86cdf",
+    "docs/PROGRESS.md": "66e605005b21bb7deda8a55da79ca0f83f975108",
+    "docs/PROJECT-STATUS.md": "c8bdbcaa4a708f4569dc068b616795e9538fc25b",
+    "docs/RESUME-LEDGER.md": "912dec0859db957db737de44e60c3013df9b6bdd",
+    "docs/SEO-ADSENSE-TRACKER.md": "18bbbaa003c41f1286b69d83f4da831c2b7c094e"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "vinyl-flooring.html",
-      "vinyl-paper.html",
-      "voice-controlled-curtains.html",
-      "wall-moulding.html",
-      "wall-murals.html"
+      "waterproof-flooring.html",
+      "wooden-blinds.html",
+      "wooden-ceiling.html",
+      "wooden-flooring.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "vinyl-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "vinyl-paper.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "voice-controlled-curtains.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "wall-moulding.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "wall-murals.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "waterproof-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "wooden-blinds.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "wooden-ceiling.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "wooden-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }
