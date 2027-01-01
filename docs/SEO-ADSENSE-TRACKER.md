@@ -153,11 +153,11 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-PERF-01A
+Batch: WF-SEO-01A
 
-Active task: Homepage poster-first performance validation
+Active task: Validate homepage local search metadata and mobile performance
 
-Next action: Compare mobile Lighthouse LCP against 8.82s baseline; retrieve detailed SEO inventory and fix confirmed issues.
+Next action: Verify fresh CI, retrieve detailed audit inventory and correct confirmed remaining page issues.
 
 State: READY
 
@@ -258,3 +258,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-PERF-01A: Homepage hero section now has the existing preloaded poster as a CSS background fallback before video rendering. Existing video controls and full-screen category sizes preserved. Performance improvement not yet measured.
+
+
+2027-01-01 — WF-SEO-01A: Homepage title and description refined for Islamabad and Rawalpindi search intent; eight matching source metadata/schema occurrences updated. Title 65 characters (intentional advisory exception), description 141. Previous source gate passed; new CI pending.
