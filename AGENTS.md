@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02I
+Batch: WF-SEO-02J
 
-Active task: Review unreviewed product descriptions and heavy assets
+Active task: Reconcile product register and prioritize heavy assets
 
-Next action: Review remaining product groups and reconcile product register using fresh source audit, then prioritize unique heavy assets.
+Next action: Retrieve fresh source audit and reconcile product classification before declaring metadata complete; deduplicate heavy asset inventory.
 
 State: READY
 
@@ -192,3 +192,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02I: Reviewed 20 additional product descriptions; 14 improved to 144–151 characters, 42 matching metadata occurrences; six retained. Cumulative product metadata review 73 pages, 51 changed. Fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02J: Reviewed 19 additional pages including product, category and service pages; 10 improved to 143–153 characters, 30 matching metadata occurrences; nine retained. Cumulative 92 page reviews across product metadata batches, 61 changed; this is not verified 92 distinct product detail pages because category/service pages are included. Fresh CI pending.
