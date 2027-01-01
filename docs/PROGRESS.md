@@ -69,11 +69,11 @@ Remaining: audit remaining image attributes, meaningful ALT, compression, format
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02J
+Batch: WF-SEO-02K
 
-Active task: Reconcile product register and prioritize heavy assets
+Active task: Audit 92 registered product descriptions and prioritize actual page-used heavy images
 
-Next action: Retrieve fresh source audit and reconcile product classification before declaring metadata complete; deduplicate heavy asset inventory.
+Next action: Run read-only inventory report in CI; map exact metadata exceptions and optimize image delivery on verified high-impact pages without deleting legacy assets.
 
 State: READY
 
@@ -228,3 +228,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02J: Reviewed 19 additional pages including product, category and service pages; 10 improved to 143–153 characters, 30 matching metadata occurrences; nine retained. Cumulative 92 page reviews across product metadata batches, 61 changed; this is not verified 92 distinct product detail pages because category/service pages are included. Fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02K: Product register source tools/product-detail-scope.json has 92 paths in eight categories, all files found in Git tree. Prior 92 metadata-reviewed pages also included categories/services and do not prove 92 individual product metadata reviews. Asset inventory under assets/: 456 images, 392 WebP, 53 PNG, 11 JPG; 49 files exceed 300 KiB. New read-only scripts/wf_inventory_audit.py audits sitemap, registered product descriptions and static HTML media references. Runtime report, source-used heavy media prioritization, production/mobile LCP and binary compression are still pending. This batch does not change public HTML or images. Previous CI results belong to previous commit; fresh CI required.

@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02J
+Batch: WF-SEO-02K
 
-Active task: Reconcile product register and prioritize heavy assets
+Active task: Audit 92 registered product descriptions and prioritize actual page-used heavy images
 
-Next action: Retrieve fresh source audit and reconcile product classification before declaring metadata complete; deduplicate heavy asset inventory.
+Next action: Run read-only inventory report in CI; map exact metadata exceptions and optimize image delivery on verified high-impact pages without deleting legacy assets.
 
 State: READY
 
@@ -195,3 +195,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02J: Reviewed 19 additional pages including product, category and service pages; 10 improved to 143–153 characters, 30 matching metadata occurrences; nine retained. Cumulative 92 page reviews across product metadata batches, 61 changed; this is not verified 92 distinct product detail pages because category/service pages are included. Fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02K: Product register source tools/product-detail-scope.json has 92 paths in eight categories, all files found in Git tree. Prior 92 metadata-reviewed pages also included categories/services and do not prove 92 individual product metadata reviews. Asset inventory under assets/: 456 images, 392 WebP, 53 PNG, 11 JPG; 49 files exceed 300 KiB. New read-only scripts/wf_inventory_audit.py audits sitemap, registered product descriptions and static HTML media references. Runtime report, source-used heavy media prioritization, production/mobile LCP and binary compression are still pending. This batch does not change public HTML or images. Previous CI results belong to previous commit; fresh CI required.

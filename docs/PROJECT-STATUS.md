@@ -3,11 +3,11 @@
 Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02J
+Batch: WF-SEO-02K
 
-Active task: Reconcile product register and prioritize heavy assets
+Active task: Audit 92 registered product descriptions and prioritize actual page-used heavy images
 
-Next action: Retrieve fresh source audit and reconcile product classification before declaring metadata complete; deduplicate heavy asset inventory.
+Next action: Run read-only inventory report in CI; map exact metadata exceptions and optimize image delivery on verified high-impact pages without deleting legacy assets.
 
 State: READY
 
@@ -64,8 +64,8 @@ Original 31 Dec scores: overall 90, AdSense 92, SEO 79, technical 93, content 10
 | A06 | P0 | ads.txt precaution | [x] Repository Google publisher entry matches audit meta | Pending |
 | I01 | P1 | Missing ALT: 123 assets / 281 occurrences | [ ] 19 decorative thumbnail empty ALT occurrences reviewed; meaningful ALT remaining unknown; preserve valid decorative empty ALT | Pending |
 | I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] 312/312 identified fixes reported complete; blogs 34/34, ideas 9/9 and calculators 8/8 attribute audit complete; remaining page audit and accuracy validation pending | Pending |
-| I03 | P1 | Images over 100 KB: 40 | [ ] Optimize without visible quality loss | Pending |
-| I04 | P2 | Non-WebP/AVIF: 90 occurrences | [ ] Review photos only; preserve appropriate SVG/logo formats | Pending |
+| I03 | P1 | Images over 100 KB: 40 | [ ] Source inventory: 49 assets/ files over 300 KiB (not comparable to historical live 40); identify actual page usage before compression. | Pending |
+| I04 | P2 | Non-WebP/AVIF: 90 occurrences | [ ] Source inventory: 392 WebP, 53 PNG and 11 JPG files under assets/; review actual usage and preserve logos/originals. | Pending |
 | I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
 | S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | [ ] Planned implementation reported 178/178; validation only | Pending |
 | S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | [ ] Planned implementation reported 178/178; validation only | Pending |
@@ -363,3 +363,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02J: Reviewed 19 additional pages including product, category and service pages; 10 improved to 143–153 characters, 30 matching metadata occurrences; nine retained. Cumulative 92 page reviews across product metadata batches, 61 changed; this is not verified 92 distinct product detail pages because category/service pages are included. Fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02K: Product register source tools/product-detail-scope.json has 92 paths in eight categories, all files found in Git tree. Prior 92 metadata-reviewed pages also included categories/services and do not prove 92 individual product metadata reviews. Asset inventory under assets/: 456 images, 392 WebP, 53 PNG, 11 JPG; 49 files exceed 300 KiB. New read-only scripts/wf_inventory_audit.py audits sitemap, registered product descriptions and static HTML media references. Runtime report, source-used heavy media prioritization, production/mobile LCP and binary compression are still pending. This batch does not change public HTML or images. Previous CI results belong to previous commit; fresh CI required.

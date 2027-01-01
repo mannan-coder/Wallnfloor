@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-SEO-02J",
-  "base_commit": "1e3cd6f7e7aaa0623de2bdfe44e2c7d289bdee36",
-  "active_task": "Reconcile product register and prioritize heavy assets",
-  "next_action": "Retrieve fresh source audit and reconcile product classification before declaring metadata complete; deduplicate heavy asset inventory.",
-  "evidence": "Reviewed 19 additional pages including product, category and service pages; 10 improved to 143–153 characters, 30 matching metadata occurrences; nine retained. Cumulative 92 page reviews across product metadata batches, 61 changed; this is not verified 92 distinct product detail pages because category/service pages are included. Fresh CI pending.",
+  "batch_id": "WF-SEO-02K",
+  "base_commit": "a2fd99636b431aa59c76c57a40c4423cffd61f09",
+  "active_task": "Audit 92 registered product descriptions and prioritize actual page-used heavy images",
+  "next_action": "Run read-only inventory report in CI; map exact metadata exceptions and optimize image delivery on verified high-impact pages without deleting legacy assets.",
+  "evidence": "Reconciled registered 92 product detail files across eight groups. Git inventory: assets/ contains 456 images (392 WebP, 53 PNG, 11 JPG); 49 >300KiB. Added read-only inventory script; runtime findings and visual performance verification pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -209,7 +209,9 @@
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
     "CI-SEO-01": "Passed on 3b83cf9; production run 53143001112",
-    "CI-WALL-PANEL": "Passed on 3b83cf9; run 53143001002"
+    "CI-WALL-PANEL": "Passed on 3b83cf9; run 53143001002",
+    "WF-SEO-02K": "Inventory tool committed; runtime CI findings pending",
+    "I03/I04": "Assets/ includes 456 images, 49 over 300KiB; prioritize actual page usage; compression pending"
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1416,6 +1418,7 @@
     "scripts/update_ui.py": "100644:95d4951908b329ca629c0a4df633dd21e33760c5",
     "scripts/upgrade_menu_and_drawer.py": "100644:62f779359274869db5d9847b0693a6f198050d1c",
     "scripts/verify_all.py": "100644:de493d0a6845842547fe491d7590f188e8b4e0c6",
+    "scripts/wf_inventory_audit.py": "100644:5560c2b709bf0cbc85357de1511cf43bed9a0c0c",
     "scripts/write_1500word_deep_articles.py": "100644:2565ae9b42aa99ec481731aec324973189edf446",
     "sensor-profile-lights.html": "100644:1a0d63d65ebfaccf17b2c8093402032fa6937060",
     "server.py": "100644:ac9a82a4de07f6bfc20e892a91ce0cd640b567c8",
@@ -1553,40 +1556,22 @@
     "zebra-blinds.html": "100644:9624960f21490a9e456d7d1044e1ceb36776c1c5"
   },
   "tracker_blobs": {
-    "AGENTS.md": "d1e64371d8aa85918c157b3b9748dab51dab27ce",
-    "docs/PROJECT-STATUS.md": "f1f832e4e40f02cf02cf83cc8a7e8b3be1596239",
-    "docs/RESUME-LEDGER.md": "e89f0e988c867b432b8a01382d16e269c14b5c63",
-    "docs/SEO-ADSENSE-TRACKER.md": "97d71121e594fe09634029b6c72d369e7eafd288",
-    "docs/PROGRESS.md": "eafd2cec320b15991173cf133b165ae15060ca13",
-    "docs/HANDOVER.md": "f3537239f5b02915c5d8ed1434eed235d8a58c37",
-    "docs/CHANGELOG.md": "bfb66161b536b77c3eb26f6e29f0e1fb827c0865"
+    "AGENTS.md": "86fa95b27fba736418fe67d2bae80c070efe44e7",
+    "docs/PROJECT-STATUS.md": "26d2441af7f0dd5aed457d58b8029c682f37f0e7",
+    "docs/RESUME-LEDGER.md": "6fb35d9b39fe5075cce57305e3d0d5f6a205a75c",
+    "docs/SEO-ADSENSE-TRACKER.md": "6c3064916daf03adedb4ee887d575ded19fcc01f",
+    "docs/PROGRESS.md": "cd3b02fdc3d0495810668cc11044ec67918aff57",
+    "docs/HANDOVER.md": "ad44ca63ec9c879220d7b2ce1acbe91909a21bea",
+    "docs/CHANGELOG.md": "8dbd6000e789314bc855a4f986f3731923dbe595"
   },
   "last_changes": {
-    "added": [],
-    "modified": [
-      "ceiling.html",
-      "moulding.html",
-      "ss-metallic-gold-strips.html",
-      "suede-paper.html",
-      "turnkey-products.html",
-      "vinyl-paper.html",
-      "wall-blinds.html",
-      "wall-cushioning.html",
-      "wallpapers.html",
-      "wooden-ceiling.html"
+    "added": [
+      "scripts/wf_inventory_audit.py"
     ],
+    "modified": [],
     "deleted": []
   },
   "path_reviews": {
-    "ss-metallic-gold-strips.html": "Three matching description values updated; title and page content preserved.",
-    "suede-paper.html": "Three matching description values updated; title and page content preserved.",
-    "vinyl-paper.html": "Three matching description values updated; title and page content preserved.",
-    "wall-blinds.html": "Three matching description values updated; title and page content preserved.",
-    "wall-cushioning.html": "Three matching description values updated; title and page content preserved.",
-    "wooden-ceiling.html": "Three matching description values updated; title and page content preserved.",
-    "ceiling.html": "Three matching description values updated; title and page content preserved.",
-    "moulding.html": "Three matching description values updated; title and page content preserved.",
-    "wallpapers.html": "Three matching description values updated; title and page content preserved.",
-    "turnkey-products.html": "Three matching description values updated; title and page content preserved."
+    "scripts/wf_inventory_audit.py": "New read-only inventory tooling; inspected product register and Git tree; actual runtime report awaits CI."
   }
 }
