@@ -67,15 +67,15 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-20
+Batch: WF-HEADINGS-21
 
 Active task: S03/S04
 
-Next action: Continue remaining 22 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 14 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 156/178; fixes: 79
+Heading audit: 164/178; fixes: 86
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -151,3 +151,6 @@ WF-HEADINGS-19: reviewed vinyl-flooring.html, vinyl-paper.html, voice-controlled
 
 
 WF-HEADINGS-20: reviewed wallpaper-calculator.html, wallpapers.html, waterproof-flooring.html, waterproof-panels.html, wooden-blinds.html, wooden-ceiling.html, wooden-flooring.html, wooden-wall-panels.html. Four pages corrected. 156/178 checked, 79 page fixes, 22 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-21: reviewed turnkey-products.html, wall-cushioning.html, pvc-folding-doors.html, ss-metallic-gold-strips.html, beveled-glass.html, artificial-hedge-tiles.html, acrylic-mirror-tiles.html, artificial-planters.html. Seven pages corrected. 164/178 checked, 86 page fixes, 14 remaining. Rendered and length review pending.

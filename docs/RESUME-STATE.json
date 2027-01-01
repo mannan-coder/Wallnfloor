@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-20",
-  "base_commit": "2906aca4ca22ea3f769a090ea4c91e12d77b8901",
+  "batch_id": "WF-HEADINGS-21",
+  "base_commit": "dba83849977e6e81ccc9d634ab6129cea10a6905",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 22 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; four pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "next_action": "Continue remaining 14 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; seven pages with initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 156,
+    "heading_checked": 164,
     "sitemap_pages": 178,
-    "heading_fixes": 79,
+    "heading_fixes": 86,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -168,7 +168,15 @@
     "wooden-blinds.html",
     "wooden-ceiling.html",
     "wooden-flooring.html",
-    "wooden-wall-panels.html"
+    "wooden-wall-panels.html",
+    "turnkey-products.html",
+    "wall-cushioning.html",
+    "pvc-folding-doors.html",
+    "ss-metallic-gold-strips.html",
+    "beveled-glass.html",
+    "artificial-hedge-tiles.html",
+    "acrylic-mirror-tiles.html",
+    "artificial-planters.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -178,7 +186,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "156/178 static pages reviewed; 79 page fixes; 22 remaining",
+    "S03/S04": "164/178 static pages reviewed; 86 page fixes; 14 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -261,13 +269,13 @@
     "_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css": "100644:e4f3025282c8c00bc405c8781ca2b33433344aed",
     "_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css": "100644:def9cac5fdf4981d9166b774db22703bd82166d6",
     "about-us.html": "100644:ff54ae61752032315c3b79dac71543db334866a7",
-    "acrylic-mirror-tiles.html": "100644:ab0cffa7756e9b055f93f820d8028942f511d60d",
+    "acrylic-mirror-tiles.html": "100644:b4421cd246e12a9b0f5ca559b81915ba708e9fa6",
     "ads.txt": "100644:a804f301ccbe1ea8a4fa1543fadc541e3e108f8e",
     "apartment-interior.html": "100644:5139984269d03aa0d402407fcd31b6ee06f91e5d",
     "app-controlled-curtains.html": "100644:653f10057ae5e19600ceeb886fc41c89cfcf4c85",
     "artificial-grass.html": "100644:d501a3a7c85a4dcb5a676bb17ecf04e111d5a26d",
-    "artificial-hedge-tiles.html": "100644:717a5f5ff18ac17a9f959398beefae5a1ecc4348",
-    "artificial-planters.html": "100644:693699a3d23c2ba04a7d5e6b814ff31d5f2eb1e7",
+    "artificial-hedge-tiles.html": "100644:4b22df68aaad586a6923003fb87bf3f0875b2c8b",
+    "artificial-planters.html": "100644:6e494eb3efd007f393ae24519523d31412d66b23",
     "assets/3d-wall-panel-finish-1.webp": "100644:890aa2f0d2fd2f17cce6b428e55edefc7d016d9a",
     "assets/3d-wall-panel-finish-2.webp": "100644:314ce345578f5a00d3d294c5bdada18a9d3eb586",
     "assets/3d-wall-panel-finish-3.webp": "100644:466cbd1ecc79ce435f3793b46a9cd8bad72c13ef",
@@ -826,7 +834,7 @@
     "bamboo-charcoal-sheets.html": "100644:be879f07ec0895a1b974762fb98dba995aa9327c",
     "bedroom-curtains.html": "100644:a2c84fb45d6c2398ed7332a46ebed8675471f406",
     "bedroom-interior.html": "100644:f57f0dd65daef2ab654ddb9f0896acd641769533",
-    "beveled-glass.html": "100644:27d3ee79b07440094a77f64da09605f11645e5fe",
+    "beveled-glass.html": "100644:b5244bc07314d0c109afbe8a935eb2719e0acf0d",
     "blackout-blinds.html": "100644:217c5bce69161669e13168217d33e94b3ee50118",
     "blackout.html": "100644:40eb81e9dce95cf00d842bf4a8ef0ca102bb234b",
     "blinds-calculator.html": "100644:9cdd5114d02742e55bb62c4afff3fd83b5a958ff",
@@ -974,7 +982,7 @@
     "pu-panel.html": "100644:5519833e02965c2ca32d72e9ef301b340e6a7db0",
     "pvc-ceiling-panels.html": "100644:9b279f8a2ecba37b1fa68652a75f74495845444b",
     "pvc-flooring.html": "100644:e26e35a82979b3deb09479aad0a9237b0e62b890",
-    "pvc-folding-doors.html": "100644:23594bcc3b6b791d34ed62c8b0998375cb888610",
+    "pvc-folding-doors.html": "100644:133cbc920a0a174b9b1b17401ffecce5bde9a964",
     "pvc-panel.html": "100644:f76bbe0f57eeb1902f3cbc06474aafdf5656b319",
     "read/3d-ceiling-designs.markdown": "100644:72b16c970fa94eed7d46432aecd309d5cb2a1681",
     "read/3d-wall-panel.markdown": "100644:20fc29cf91813978f3ecbe89ebf8b0ae97cc60b6",
@@ -1403,7 +1411,7 @@
     "skirting.html": "100644:a1d91b6d7d025aa72faac803e5e1d4b474f3a44d",
     "smart-tracks.html": "100644:2b213bff560284f5eeeb33d3fc457070a0cf56dc",
     "spc-flooring.html": "100644:f48f1a6f91627c8eed3dd23b559173541a275dba",
-    "ss-metallic-gold-strips.html": "100644:dfcf4a183f329a71865d6c024b403c2026f0127f",
+    "ss-metallic-gold-strips.html": "100644:2e807ee38f13dc2f6d2dcbb8b5482620ef9e39db",
     "suede-paper.html": "100644:3bc34215384f32e28aa1da291823f9ac1f54e53e",
     "support.js": "100644:da1cdea49ea60e9bf5cb187657c6231ad7c34927",
     "terms-conditions.html": "100644:8deb3ab981d5b2a5c543d5a9d15d01b04fb73633",
@@ -1513,7 +1521,7 @@
     "vinyl-paper.html": "100644:7fd8b80d07b4e5d0307eb153e9d1dde92b34c1b1",
     "voice-controlled-curtains.html": "100644:b8f1ff4ac5fcf17745bc6fbf2a15a2c518d39797",
     "wall-blinds.html": "100644:2550c390807f51186aec11cd755daab0c232485d",
-    "wall-cushioning.html": "100644:55233fe200a6efde4ac17e81bb2c2ab163afe2de",
+    "wall-cushioning.html": "100644:d6d0c3c4c63c580b397c2ccd07596187fcf756d0",
     "wall-moulding.html": "100644:32e2707f9fa026aba544d4c96be9b12598c7b0f3",
     "wall-murals.html": "100644:762ca7db7beb0bc919059e0b882eadd06a72521e",
     "wall-panel-calculator.html": "100644:c85bd9b87921c0249e21aed8f47fc5d605920dfe",
@@ -1531,28 +1539,34 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "49c31fadcc84e42f8a6a575843bdc0babe2b0235",
-    "docs/CHANGELOG.md": "b469c268889bd51a418fd97645019b27bea4c2dd",
-    "docs/HANDOVER.md": "297070668ddbafc99f6d0b0fe23b73e832f86cdf",
-    "docs/PROGRESS.md": "66e605005b21bb7deda8a55da79ca0f83f975108",
-    "docs/PROJECT-STATUS.md": "c8bdbcaa4a708f4569dc068b616795e9538fc25b",
-    "docs/RESUME-LEDGER.md": "912dec0859db957db737de44e60c3013df9b6bdd",
-    "docs/SEO-ADSENSE-TRACKER.md": "18bbbaa003c41f1286b69d83f4da831c2b7c094e"
+    "AGENTS.md": "9127e7c7209df2d38022014ca89e71f5837ffd75",
+    "docs/CHANGELOG.md": "abad23ccd96b77aba6eabe9d441bc964c67cc909",
+    "docs/HANDOVER.md": "b76b56ca1939b77fb190a3c967f05eb535fdb009",
+    "docs/PROGRESS.md": "702515677f5c3934bbbecc5ef09dd7f9dac259f0",
+    "docs/PROJECT-STATUS.md": "147b02ef9edc4f38a3647c68a2aee231432c7e76",
+    "docs/RESUME-LEDGER.md": "0448baa352331f3c6c148547d12b8ac296ecffde",
+    "docs/SEO-ADSENSE-TRACKER.md": "7f34098472048421572bba4f642ef8a04b17e0a7"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "waterproof-flooring.html",
-      "wooden-blinds.html",
-      "wooden-ceiling.html",
-      "wooden-flooring.html"
+      "acrylic-mirror-tiles.html",
+      "artificial-hedge-tiles.html",
+      "artificial-planters.html",
+      "beveled-glass.html",
+      "pvc-folding-doors.html",
+      "ss-metallic-gold-strips.html",
+      "wall-cushioning.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "waterproof-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "wooden-blinds.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "wooden-ceiling.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "wooden-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "wall-cushioning.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "pvc-folding-doors.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "ss-metallic-gold-strips.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "beveled-glass.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "artificial-hedge-tiles.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "acrylic-mirror-tiles.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "artificial-planters.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }
