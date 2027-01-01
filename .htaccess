@@ -20,6 +20,9 @@
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/
     RewriteRule ^index\.html$ https://www.wallnfloor.com/ [R=301,L]
 
+    # Legacy curtains landing URL; preserve relevant category destination.
+    RewriteRule ^curtains\.html$ https://www.wallnfloor.com/motorized-curtains.html [R=301,L]
+
     # Retired blog stub -> canonical wallpapers category page (proper 301, was client-side JS redirect)
     RewriteRule ^blog-wallpapers-islamabad\.html$ https://www.wallnfloor.com/wallpapers.html [R=301,L]
 

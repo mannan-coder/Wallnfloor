@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-SEO-03C",
-  "base_commit": "7fa980c73ea524eb6c6d94cecea407c1ad04bd8f",
-  "active_task": "Review internal links and canonical redirect targets",
-  "next_action": "Correct verified internal link findings; verify live redirects and resume mobile performance.",
-  "evidence": "Canonical CI 53155605722 passed 178/178 zero issues. Added internal link diagnostics; runtime pending.",
+  "batch_id": "WF-INDEX-02/03",
+  "base_commit": "49ca3d3ef05d9953bf74d739da8b838cf609a58a",
+  "active_task": "Verify Search Console 404 regression gate and legacy curtains redirect",
+  "next_action": "Review CI template findings and fix sources; verify live redirect and six unindexed pages.",
+  "evidence": "Prior internal link CI 53155814095 passed. GSC reported 18 alternate canonical, 4 404, 2 redirects, 2 crawled unindexed, 4 discovered unindexed. Added template href gate and legacy curtains redirect; runtime pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -216,7 +216,11 @@
     "WF-SEO-02M": "Expanded inventory CI passed; browser network verification pending",
     "WF-SEO-03A": "CI passed 178/178",
     "WF-SEO-03B": "No static canonical exceptions",
-    "WF-SEO-03C": "Internal link diagnostics implemented; runtime pending"
+    "WF-SEO-03C": "Internal link diagnostics implemented; runtime pending",
+    "WF-INDEX-02": "Template href regression gate implemented; source remediation pending",
+    "WF-INDEX-03": "Legacy curtains 301 configured; live verification pending",
+    "WF-INDEX-04": "Two crawled unindexed blogs pending",
+    "WF-INDEX-05": "Four discovered unindexed pages pending"
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -239,7 +243,7 @@
     ".github/workflows/resume-integrity.yml": "100644:a6f1ccf8fe1a65980cb738d6c6db0cb82485eb23",
     ".github/workflows/wall-panel-acceptance.yml": "100644:f008fbcc12445f6ec77be065dc512b03429264be",
     ".gitignore": "100644:72b6013e2d5bb29d078ed18596720c5df4621b07",
-    ".htaccess": "100644:d269125d5dea5854b398b2d50ebd30da5b8386e4",
+    ".htaccess": "100644:c46211836e5797c7c3a652a0e25b8ec24f6b2688",
     ".image-slots.state.json": "100644:a38093119a4e291c6641ebf64e28001347f7f955",
     ".well-known/mcp/server-card.json": "100644:54a472b6f1f4f14b0ef39afd7ed6701ef4901e93",
     "3d-ceiling-designs.html": "100644:4dcdee191300d73dcb5dbb637e68e7b0f5c4ee9c",
@@ -1560,25 +1564,27 @@
     "zain-ashraf.html": "100644:843ee627da03c9f9f8e0fdc43b3809671bc05035",
     "zebra-blinds.html": "100644:9624960f21490a9e456d7d1044e1ceb36776c1c5",
     ".github/workflows/wf-inventory.yml": "100644:68ec0f081c85b30f4472a28986b6ece0f52b808a",
-    "scripts/wf_canonical_audit.py": "100644:ab576c87779c3540f0070c2a5ee986ea602d64ff"
+    "scripts/wf_canonical_audit.py": "100644:fc79bc41696bcd30e00c0353d4b66ea49b9133e6"
   },
   "tracker_blobs": {
-    "AGENTS.md": "8948317a4b980cc66a0f326aa87c57b4264f1c7d",
-    "docs/PROJECT-STATUS.md": "403defeceff05a5c8c6f4f533116a4ea5b60a984",
-    "docs/RESUME-LEDGER.md": "1ffc696f2a4197cbcde453ba4b24f42019679b01",
-    "docs/SEO-ADSENSE-TRACKER.md": "3214412f3f91f3c58893a98fbeb0e28c0762e7a5",
-    "docs/PROGRESS.md": "1c2166ccf0294f94cff0532434567c99af94e40e",
-    "docs/HANDOVER.md": "0c910c73f1a2ed65299ffb9a6da96d343e4ddb84",
-    "docs/CHANGELOG.md": "5b45bddfa903697d8a4d4e98185952d9990eaa72"
+    "AGENTS.md": "c01a970e45dbb885fc1ea75b072630548c1ba70d",
+    "docs/PROJECT-STATUS.md": "e8fdeee5b636c0d733dab1233910e55946a0c98d",
+    "docs/RESUME-LEDGER.md": "40b9a5a5d0154f36b187f13e174e8380f5066bfd",
+    "docs/SEO-ADSENSE-TRACKER.md": "27ab9d192432149f655a9ff750d8d82132a9d4b5",
+    "docs/PROGRESS.md": "0abdc07f69ca28a2722be8d9961db4e454f74637",
+    "docs/HANDOVER.md": "843622cc42a6672e3fbc146cdeda2400ae47f5bf",
+    "docs/CHANGELOG.md": "6802ca53a0b32ef3e5103fee4876800eebc7a3d8"
   },
   "last_changes": {
     "added": [],
     "modified": [
+      ".htaccess",
       "scripts/wf_canonical_audit.py"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "scripts/wf_canonical_audit.py": "Report nonpreferred internal links and missing HTML targets without changing pages."
+    ".htaccess": "Legacy curtains URL redirected to existing motorized curtains category; live test pending.",
+    "scripts/wf_canonical_audit.py": "Fail on raw or encoded template href in sitemap HTML."
   }
 }

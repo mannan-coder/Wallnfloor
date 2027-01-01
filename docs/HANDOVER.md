@@ -68,11 +68,11 @@ Next: validate homepage metadata and performance; retrieve audit inventory.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-03C
+Batch: WF-INDEX-02/03
 
-Active task: Review internal links and canonical redirect targets
+Active task: Verify Search Console 404 regression gate and legacy curtains redirect
 
-Next action: Correct verified internal link findings; verify live redirects and resume mobile performance.
+Next action: Review CI template findings and fix sources; verify live redirect and six unindexed pages.
 
 State: READY
 
@@ -242,3 +242,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-03C: Canonical CI 53155605722 passed 178/178, zero issues. Added internal link diagnostics; live redirects pending.
+
+
+2027-01-01 — WF-INDEX-02/03: User GSC screenshots reported 18 alternate canonicals, 4 404s (cat.anchor, waLinkSpecific, cap.href, curtains.html), 2 redirects, 2 crawled and 4 discovered unindexed. Added template href regression gate and legacy curtains redirect; source fixes and live verification pending. Prior internal link CI 53155814095 passed.

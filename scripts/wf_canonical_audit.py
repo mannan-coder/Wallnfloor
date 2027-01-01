@@ -74,10 +74,13 @@ def audit():
         links = Links()
         links.feed(p.read_text(encoding="utf-8"))
         for href in sorted(set(links.hrefs)):
+            if "{{" in href or "%7b%7b" in href.lower():
+                issues.append([url, "unresolved template href", href])
+                continue
             target = urlsplit(urljoin(url, href))
             if target.hostname not in {"wallnfloor.com", "www.wallnfloor.com"}:
                 continue
-            if target.scheme != "https" or target.netloc != "www.wallnfloor.com" or target.path in {"/index.html", "/blog-wallpapers-islamabad.html"}:
+            if target.scheme != "https" or target.netloc != "www.wallnfloor.com" or target.path in {"/index.html", "/blog-wallpapers-islamabad.html", "/curtains.html"}:
                 link_findings.append([url, href, "nonpreferred internal URL"])
             elif target.path.endswith(".html") and not (ROOT / target.path.lstrip("/")).is_file():
                 link_findings.append([url, href, "missing internal HTML target"])

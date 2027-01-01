@@ -3,11 +3,11 @@
 Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-03C
+Batch: WF-INDEX-02/03
 
-Active task: Review internal links and canonical redirect targets
+Active task: Verify Search Console 404 regression gate and legacy curtains redirect
 
-Next action: Correct verified internal link findings; verify live redirects and resume mobile performance.
+Next action: Review CI template findings and fix sources; verify live redirect and six unindexed pages.
 
 State: READY
 
@@ -419,3 +419,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-03C: Canonical CI 53155605722 passed 178/178, zero issues. Added internal link diagnostics; live redirects pending.
+
+
+2027-01-01 — WF-INDEX-02/03: User GSC screenshots reported 18 alternate canonicals, 4 404s (cat.anchor, waLinkSpecific, cap.href, curtains.html), 2 redirects, 2 crawled and 4 discovered unindexed. Added template href regression gate and legacy curtains redirect; source fixes and live verification pending. Prior internal link CI 53155814095 passed.

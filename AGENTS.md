@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-03C
+Batch: WF-INDEX-02/03
 
-Active task: Review internal links and canonical redirect targets
+Active task: Verify Search Console 404 regression gate and legacy curtains redirect
 
-Next action: Correct verified internal link findings; verify live redirects and resume mobile performance.
+Next action: Review CI template findings and fix sources; verify live redirect and six unindexed pages.
 
 State: READY
 
@@ -210,3 +210,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-03C: Canonical CI 53155605722 passed 178/178, zero issues. Added internal link diagnostics; live redirects pending.
+
+
+2027-01-01 — WF-INDEX-02/03: User GSC screenshots reported 18 alternate canonicals, 4 404s (cat.anchor, waLinkSpecific, cap.href, curtains.html), 2 redirects, 2 crawled and 4 discovered unindexed. Added template href regression gate and legacy curtains redirect; source fixes and live verification pending. Prior internal link CI 53155814095 passed.
