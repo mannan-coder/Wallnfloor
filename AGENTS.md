@@ -36,9 +36,9 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-01A
+Batch: WF-SEO-01B
 
-Active task: Validate homepage local search metadata and mobile performance
+Active task: Validate approved homepage global and local search metadata
 
 Next action: Verify fresh CI, retrieve detailed audit inventory and correct confirmed remaining page issues.
 
@@ -144,3 +144,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-01A: Homepage title and description refined for Islamabad and Rawalpindi search intent; eight matching source metadata/schema occurrences updated. Title 65 characters (intentional advisory exception), description 141. Previous source gate passed; new CI pending.
+
+
+2027-01-01 — WF-SEO-01B: User-approved homepage title: Interior Design Services, Prices & Budget Guides | Wall & Floor (63 characters). Four matching metadata occurrences updated; local meta description unchanged. CI pending.

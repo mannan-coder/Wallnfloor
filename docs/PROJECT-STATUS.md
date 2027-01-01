@@ -3,9 +3,9 @@
 Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-01A
+Batch: WF-SEO-01B
 
-Active task: Validate homepage local search metadata and mobile performance
+Active task: Validate approved homepage global and local search metadata
 
 Next action: Verify fresh CI, retrieve detailed audit inventory and correct confirmed remaining page issues.
 
@@ -312,3 +312,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-01A: Homepage title and description refined for Islamabad and Rawalpindi search intent; eight matching source metadata/schema occurrences updated. Title 65 characters (intentional advisory exception), description 141. Previous source gate passed; new CI pending.
+
+
+2027-01-01 — WF-SEO-01B: User-approved homepage title: Interior Design Services, Prices & Budget Guides | Wall & Floor (63 characters). Four matching metadata occurrences updated; local meta description unchanged. CI pending.

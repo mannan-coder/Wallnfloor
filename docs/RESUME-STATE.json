@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-SEO-01A",
-  "base_commit": "b10ba348b3aa751294049b7dfa2fdfd32cb0e66f",
-  "active_task": "Validate homepage local search metadata and mobile performance",
+  "batch_id": "WF-SEO-01B",
+  "base_commit": "5e2f3ed741e60a8a471ae99c3d29bcdebd730156",
+  "active_task": "Validate approved homepage global and local search metadata",
   "next_action": "Verify fresh CI, retrieve detailed audit inventory and correct confirmed remaining page issues.",
-  "evidence": "Homepage title and description refined for Islamabad and Rawalpindi search intent; eight matching source metadata/schema occurrences updated. Title 65 characters (intentional advisory exception), description 141. Previous source gate passed; new CI pending.",
+  "evidence": "User-approved homepage title: Interior Design Services, Prices & Budget Guides | Wall & Floor (63 characters). Four matching metadata occurrences updated; local meta description unchanged. CI pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -945,7 +945,7 @@
     "idea-rental-home-office.html": "100644:58113f14f595091ba3ee10fe5431c44861d1ade8",
     "idea-warm-modern-living-room.html": "100644:c3f17db385661e6655bea864d8b783c952662703",
     "image-sitemap.xml": "100644:b08df6e9bcb5338c15243253bdd5db7ef9eb06e2",
-    "index.html": "100644:7bb660c3c66e67c35f0be12e5b681af173cdbcb4",
+    "index.html": "100644:6d3dc56cb25ebe1b292889d96133075831b46685",
     "installation-services.html": "100644:51f6d81cc67f55466949cca312e21af8541eff29",
     "interior-consultation.html": "100644:58e5faba878f2b42c3f0877b54aa7e218aef1b37",
     "interior-cost-calculator.html": "100644:7773b717365c6f103f9a9764e470d2d5c9609e14",
@@ -1553,13 +1553,13 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "1505304eb6274730ce1d8d10b39c4695fb8684a6",
-    "docs/PROJECT-STATUS.md": "185745a02f9fc3ed933640d60c4302fe997be330",
-    "docs/RESUME-LEDGER.md": "95521a6fd23c94de79046913ef582e90d776279a",
-    "docs/SEO-ADSENSE-TRACKER.md": "262cf2e3ec9f9039c6509add057cda995f02eca7",
-    "docs/PROGRESS.md": "2cb92346f484583d3761e762aba326fa6b45bbd6",
-    "docs/HANDOVER.md": "81c0ca27826322f2902ac8fed1c3a6c8bcb6b0a4",
-    "docs/CHANGELOG.md": "895a16581d550ffed6baee4e98b97781540cfe37"
+    "AGENTS.md": "5778376c654f6c333b98cbcf04cd441f4e5bbf7f",
+    "docs/PROJECT-STATUS.md": "d9eafafd3eb2dc73c71b8c837d883a6a051455d8",
+    "docs/RESUME-LEDGER.md": "22703945ca2d54db70e816e3521cc41deb5f6905",
+    "docs/SEO-ADSENSE-TRACKER.md": "205723fd057a97443822dde202e2d7f4cfbb7d89",
+    "docs/PROGRESS.md": "9b9f9005dcea2a8bf16f1f704190bb720e67bc96",
+    "docs/HANDOVER.md": "4bc7032e55dabff4e886f04978dfce7f5ce19367",
+    "docs/CHANGELOG.md": "3f25286372bfa00c8de713094fe1b17bc66ed22d"
   },
   "last_changes": {
     "added": [],
@@ -1569,6 +1569,6 @@
     "deleted": []
   },
   "path_reviews": {
-    "index.html": "Metadata text replacements only; no heading or layout changes."
+    "index.html": "Approved title text only; description and layout unchanged."
   }
 }
