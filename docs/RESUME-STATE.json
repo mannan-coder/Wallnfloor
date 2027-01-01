@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-AUDIT-01B",
-  "base_commit": "9e2259476ea9cb716d0ce9667554956c71b48c87",
-  "active_task": "WF-AUDIT-01 inventory execution and validation",
-  "next_action": "Retrieve CI audit artifact, review heading lengths and external URL candidates; validate readability and live link status.",
-  "evidence": "Added advisory H1/H2 length and external URL candidate inventory to existing SEO audit. Previous CI three workflows passed, production QA running at checkpoint. No live HTTP checks or readability results yet.",
+  "batch_id": "WF-PERF-01A",
+  "base_commit": "2e9de423c3f025f3680e6db28d390f6efd995712",
+  "active_task": "Homepage poster-first performance validation",
+  "next_action": "Compare mobile Lighthouse LCP against 8.82s baseline; retrieve detailed SEO inventory and fix confirmed issues.",
+  "evidence": "Homepage hero section now has the existing preloaded poster as a CSS background fallback before video rendering. Existing video controls and full-screen category sizes preserved. Performance improvement not yet measured.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -945,7 +945,7 @@
     "idea-rental-home-office.html": "100644:58113f14f595091ba3ee10fe5431c44861d1ade8",
     "idea-warm-modern-living-room.html": "100644:c3f17db385661e6655bea864d8b783c952662703",
     "image-sitemap.xml": "100644:b08df6e9bcb5338c15243253bdd5db7ef9eb06e2",
-    "index.html": "100644:272dc23de60d2bb63cc978f63e165a1f21fe7f80",
+    "index.html": "100644:008d1c78f25a06cfb9f74216def2037e99d65825",
     "installation-services.html": "100644:51f6d81cc67f55466949cca312e21af8541eff29",
     "interior-consultation.html": "100644:58e5faba878f2b42c3f0877b54aa7e218aef1b37",
     "interior-cost-calculator.html": "100644:7773b717365c6f103f9a9764e470d2d5c9609e14",
@@ -1553,22 +1553,22 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "cb98569bcbc2ede0e89d3cadf9810e45dc85cd65",
-    "docs/PROJECT-STATUS.md": "3a0c0c65812fdc11e56fbbc3f5385f0d03c47f9a",
-    "docs/RESUME-LEDGER.md": "8c9c65560b329b666c0fad7e1e7500c961e8c2a2",
-    "docs/SEO-ADSENSE-TRACKER.md": "f1675d7669b71d6594ecb3254b29c74327fbf3d4",
-    "docs/PROGRESS.md": "d1693bf4dfe7a95a6091d0bd3a9ad5a25da2edce",
-    "docs/HANDOVER.md": "1d458898fbaa347c018915795557e8443345ce75",
-    "docs/CHANGELOG.md": "9783d32fcf9c21a74db38ea78ae44b498e2a5c19"
+    "AGENTS.md": "8d848cc626c51dbb106b5e7f14bb03e7c07f962a",
+    "docs/PROJECT-STATUS.md": "b8ece65ee78e89e22fcd5f39cde2bb165a1e0620",
+    "docs/RESUME-LEDGER.md": "b0f3fb466ba07ee35f15e1cd3fefa14acd81f7e0",
+    "docs/SEO-ADSENSE-TRACKER.md": "210bc9ec535cf62104f5f4a6193ca2a0197f5a58",
+    "docs/PROGRESS.md": "d90ee44394c2d7bda645030076e072bf8989ec14",
+    "docs/HANDOVER.md": "b525ee7fa260d17fd7a66a09a84c5f4ba566bb0d",
+    "docs/CHANGELOG.md": "d0d96aed63024a39fb82abdaf3e8b706a82ac47a"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "scripts/batch03_seo.py"
+      "index.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "scripts/batch03_seo.py": "Advisory source heading length and external URL candidate inventory; no network requests."
+    "index.html": "Hero inline background only; no heading, metadata, link or image inventory changes."
   }
 }

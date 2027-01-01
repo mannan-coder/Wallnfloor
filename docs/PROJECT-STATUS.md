@@ -3,11 +3,11 @@
 Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-AUDIT-01B
+Batch: WF-PERF-01A
 
-Active task: WF-AUDIT-01 inventory execution and validation
+Active task: Homepage poster-first performance validation
 
-Next action: Retrieve CI audit artifact, review heading lengths and external URL candidates; validate readability and live link status.
+Next action: Compare mobile Lighthouse LCP against 8.82s baseline; retrieve detailed SEO inventory and fix confirmed issues.
 
 State: READY
 
@@ -306,3 +306,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-AUDIT-01B: Added advisory H1/H2 length and external URL candidate inventory to existing SEO audit. Previous CI three workflows passed, production QA running at checkpoint. No live HTTP checks or readability results yet.
+
+
+2027-01-01 — WF-PERF-01A: Homepage hero section now has the existing preloaded poster as a CSS background fallback before video rendering. Existing video controls and full-screen category sizes preserved. Performance improvement not yet measured.
