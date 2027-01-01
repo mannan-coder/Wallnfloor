@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-07",
-  "base_commit": "cd7e9a4962519ef091078e21338f133624efaa14",
+  "batch_id": "WF-HEADINGS-08",
+  "base_commit": "f8852e5551b032386b8fdca335fce56c13c15591",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 128 static heading pages; independently verify wall panel browser and production QA.",
+  "next_action": "Continue remaining 118 static heading pages; independently verify wall panel browser and production QA.",
   "evidence": "Ten blog pages reviewed at unchanged base; one initial H1 per main markup, no skipped levels or duplicate H2. No HTML changes required. Alternate noscript excluded; length and rendered review pending.",
   "progress": {
-    "heading_checked": 50,
+    "heading_checked": 60,
     "sitemap_pages": 178,
     "heading_fixes": 22,
     "image_fixes_reported": 312
@@ -62,7 +62,17 @@
     "blog-motorized-vertical-zebra.html",
     "blog-office-complete-commercial.html",
     "blog-office-gym-laminate.html",
-    "blog-office-outdoor-wooden.html"
+    "blog-office-outdoor-wooden.html",
+    "blog-pu-moulding-classic-wall-frames-wainscoting.html",
+    "blog-pvc-wpc-ps-fluted-wall-panel-cost-guide.html",
+    "blog-remote-living-curtains.html",
+    "blog-smart-motorized-curtains-home-automation.html",
+    "blog-spc-herringbone-carpet.html",
+    "blog-spc-vs-laminate-vs-vinyl-flooring.html",
+    "blog-trims-classic-modern.html",
+    "blog-tv-fluted-pu-panels.html",
+    "blog-vinyl-pvc-outdoor.html",
+    "blog-voice-app-curtains.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -72,7 +82,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "50/178 static pages reviewed; 22 fixes; 128 remaining",
+    "S03/S04": "60/178 static pages reviewed; 22 fixes; 118 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -1425,13 +1435,13 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "825bf577edb178e4ae3dbab601b6a4111cd21120",
-    "docs/CHANGELOG.md": "87da82b29c4bad45f0ec3caa097920b510faee90",
-    "docs/HANDOVER.md": "4bc87ea9c1f7993ab63a713e37871c898f2c680e",
-    "docs/PROGRESS.md": "130a4c56d05b6221bc6c595ccf3a51394ba92613",
-    "docs/PROJECT-STATUS.md": "b8c153b1d525d415c0dbbfdd75667f89746b69b6",
-    "docs/RESUME-LEDGER.md": "7df75bb7fc3d23a4e29fded3824a7ef8d1f1dedf",
-    "docs/SEO-ADSENSE-TRACKER.md": "f46cea73cf7b54dc47a4e966b3056b8ab395f277"
+    "AGENTS.md": "36007a2455a3ae475ee36f879668ba481b7b6c88",
+    "docs/CHANGELOG.md": "612a97c17160555d8ae20b4bc8ffdf0872e34747",
+    "docs/HANDOVER.md": "9b5a6b8c9a59fae2147f73bb70b3d750d199c326",
+    "docs/PROGRESS.md": "94956868b3f2eb396eea1326512ff51b9b152eb2",
+    "docs/PROJECT-STATUS.md": "cf44e748535b69cac4eb91980f440fa91ce0e175",
+    "docs/RESUME-LEDGER.md": "bfb2618d849975b4b37b76cf889b3d4503dcc15a",
+    "docs/SEO-ADSENSE-TRACKER.md": "b63be38bad1f0582545797bb0b9146dd480dd45e"
   },
   "last_changes": {
     "added": [],

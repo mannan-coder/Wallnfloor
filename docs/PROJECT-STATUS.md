@@ -1,15 +1,15 @@
 # Wallnfloor — single project status and remaining work
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-07
+Batch: WF-HEADINGS-08
 
 Active task: S03/S04
 
-Next action: Continue remaining 128 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 118 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 50/178; fixes: 22
+Heading audit: 60/178; fixes: 22
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -247,3 +247,6 @@ WF-HEADINGS-06: reviewed blog-bedroom-villa-tv.html, blog-best-interior-designer
 
 
 WF-HEADINGS-07: reviewed blog-floral-office-geometric.html, blog-gypsum-false-pvc.html, blog-hotel-bedroom-curtains.html, blog-interior-trends.html, blog-kids-suede-vinyl.html, blog-modern-false-ceiling-led-cove-lighting.html, blog-motorized-vertical-zebra.html, blog-office-complete-commercial.html, blog-office-gym-laminate.html, blog-office-outdoor-wooden.html. Main heading sequence and H2 uniqueness passed; no HTML changes. 50/178 reviewed, 22 fixes, 128 remaining. Length and rendered review pending.
+
+
+WF-HEADINGS-08: reviewed blog-pu-moulding-classic-wall-frames-wainscoting.html, blog-pvc-wpc-ps-fluted-wall-panel-cost-guide.html, blog-remote-living-curtains.html, blog-smart-motorized-curtains-home-automation.html, blog-spc-herringbone-carpet.html, blog-spc-vs-laminate-vs-vinyl-flooring.html, blog-trims-classic-modern.html, blog-tv-fluted-pu-panels.html, blog-vinyl-pvc-outdoor.html, blog-voice-app-curtains.html. Main heading sequence and H2 uniqueness passed; no HTML changes. 60/178 reviewed, 22 fixes, 118 remaining. Length and rendered review pending.
