@@ -1,0 +1,38 @@
+name: Product and media inventory
+on:
+  push:
+    branches:
+      - improvements/faq-recovery-completion-20261226
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run inventory
+        run: python scripts/wf_inventory_audit.py --json reports/wf-inventory.json
+      - name: Publish prioritized findings
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path('reports/wf-inventory.json').read_text())
+          print('Product descriptions outside review range (120–160 characters):')
+          for p, d in r['product_descriptions']['lengths'].items():
+              if not 120 <= d['characters'] <= 160:
+                  print(p, d['characters'])
+          print('Heavy assets with static references:')
+          for a in r['media']['heavy_assets']:
+              if a['references']:
+                  print(a['path'], a['bytes'], a['page_count'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wf-inventory
+          path: reports/wf-inventory.json
+          if-no-files-found: error
