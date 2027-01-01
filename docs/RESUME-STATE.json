@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-14",
-  "base_commit": "e6af0f7b5eb09eab97d5fb240f977fd49b84cb73",
+  "batch_id": "WF-HEADINGS-15",
+  "base_commit": "569f7a932da378a0ce691031ab506340f02795f3",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 70 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; seven pages with first H1-to-H3 skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "next_action": "Continue remaining 62 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; four initial heading skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 108,
+    "heading_checked": 116,
     "sitemap_pages": 178,
-    "heading_fixes": 48,
+    "heading_fixes": 52,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -120,7 +120,15 @@
     "kids-wallpapers.html",
     "kitchen-finishing.html",
     "laminate-flooring.html",
-    "led-ceiling-designs.html"
+    "led-ceiling-designs.html",
+    "living-room-interior.html",
+    "marble-sheet.html",
+    "modern-concepts.html",
+    "modern-wall-frames.html",
+    "motorized-blinds.html",
+    "motorized-curtains.html",
+    "moulding-calculator.html",
+    "moulding.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -130,7 +138,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "108/178 static pages reviewed; 48 page fixes; 70 remaining",
+    "S03/S04": "116/178 static pages reviewed; 52 page fixes; 62 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -886,13 +894,13 @@
     "landscaping.html": "100644:d671e889e8afc1cd1f3d4990e018eb82cea8a2d2",
     "led-ceiling-designs.html": "100644:709a56e5fafa2b6238568100644333e5fd69263e",
     "living-room-curtains.html": "100644:47efb777f4429650b279915532d4e0dfec65ae45",
-    "living-room-interior.html": "100644:581f36986b924799e10b537069df42f3d395088f",
+    "living-room-interior.html": "100644:be69b454d01be6ea9fea41c2bbc029d319c3865b",
     "llms.txt": "100644:df628994793be462c27784417e1cc39f3f1cb4ed",
     "marble-sheet.html": "100644:7f274a2d3159a3756147edbacf6796d72bff0b2d",
     "mcp.php": "100644:b6af2ef513de5db398b3704a89c0477ab7105716",
-    "modern-concepts.html": "100644:5c0be483c5cb509af9bad4ca5fd15dae566967ad",
-    "modern-wall-frames.html": "100644:0ab8e64884417019947d3fe6de1d4bb475bb3256",
-    "motorized-blinds.html": "100644:b284436aabd577e2a4161efc2505aae3179e5988",
+    "modern-concepts.html": "100644:8a18606db2717f3fa51cb079074a8f9a3e76de14",
+    "modern-wall-frames.html": "100644:ae4dac0aba35d0e7aab7ec55f79ef3c393d613f2",
+    "motorized-blinds.html": "100644:bd606ada8746690b9e0a3ca92d9cdc236296c722",
     "motorized-curtains.html": "100644:64191058733409d1b7529377c365ffd475671e0d",
     "moulding-calculator.html": "100644:cf7a5e67a10362e1003c36be7dfa68d2389e4943",
     "moulding.html": "100644:e0de8204fa41208066874ae0b579e6569b4ab95d",
@@ -1483,34 +1491,28 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "84e42ac397a5173161ca541fa0f7b60bb15af2af",
-    "docs/CHANGELOG.md": "593b2801fe04aedab18c5dc59906d4b7aa4a90d2",
-    "docs/HANDOVER.md": "32502e59f9a1afe31e997cac2010ba7c42646974",
-    "docs/PROGRESS.md": "0f0855b81e09c7684693afd78e54f0b605044be4",
-    "docs/PROJECT-STATUS.md": "f4f170f4079fd3a6ea23692f099bed056f0fdd5f",
-    "docs/RESUME-LEDGER.md": "7b347a514ea51dcd68da74b49c8e0494087f87d2",
-    "docs/SEO-ADSENSE-TRACKER.md": "97da325ce8edb33e342ec00ed74e6d80cd144c40"
+    "AGENTS.md": "fd8b4b96d1d0d3ebf46da1482f5722ea4a20b41c",
+    "docs/CHANGELOG.md": "66cc917e8cd2aa0cd0688c46a17cd5260332e7a7",
+    "docs/HANDOVER.md": "10cfedcb6aa8f1bc4751b3cc8e622882ebb46d10",
+    "docs/PROGRESS.md": "e72617889e41bd9aed7a84da683c89b92c9fde4a",
+    "docs/PROJECT-STATUS.md": "f0b0a5b62c2604c995e105a4e7a5482686441fbb",
+    "docs/RESUME-LEDGER.md": "b8c30bb6713c7e3a9cff961a04baa4ada68df3a4",
+    "docs/SEO-ADSENSE-TRACKER.md": "f196abde8e44e29a1ea6444c4148dacaeee516cc"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "herringbone-flooring.html",
-      "installation-services.html",
-      "interior-consultation.html",
-      "kids-wallpapers.html",
-      "kitchen-finishing.html",
-      "laminate-flooring.html",
-      "led-ceiling-designs.html"
+      "living-room-interior.html",
+      "modern-concepts.html",
+      "modern-wall-frames.html",
+      "motorized-blinds.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "herringbone-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "installation-services.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "interior-consultation.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "kids-wallpapers.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "kitchen-finishing.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "laminate-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "led-ceiling-designs.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "living-room-interior.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "modern-concepts.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "modern-wall-frames.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "motorized-blinds.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }
