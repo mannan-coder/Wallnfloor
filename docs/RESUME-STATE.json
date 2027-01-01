@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-09",
-  "base_commit": "2c1aebf4a1c7c2c645f9aa25e2e335861a123dbb",
+  "batch_id": "WF-HEADINGS-10",
+  "base_commit": "3c67150a6de5dfae21775d91f66817763e618234",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 110 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed at unchanged base; three first H1-to-H3 skips corrected; static main markup sequence and H2 uniqueness passed. Alternate noscript excluded; rendered and length review pending.",
+  "next_action": "Continue remaining 102 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; three pages with first H1-to-H3 skips corrected (four heading elements). Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 68,
+    "heading_checked": 76,
     "sitemap_pages": 178,
-    "heading_fixes": 25,
+    "heading_fixes": 28,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -80,7 +80,15 @@
     "blog.html",
     "border-strips.html",
     "brick-stone-look.html",
-    "carpet-flooring.html"
+    "carpet-flooring.html",
+    "ceiling-borders.html",
+    "ceiling-calculator.html",
+    "ceiling-moulding.html",
+    "ceiling-panels.html",
+    "ceiling.html",
+    "charcoal-panels.html",
+    "classic-wall-frames.html",
+    "compare-interior-quotes.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -90,7 +98,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "68/178 static pages reviewed; 25 fixes; 110 remaining",
+    "S03/S04": "76/178 static pages reviewed; 28 page fixes; 102 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -781,10 +789,10 @@
     "brick-stone-look.html": "100644:df6945b5289a297d5f644bf7e72f1d3cadd59867",
     "business-listing-info.txt": "100644:c7df3159d1a1cb15e8e57887dd9201899c845ef0",
     "carpet-flooring.html": "100644:3a790d7418897afd741e4e3f0f4fbf17e1e91d09",
-    "ceiling-borders.html": "100644:1f1b2f109a6a7b0cc14c4003f793ef3321296745",
+    "ceiling-borders.html": "100644:bfa584c2b96d06ce4868bcc8153cc72b1bd79eb6",
     "ceiling-calculator.html": "100644:c2727dcfcebb9a581348cf1807a13c56861705c6",
-    "ceiling-moulding.html": "100644:ffc8bbd3a5586825ef8892a153312579cf71b025",
-    "ceiling-panels.html": "100644:0e0dda3b27b6ba74efa847674a3ea50ff629ce0f",
+    "ceiling-moulding.html": "100644:f15a82280f38df871c57a598308f096d70b7067b",
+    "ceiling-panels.html": "100644:2705f67fdfa73340883e18ea9f09969054130719",
     "ceiling.html": "100644:e4ea2d492f2c6881075e4c2f446f25a56c308f3e",
     "charcoal-panels.html": "100644:f20ba0daf913a5ad74e1c212f8b751c23b17be98",
     "classic-wall-frames.html": "100644:b3683f8d8b4c1d7e9c5042e31bce79ab5b1b78f4",
@@ -1443,26 +1451,26 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "83e67341e098b5a79ca64edfd0aac19d4edce82f",
-    "docs/CHANGELOG.md": "bdade8bcdfdfccf08f33f37a8880500e063244ee",
-    "docs/HANDOVER.md": "210ae6842830c7133f546189442729988c434993",
-    "docs/PROGRESS.md": "19a17606afa749943a563de90a368173898b1d24",
-    "docs/PROJECT-STATUS.md": "bd533bd399ed0d8ed93faf3319d66a6a985b9fcc",
-    "docs/RESUME-LEDGER.md": "ad4d0978b20505d40c3598141d182881325ea149",
-    "docs/SEO-ADSENSE-TRACKER.md": "772e17019f10bf48cab8feea00d832309fd06db1"
+    "AGENTS.md": "18601ef85790a8576479ccc1b1e2bf2b87e3d197",
+    "docs/CHANGELOG.md": "a73155fe0d902a0beb9a7f1f8f78d372aa5ee7cb",
+    "docs/HANDOVER.md": "5ca871fec827a11df442225d0b1588d4391c1c2f",
+    "docs/PROGRESS.md": "2a515a5ef333f9ebd2ebe728f158170d3228f3cc",
+    "docs/PROJECT-STATUS.md": "7d7ed2eb3f42f89703421038a96c5ad34b6250a2",
+    "docs/RESUME-LEDGER.md": "03437da51662bf83d7c69e148277b4816ec9c8e6",
+    "docs/SEO-ADSENSE-TRACKER.md": "5efd36f14f5fd5f32001705bae0717a50eb365db"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "border-strips.html",
-      "brick-stone-look.html",
-      "carpet-flooring.html"
+      "ceiling-borders.html",
+      "ceiling-moulding.html",
+      "ceiling-panels.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "border-strips.html": "Correct first H1-to-H3 skip; retain scoped heading styles where present; static sequence and H2 uniqueness verified.",
-    "brick-stone-look.html": "Correct first H1-to-H3 skip; retain scoped heading styles where present; static sequence and H2 uniqueness verified.",
-    "carpet-flooring.html": "Correct first H1-to-H3 skip; retain scoped heading styles where present; static sequence and H2 uniqueness verified."
+    "ceiling-borders.html": "Correct initial heading skip and peer section levels; static sequence and H2 uniqueness verified; visual review pending.",
+    "ceiling-moulding.html": "Correct initial heading skip and peer section levels; static sequence and H2 uniqueness verified; visual review pending.",
+    "ceiling-panels.html": "Correct initial heading skip and peer section levels; static sequence and H2 uniqueness verified; visual review pending."
   }
 }

@@ -1,15 +1,15 @@
 # Wallnfloor — single project status and remaining work
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-09
+Batch: WF-HEADINGS-10
 
 Active task: S03/S04
 
-Next action: Continue remaining 110 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 102 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 68/178; fixes: 25
+Heading audit: 76/178; fixes: 28
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -253,3 +253,6 @@ WF-HEADINGS-08: reviewed blog-pu-moulding-classic-wall-frames-wainscoting.html, 
 
 
 WF-HEADINGS-09: reviewed blog-wallpapers-buying-guide-islamabad.html, blog-waterproof-pvc-wpc-marble.html, blog-wooden-ps-charcoal-panels.html, blog-zebra-roller-motorized-office-blinds.html, blog.html, border-strips.html, brick-stone-look.html, carpet-flooring.html. Three first heading skips corrected. 68/178 checked, 25 fixes, 110 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-10: reviewed ceiling-borders.html, ceiling-calculator.html, ceiling-moulding.html, ceiling-panels.html, ceiling.html, charcoal-panels.html, classic-wall-frames.html, compare-interior-quotes.html. Three pages corrected (four heading elements). 76/178 checked, 28 page fixes, 102 remaining. Rendered and length review pending.
