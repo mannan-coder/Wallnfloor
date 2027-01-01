@@ -153,11 +153,11 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02A
+Batch: WF-SEO-02B
 
 Active task: Review remaining metadata and image performance inventory
 
-Next action: Verify fresh source audit, review metadata length candidates and dynamic lightbox sizing, optimize unique heavy assets.
+Next action: Retrieve fresh source audit and prioritize remaining title and description candidates, then unique heavy assets.
 
 State: READY
 
@@ -285,3 +285,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02A: About and owner profile descriptions now include Pakistan; six matching metadata occurrences updated. Dynamic lightboxes use variable image assets and explicit CSS viewport sizing; no fabricated intrinsic dimensions added. Prior resume, feeds and AdSense CI passed; fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02B: Reviewed 11 service page titles and updated 11 distinct descriptions (138–153 characters), 33 matching metadata occurrences. Local services retain Islamabad/Rawalpindi and Pakistan; informational guides retain broader intent. Homepage unchanged. Prior resume, feeds and AdSense CI passed; fresh CI pending.

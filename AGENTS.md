@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02A
+Batch: WF-SEO-02B
 
 Active task: Review remaining metadata and image performance inventory
 
-Next action: Verify fresh source audit, review metadata length candidates and dynamic lightbox sizing, optimize unique heavy assets.
+Next action: Retrieve fresh source audit and prioritize remaining title and description candidates, then unique heavy assets.
 
 State: READY
 
@@ -168,3 +168,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02A: About and owner profile descriptions now include Pakistan; six matching metadata occurrences updated. Dynamic lightboxes use variable image assets and explicit CSS viewport sizing; no fabricated intrinsic dimensions added. Prior resume, feeds and AdSense CI passed; fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02B: Reviewed 11 service page titles and updated 11 distinct descriptions (138–153 characters), 33 matching metadata occurrences. Local services retain Islamabad/Rawalpindi and Pakistan; informational guides retain broader intent. Homepage unchanged. Prior resume, feeds and AdSense CI passed; fresh CI pending.
