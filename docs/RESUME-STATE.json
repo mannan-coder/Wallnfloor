@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-IMG-DIM-01",
-  "base_commit": "c3d0c9158cf54f4f008a2a45502e0a8d0d1e7ed5",
-  "active_task": "Validate static image dimensions and review dynamic lightbox exceptions",
-  "next_action": "Verify fresh source audit; review two dynamic lightbox images and remaining metadata and heavy assets.",
-  "evidence": "Source artifact 18406185118 on c3d0c91 confirms zero long H1, two long H2, 45 dimension findings and zero source errors. Corrected both H2 and 43 static image tags on 11 pages using actual raster/SVG dimensions from candidate package 18405995587. Two dynamic lightbox images require separate review. Four prior CI workflows passed; fresh CI pending.",
+  "batch_id": "WF-SEO-02A",
+  "base_commit": "cbef17c6b51282f3bf7d4b321bc83889d7cf30b3",
+  "active_task": "Review remaining metadata and image performance inventory",
+  "next_action": "Verify fresh source audit, review metadata length candidates and dynamic lightbox sizing, optimize unique heavy assets.",
+  "evidence": "About and owner profile descriptions now include Pakistan; six matching metadata occurrences updated. Dynamic lightboxes use variable image assets and explicit CSS viewport sizing; no fabricated intrinsic dimensions added. Prior resume, feeds and AdSense CI passed; fresh CI pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -282,7 +282,7 @@
     "_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/responsive.css": "100644:508e2fe616361fe8807dc757222665431d24d681",
     "_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css": "100644:e4f3025282c8c00bc405c8781ca2b33433344aed",
     "_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css": "100644:def9cac5fdf4981d9166b774db22703bd82166d6",
-    "about-us.html": "100644:ff54ae61752032315c3b79dac71543db334866a7",
+    "about-us.html": "100644:96551dc4f0770d495ff35f6dd70ac975be17c922",
     "acrylic-mirror-tiles.html": "100644:b4421cd246e12a9b0f5ca559b81915ba708e9fa6",
     "ads.txt": "100644:a804f301ccbe1ea8a4fa1543fadc541e3e108f8e",
     "apartment-interior.html": "100644:5139984269d03aa0d402407fcd31b6ee06f91e5d",
@@ -1549,48 +1549,28 @@
     "wooden-flooring.html": "100644:fa5ffa7f2b5fa2d5061edcc5cba2819f1a58f929",
     "wooden-wall-panels.html": "100644:7e791cfb9b39dcd2d4ea1490cf3c7e8e30628de5",
     "wpc-panel.html": "100644:20838aaad3dd3f32b20b454060278a8840f4d2dd",
-    "zain-ashraf.html": "100644:547f2c3fc5ec8b2b4a95a94622e271683808f3db",
+    "zain-ashraf.html": "100644:843ee627da03c9f9f8e0fdc43b3809671bc05035",
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "e8f7612634dfbb51010c3d15f1ce935c48c01120",
-    "docs/PROJECT-STATUS.md": "36c81219e9270f5a768ed01971f73d49e0bfe902",
-    "docs/RESUME-LEDGER.md": "c417f1d110702f63a824a3ba158f60d48b34fb2d",
-    "docs/SEO-ADSENSE-TRACKER.md": "eaa8c3c374cd022f4f19911319fc8e67e414b114",
-    "docs/PROGRESS.md": "3b158335b1c4d81091d065f02be4f38c571bfd36",
-    "docs/HANDOVER.md": "6292e37bbb497fd87fe5bcd47f2f4cedefdaf9d5",
-    "docs/CHANGELOG.md": "7cd47b7e7cea677a8cdd56660bee700583591a80"
+    "AGENTS.md": "fec79629ee0238862c7dfbd28c8a66221ba786c1",
+    "docs/PROJECT-STATUS.md": "c5f0d1dcbd39dbc414db77ae4dfa24049cc2cf79",
+    "docs/RESUME-LEDGER.md": "0b66056520578c0329f77869b07fbad2324267d5",
+    "docs/SEO-ADSENSE-TRACKER.md": "6e6b0f2230f0c6e85eaa6f90d53921595abc3e7a",
+    "docs/PROGRESS.md": "db3fea868261f09bb05320633ed0e76bb98a45a5",
+    "docs/HANDOVER.md": "b76551f201874add24eb89f43b23172b0abd4af1",
+    "docs/CHANGELOG.md": "b6db43bcac7d560eb2ad00f19a3dcbe0793e7506"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "blog-wooden-ps-charcoal-panels.html",
-      "cove-lighting.html",
-      "customized-pictures.html",
-      "full-renovation.html",
-      "installation-services.html",
-      "interior-consultation.html",
-      "kitchen-finishing.html",
-      "living-room-interior.html",
-      "modern-concepts.html",
-      "office-interior.html",
-      "tv-lounge-interior.html",
-      "villa-interior.html"
+      "about-us.html",
+      "zain-ashraf.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "blog-wooden-ps-charcoal-panels.html": "Two H2 text corrections.",
-    "cove-lighting.html": "Actual asset width and height added to existing image tags.",
-    "customized-pictures.html": "Actual asset width and height added to existing image tags.",
-    "full-renovation.html": "Actual asset width and height added to existing image tags.",
-    "installation-services.html": "Actual asset width and height added to existing image tags.",
-    "interior-consultation.html": "Actual asset width and height added to existing image tags.",
-    "kitchen-finishing.html": "Actual asset width and height added to existing image tags.",
-    "living-room-interior.html": "Actual asset width and height added to existing image tags.",
-    "modern-concepts.html": "Actual asset width and height added to existing image tags.",
-    "office-interior.html": "Actual asset width and height added to existing image tags.",
-    "tv-lounge-interior.html": "Actual asset width and height added to existing image tags.",
-    "villa-interior.html": "Actual asset width and height added to existing image tags."
+    "about-us.html": "Description metadata only; dynamic lightbox retained.",
+    "zain-ashraf.html": "Description metadata only; dynamic lightbox retained."
   }
 }

@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-IMG-DIM-01
+Batch: WF-SEO-02A
 
-Active task: Validate static image dimensions and review dynamic lightbox exceptions
+Active task: Review remaining metadata and image performance inventory
 
-Next action: Verify fresh source audit; review two dynamic lightbox images and remaining metadata and heavy assets.
+Next action: Verify fresh source audit, review metadata length candidates and dynamic lightbox sizing, optimize unique heavy assets.
 
 State: READY
 
@@ -165,3 +165,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-IMG-DIM-01: Source artifact 18406185118 on c3d0c91 confirms zero long H1, two long H2, 45 dimension findings and zero source errors. Corrected both H2 and 43 static image tags on 11 pages using actual raster/SVG dimensions from candidate package 18405995587. Two dynamic lightbox images require separate review. Four prior CI workflows passed; fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02A: About and owner profile descriptions now include Pakistan; six matching metadata occurrences updated. Dynamic lightboxes use variable image assets and explicit CSS viewport sizing; no fabricated intrinsic dimensions added. Prior resume, feeds and AdSense CI passed; fresh CI pending.
