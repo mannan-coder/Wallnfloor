@@ -69,11 +69,11 @@ Remaining: audit remaining image attributes, meaningful ALT, compression, format
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02C
+Batch: WF-SEO-02D
 
 Active task: Resolve remaining description candidates and heavy asset inventory
 
-Next action: Review remaining description findings using fresh source report; prioritize unique heavy assets.
+Next action: Retrieve fresh source report; prioritize unreviewed product descriptions and unique heavy assets.
 
 State: READY
 
@@ -207,3 +207,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02C: Source artifact 18405108916 confirms zero heading length findings, two dynamic lightbox dimension findings, 10 title and 73 description advisory findings, 695 heavy image occurrences. Reviewed all 10 titles; improved six commercial/calculator titles (18 matching occurrences); retained approved homepage and three policy titles intentionally. Four CI workflows passed on 2f931e8; fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02D: Six category/calculator descriptions improved to 149–155 characters; 18 matching metadata occurrences updated. Approved homepage unchanged. Prior resume, feeds and AdSense CI passed; fresh CI pending.
