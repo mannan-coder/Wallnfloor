@@ -1,11 +1,13 @@
 # Wallnfloor — single project status and remaining work
 
+Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-23
+Batch: WF-AUDIT-01-SYNC
 
-Active task: S03/S04 static audit completed; rendered SEO and wall-panel QA pending
+Active task: WF-AUDIT-01 detailed remaining-error inventory
 
-Next action: Verify wall-panel browser CI, desktop/mobile heading styling and heading lengths; then comprehensive technical SEO QA.
+Next action: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.
 
 State: READY
 
@@ -67,8 +69,8 @@ Original 31 Dec scores: overall 90, AdSense 92, SEO 79, technical 93, content 10
 | I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
 | S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | [ ] Planned implementation reported 178/178; validation only | Pending |
 | S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | [ ] Planned implementation reported 178/178; validation only | Pending |
-| S03 | P1 | H1 sequence 50; H2 sequence 88 | [ ] 24/178 static pages checked; 19 skips fixed; remaining 154 and rendered QA pending | Pending |
-| S04 | P2 | Duplicate H2 42; long H1 26; long H2 3 | [ ] 24/178 checked, zero duplicate H2 after readback; remaining 154 and length review pending | Pending |
+| S03 | P1 | H1 sequence 50; H2 sequence 88 | [ ] 178/178 static pages checked; 91 pages corrected across heading audit; specific rendered QA pending | Pending |
+| S04 | P2 | Duplicate H2 42; long H1 26; long H2 3 | [ ] 178/178 static pages checked; heading length review pending | Pending |
 | T01 | P1 | Incorrect content type 21 | [ ] JS/MJS MIME mapping added 1af2bef; confirm actual flagged URLs and live headers | Pending |
 | T02 | P2 | External errors 4 | [ ] Check 403/429 before changing links | Pending |
 | T03 | P2 | Readability 20 | [ ] Simplify where helpful, retain technical detail | Pending |
@@ -295,3 +297,6 @@ WF-HEADINGS-22: reviewed contemporary-furniture.html, sensor-profile-lights.html
 
 
 WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive-office.html, idea-modern-apartment.html, idea-premium-reception.html, zain-ashraf.html, editorial-policy.html. One H1 per page, heading levels and H2 uniqueness passed; zero HTML fixes. Static heading audit 178/178 completed, 91 pages corrected historically. Sitemap denominator includes / as index.html. Browser-rendered and heading-length QA remain pending. CI-WALL-PANEL-03: browser run 53142089248 failed quantity guidance assertion on 12 products across two viewports because test checked H2 alone; changed assertion to examine enclosing labelled section, preserving other acceptance gates. Fresh CI pending; product acceptance not declared complete.
+
+
+2027-01-01 — WF-AUDIT-01-SYNC: All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. No website edits or deployment. Next: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.

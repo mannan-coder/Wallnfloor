@@ -1,13 +1,15 @@
 # Resume here
 
+Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+
 Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
 
 Canonical resume checkpoint: `docs/RESUME-LEDGER.md` — WF-20261231-RESUME-01. Read before work; reconcile interrupted commits before starting next task. Canonical remaining queue and new/changed page intake: WF-20261231-QUEUE-01 in RESUME-LEDGER.md.
 Branch: improvements/faq-recovery-completion-20261226
 Last implementation: 4c3286ce650734d7dd3adfff7b04390e9d066155
-Next: S03/S04 remaining 154 pages, then technical links/readability/MIME; I02 paused.
+Next: WF-AUDIT-01 detailed remaining-error inventory; static heading audit closed (178/178).
 
-## Current synchronized checkpoint (2026-12-31)
+## Historical checkpoint (2026-12-31; superseded by RESUME-SYNC above)
 - Last website implementation: 4c3286ce650734d7dd3adfff7b04390e9d066155.
 - Sitemap independently counted: 178 unique URLs, including 34 blog articles. Metadata implementation reported 178/178; validation only, no bulk rewriting.
 - I02: 312/312 identified fixes reported complete; no known pending dimension defects.
@@ -66,11 +68,11 @@ Next: S03/S04 remaining 154 pages, then technical links/readability/MIME; I02 pa
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-23
+Batch: WF-AUDIT-01-SYNC
 
-Active task: S03/S04 static audit completed; rendered SEO and wall-panel QA pending
+Active task: WF-AUDIT-01 detailed remaining-error inventory
 
-Next action: Verify wall-panel browser CI, desktop/mobile heading styling and heading lengths; then comprehensive technical SEO QA.
+Next action: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.
 
 State: READY
 
@@ -159,3 +161,6 @@ WF-HEADINGS-22: reviewed contemporary-furniture.html, sensor-profile-lights.html
 
 
 WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive-office.html, idea-modern-apartment.html, idea-premium-reception.html, zain-ashraf.html, editorial-policy.html. One H1 per page, heading levels and H2 uniqueness passed; zero HTML fixes. Static heading audit 178/178 completed, 91 pages corrected historically. Sitemap denominator includes / as index.html. Browser-rendered and heading-length QA remain pending. CI-WALL-PANEL-03: browser run 53142089248 failed quantity guidance assertion on 12 products across two viewports because test checked H2 alone; changed assertion to examine enclosing labelled section, preserving other acceptance gates. Fresh CI pending; product acceptance not declared complete.
+
+
+2027-01-01 — WF-AUDIT-01-SYNC: All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. No website edits or deployment. Next: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.

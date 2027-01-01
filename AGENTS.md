@@ -1,5 +1,7 @@
 # Wallnfloor working rules
 
+Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+
 ## Short status request protocol — WF-20261231-STATUS-01
 Trigger: any request for Wallnfloor latest branch progress, remaining errors, project status, or equivalent Roman Urdu wording, including "Wallnfloor latest branch progress aur remaining errors batao." No long prompt required. This applies to status-only requests as well as implementation requests.
 1. Resolve the working branch above (unless user explicitly names another). Fetch current HEAD; read PROJECT-STATUS.md, AGENTS.md, RESUME-LEDGER.md, SEO-ADSENSE-TRACKER.md, PROGRESS.md, HANDOVER.md and CHANGELOG.md at that revision. Compare checkpoint and intervening commits; reconcile sitemap and changed paths when applicable. If interrupted, recover evidence before reporting. If access fails, explicitly report stale/unverified state.
@@ -34,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-23
+Batch: WF-AUDIT-01-SYNC
 
-Active task: S03/S04 static audit completed; rendered SEO and wall-panel QA pending
+Active task: WF-AUDIT-01 detailed remaining-error inventory
 
-Next action: Verify wall-panel browser CI, desktop/mobile heading styling and heading lengths; then comprehensive technical SEO QA.
+Next action: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.
 
 State: READY
 
@@ -127,3 +129,6 @@ WF-HEADINGS-22: reviewed contemporary-furniture.html, sensor-profile-lights.html
 
 
 WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive-office.html, idea-modern-apartment.html, idea-premium-reception.html, zain-ashraf.html, editorial-policy.html. One H1 per page, heading levels and H2 uniqueness passed; zero HTML fixes. Static heading audit 178/178 completed, 91 pages corrected historically. Sitemap denominator includes / as index.html. Browser-rendered and heading-length QA remain pending. CI-WALL-PANEL-03: browser run 53142089248 failed quantity guidance assertion on 12 products across two viewports because test checked H2 alone; changed assertion to examine enclosing labelled section, preserving other acceptance gates. Fresh CI pending; product acceptance not declared complete.
+
+
+2027-01-01 — WF-AUDIT-01-SYNC: All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. No website edits or deployment. Next: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.

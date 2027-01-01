@@ -1,5 +1,7 @@
 # Batch changelog
 
+Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+
 Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
 
 Canonical resume checkpoint: `docs/RESUME-LEDGER.md` — WF-20261231-RESUME-01. Read before work; reconcile interrupted commits before starting next task. Canonical remaining queue and new/changed page intake: WF-20261231-QUEUE-01 in RESUME-LEDGER.md.
@@ -28,7 +30,7 @@ Canonical resume checkpoint: `docs/RESUME-LEDGER.md` — WF-20261231-RESUME-01. 
 
 - 2026-12-31: I02 turnkey batch: sensor-profile-lights (6, eb46a927), landscaping (6, 64bf36e5). Fixed 12 occurrences using 10 actual WebP headers; static missing-dimension and exact repository readback checks passed. Running reported fixes 278/278 identified. Audited six blogs: blog-3d-moulding-led (8 img), blog-apartment-renovation-dha-bahria-islamabad (7), blog-bedroom-villa-tv (7), blog-best-interior-designer-islamabad-rawalpindi (7), blog-border-skirting-interior (6), blog-brick-silk-customized (7): 42 img tags, zero missing dimensions or absent ALT; no edits needed. Historical unique coverage remains provisional. Next audit blog-commercial-office-interior-fitouts, blog-curtain-styles-sheer, blog-customized-3d-wallpapers-living-room-bedroom, blog-flooring-guide, blog-floral-office-geometric, blog-gypsum-false-pvc, then remaining sitemap blogs. No live testing or deployment.
 
-## Current synchronized checkpoint (2026-12-31)
+## Historical checkpoint (2026-12-31; superseded by RESUME-SYNC above)
 - Last website implementation: de4334826aafe9565b1c8e3d7867cd1e1fce80bb.
 - Sitemap independently counted: 178 unique URLs, including 34 blog articles. Metadata implementation reported 178/178; validation only, no bulk rewriting.
 - I02: 312/312 identified fixes reported complete; no known pending dimension defects.
@@ -67,11 +69,11 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-23
+Batch: WF-AUDIT-01-SYNC
 
-Active task: S03/S04 static audit completed; rendered SEO and wall-panel QA pending
+Active task: WF-AUDIT-01 detailed remaining-error inventory
 
-Next action: Verify wall-panel browser CI, desktop/mobile heading styling and heading lengths; then comprehensive technical SEO QA.
+Next action: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.
 
 State: READY
 
@@ -160,3 +162,6 @@ WF-HEADINGS-22: reviewed contemporary-furniture.html, sensor-profile-lights.html
 
 
 WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive-office.html, idea-modern-apartment.html, idea-premium-reception.html, zain-ashraf.html, editorial-policy.html. One H1 per page, heading levels and H2 uniqueness passed; zero HTML fixes. Static heading audit 178/178 completed, 91 pages corrected historically. Sitemap denominator includes / as index.html. Browser-rendered and heading-length QA remain pending. CI-WALL-PANEL-03: browser run 53142089248 failed quantity guidance assertion on 12 products across two viewports because test checked H2 alone; changed assertion to examine enclosing labelled section, preserving other acceptance gates. Fresh CI pending; product acceptance not declared complete.
+
+
+2027-01-01 — WF-AUDIT-01-SYNC: All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. No website edits or deployment. Next: Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.

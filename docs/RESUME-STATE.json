@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-23",
-  "base_commit": "80b999a4f7fea6fe851dd5132c337990db258eac",
-  "active_task": "S03/S04 static audit completed; rendered SEO and wall-panel QA pending",
-  "next_action": "Verify wall-panel browser CI, desktop/mobile heading styling and heading lengths; then comprehensive technical SEO QA.",
-  "evidence": "Final six sitemap pages inspected at 80b999a4: one H1 per page, no heading-level jumps or duplicate H2; 178 URLs include homepage / mapped to index.html. No HTML corrections necessary. Prior CI 53142089248 failed quantity guidance test because it selected heading-only H2, rather than labelled section; selector corrected. Fresh CI and visual QA pending.",
+  "batch_id": "WF-AUDIT-01-SYNC",
+  "base_commit": "3b83cf9d49bd1ea1b931f29adc1f932a557da2d5",
+  "active_task": "WF-AUDIT-01 detailed remaining-error inventory",
+  "next_action": "Reuse existing batch03_seo.py and audit scripts to enumerate page-level metadata, heading length, image and link defects; prioritize mobile LCP.",
+  "evidence": "All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -200,7 +200,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "178/178 static sitemap pages reviewed; 91 pages corrected; visual and heading length QA pending",
+    "S03/S04": "178/178 static pages reviewed; 91 corrected; heading length and specific visual styling review pending",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -208,8 +208,8 @@
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "AdSense and content feeds passed on prior HEAD; production QA requires fresh CI verification",
-    "CI-WALL-PANEL": "Quantity guidance browser assertion now targets enclosing labelled section; fresh CI pending, full acceptance not yet closed"
+    "CI-SEO-01": "Passed on 3b83cf9; production run 53143001112",
+    "CI-WALL-PANEL": "Passed on 3b83cf9; run 53143001002"
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1553,22 +1553,18 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "07a400ccd69127c831ec5e9b0d5a777c6abcb9e0",
-    "docs/PROJECT-STATUS.md": "3b316ee7b77e9595dcf899e0c3ad86da658d19f6",
-    "docs/RESUME-LEDGER.md": "dd76681fba977adc801ca5fc475b92de1ea79b54",
-    "docs/SEO-ADSENSE-TRACKER.md": "b025ff8e16d9114a4be6bdd8a0073343169fb7a9",
-    "docs/PROGRESS.md": "29c9d24e794ae7806fa824290788304dd87a863d",
-    "docs/HANDOVER.md": "03be74749e451a62744d33b6af695da90f10e5f1",
-    "docs/CHANGELOG.md": "7a2fc97644a3468e6da36ca9ab1c62f5ed98eec3"
+    "AGENTS.md": "aab99b4db81dcbe8f29bda17bb13da0fdf51e77b",
+    "docs/PROJECT-STATUS.md": "e442724f9c7c722a90e16f0c090f3f47665b273a",
+    "docs/RESUME-LEDGER.md": "ac5c5bf2deb7001eb64c487039f33c1150b7c79b",
+    "docs/SEO-ADSENSE-TRACKER.md": "c0595256732fa706a145b2eb41b0550cb1d8fb7d",
+    "docs/PROGRESS.md": "a594466362a734becc8d9b11c35d85ce80692054",
+    "docs/HANDOVER.md": "96463d99e4972bc2472a39f76d19c48a0e497212",
+    "docs/CHANGELOG.md": "bc720decde11e0654484f5ba0cac54fb1df6786c"
   },
   "last_changes": {
     "added": [],
-    "modified": [
-      "tests/wall-panel-browser.py"
-    ],
+    "modified": [],
     "deleted": []
   },
-  "path_reviews": {
-    "tests/wall-panel-browser.py": "CI run 53142089248 failed for 12 products x 2 viewport sizes: assertion checked only H2 with #wf-detail-planning. Updated locator to its enclosing section[aria-labelledby] without removing quantity guidance, gallery or estimate checks. Fresh CI pending."
-  }
+  "path_reviews": {}
 }
