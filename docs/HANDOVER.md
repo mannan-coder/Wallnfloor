@@ -68,7 +68,7 @@ Next: validate homepage metadata and performance; retrieve audit inventory.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-01B
+Batch: WF-SEO-01C
 
 Active task: Validate approved homepage global and local search metadata
 
@@ -179,3 +179,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-01B: User-approved homepage title: Interior Design Services, Prices & Budget Guides | Wall & Floor (63 characters). Four matching metadata occurrences updated; local meta description unchanged. CI pending.
+
+
+2027-01-01 — WF-SEO-01C: Added Pakistan after Islamabad and Rawalpindi in four matching homepage description metadata occurrences as requested; description 151 characters, approved title unchanged. CI pending.
