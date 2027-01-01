@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-01D
+Batch: WF-HEAD-LENGTH-01
 
-Active task: Validate local contact metadata and remaining SEO inventory
+Active task: Resolve confirmed advisory heading length findings
 
-Next action: Retrieve production audit results and correct confirmed remaining page issues.
+Next action: Shorten remaining 21 long H1 and 7 long H2 candidates; verify fresh source report and address 45 image dimension findings.
 
 State: READY
 
@@ -153,3 +153,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-01D: Contact page description now includes Rawalpindi, Pakistan in three matching metadata occurrences (151 characters); homepage approved metadata preserved. Prior resume, AdSense, feeds and wall-panel CI passed; production QA running.
+
+
+2027-01-01 — WF-HEAD-LENGTH-01: Source QA artifact 18404637685 at edb2fd6: 26 long H1, 7 long H2, 10 title length, 74 description length, 45 dimensions, 695 heavy image occurrences; zero source errors, missing ALT and near-duplicate blog pairs. Five blog H1 elements shortened to 54–67 characters; fresh CI pending.

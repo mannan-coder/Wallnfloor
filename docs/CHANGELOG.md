@@ -69,11 +69,11 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-01D
+Batch: WF-HEAD-LENGTH-01
 
-Active task: Validate local contact metadata and remaining SEO inventory
+Active task: Resolve confirmed advisory heading length findings
 
-Next action: Retrieve production audit results and correct confirmed remaining page issues.
+Next action: Shorten remaining 21 long H1 and 7 long H2 candidates; verify fresh source report and address 45 image dimension findings.
 
 State: READY
 
@@ -186,3 +186,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-01D: Contact page description now includes Rawalpindi, Pakistan in three matching metadata occurrences (151 characters); homepage approved metadata preserved. Prior resume, AdSense, feeds and wall-panel CI passed; production QA running.
+
+
+2027-01-01 — WF-HEAD-LENGTH-01: Source QA artifact 18404637685 at edb2fd6: 26 long H1, 7 long H2, 10 title length, 74 description length, 45 dimensions, 695 heavy image occurrences; zero source errors, missing ALT and near-duplicate blog pairs. Five blog H1 elements shortened to 54–67 characters; fresh CI pending.

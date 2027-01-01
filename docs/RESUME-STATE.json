@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-SEO-01D",
-  "base_commit": "edb2fd69cf26fd9e71f3c3a0013fb9499f6a7e94",
-  "active_task": "Validate local contact metadata and remaining SEO inventory",
-  "next_action": "Retrieve production audit results and correct confirmed remaining page issues.",
-  "evidence": "Contact page description now includes Rawalpindi, Pakistan in three matching metadata occurrences (151 characters); homepage approved metadata preserved. Prior resume, AdSense, feeds and wall-panel CI passed; production QA running.",
+  "batch_id": "WF-HEAD-LENGTH-01",
+  "base_commit": "8b66900fdabebaf134f82bf6158a17ea76628343",
+  "active_task": "Resolve confirmed advisory heading length findings",
+  "next_action": "Shorten remaining 21 long H1 and 7 long H2 candidates; verify fresh source report and address 45 image dimension findings.",
+  "evidence": "Source QA artifact 18404637685 at edb2fd6: 26 long H1, 7 long H2, 10 title length, 74 description length, 45 dimensions, 695 heavy image occurrences; zero source errors, missing ALT and near-duplicate blog pairs. Five blog H1 elements shortened to 54–67 characters; fresh CI pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -852,12 +852,12 @@
     "blackout-blinds.html": "100644:217c5bce69161669e13168217d33e94b3ee50118",
     "blackout.html": "100644:40eb81e9dce95cf00d842bf4a8ef0ca102bb234b",
     "blinds-calculator.html": "100644:9cdd5114d02742e55bb62c4afff3fd83b5a958ff",
-    "blog-3d-moulding-led.html": "100644:c70ab051b02e2f985dadfab9000e4e64306f799d",
-    "blog-apartment-renovation-dha-bahria-islamabad.html": "100644:0011367f4bbd66ae298bee848f95ca495c93c501",
+    "blog-3d-moulding-led.html": "100644:0c008a944de5d33fae3be56a8a261689019aaa34",
+    "blog-apartment-renovation-dha-bahria-islamabad.html": "100644:d63242ce3655f82672d3f536f47c9b74a6728a7e",
     "blog-bedroom-villa-tv.html": "100644:3e95fa754953c19c5664876a771389aa5166e7fe",
-    "blog-best-interior-designer-islamabad-rawalpindi.html": "100644:7c2a39a98a345c9bd91c11b1e256ea66540d696a",
-    "blog-border-skirting-interior.html": "100644:8ed1446bf673a0a3b24b2648fb089eea99fd1d81",
-    "blog-brick-silk-customized.html": "100644:18f777994d0847d2e5a43bcdbfa4941d94e2d776",
+    "blog-best-interior-designer-islamabad-rawalpindi.html": "100644:e17c34e7560bd27bf23e343ebb2c9fb8b21fd829",
+    "blog-border-skirting-interior.html": "100644:21e0689072ee7795423576ec06c52e583b99f309",
+    "blog-brick-silk-customized.html": "100644:38bc5b72e045cb4c623b35aeccc099ac994fd5be",
     "blog-commercial-office-interior-fitouts.html": "100644:1a25e2dbf27b9aaf5e9dd1ed0bc10a9d65a616c4",
     "blog-curtain-styles-sheer.html": "100644:e8d8d0fa32dcfea8ff0653467784ae385e3c9452",
     "blog-customized-3d-wallpapers-living-room-bedroom.html": "100644:42b8032b89c2bccea6952be9cc3a38416fbc84a6",
@@ -1553,22 +1553,30 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "7bb07e2b48deab9fee964932c436c7fc7b37417d",
-    "docs/PROJECT-STATUS.md": "690339f461263584d7c0f10af79e54ed391c6425",
-    "docs/RESUME-LEDGER.md": "5a5319890c344b4cb345d6545b08e54e74308173",
-    "docs/SEO-ADSENSE-TRACKER.md": "8ee54bf9b1236bcbc670798e80e032960fb65657",
-    "docs/PROGRESS.md": "8dca14a21e29b637552cb9b80546db8ecd900142",
-    "docs/HANDOVER.md": "383ecc487039a9c7670d9585b013c25d20387473",
-    "docs/CHANGELOG.md": "897171791f4326479581693afe4f3c39d7b4ecad"
+    "AGENTS.md": "8fc2c22537e2c5aa95c78648b791d42161ea8d48",
+    "docs/PROJECT-STATUS.md": "ad3130b97f12781cab25d87f0e705afe48417301",
+    "docs/RESUME-LEDGER.md": "65d162fc3b42422ba64d90f2418e621049516dbc",
+    "docs/SEO-ADSENSE-TRACKER.md": "e5a5b88d60f86f800cfc9a919212e0f3e09512c5",
+    "docs/PROGRESS.md": "aab0ba53f20a855337104d826e36bce31ee6093c",
+    "docs/HANDOVER.md": "5eba81d151bee542fde25ab880d9e0dab4b51788",
+    "docs/CHANGELOG.md": "9e9e28e51cad9f08e408e5a60b3ac5f0d37b7014"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "contact-us.html"
+      "blog-3d-moulding-led.html",
+      "blog-apartment-renovation-dha-bahria-islamabad.html",
+      "blog-best-interior-designer-islamabad-rawalpindi.html",
+      "blog-border-skirting-interior.html",
+      "blog-brick-silk-customized.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "contact-us.html": "Contact description text only; title, layout and contact details unchanged."
+    "blog-3d-moulding-led.html": "One H1 text shortened; existing structure and metadata preserved.",
+    "blog-apartment-renovation-dha-bahria-islamabad.html": "One H1 text shortened; existing structure and metadata preserved.",
+    "blog-best-interior-designer-islamabad-rawalpindi.html": "One H1 text shortened; existing structure and metadata preserved.",
+    "blog-border-skirting-interior.html": "One H1 text shortened; existing structure and metadata preserved.",
+    "blog-brick-silk-customized.html": "One H1 text shortened; existing structure and metadata preserved."
   }
 }
