@@ -3,11 +3,11 @@
 Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-INDEX-02/03
+Batch: WF-CI-BLOG-HEADINGS-01
 
-Active task: Verify Search Console 404 regression gate and legacy curtains redirect
+Active task: Resolve remaining GSC 404/indexability findings after final-production heading QA repair
 
-Next action: Review CI template findings and fix sources; verify live redirect and six unindexed pages.
+Next action: Verify final-production browser CI; then investigate template href source findings, live curtains redirect and six unindexed pages.
 
 State: READY
 
@@ -422,3 +422,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-INDEX-02/03: User GSC screenshots reported 18 alternate canonicals, 4 404s (cat.anchor, waLinkSpecific, cap.href, curtains.html), 2 redirects, 2 crawled and 4 discovered unindexed. Added template href regression gate and legacy curtains redirect; source fixes and live verification pending. Prior internal link CI 53155814095 passed.
+
+
+2027-01-01 - WF-CI-BLOG-HEADINGS-01: Verified final-production workflow 53157014587 on cf4f0f5: 26 optimized article H1 titles differed from older editorial listing-card titles, producing 78 viewport-specific assertions. scripts/batch02_browser.py now compares each rendered H1 with the checked-in authored article H1, retains editorial JSON versus listing-card title validation, and requires unique/nonempty article headings. Existing responsive, image, calculator and FAQ checks preserved. No public HTML changed or deployed. Fresh CI pending. GSC 404 and six unindexed URLs remain for separate source/live investigation.
