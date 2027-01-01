@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-13",
-  "base_commit": "f06aa394df8306a0017c1a2efd9f91db079041fd",
+  "batch_id": "WF-HEADINGS-14",
+  "base_commit": "e6af0f7b5eb09eab97d5fb240f977fd49b84cb73",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 78 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed; six pages with first H1-to-H3 skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
+  "next_action": "Continue remaining 70 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight sitemap pages reviewed; seven pages with first H1-to-H3 skips corrected. Main markup sequence and H2 uniqueness passed; rendered and length review pending.",
   "progress": {
-    "heading_checked": 100,
+    "heading_checked": 108,
     "sitemap_pages": 178,
-    "heading_fixes": 41,
+    "heading_fixes": 48,
     "image_fixes_reported": 312
   },
   "heading_audited_paths": [
@@ -112,7 +112,15 @@
     "grass-cloth-jute.html",
     "guide-standards.html",
     "gym-rubber-flooring.html",
-    "gypsum-ceiling.html"
+    "gypsum-ceiling.html",
+    "herringbone-flooring.html",
+    "installation-services.html",
+    "interior-consultation.html",
+    "interior-cost-calculator.html",
+    "kids-wallpapers.html",
+    "kitchen-finishing.html",
+    "laminate-flooring.html",
+    "led-ceiling-designs.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -122,7 +130,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "100/178 static pages reviewed; 41 page fixes; 78 remaining",
+    "S03/S04": "108/178 static pages reviewed; 48 page fixes; 70 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -855,7 +863,7 @@
     "guide-standards.html": "100644:7f0e103e208621745d0ba18fef0ef5ea520ebec3",
     "gym-rubber-flooring.html": "100644:ee9f6fcc9a1120f14bfde3caa263c5be8c6cd06f",
     "gypsum-ceiling.html": "100644:528895766fcec278991081837bc6401d030e1751",
-    "herringbone-flooring.html": "100644:3c6251d18d8e0c26090d5d67cb8a6316b4833031",
+    "herringbone-flooring.html": "100644:18dd625805096a9af798b8cdca07d5016267d834",
     "hotel-curtains.html": "100644:fe358f06e83349714abf7bc3d81d7d4f8a4de1b0",
     "idea-executive-office.html": "100644:9baa022fb24175580c20cdfce3dc280fafed27b2",
     "idea-kids-bedroom.html": "100644:4fc12e13ff83346e91cdc02df4dfce83cc43c414",
@@ -868,15 +876,15 @@
     "idea-warm-modern-living-room.html": "100644:8cc4d9ca2e90fdc60e21b2be2f9cb4f51a7e44df",
     "image-sitemap.xml": "100644:b08df6e9bcb5338c15243253bdd5db7ef9eb06e2",
     "index.html": "100644:272dc23de60d2bb63cc978f63e165a1f21fe7f80",
-    "installation-services.html": "100644:b7757732af419ebf656c7f698f9244483f3846c9",
-    "interior-consultation.html": "100644:b6526aa52a55142b319cff43089ebd30f8d88ae5",
+    "installation-services.html": "100644:51f6d81cc67f55466949cca312e21af8541eff29",
+    "interior-consultation.html": "100644:58e5faba878f2b42c3f0877b54aa7e218aef1b37",
     "interior-cost-calculator.html": "100644:7773b717365c6f103f9a9764e470d2d5c9609e14",
     "interior-ideas.html": "100644:428ca000a6b31c07cb1fe3154f3e4f1ae08bff46",
-    "kids-wallpapers.html": "100644:07e2363341066792443f6623ab72c89cef210aa7",
-    "kitchen-finishing.html": "100644:1bb3cf666f4e61d1075685066ab019db482697fc",
-    "laminate-flooring.html": "100644:0a4bfee78264049bc9de9e3c90d74c5cd960b4b8",
+    "kids-wallpapers.html": "100644:30bc25f6e4de271ad0f209320be9036ad84386b6",
+    "kitchen-finishing.html": "100644:1ff93a543fd1b90a2303de58e217e1efdec54238",
+    "laminate-flooring.html": "100644:f84e043081d33a8162157744f4f6697e1c896265",
     "landscaping.html": "100644:d671e889e8afc1cd1f3d4990e018eb82cea8a2d2",
-    "led-ceiling-designs.html": "100644:03023760f664fbe9d0366e0ba7fcae14656ce43a",
+    "led-ceiling-designs.html": "100644:709a56e5fafa2b6238568100644333e5fd69263e",
     "living-room-curtains.html": "100644:47efb777f4429650b279915532d4e0dfec65ae45",
     "living-room-interior.html": "100644:581f36986b924799e10b537069df42f3d395088f",
     "llms.txt": "100644:df628994793be462c27784417e1cc39f3f1cb4ed",
@@ -1475,32 +1483,34 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "1873b9a570f0fdf4536dbaafcc15c47b3bf0398d",
-    "docs/CHANGELOG.md": "e3e585a746c6936d09e1f792382016033f178dc0",
-    "docs/HANDOVER.md": "b11a0c5e28e9040482543aa67a294394dbd9fda2",
-    "docs/PROGRESS.md": "0339e12ebfc3fd3275b8f03547bdcf3921e56ee6",
-    "docs/PROJECT-STATUS.md": "cc7ba391e1e0743b27a0d477fa05878f0392625b",
-    "docs/RESUME-LEDGER.md": "69fb0cfbdbd9e0664809b47f747891c387eded03",
-    "docs/SEO-ADSENSE-TRACKER.md": "a6553e1925d4a73509d0bbfa4ef010b95a640d35"
+    "AGENTS.md": "84e42ac397a5173161ca541fa0f7b60bb15af2af",
+    "docs/CHANGELOG.md": "593b2801fe04aedab18c5dc59906d4b7aa4a90d2",
+    "docs/HANDOVER.md": "32502e59f9a1afe31e997cac2010ba7c42646974",
+    "docs/PROGRESS.md": "0f0855b81e09c7684693afd78e54f0b605044be4",
+    "docs/PROJECT-STATUS.md": "f4f170f4079fd3a6ea23692f099bed056f0fdd5f",
+    "docs/RESUME-LEDGER.md": "7b347a514ea51dcd68da74b49c8e0494087f87d2",
+    "docs/SEO-ADSENSE-TRACKER.md": "97da325ce8edb33e342ec00ed74e6d80cd144c40"
   },
   "last_changes": {
     "added": [],
     "modified": [
-      "full-renovation.html",
-      "geometric-wallpapers.html",
-      "gold-accent-trims.html",
-      "grass-cloth-jute.html",
-      "gym-rubber-flooring.html",
-      "gypsum-ceiling.html"
+      "herringbone-flooring.html",
+      "installation-services.html",
+      "interior-consultation.html",
+      "kids-wallpapers.html",
+      "kitchen-finishing.html",
+      "laminate-flooring.html",
+      "led-ceiling-designs.html"
     ],
     "deleted": []
   },
   "path_reviews": {
-    "full-renovation.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "geometric-wallpapers.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "gold-accent-trims.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "grass-cloth-jute.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "gym-rubber-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
-    "gypsum-ceiling.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
+    "herringbone-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "installation-services.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "interior-consultation.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "kids-wallpapers.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "kitchen-finishing.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "laminate-flooring.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending.",
+    "led-ceiling-designs.html": "Correct initial heading skip; static sequence and H2 uniqueness verified; visual review pending."
   }
 }
