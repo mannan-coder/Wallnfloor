@@ -36,7 +36,7 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02G
+Batch: WF-SEO-02H
 
 Active task: Review unreviewed product descriptions and heavy assets
 
@@ -186,3 +186,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02G: Reviewed 15 additional product descriptions; 14 improved to 142–152 characters, 42 matching metadata occurrences; office wallpaper retained. Cumulative product metadata review 38 pages, 27 changed. Fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02H: Reviewed 15 additional product descriptions; 10 improved to 143–151 characters, 30 matching metadata occurrences; 3D wall panel, artificial grass, brick stone look, carpet flooring and composite cladding retained. Cumulative product metadata review 53 pages, 37 changed. Fresh CI pending.

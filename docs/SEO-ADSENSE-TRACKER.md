@@ -153,7 +153,7 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02G
+Batch: WF-SEO-02H
 
 Active task: Review unreviewed product descriptions and heavy assets
 
@@ -303,3 +303,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02G: Reviewed 15 additional product descriptions; 14 improved to 142–152 characters, 42 matching metadata occurrences; office wallpaper retained. Cumulative product metadata review 38 pages, 27 changed. Fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02H: Reviewed 15 additional product descriptions; 10 improved to 143–151 characters, 30 matching metadata occurrences; 3D wall panel, artificial grass, brick stone look, carpet flooring and composite cladding retained. Cumulative product metadata review 53 pages, 37 changed. Fresh CI pending.

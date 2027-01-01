@@ -3,7 +3,7 @@
 Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-SEO-02G
+Batch: WF-SEO-02H
 
 Active task: Review unreviewed product descriptions and heavy assets
 
@@ -395,3 +395,6 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 — WF-SEO-02G: Reviewed 15 additional product descriptions; 14 improved to 142–152 characters, 42 matching metadata occurrences; office wallpaper retained. Cumulative product metadata review 38 pages, 27 changed. Fresh CI pending.
+
+
+2027-01-01 — WF-SEO-02H: Reviewed 15 additional product descriptions; 10 improved to 143–151 characters, 30 matching metadata occurrences; 3D wall panel, artificial grass, brick stone look, carpet flooring and composite cladding retained. Cumulative product metadata review 53 pages, 37 changed. Fresh CI pending.
