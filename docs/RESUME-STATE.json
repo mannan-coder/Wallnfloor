@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-HEADINGS-05",
-  "base_commit": "ea055e0da56ee35d3db693f96adb86cc31bfe57c",
+  "batch_id": "WF-HEADINGS-06",
+  "base_commit": "932267f8caa03697d89278067d5c3f8adb954d26",
   "active_task": "S03/S04",
-  "next_action": "Continue remaining 146 static heading pages; independently verify wall panel browser and production QA.",
-  "evidence": "Eight sitemap pages reviewed at unchanged base; three first H1-to-H3 skips corrected. Alternate noscript fallback excluded. Rendered and length review pending.",
+  "next_action": "Continue remaining 138 static heading pages; independently verify wall panel browser and production QA.",
+  "evidence": "Eight blog pages reviewed at unchanged base; one H1 per main markup, no skipped levels or duplicate H2. No HTML changes required. Alternate noscript excluded; length and rendered review pending.",
   "progress": {
-    "heading_checked": 32,
+    "heading_checked": 40,
     "sitemap_pages": 178,
     "heading_fixes": 22,
     "image_fixes_reported": 312
@@ -44,7 +44,15 @@
     "blackout.html",
     "blinds-calculator.html",
     "blog-3d-moulding-led.html",
-    "blog-apartment-renovation-dha-bahria-islamabad.html"
+    "blog-apartment-renovation-dha-bahria-islamabad.html",
+    "blog-bedroom-villa-tv.html",
+    "blog-best-interior-designer-islamabad-rawalpindi.html",
+    "blog-border-skirting-interior.html",
+    "blog-brick-silk-customized.html",
+    "blog-commercial-office-interior-fitouts.html",
+    "blog-curtain-styles-sheer.html",
+    "blog-customized-3d-wallpapers-living-room-bedroom.html",
+    "blog-flooring-guide.html"
   ],
   "workstreams": {
     "P01/P02/P03": "pending",
@@ -54,7 +62,7 @@
     "C01": "QA pending",
     "E01": "QA pending",
     "S01/S02": "reported implemented; validation pending",
-    "S03/S04": "32/178 static pages reviewed; 22 fixes; 146 remaining",
+    "S03/S04": "40/178 static pages reviewed; 22 fixes; 138 remaining",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
     "T01/T02/T03/T04": "pending verification",
@@ -1407,26 +1415,18 @@
     "zebra-blinds.html": "100644:424199f390548476167495a8b3203caaa77f92af"
   },
   "tracker_blobs": {
-    "AGENTS.md": "67ca8402a5612b50fb075de2eed94429ac973e64",
-    "docs/CHANGELOG.md": "6b5a474c1565592d57074ad67dcd19d4d2eced12",
-    "docs/HANDOVER.md": "4d52e5200608db3a9f1791ee64bf5634c84d13eb",
-    "docs/PROGRESS.md": "5ad5635cff493ae81f978a0cbd77d2952dfd8944",
-    "docs/PROJECT-STATUS.md": "b930f79cdd4cacc390a9671be038c5069aa28d43",
-    "docs/RESUME-LEDGER.md": "7bda3accc902762ffcb10a80a401a9a816ae1254",
-    "docs/SEO-ADSENSE-TRACKER.md": "0bf9d66970c976db98e64a822bec86ec6caa6a4b"
+    "AGENTS.md": "4d97e86f1e197d0e4cfc9acfe15077fdfdb50528",
+    "docs/CHANGELOG.md": "c3c2f5dcff15c7b86c245d032acda90f40097530",
+    "docs/HANDOVER.md": "d2f3ddfaa7895b046f96dc5904cef0b6ce0c2859",
+    "docs/PROGRESS.md": "c434cd3777e7e07ba37e63539b76fa1ba9049298",
+    "docs/PROJECT-STATUS.md": "07ac149025548bd35f1ded38e2e10b8971d32691",
+    "docs/RESUME-LEDGER.md": "b3e5759a101aa6ce6b130560f35a74d7207c646d",
+    "docs/SEO-ADSENSE-TRACKER.md": "c9c1350220dac27db0d15c6bb1cd187ce585e095"
   },
   "last_changes": {
     "added": [],
-    "modified": [
-      "3d-ceiling-designs.html",
-      "artificial-grass.html",
-      "blackout.html"
-    ],
+    "modified": [],
     "deleted": []
   },
-  "path_reviews": {
-    "3d-ceiling-designs.html": "Correct first heading skip, preserve scoped style; static sequence checked.",
-    "artificial-grass.html": "Correct first heading skip, preserve scoped style; static sequence checked.",
-    "blackout.html": "Correct first heading skip, preserve scoped style; static sequence checked."
-  }
+  "path_reviews": {}
 }

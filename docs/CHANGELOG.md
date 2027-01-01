@@ -67,15 +67,15 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-HEADINGS-05
+Batch: WF-HEADINGS-06
 
 Active task: S03/S04
 
-Next action: Continue remaining 146 static heading pages; independently verify wall panel browser and production QA.
+Next action: Continue remaining 138 static heading pages; independently verify wall panel browser and production QA.
 
 State: READY
 
-Heading audit: 32/178; fixes: 22
+Heading audit: 40/178; fixes: 22
 
 Image fixes (reported): 312
 <!-- RESUME-SYNC END -->
@@ -106,3 +106,6 @@ WF-WALL-PANEL-ACCEPTANCE-02: CI 53008930124 exposed missing removeAttribute in g
 
 
 WF-HEADINGS-05: reviewed 3d-ceiling-designs.html, 3d-wall-panel.html, artificial-grass.html, bamboo-charcoal-sheets.html, blackout.html, blinds-calculator.html, blog-3d-moulding-led.html, blog-apartment-renovation-dha-bahria-islamabad.html. Three first heading skips corrected. 32/178 checked, 22 fixes, 146 remaining. Rendered and length review pending.
+
+
+WF-HEADINGS-06: reviewed blog-bedroom-villa-tv.html, blog-best-interior-designer-islamabad-rawalpindi.html, blog-border-skirting-interior.html, blog-brick-silk-customized.html, blog-commercial-office-interior-fitouts.html, blog-curtain-styles-sheer.html, blog-customized-3d-wallpapers-living-room-bedroom.html, blog-flooring-guide.html. Main heading sequence and H2 uniqueness passed; no HTML changes. 40/178 reviewed, 22 fixes, 138 remaining. Length and rendered review pending.
