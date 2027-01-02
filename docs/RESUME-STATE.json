@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-IMG-03B",
-  "base_commit": "62e96bbc96d7ac6ed040581af555a690df8ecf15",
+  "batch_id": "WF-IMG-03C",
+  "base_commit": "230748134c53dc43aaaf921615c57daf36be21c9",
   "active_task": "Continue source-used WebP optimization and verify mobile performance (I03/I04)",
-  "next_action": "Review the remaining 26 original source-used >100 KiB assets, preserve 17 already reviewed, and measure browser network/LCP; GSC revalidation pending.",
-  "evidence": "All six push workflows passed on 62e96bbc96d7ac6ed040581af555a690df8ecf15: Resume integrity 53298838408; AdSense content audit 53298838370; Content distribution feeds 53298838442; Product and media inventory 53298838406; Wall panel acceptance 53298838347; Final production release QA 53298838428. Baseline source QA artifact 18465410003: 178 pages, 2,093 img tags, 695 static >100 KiB occurrences across 43 distinct WebP assets, zero source errors. Reviewed nine further original source-used WebP assets; exact source hashes and bytes verified. All nine passed identical dimensions, channel count and colorspace, SSIM >=0.98039, PSNR >=39.4867 dB and >=5% size reduction; no obvious visual change in side-by-side thumbnails. 1,174,904 to 1,066,462 bytes (108,442 saved, 9.23%); 270 static occurrences across 106 distinct pages. Cumulative 17/43 reviewed, 16 optimized, one retained, 221,422 bytes saved and 26 remain unreviewed. Two assets now below 100 KiB (apartment renovation and wf-ceiling), removing 71 static threshold occurrences; projected 624 occurrences/41 distinct assets, fresh QA pending. 49 legacy >300 KiB originals retained. No HTML, URL, format, responsive variant or sitemap changes; browser network/LCP, deployment and live crawl not verified. Fresh CI pending.",
+  "next_action": "Review the remaining 13 original source-used >100 KiB assets, preserve 30 already reviewed, and measure browser network/LCP; GSC revalidation pending.",
+  "evidence": "All six push workflows passed on 230748134c53dc43aaaf921615c57daf36be21c9: Resume integrity 53300733127; AdSense content audit 53300733081; Content distribution feeds 53300733084; Product and media inventory 53300733144; Wall panel acceptance 53300733047; Final production release QA 53300733066. Baseline source QA artifact 18465410003: 178 pages, 2,093 img tags, 695 static >100 KiB occurrences across 43 distinct WebP assets, zero source errors. Reviewed 13 further exact source WebP assets, verified original Git hashes and sizes. Ten qualified for same-resolution WebP recompression: identical dimensions/channels/colorspace, SSIM >=0.980787, PSNR >=41.146 dB, >=5% smaller, no obvious change in thumbnail comparison. Three retained unchanged because tested variants did not satisfy all gates: assets/ceiling_showcase_2.webp, assets/roman-concept-1440.webp, assets/printed-blinds-concept-1440.webp. 1,263,856 to 1,163,564 bytes (100,292 saved, 7.94%); 147 static occurrences across 89 distinct pages. Cumulative 30/43 reviewed, 26 optimized, 4 retained, 321,714 bytes saved and 13 remain unreviewed. Two further assets now below 100 KiB (blog_zebra_roller_blinds, lux_living_room), removing 45 static threshold occurrences; projected 579 occurrences/39 distinct assets, fresh QA pending. 49 legacy >300 KiB originals retained. No HTML, URL, format, responsive variant or sitemap changes; live crawl, browser network/LCP and deployment unverified. Fresh CI pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -202,16 +202,16 @@
     "S01/S02": "178/178 source title and description review complete: 177/178 titles within advisory 45–60 (approved 63-char homepage exception), 178/178 descriptions within 130–155, zero duplicates; live pixel width/CTR pending.",
     "S03/S04": "178/178 static pages reviewed; 91 corrected; heading length and specific visual styling review pending",
     "I02": "paused; 312 reported fixes",
-    "I01/I03/I04/I05": "I03 partial: 17/43 reviewed, 16 optimized, 1 retained; meaningful ALT, accessibility and live format/performance checks pending.",
+    "I01/I03/I04/I05": "I03 partial: 30/43 reviewed, 26 optimized, 4 retained; meaningful ALT, accessibility and live format/performance checks pending.",
     "T01/T02/T03/T04": "pending verification",
     "V01": "pending",
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "Passed on 62e96bb run 53298838370; fresh batch pending.",
-    "CI-WALL-PANEL": "Passed on 62e96bb run 53298838347; fresh batch pending.",
-    "WF-SEO-02K": "Passed on 62e96bb run 53298838406; fresh batch pending.",
-    "I03/I04": "17/43 original source-used WebP assets reviewed, 16 optimized, 1 retained; 221,422 bytes saved, 26 remain; projected threshold 624 occurrences/41 assets. 49 >300 KiB originals retained, runtime/LCP and format usage pending.",
+    "CI-SEO-01": "Passed on 2307481 run 53300733081; fresh batch pending.",
+    "CI-WALL-PANEL": "Passed on 2307481 run 53300733047; fresh batch pending.",
+    "WF-SEO-02K": "Passed on 2307481 run 53300733144; fresh batch pending.",
+    "I03/I04": "30/43 original source-used WebP assets reviewed, 26 optimized, 4 retained; 321,714 bytes saved, 13 remain; projected threshold 579 occurrences/39 assets. 49 >300 KiB originals retained; runtime/LCP and format usage pending.",
     "WF-SEO-02L": "Inventory CI passed",
     "WF-SEO-02M": "Expanded inventory workflow passed on 6547e65; run 53161259095. Browser network verification pending.",
     "WF-SEO-03A": "CI passed 178/178",
@@ -221,12 +221,13 @@
     "WF-INDEX-03": "Live browser navigation reaches intended motorized-curtains.html content; source 301 configured; raw HTTP status still unverified.",
     "WF-INDEX-04": "Two historical candidate blog URLs recovered from prior assistant report; self-canonical, indexable source and sitemap verified; two contextual links added; fresh GSC verification pending.",
     "WF-INDEX-05": "Four historical candidate URLs recovered from prior assistant report; self-canonical, indexable source and sitemap verified; four contextual links added; fresh GSC verification pending.",
-    "CI-FINAL-BLOG": "Passed on 62e96bb run 53298838428; fresh batch pending.",
-    "CI-RESUME": "Passed on 62e96bb run 53298838408; fresh batch pending.",
-    "CI-FEEDS": "Passed on 62e96bb run 53298838442; fresh batch pending.",
+    "CI-FINAL-BLOG": "Passed on 2307481 run 53300733066; fresh batch pending.",
+    "CI-RESUME": "Passed on 2307481 run 53300733127; fresh batch pending.",
+    "CI-FEEDS": "Passed on 2307481 run 53300733084; fresh batch pending.",
     "WF-SEO-02N": "Nine HTML pages improved; 3 titles, 8 descriptions, 33 metadata/social tags, 14 schema fields and eight Markdown summaries synchronized; local validation passed.",
     "WF-IMG-03A": "Seven same-resolution WebP binaries optimized; one reviewed retained; Git hash and quality checks passed. Actual network/LCP pending.",
-    "WF-IMG-03B": "Nine further WebP binaries optimized; exact hashes, SSIM/PSNR, dimensions and thumbnail review passed. 108,442 bytes saved; actual network/LCP pending."
+    "WF-IMG-03B": "Nine further WebP binaries optimized; exact hashes, SSIM/PSNR, dimensions and thumbnail review passed. 108,442 bytes saved; actual network/LCP pending.",
+    "WF-IMG-03C": "13 further assets reviewed; ten optimized, three retained; 100,292 bytes saved; hash/quality/thumbnail gates passed for optimized assets; live network/LCP pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -329,7 +330,7 @@
     "assets/blinds_showcase.png": "100644:e267cdcf828fda87e7feba775ef1633683654af7",
     "assets/blinds_showcase.webp": "100644:a690e5b3074d60f0240ae73b172e18bae293732a",
     "assets/blinds_showcase_2.png": "100644:4cdd0f376dbb978fdb82f97c741868a4247bc654",
-    "assets/blinds_showcase_2.webp": "100644:0c4a092e9a719f5ab689b19346a85960399d43d7",
+    "assets/blinds_showcase_2.webp": "100644:a344ec549d3c55c55c324c679a085c503834c7f0",
     "assets/blog_apartment_renovation_dha.png": "100644:8aaf7ff39dcf443dbd73f30a667fd0ae303bf3bf",
     "assets/blog_apartment_renovation_dha.webp": "100644:99ed8d5b2014869ad04869253673d57eefae7b6b",
     "assets/blog_best_interior_designer_islamabad.png": "100644:b1b88582a5984ba8fbbaace47147b2c7a74e7adf",
@@ -337,7 +338,7 @@
     "assets/blog_commercial_office_fitout.png": "100644:f781255a2f75ad9c6dfa9f310c57ce9586427fe0",
     "assets/blog_commercial_office_fitout.webp": "100644:0ff55e9cca713cf3a13b4dc70835f5ba811a7aa6",
     "assets/blog_custom_3d_wallpapers.png": "100644:296632ba902357c9d7d5bd0a9fec74bbe6e1c3b5",
-    "assets/blog_custom_3d_wallpapers.webp": "100644:b98b3d93d62247372ab209f18f5dcff17bc73175",
+    "assets/blog_custom_3d_wallpapers.webp": "100644:dc3c8076bb4a3b1e380f985be1b125149850dec6",
     "assets/blog_modern_false_ceiling.png": "100644:82b7966cd12fefc6e99cb0d597d7f37974bd1c2e",
     "assets/blog_modern_false_ceiling.webp": "100644:3517b690322e88ed912e29ff6f1ebb03f79ae216",
     "assets/blog_pu_moulding_wainscoting.png": "100644:fe9ba0b21ed6fe79762348fb52c5f09452654444",
@@ -349,7 +350,7 @@
     "assets/blog_spc_flooring_comparison.png": "100644:1092c702ffc38b8d249e658532ef50b0d940d5e8",
     "assets/blog_spc_flooring_comparison.webp": "100644:7f24e2662741bdf1d5f6ac03768377adf14a5caf",
     "assets/blog_zebra_roller_blinds.png": "100644:195a8a16f8eff77925d539941f485823a16d28a7",
-    "assets/blog_zebra_roller_blinds.webp": "100644:9707a512fa853b627006086c1bf60fe8a614c6be",
+    "assets/blog_zebra_roller_blinds.webp": "100644:07b2322b39b64fcccf9a7be038bdbc6b568aafc6",
     "assets/cat_blinds.png": "100644:036e40cd96551b4d5c222b304e9874806bcca242",
     "assets/cat_blinds.webp": "100644:eb8f09981c6803f7663f09469b9e65ce74c6ed9a",
     "assets/cat_ceiling.png": "100644:2bf8da48bfdf918a6507d3b02699ca8869d74d2b",
@@ -361,7 +362,7 @@
     "assets/cat_moulding.png": "100644:cd0bb85c5a97666a41f0dd37147e28f703d827be",
     "assets/cat_moulding.webp": "100644:052caecf07a9461b21b07916fcb9074a815af6d7",
     "assets/cat_panels.png": "100644:db10c8219137cce3112cc36697af05a371a352cc",
-    "assets/cat_panels.webp": "100644:2a0ae98b4b76b0a21b979c946dc68ffa0759af65",
+    "assets/cat_panels.webp": "100644:af79f7cd784632c6678a21a07c790fbfb535c183",
     "assets/cat_wallpapers.png": "100644:1da683f4a4439d2d37b308244d82fb428bdc826f",
     "assets/cat_wallpapers.webp": "100644:81da09cd0e1ac704a492621da1e9bf63c7b90d7b",
     "assets/ceiling_showcase.png": "100644:3ee519084e238c5b0c8260daab06a259d7103874",
@@ -418,7 +419,7 @@
     "assets/dark_moody_interior.png": "100644:9d75c210153789007ce19460eb383c8fa0c76d14",
     "assets/dark_moody_interior.webp": "100644:b19dda951b940b04485181fb50c4a67556be60e0",
     "assets/flooring_blog.png": "100644:2756da88361d4d0861137492ab227bcffb495f2a",
-    "assets/flooring_blog.webp": "100644:e2fb9b5d7bf1d2c9ffc73c2d46d06930a01c0045",
+    "assets/flooring_blog.webp": "100644:88eb86bd6143085400dbd9f8419908cad64b5f7d",
     "assets/flooring_showcase.png": "100644:32ad4fe444a82afd40d762816b5fd2491b88ba1b",
     "assets/flooring_showcase.webp": "100644:7f657455c9a124d13318d99f8046afac1b70ab7c",
     "assets/fluted-wall-panels-finish-1.webp": "100644:13ead97d6ec4e9c23b47d826a2dcd37ffdcdb893",
@@ -441,7 +442,7 @@
     "assets/hotel-curtains-social.jpg": "100644:34bba4de2e39156a3ca43b52ac8610d01187c0fe",
     "assets/hotel-curtains-warm-tones.webp": "100644:161e6dae456b16a290d2988b474fc525bd95b9b8",
     "assets/interior_trends.png": "100644:3925909e768a19e5054ca83bc6a5b81e0832652a",
-    "assets/interior_trends.webp": "100644:bd4fffd7d16065b235adc6e6be124bbe2958f440",
+    "assets/interior_trends.webp": "100644:667be521198b859c23b7147fabd8c4ca48700649",
     "assets/js/blog-featured-daily.js": "100644:1e5cff9f9b797fca718390313043846ef3b0d4fa",
     "assets/js/brand-contact.js": "100644:9c3e3e61ea4b9c93c32ff92ee3ae38c9a568cc10",
     "assets/js/calculator-report.js": "100644:ef5d8615dd853eaf20090ac23b7ee70d8e615430",
@@ -461,7 +462,7 @@
     "assets/js/turnkey-catalogue.js": "100644:b02f59675602f888bc2c97a91da9ec754de7c235",
     "assets/js/wf-tools.js": "100644:c86345a72b05f07e475b0c9ac64383c8c51ded92",
     "assets/lux_living_room.png": "100644:ce6db84b975490f92f4595d2d7bf84eb2ec0bf7e",
-    "assets/lux_living_room.webp": "100644:ed9cd70da13ed977159271278d6fb543ff823c65",
+    "assets/lux_living_room.webp": "100644:a8fa88c60524e210fd96e62410b66049d85058c4",
     "assets/marble-sheet-finish-1.webp": "100644:18c9910a231111e1af7b0e5ac1eeffbc28c64e59",
     "assets/marble-sheet-finish-2.webp": "100644:404e045ad45ea66b570aef4f6089bfeddf2baee4",
     "assets/marble-sheet-finish-3.webp": "100644:5dd16881251fee5d15cb6a3bda0433aa4733aebb",
@@ -481,7 +482,7 @@
     "assets/modern_bedroom.png": "100644:1d553dcb0596c0512f5a744960d1ffa68a080e73",
     "assets/modern_bedroom.webp": "100644:5578fd6734fc8354f923a32caec44f5baa8dc187",
     "assets/modern_dining_room.png": "100644:c168094e4990bfeb9ee9f7dc425ae4b6e7653ff5",
-    "assets/modern_dining_room.webp": "100644:6c55530bd80882aefb61dd46a88550b35ac07f68",
+    "assets/modern_dining_room.webp": "100644:9a203ff265fc872b504fe2cd0422d0dbedcf7a28",
     "assets/performance-media.json": "100644:e7269c63df3ae0bb5e8a427f9977d7e61bed5208",
     "assets/plans/3d-ceiling-designs.svg": "100644:2e6ff24c4cde4b19a28d660c0606e107a38c620b",
     "assets/plans/3d-wall-panel.svg": "100644:848257f4884a4899a51b264346c6f70baece6893",
@@ -804,11 +805,11 @@
     "assets/wallpaper_showcase.png": "100644:038368ff5c4b65052b5bb854a38421986a09d444",
     "assets/wallpaper_showcase.webp": "100644:87da8c161919676d3517b486421e1fcc41279def",
     "assets/wallpaper_showcase_2.png": "100644:3db67fcab99f112845651fbbb474e73124d0d10d",
-    "assets/wallpaper_showcase_2.webp": "100644:84d5c90fd240e58e648c84c8abd3090064faf338",
+    "assets/wallpaper_showcase_2.webp": "100644:96c99528ce87c90eae1a970f4446d6e48a760c53",
     "assets/wallpaper_showcase_3.png": "100644:a23831ba5219b74eefb28d06d237d3d343b1513f",
     "assets/wallpaper_showcase_3.webp": "100644:05c2303954cdd9163329d370456036a2b42eaacc",
     "assets/wallpaper_showcase_4.png": "100644:ae2b6008e90c0f308b2868b52ee55ac5b3f9faed",
-    "assets/wallpaper_showcase_4.webp": "100644:d6633cc3b2713cac9fa6038f4989ede8f7484ab5",
+    "assets/wallpaper_showcase_4.webp": "100644:13950173e5d047e8df1a729e1f5bb0c2535e6a5b",
     "assets/wallpaper_showcase_5.png": "100644:2e6a2d80d15c84321331c24ab6817230aee51073",
     "assets/wallpaper_showcase_5.webp": "100644:a62bfb596e4b2146ec72da21e2cbe8626e239143",
     "assets/waterproof-panels-finish-1.webp": "100644:f0bf5a954d91947fb76d74d9f98af38f8aa85cfb",
@@ -1574,65 +1575,70 @@
     "tests/test_wf_canonical_audit.py": "100644:7c230c2943f20d063cf783c9d4ac351b90246692"
   },
   "tracker_blobs": {
-    "AGENTS.md": "707edf7faa406046aa1e89a282dbac51fbf3a95b",
-    "docs/PROJECT-STATUS.md": "9a1179f42e5665aa973f0d3450bec1ef02b4b5dd",
-    "docs/RESUME-LEDGER.md": "5782c3b4ef6330eb4c96a7750f896a13092c12f8",
-    "docs/SEO-ADSENSE-TRACKER.md": "7e226f72ec1980befa0ab83039c62a888ab60bec",
-    "docs/PROGRESS.md": "d8ffea6d905d87682a4e037124cda34005e2a420",
-    "docs/HANDOVER.md": "70e9b176120f86d03b0848a967294c80ef8fd6e1",
-    "docs/CHANGELOG.md": "5c24c155c943dec84fcdcb5e4fe8f7dbb95033b7"
+    "AGENTS.md": "ff37db53be6e09c7214f2180f4b49a93cf46c5ab",
+    "docs/PROJECT-STATUS.md": "d11031dbc7821305a2e219c984a1636707ed7147",
+    "docs/RESUME-LEDGER.md": "aef7503ad1b646feb1fcc22a8e33133b30f62b66",
+    "docs/SEO-ADSENSE-TRACKER.md": "5d1c49120861e527dd59fbc88c7f66f322535ba3",
+    "docs/PROGRESS.md": "72ece399bd2dc24e7e8622afd13ada9bf65b3662",
+    "docs/HANDOVER.md": "94db6523beb8971a42b62d0afbccf1c56183b61c",
+    "docs/CHANGELOG.md": "589fdcb1468b663d5f10c95128d0875a990671cc"
   },
   "last_changes": {
     "added": [],
     "deleted": [],
     "modified": [
-      "assets/blinds_showcase.webp",
-      "assets/blog_apartment_renovation_dha.webp",
-      "assets/blog_best_interior_designer_islamabad.webp",
-      "assets/blog_commercial_office_fitout.webp",
-      "assets/cat_blinds.webp",
-      "assets/cat_wallpapers.webp",
-      "assets/wallpaper_showcase_3.webp",
-      "assets/wf-ceiling.webp",
-      "assets/wf-turnkey.webp"
+      "assets/blinds_showcase_2.webp",
+      "assets/blog_custom_3d_wallpapers.webp",
+      "assets/blog_zebra_roller_blinds.webp",
+      "assets/cat_panels.webp",
+      "assets/flooring_blog.webp",
+      "assets/interior_trends.webp",
+      "assets/lux_living_room.webp",
+      "assets/modern_dining_room.webp",
+      "assets/wallpaper_showcase_2.webp",
+      "assets/wallpaper_showcase_4.webp"
     ]
   },
   "path_reviews": {
-    "assets/blog_apartment_renovation_dha.webp": {
-      "review": "WF-IMG-03B: 109364 -> 100646 bytes; 1024x1024, SSIM 0.982534, PSNR 42.5008 dB; source refs 45; visual thumbnail and format/dimension checks passed.",
-      "evidence": "99ed8d5b2014869ad04869253673d57eefae7b6b"
+    "assets/blog_zebra_roller_blinds.webp": {
+      "review": "WF-IMG-03C: 111292 -> 102122 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.983886, PSNR 42.7205 dB; source refs 25; visual thumbnail and format/dimension checks passed.",
+      "evidence": "07b2322b39b64fcccf9a7be038bdbc6b568aafc6"
     },
-    "assets/blinds_showcase.webp": {
-      "review": "WF-IMG-03B: 128700 -> 115594 bytes; 1024x1024, SSIM 0.983406, PSNR 41.2543 dB; source refs 24; visual thumbnail and format/dimension checks passed.",
-      "evidence": "a690e5b3074d60f0240ae73b172e18bae293732a"
+    "assets/modern_dining_room.webp": {
+      "review": "WF-IMG-03C: 151244 -> 140578 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.988058, PSNR 41.5242 dB; source refs 18; visual thumbnail and format/dimension checks passed.",
+      "evidence": "9a203ff265fc872b504fe2cd0422d0dbedcf7a28"
     },
-    "assets/blog_best_interior_designer_islamabad.webp": {
-      "review": "WF-IMG-03B: 122604 -> 116226 bytes; 1024x1024, SSIM 0.985721, PSNR 42.47 dB; source refs 29; visual thumbnail and format/dimension checks passed.",
-      "evidence": "2ab52fc81a4f5843b51843f0c35889ee26653ecb"
+    "assets/wallpaper_showcase_2.webp": {
+      "review": "WF-IMG-03C: 126406 -> 117628 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.98755, PSNR 43.5735 dB; source refs 18; visual thumbnail and format/dimension checks passed.",
+      "evidence": "96c99528ce87c90eae1a970f4446d6e48a760c53"
     },
-    "assets/blog_commercial_office_fitout.webp": {
-      "review": "WF-IMG-03B: 116676 -> 102990 bytes; 1024x1024, SSIM 0.984631, PSNR 40.6683 dB; source refs 32; visual thumbnail and format/dimension checks passed.",
-      "evidence": "0ff55e9cca713cf3a13b4dc70835f5ba811a7aa6"
+    "assets/lux_living_room.webp": {
+      "review": "WF-IMG-03C: 102832 -> 94170 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.984565, PSNR 42.848 dB; source refs 20; visual thumbnail and format/dimension checks passed.",
+      "evidence": "a8fa88c60524e210fd96e62410b66049d85058c4"
     },
-    "assets/cat_blinds.webp": {
-      "review": "WF-IMG-03B: 148590 -> 130138 bytes; 1024x1024, SSIM 0.980959, PSNR 40.044 dB; source refs 23; visual thumbnail and format/dimension checks passed.",
-      "evidence": "eb8f09981c6803f7663f09469b9e65ce74c6ed9a"
+    "assets/cat_panels.webp": {
+      "review": "WF-IMG-03C: 112382 -> 103552 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.985117, PSNR 42.2253 dB; source refs 16; visual thumbnail and format/dimension checks passed.",
+      "evidence": "af79f7cd784632c6678a21a07c790fbfb535c183"
     },
-    "assets/cat_wallpapers.webp": {
-      "review": "WF-IMG-03B: 153810 -> 138158 bytes; 1024x1024, SSIM 0.980873, PSNR 39.4867 dB; source refs 22; visual thumbnail and format/dimension checks passed.",
-      "evidence": "81da09cd0e1ac704a492621da1e9bf63c7b90d7b"
+    "assets/interior_trends.webp": {
+      "review": "WF-IMG-03C: 120126 -> 108946 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.981789, PSNR 42.2948 dB; source refs 12; visual thumbnail and format/dimension checks passed.",
+      "evidence": "667be521198b859c23b7147fabd8c4ca48700649"
     },
-    "assets/wallpaper_showcase_3.webp": {
-      "review": "WF-IMG-03B: 166330 -> 156746 bytes; 1024x1024, SSIM 0.98039, PSNR 41.8175 dB; source refs 28; visual thumbnail and format/dimension checks passed.",
-      "evidence": "05c2303954cdd9163329d370456036a2b42eaacc"
+    "assets/blog_custom_3d_wallpapers.webp": {
+      "review": "WF-IMG-03C: 155954 -> 143470 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.981771, PSNR 41.6948 dB; source refs 9; visual thumbnail and format/dimension checks passed.",
+      "evidence": "dc3c8076bb4a3b1e380f985be1b125149850dec6"
     },
-    "assets/wf-ceiling.webp": {
-      "review": "WF-IMG-03B: 111242 -> 101376 bytes; 1448x1086, SSIM 0.982507, PSNR 42.9086 dB; source refs 26; visual thumbnail and format/dimension checks passed.",
-      "evidence": "767883ba59c467456b1fd90773f1f19c3cdf44a0"
+    "assets/wallpaper_showcase_4.webp": {
+      "review": "WF-IMG-03C: 138808 -> 128434 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.980787, PSNR 41.3761 dB; source refs 10; visual thumbnail and format/dimension checks passed.",
+      "evidence": "13950173e5d047e8df1a729e1f5bb0c2535e6a5b"
     },
-    "assets/wf-turnkey.webp": {
-      "review": "WF-IMG-03B: 117588 -> 104588 bytes; 1448x1086, SSIM 0.981243, PSNR 43.1514 dB; source refs 41; visual thumbnail and format/dimension checks passed.",
-      "evidence": "63e7e28100b0111335e0c0b5957459e1a86f37b6"
+    "assets/flooring_blog.webp": {
+      "review": "WF-IMG-03C: 111720 -> 103972 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.985982, PSNR 43.2112 dB; source refs 12; visual thumbnail and format/dimension checks passed.",
+      "evidence": "88eb86bd6143085400dbd9f8419908cad64b5f7d"
+    },
+    "assets/blinds_showcase_2.webp": {
+      "review": "WF-IMG-03C: 133092 -> 120692 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.983222, PSNR 41.146 dB; source refs 7; visual thumbnail and format/dimension checks passed.",
+      "evidence": "a344ec549d3c55c55c324c679a085c503834c7f0"
     }
   },
   "media_optimization": {
@@ -1641,31 +1647,47 @@
     "reviewed_paths": [
       "assets/batch02-artificial-grass-terrace.webp",
       "assets/blinds_showcase.webp",
+      "assets/blinds_showcase_2.webp",
       "assets/blog_apartment_renovation_dha.webp",
       "assets/blog_best_interior_designer_islamabad.webp",
       "assets/blog_commercial_office_fitout.webp",
+      "assets/blog_custom_3d_wallpapers.webp",
       "assets/blog_modern_false_ceiling.webp",
+      "assets/blog_zebra_roller_blinds.webp",
       "assets/cat_blinds.webp",
       "assets/cat_ceiling.webp",
       "assets/cat_flooring.webp",
       "assets/cat_moulding.webp",
+      "assets/cat_panels.webp",
       "assets/cat_wallpapers.webp",
+      "assets/ceiling_showcase_2.webp",
+      "assets/flooring_blog.webp",
       "assets/grass-cloth-jute-concept-1440.webp",
+      "assets/interior_trends.webp",
+      "assets/lux_living_room.webp",
+      "assets/modern_dining_room.webp",
+      "assets/printed-blinds-concept-1440.webp",
+      "assets/roman-concept-1440.webp",
       "assets/wallpaper_showcase.webp",
+      "assets/wallpaper_showcase_2.webp",
       "assets/wallpaper_showcase_3.webp",
+      "assets/wallpaper_showcase_4.webp",
       "assets/wf-blinds.webp",
       "assets/wf-ceiling.webp",
       "assets/wf-turnkey.webp"
     ],
     "retained_paths": [
-      "assets/grass-cloth-jute-concept-1440.webp"
+      "assets/ceiling_showcase_2.webp",
+      "assets/grass-cloth-jute-concept-1440.webp",
+      "assets/printed-blinds-concept-1440.webp",
+      "assets/roman-concept-1440.webp"
     ],
-    "optimized_count": 16,
-    "remaining_count": 26,
-    "cumulative_bytes_saved": 221422,
+    "optimized_count": 26,
+    "remaining_count": 13,
+    "cumulative_bytes_saved": 321714,
     "projected_over_100_kib": {
-      "assets": 41,
-      "occurrences": 624
+      "assets": 39,
+      "occurrences": 579
     }
   }
 }

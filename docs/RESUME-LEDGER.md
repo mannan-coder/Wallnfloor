@@ -1,13 +1,13 @@
 # Canonical resume ledger
 
-Current CI evidence (2027-01-02): All six push workflows passed on 62e96bb. Fresh WF-IMG-03B CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+Current CI evidence (2027-01-02): All six push workflows passed on 2307481. Fresh WF-IMG-03C CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-IMG-03B
+Batch: WF-IMG-03C
 
 Active task: Continue source-used WebP optimization and verify mobile performance (I03/I04)
 
-Next action: Review the remaining 26 original source-used >100 KiB assets, preserve 17 already reviewed, and measure browser network/LCP; GSC revalidation pending.
+Next action: Review the remaining 13 original source-used >100 KiB assets, preserve 30 already reviewed, and measure browser network/LCP; GSC revalidation pending.
 
 State: READY
 
@@ -453,3 +453,19 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 - `assets/wallpaper_showcase_3.webp`: 166330 → 156746 bytes, 1024x1024, SSIM 0.98039, PSNR 41.8175 dB, 28 static occurrences.
 - `assets/wf-ceiling.webp`: 111242 → 101376 bytes, 1448x1086, SSIM 0.982507, PSNR 42.9086 dB, 26 static occurrences.
 - `assets/wf-turnkey.webp`: 117588 → 104588 bytes, 1448x1086, SSIM 0.981243, PSNR 43.1514 dB, 41 static occurrences.
+
+2027-01-02 — WF-IMG-03C: All six push workflows passed on 230748134c53dc43aaaf921615c57daf36be21c9: Resume integrity 53300733127; AdSense content audit 53300733081; Content distribution feeds 53300733084; Product and media inventory 53300733144; Wall panel acceptance 53300733047; Final production release QA 53300733066. Baseline source QA artifact 18465410003: 178 pages, 2,093 img tags, 695 static >100 KiB occurrences across 43 distinct WebP assets, zero source errors. Reviewed 13 further exact source WebP assets, verified original Git hashes and sizes. Ten qualified for same-resolution WebP recompression: identical dimensions/channels/colorspace, SSIM >=0.980787, PSNR >=41.146 dB, >=5% smaller, no obvious change in thumbnail comparison. Three retained unchanged because tested variants did not satisfy all gates: assets/ceiling_showcase_2.webp, assets/roman-concept-1440.webp, assets/printed-blinds-concept-1440.webp. 1,263,856 to 1,163,564 bytes (100,292 saved, 7.94%); 147 static occurrences across 89 distinct pages. Cumulative 30/43 reviewed, 26 optimized, 4 retained, 321,714 bytes saved and 13 remain unreviewed. Two further assets now below 100 KiB (blog_zebra_roller_blinds, lux_living_room), removing 45 static threshold occurrences; projected 579 occurrences/39 distinct assets, fresh QA pending. 49 legacy >300 KiB originals retained. No HTML, URL, format, responsive variant or sitemap changes; live crawl, browser network/LCP and deployment unverified. Fresh CI pending.
+
+- `assets/blog_zebra_roller_blinds.webp`: 111292 → 102122 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.983886, PSNR 42.7205 dB, 25 static occurrences.
+- `assets/modern_dining_room.webp`: 151244 → 140578 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.988058, PSNR 41.5242 dB, 18 static occurrences.
+- `assets/wallpaper_showcase_2.webp`: 126406 → 117628 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.98755, PSNR 43.5735 dB, 18 static occurrences.
+- `assets/lux_living_room.webp`: 102832 → 94170 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.984565, PSNR 42.848 dB, 20 static occurrences.
+- `assets/ceiling_showcase_2.webp`: retained original, 114942 bytes; no tested candidate passed all gates.
+- `assets/cat_panels.webp`: 112382 → 103552 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.985117, PSNR 42.2253 dB, 16 static occurrences.
+- `assets/interior_trends.webp`: 120126 → 108946 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.981789, PSNR 42.2948 dB, 12 static occurrences.
+- `assets/blog_custom_3d_wallpapers.webp`: 155954 → 143470 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.981771, PSNR 41.6948 dB, 9 static occurrences.
+- `assets/wallpaper_showcase_4.webp`: 138808 → 128434 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.980787, PSNR 41.3761 dB, 10 static occurrences.
+- `assets/flooring_blog.webp`: 111720 → 103972 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.985982, PSNR 43.2112 dB, 12 static occurrences.
+- `assets/roman-concept-1440.webp`: retained original, 244066 bytes; no tested candidate passed all gates.
+- `assets/blinds_showcase_2.webp`: 133092 → 120692 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.983222, PSNR 41.146 dB, 7 static occurrences.
+- `assets/printed-blinds-concept-1440.webp`: retained original, 174456 bytes; no tested candidate passed all gates.

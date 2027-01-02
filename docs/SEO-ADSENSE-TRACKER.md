@@ -1,6 +1,6 @@
 # Wall & Floor — SEO, AdSense and product QA master tracker
 
-Current CI evidence (2027-01-02): All six push workflows passed on 62e96bb. Fresh WF-IMG-03B CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+Current CI evidence (2027-01-02): All six push workflows passed on 2307481. Fresh WF-IMG-03C CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
 
@@ -35,8 +35,8 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 | A06 | P0 | ads.txt precaution | [x] Repository Google publisher entry matches audit meta | Pending |
 | I01 | P1 | Missing ALT: 123 assets / 281 occurrences | [ ] 19 decorative thumbnail empty ALT occurrences reviewed; meaningful ALT remaining unknown; preserve valid decorative empty ALT | Pending |
 | I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] 312/312 identified fixes reported complete; blogs 34/34, ideas 9/9 and calculators 8/8 attribute audit complete; remaining page audit and accuracy validation pending | Pending |
-| I03 | P1 | Images over 100 KB: 40 (historical audit) | 17/43 source-used WebP assets reviewed, 16 optimized, 1 retained; 221,422 bytes saved; projected 624 static occurrences/41 assets; 26 unreviewed; 49 legacy originals retained. | Fresh CI and live network/LCP pending |
-| I04 | P2 | Non-WebP/AVIF: 90 occurrences (historical audit) | Inventory 392 WebP, 53 PNG, 11 JPG; 49 large PNG originals retained; 16 WebP optimized without format or URL changes. | Actual browser format usage pending |
+| I03 | P1 | Images over 100 KB: 40 (historical audit) | 30/43 source-used WebP assets reviewed, 26 optimized, 4 retained; 321,714 bytes saved; projected 579 static occurrences/39 assets; 13 unreviewed; 49 legacy originals retained. | Fresh CI and live network/LCP pending |
+| I04 | P2 | Non-WebP/AVIF: 90 occurrences (historical audit) | Inventory 392 WebP, 53 PNG, 11 JPG; 49 large PNG originals retained; 26 WebP optimized without format or URL changes. | Actual browser format usage pending |
 | I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
 | S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | Source review 178/178; 3 corrected in WF-SEO-02N; 177 in advisory range, 1 intentional approved homepage exception (63 chars); zero duplicate titles | Live pixel-width/CTR pending |
 | S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | Source review 178/178; 8 corrected in WF-SEO-02N; 178 in advisory range; zero duplicate descriptions | Live pixel-width/CTR pending |
@@ -153,11 +153,11 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-IMG-03B
+Batch: WF-IMG-03C
 
 Active task: Continue source-used WebP optimization and verify mobile performance (I03/I04)
 
-Next action: Review the remaining 26 original source-used >100 KiB assets, preserve 17 already reviewed, and measure browser network/LCP; GSC revalidation pending.
+Next action: Review the remaining 13 original source-used >100 KiB assets, preserve 30 already reviewed, and measure browser network/LCP; GSC revalidation pending.
 
 State: READY
 
@@ -373,3 +373,19 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 - `assets/wallpaper_showcase_3.webp`: 166330 → 156746 bytes, 1024x1024, SSIM 0.98039, PSNR 41.8175 dB, 28 static occurrences.
 - `assets/wf-ceiling.webp`: 111242 → 101376 bytes, 1448x1086, SSIM 0.982507, PSNR 42.9086 dB, 26 static occurrences.
 - `assets/wf-turnkey.webp`: 117588 → 104588 bytes, 1448x1086, SSIM 0.981243, PSNR 43.1514 dB, 41 static occurrences.
+
+2027-01-02 — WF-IMG-03C: All six push workflows passed on 230748134c53dc43aaaf921615c57daf36be21c9: Resume integrity 53300733127; AdSense content audit 53300733081; Content distribution feeds 53300733084; Product and media inventory 53300733144; Wall panel acceptance 53300733047; Final production release QA 53300733066. Baseline source QA artifact 18465410003: 178 pages, 2,093 img tags, 695 static >100 KiB occurrences across 43 distinct WebP assets, zero source errors. Reviewed 13 further exact source WebP assets, verified original Git hashes and sizes. Ten qualified for same-resolution WebP recompression: identical dimensions/channels/colorspace, SSIM >=0.980787, PSNR >=41.146 dB, >=5% smaller, no obvious change in thumbnail comparison. Three retained unchanged because tested variants did not satisfy all gates: assets/ceiling_showcase_2.webp, assets/roman-concept-1440.webp, assets/printed-blinds-concept-1440.webp. 1,263,856 to 1,163,564 bytes (100,292 saved, 7.94%); 147 static occurrences across 89 distinct pages. Cumulative 30/43 reviewed, 26 optimized, 4 retained, 321,714 bytes saved and 13 remain unreviewed. Two further assets now below 100 KiB (blog_zebra_roller_blinds, lux_living_room), removing 45 static threshold occurrences; projected 579 occurrences/39 distinct assets, fresh QA pending. 49 legacy >300 KiB originals retained. No HTML, URL, format, responsive variant or sitemap changes; live crawl, browser network/LCP and deployment unverified. Fresh CI pending.
+
+- `assets/blog_zebra_roller_blinds.webp`: 111292 → 102122 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.983886, PSNR 42.7205 dB, 25 static occurrences.
+- `assets/modern_dining_room.webp`: 151244 → 140578 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.988058, PSNR 41.5242 dB, 18 static occurrences.
+- `assets/wallpaper_showcase_2.webp`: 126406 → 117628 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.98755, PSNR 43.5735 dB, 18 static occurrences.
+- `assets/lux_living_room.webp`: 102832 → 94170 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.984565, PSNR 42.848 dB, 20 static occurrences.
+- `assets/ceiling_showcase_2.webp`: retained original, 114942 bytes; no tested candidate passed all gates.
+- `assets/cat_panels.webp`: 112382 → 103552 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.985117, PSNR 42.2253 dB, 16 static occurrences.
+- `assets/interior_trends.webp`: 120126 → 108946 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.981789, PSNR 42.2948 dB, 12 static occurrences.
+- `assets/blog_custom_3d_wallpapers.webp`: 155954 → 143470 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.981771, PSNR 41.6948 dB, 9 static occurrences.
+- `assets/wallpaper_showcase_4.webp`: 138808 → 128434 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.980787, PSNR 41.3761 dB, 10 static occurrences.
+- `assets/flooring_blog.webp`: 111720 → 103972 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.985982, PSNR 43.2112 dB, 12 static occurrences.
+- `assets/roman-concept-1440.webp`: retained original, 244066 bytes; no tested candidate passed all gates.
+- `assets/blinds_showcase_2.webp`: 133092 → 120692 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.983222, PSNR 41.146 dB, 7 static occurrences.
+- `assets/printed-blinds-concept-1440.webp`: retained original, 174456 bytes; no tested candidate passed all gates.
