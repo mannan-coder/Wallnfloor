@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-ALT-01D",
-  "base_commit": "ce3f13595a7a501d68e1b8d6dada770fd89b0bf2",
+  "batch_id": "WF-ALT-01E",
+  "base_commit": "6d19f0ea5d66753c4d164c5ab076db95c7015000",
   "active_task": "Contextual ALT semantics and accessibility review (I01/I05); browser network/LCP (I03/I04) pending",
   "next_action": "Continue remaining product and related-card source and visual review; browser LCP, accessibility and live GSC verification pending.",
-  "evidence": "2027-01-02 — WF-ALT-01D: reconciled WF-ALT-01C WPC correction and six additional product source reviews (marble sheet, charcoal, PS solid, fluted, 3D and bamboo charcoal). 99 image tags, 30 labelled thumbnail controls and 18 related article images reviewed; no missing ALT or confirmed source defect. Cumulative 35 distinct pages, 579 tag review occurrences, 121 ALT corrections across 20 pages, 21 caption corrections and 43 visually verified assets. No new visual verification or product HTML changes in this checkpoint. Previous ce3f135 Resume Integrity, AdSense, inventory and feeds passed; remaining CI not confirmed. No deployment.",
+  "evidence": "2027-01-02 — WF-ALT-01E: six flooring pages source-reviewed (65 image tags, zero missing ALT). Eleven labelled gallery buttons already have empty image ALT; data-preview-alt retained for dynamic preview. No confirmed source defect or product HTML changes. Cumulative 41 pages, 644 tag review occurrences, 121 ALT corrections across 20 pages, 21 captions, 43 visually verified assets. No new visual or browser verification. No deployment.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -202,7 +202,7 @@
     "S01/S02": "178/178 source title and description review complete: 177/178 titles within advisory 45–60 (approved 63-char homepage exception), 178/178 descriptions within 130–155, zero duplicates; live pixel width/CTR pending.",
     "S03/S04": "178/178 static pages reviewed; 91 corrected; heading length and specific visual styling review pending",
     "I02": "paused; 312 reported fixes",
-    "I01/I03/I04/I05": "Source compression 43/43 complete; contextual ALT source triage 35 pages, 121 ALT and 21 caption corrections; visual and browser review pending.",
+    "I01/I03/I04/I05": "Source compression 43/43 complete; contextual ALT source triage 41 pages, 121 ALT and 21 caption corrections; visual and browser review pending.",
     "T01/T02/T03/T04": "pending verification",
     "V01": "pending",
     "SOC01": "pending; Blogger deferred",
@@ -232,7 +232,8 @@
     "WF-ALT-01A": "12 pages source-triaged, 20 repository image assets visually verified; 37 ALT attributes and 15 captions corrected across seven pages; 5 decorative empty ALT preserved; remaining contextual review pending.",
     "WF-ALT-01B": "12 pages, 176 source img tags, 25 visually checked assets including 18 before/after concepts; 80 ALT and 6 captions corrected; product-card review pending.",
     "WF-ALT-01C": "Six product HTML pages source-reviewed (77 img tags). Four WPC gallery thumbnail image ALT values made decorative because their parent buttons have meaningful aria-label. Additional product and related-card visual verification pending.",
-    "WF-ALT-01D": "2027-01-02 — WF-ALT-01D: reconciled WF-ALT-01C WPC correction and six additional product source reviews (marble sheet, charcoal, PS solid, fluted, 3D and bamboo charcoal). 99 image tags, 30 labelled thumbnail controls and 18 related article images reviewed; no missing ALT or confirmed source defect. Cumulative 35 distinct pages, 579 tag review occurrences, 121 ALT corrections across 20 pages, 21 caption corrections and 43 visually verified assets. No new visual verification or product HTML changes in this checkpoint. Previous ce3f135 Resume Integrity, AdSense, inventory and feeds passed; remaining CI not confirmed. No deployment."
+    "WF-ALT-01D": "2027-01-02 — WF-ALT-01D: reconciled WF-ALT-01C WPC correction and six additional product source reviews (marble sheet, charcoal, PS solid, fluted, 3D and bamboo charcoal). 99 image tags, 30 labelled thumbnail controls and 18 related article images reviewed; no missing ALT or confirmed source defect. Cumulative 35 distinct pages, 579 tag review occurrences, 121 ALT corrections across 20 pages, 21 caption corrections and 43 visually verified assets. No new visual verification or product HTML changes in this checkpoint. Previous ce3f135 Resume Integrity, AdSense, inventory and feeds passed; remaining CI not confirmed. No deployment.",
+    "WF-ALT-01E": "2027-01-02 — WF-ALT-01E: six flooring pages source-reviewed (65 image tags, zero missing ALT). Eleven labelled gallery buttons already have empty image ALT; data-preview-alt retained for dynamic preview. No confirmed source defect or product HTML changes. Cumulative 41 pages, 644 tag review occurrences, 121 ALT corrections across 20 pages, 21 captions, 43 visually verified assets. No new visual or browser verification. No deployment."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1580,13 +1581,13 @@
     "tests/test_wf_canonical_audit.py": "100644:7c230c2943f20d063cf783c9d4ac351b90246692"
   },
   "tracker_blobs": {
-    "AGENTS.md": "d6edea40099bd3238c43eda65105622d1bfb8209",
-    "docs/PROJECT-STATUS.md": "c9c265d7a72317fa952b7b4ce03740689a17c1ac",
-    "docs/RESUME-LEDGER.md": "94129337f54ac0828893bda3dff431de2585965b",
-    "docs/SEO-ADSENSE-TRACKER.md": "c42397cc2dc9ae8a39557c2a288193340d0b32a1",
-    "docs/PROGRESS.md": "b6b8f3293acc8b5f2e715cd9057504a35e3e46cd",
-    "docs/HANDOVER.md": "5dc9ef893ad424111a6802593e8cc74ca738c1fa",
-    "docs/CHANGELOG.md": "69589d6752e43297b09ac4709d1d28c7b46bef68"
+    "AGENTS.md": "e851da799a16b3723dd9c776c95b70b0bbeb4689",
+    "docs/PROJECT-STATUS.md": "b75743078652294bdda54a452e7850574f46719f",
+    "docs/RESUME-LEDGER.md": "471151835bfb473db88f03ed9ee900ca072cd028",
+    "docs/SEO-ADSENSE-TRACKER.md": "b46df8c379617d3e7b3189229456eb99d1b2687f",
+    "docs/PROGRESS.md": "95cd2582b072d18f02705c83b9817dea365e8f0d",
+    "docs/HANDOVER.md": "e08bb75a81b179d9d1659f95135180586b81c711",
+    "docs/CHANGELOG.md": "326aead71246caa6dcea5a35a143ef4c68f14b6e"
   },
   "last_changes": {
     "added": [],
@@ -1717,12 +1718,14 @@
       "about-us.html",
       "bamboo-charcoal-sheets.html",
       "blog.html",
+      "carpet-flooring.html",
       "ceiling.html",
       "charcoal-panels.html",
       "contact-us.html",
       "flooring.html",
       "fluted-wall-panels.html",
       "gallery.html",
+      "gym-rubber-flooring.html",
       "herringbone-flooring.html",
       "idea-executive-office.html",
       "idea-kids-bedroom.html",
@@ -1739,14 +1742,18 @@
       "marble-sheet.html",
       "motorized-curtains.html",
       "moulding.html",
+      "outdoor-flooring.html",
       "ps-solid-panel.html",
       "pu-panel.html",
+      "pvc-flooring.html",
       "pvc-panel.html",
       "spc-flooring.html",
       "turnkey-products.html",
+      "vinyl-flooring.html",
       "wall-blinds.html",
       "wall-panels.html",
       "wallpapers.html",
+      "wooden-flooring.html",
       "wpc-panel.html"
     ],
     "modified_pages": [
@@ -1771,12 +1778,12 @@
       "wallpapers.html",
       "wpc-panel.html"
     ],
-    "source_img_tags_triaged": 579,
+    "source_img_tags_triaged": 644,
     "visually_verified_asset_count": 43,
     "alt_attributes_corrected": 121,
     "paired_captions_corrected": 21,
     "decorative_empty_alt_preserved": 5,
-    "scope": "35 distinct source-triaged pages; 579 source image tag review occurrences; 43 visually verified assets. Full contextual coverage pending.",
+    "scope": "41 distinct source-triaged pages; 644 source image tag review occurrences; 43 visually verified assets. Full contextual coverage pending.",
     "visual_asset_review_occurrences": 45,
     "last_batch_visual_paths": [
       "assets/room-ideas/living-room-after.webp",
