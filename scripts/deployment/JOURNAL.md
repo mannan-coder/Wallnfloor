@@ -1,0 +1,3 @@
+# Persistent recovery prototype
+
+Prepare records and fsyncs original file copies and a JSON journal outside live files before mutation. Recover verifies copies, marks recovery in progress, restores recorded files and verifies hashes. The caller must hold an exclusive lock and use trusted private paths. This module is not yet wired into apply or SSH; it has no committed-success state, automatic startup recovery, retention or full filesystem crash testing. Recovery assumes no external writers and can remove newly created managed files. Do not use against live hosting until integration and failure testing are complete.

@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-10
+Batch: WF-DEPLOY-11
 
-Active task: Offline incremental apply and rollback prototype
+Active task: Persistent recovery journal prototype
 
-Next action: Verify CI; implement durable recovery journal and adoption review before remote activation
+Next action: Verify journal CI; integrate apply lifecycle, committed state, locking and adoption
 
 State: READY
 
@@ -367,3 +367,6 @@ WF-DEPLOY-09: read-only manifest-based release planner and six regression tests 
 
 
 WF-DEPLOY-10: offline incremental apply and exception rollback prototype with three regression tests added. Previous five workflows passed. Durable recovery, adoption and remote activation pending.
+
+
+WF-DEPLOY-11: persistent recovery journal prototype and three regression tests added; previous five workflows passed. Apply integration and crash testing pending. No live changes.

@@ -68,11 +68,11 @@ Next: validate homepage metadata and performance; retrieve audit inventory.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-10
+Batch: WF-DEPLOY-11
 
-Active task: Offline incremental apply and rollback prototype
+Active task: Persistent recovery journal prototype
 
-Next action: Verify CI; implement durable recovery journal and adoption review before remote activation
+Next action: Verify journal CI; integrate apply lifecycle, committed state, locking and adoption
 
 State: READY
 
@@ -399,3 +399,6 @@ WF-DEPLOY-09: read-only manifest-based release planner and six regression tests 
 
 
 WF-DEPLOY-10: offline incremental apply and exception rollback prototype with three regression tests added. Previous five workflows passed. Durable recovery, adoption and remote activation pending.
+
+
+WF-DEPLOY-11: persistent recovery journal prototype and three regression tests added; previous five workflows passed. Apply integration and crash testing pending. No live changes.
