@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-CI-BLOG-HEADINGS-01",
-  "base_commit": "cf4f0f55c8f255932e3b3f4cfff92411797289dc",
-  "active_task": "Resolve remaining GSC 404/indexability findings after final-production heading QA repair",
-  "next_action": "Verify final-production browser CI; then investigate template href source findings, live curtains redirect and six unindexed pages.",
-  "evidence": "Final-production workflow 53157014587 at cf4f0f5: 26 article-H1/editorial-title mismatches repeated at 375, 768 and 1440px (78 total). Editorial JSON titles correctly define blog cards, while page H1 headings were SEO-shortened. Browser QA now compares authored H1 with rendered H1 and continues to validate card titles against editorial JSON. No public HTML changed. CI pending.",
+  "batch_id": "WF-CI-SYNC-01",
+  "base_commit": "6547e65279429128f2510458638def38f8d4d82f",
+  "active_task": "Resolve remaining GSC 404/indexability findings (WF-INDEX-02/03)",
+  "next_action": "Investigate and fix verified template href source findings, verify live curtains redirect, then investigate six unindexed pages (WF-INDEX-04/05).",
+  "evidence": "Verified GitHub Actions push runs for 6547e65279429128f2510458638def38f8d4d82f: Final production release QA 53161259338, Resume integrity 53161259110, Content distribution feeds 53161259056, Product and media inventory 53161259095, AdSense content audit 53161259165; all completed successfully (5/5). GSC template source remediation, legacy curtains live redirect and six unindexed URLs remain open. This checkpoint changes documentation only; no production deployment or live verification.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -208,12 +208,12 @@
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "Passed on 3b83cf9; production run 53143001112",
+    "CI-SEO-01": "AdSense content audit passed on 6547e65; run 53161259165. Prior production source evidence retained in history.",
     "CI-WALL-PANEL": "Passed on 3b83cf9; run 53143001002",
-    "WF-SEO-02K": "Inventory tool committed; runtime CI findings pending",
+    "WF-SEO-02K": "Inventory workflow passed on 6547e65; run 53161259095. Detailed source-used media prioritization and remediation remain pending.",
     "I03/I04": "Assets/ includes 456 images, 49 over 300KiB; prioritize actual page usage; compression pending",
     "WF-SEO-02L": "Inventory CI passed",
-    "WF-SEO-02M": "Expanded inventory CI passed; browser network verification pending",
+    "WF-SEO-02M": "Expanded inventory workflow passed on 6547e65; run 53161259095. Browser network verification pending.",
     "WF-SEO-03A": "CI passed 178/178",
     "WF-SEO-03B": "No static canonical exceptions",
     "WF-SEO-03C": "Internal link diagnostics implemented; runtime pending",
@@ -221,7 +221,9 @@
     "WF-INDEX-03": "Legacy curtains 301 configured; live verification pending",
     "WF-INDEX-04": "Two crawled unindexed blogs pending",
     "WF-INDEX-05": "Four discovered unindexed pages pending",
-    "CI-FINAL-BLOG": "Reconciled test assertion to separately validate authored article H1 and editorial blog-card titles; fresh CI pending."
+    "CI-FINAL-BLOG": "Final production release QA passed on 6547e65; run 53161259338; blog H1/browser assertion repair verified.",
+    "CI-RESUME": "Resume integrity passed on 6547e65; run 53161259110.",
+    "CI-FEEDS": "Content distribution feeds passed on 6547e65; run 53161259056."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1568,22 +1570,18 @@
     "scripts/wf_canonical_audit.py": "100644:fc79bc41696bcd30e00c0353d4b66ea49b9133e6"
   },
   "tracker_blobs": {
-    "AGENTS.md": "38f7e2ad891397df8c0345a730d0c3f1f1897b9b",
-    "docs/PROJECT-STATUS.md": "3d85785116364b8d03d82e02ab062dbb82521f0b",
-    "docs/RESUME-LEDGER.md": "9a078cdbc6fd2320ba8107ae099fec5c41353395",
-    "docs/SEO-ADSENSE-TRACKER.md": "fcf6d763390f05c518d88f144402d6404fb3a6fe",
-    "docs/PROGRESS.md": "a80c760a1c033b8cb767e18a79b769f8bd0ba4fa",
-    "docs/HANDOVER.md": "7060d490ccf7326a82c954a48dbef1d747aa0d4f",
-    "docs/CHANGELOG.md": "59764d811a1d8dfdc457dd3f09968a0307e7d43e"
+    "AGENTS.md": "a78a9981b67e91eb43534af37c2c7c26122ba584",
+    "docs/PROJECT-STATUS.md": "b7883218f86803039bb356932b18d92fb0a75b70",
+    "docs/RESUME-LEDGER.md": "103f016b6ec4b7ba6ed128ff0850867b3fcb8c17",
+    "docs/SEO-ADSENSE-TRACKER.md": "7a6aa363228cd291c4e86ccbdb8e9c0cfdb203dd",
+    "docs/PROGRESS.md": "75c9ff17fe880da86faf89ead8702c0ea5a0f79e",
+    "docs/HANDOVER.md": "19145f4f78658b0dd3f2bd88c2ea8f3904d52a0d",
+    "docs/CHANGELOG.md": "03ccca1b32b7850907afa158093857ff98838ef6"
   },
   "last_changes": {
     "added": [],
     "deleted": [],
-    "modified": [
-      "scripts/batch02_browser.py"
-    ]
+    "modified": []
   },
-  "path_reviews": {
-    "scripts/batch02_browser.py": "Preserved existing 43-page x 3-viewport browser, image, overflow, consent, FAQ, calculator and editorial card assertions; corrected only article H1 expectation, added explicit unique/nonempty authored H1 validation."
-  }
+  "path_reviews": {}
 }

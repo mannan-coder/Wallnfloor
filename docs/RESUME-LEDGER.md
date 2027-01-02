@@ -1,13 +1,13 @@
 # Canonical resume ledger
 
-Current evidence (2027-01-01): All five CI workflows passed on 3b83cf9; production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+Current CI evidence (2027-01-02): All five push workflows passed on 6547e65 (see WF-CI-SYNC-01 below). Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-CI-BLOG-HEADINGS-01
+Batch: WF-CI-SYNC-01
 
-Active task: Resolve remaining GSC 404/indexability findings after final-production heading QA repair
+Active task: Resolve remaining GSC 404/indexability findings (WF-INDEX-02/03)
 
-Next action: Verify final-production browser CI; then investigate template href source findings, live curtains redirect and six unindexed pages.
+Next action: Investigate and fix verified template href source findings, verify live curtains redirect, then investigate six unindexed pages (WF-INDEX-04/05).
 
 State: READY
 
@@ -425,3 +425,5 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 
 
 2027-01-01 - WF-CI-BLOG-HEADINGS-01: Verified final-production workflow 53157014587 on cf4f0f5: 26 optimized article H1 titles differed from older editorial listing-card titles, producing 78 viewport-specific assertions. scripts/batch02_browser.py now compares each rendered H1 with the checked-in authored article H1, retains editorial JSON versus listing-card title validation, and requires unique/nonempty article headings. Existing responsive, image, calculator and FAQ checks preserved. No public HTML changed or deployed. Fresh CI pending. GSC 404 and six unindexed URLs remain for separate source/live investigation.
+
+2027-01-02 — WF-CI-SYNC-01: Verified GitHub Actions push runs for 6547e65279429128f2510458638def38f8d4d82f: Final production release QA 53161259338, Resume integrity 53161259110, Content distribution feeds 53161259056, Product and media inventory 53161259095, AdSense content audit 53161259165; all completed successfully (5/5). GSC template source remediation, legacy curtains live redirect and six unindexed URLs remain open. This checkpoint changes documentation only; no production deployment or live verification. Historical entries recording fresh CI as pending refer to the time those entries were written. Current CI status supersedes them; counts and all unrelated workstreams preserved.
