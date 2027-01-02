@@ -3,11 +3,11 @@
 Current CI evidence (2027-01-02): previous 7bbb4db push workflows 5/6 success, final production QA in progress when checked; fresh WF-ALT-01C CI pending.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-06
+Batch: WF-DEPLOY-07
 
-Active task: Restricted release staging gateway
+Active task: Transfer regression tests and digest-specific dry run
 
-Next action: Test transfer rejection and staging; integrate digest-specific dry run and rollback before installation
+Next action: Verify transfer CI; implement safe deletion and tested rollback before server installation
 
 State: READY
 
@@ -535,3 +535,6 @@ WF-DEPLOY-05: eight release validator regression cases and shell syntax checks a
 
 
 WF-DEPLOY-06: bounded checksum-verified ZIP receiver and restricted gateway added; installation, transfer tests and dry-run integration pending. Previous resume CI passed. No live changes.
+
+
+WF-DEPLOY-07: seven transfer regression tests, gateway syntax check and digest-specific read-only dry run added. CI, restore and installation pending. No live changes.

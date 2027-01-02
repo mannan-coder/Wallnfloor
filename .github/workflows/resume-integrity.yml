@@ -17,5 +17,8 @@ jobs:
       - run: python3 -B tests/resume_generator_integration.py
 
       - run: python3 -m unittest discover -s tests -p test_deployment.py
-      - run: bash -n scripts/deployment/backup.sh scripts/deployment/dry-run.sh
+      - run: bash -n scripts/deployment/backup.sh
       - run: bash -n scripts/deployment/dry-run.sh
+
+      - run: bash -n scripts/deployment/gateway.sh
+      - run: python3 -m unittest discover -s tests -p test_release_transfer.py
