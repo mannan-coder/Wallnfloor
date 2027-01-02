@@ -1,13 +1,13 @@
 # Wallnfloor — single project status and remaining work
 
-Current CI evidence (2027-01-02): All six push workflows passed on 2307481. Fresh WF-IMG-03C CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+Current CI evidence (2027-01-02): 5/6 push workflows passed on 2f7b1a4; remaining status as recorded below. Fresh WF-IMG-03D CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-IMG-03C
+Batch: WF-IMG-03D
 
-Active task: Continue source-used WebP optimization and verify mobile performance (I03/I04)
+Active task: Meaningful ALT text and accessibility review (I01/I05); verify browser network/LCP (I03/I04)
 
-Next action: Review the remaining 13 original source-used >100 KiB assets, preserve 30 already reviewed, and measure browser network/LCP; GSC revalidation pending.
+Next action: Start a focused contextual ALT review across sitemap pages, preserve decorative empty ALT, and measure browser network/LCP; GSC revalidation pending.
 
 State: READY
 
@@ -55,7 +55,7 @@ Trigger: any request for Wallnfloor latest branch progress, remaining errors, pr
 | E01 | Business/E-E-A-T | About, Zain Ashraf author page and editorial policy exist in sitemap | Verify factual business details, reviews, contact/footer consistency, author/date evidence. |
 | S01/S02 | Metadata and CTR | 178/178 source length and uniqueness review complete; title 177/178 advisory range, approved homepage exception; descriptions 178/178 | Live pixel-width, CTR and indexed snippet validation pending. |
 | I02 | Image dimensions | 312/312 identified fixes reported; 95 named closed paths, one reviewed exception, 82 unreconciled; 147/178 provisional | General/service and other unreconciled paths, actual dimension accuracy. |
-| I01/I03/I04/I05 | ALT, compression, formats | 30/43 original WebP assets reviewed, 26 optimized, 321,714 bytes saved | 13 remaining; meaningful ALT and runtime performance pending; preserve decorative ALT and SVG. |
+| I01/I03/I04/I05 | ALT, compression, formats | 43/43 source-used WebP assets reviewed, 33 optimized, 401,382 bytes saved | Meaningful ALT and runtime performance pending; preserve decorative ALT and SVG. |
 | S03/S04/T02/T03/T04 | Headings, readability, links | Pending current defect inventory | Fix verified semantic/link/content defects. |
 | V01 | Sitemap, schema, RSS/Pinterest | 178 sitemap URLs verified; prior image sitemap/RSS work reported | Validate actual feeds, image sitemap, schema, robots, MIME and internal links. |
 | SOC01 | Social | Instagram handle wallnfloorinteriors reported; Pinterest RSS requested | Verify footer and feed; Blogger automation deferred by owner. |
@@ -76,8 +76,8 @@ Original 31 Dec scores: overall 90, AdSense 92, SEO 79, technical 93, content 10
 | A06 | P0 | ads.txt precaution | [x] Repository Google publisher entry matches audit meta | Pending |
 | I01 | P1 | Missing ALT: 123 assets / 281 occurrences | [ ] 19 decorative thumbnail empty ALT occurrences reviewed; meaningful ALT remaining unknown; preserve valid decorative empty ALT | Pending |
 | I02 | P1 | Dimensions: 104 assets / 359 occurrences | [ ] 312/312 identified fixes reported complete; blogs 34/34, ideas 9/9 and calculators 8/8 attribute audit complete; remaining page audit and accuracy validation pending | Pending |
-| I03 | P1 | Images over 100 KB: 40 (historical audit) | 30/43 source-used WebP assets reviewed, 26 optimized, 4 retained; 321,714 bytes saved; projected 579 static occurrences/39 assets; 13 unreviewed; 49 legacy originals retained. | Fresh CI and live network/LCP pending |
-| I04 | P2 | Non-WebP/AVIF: 90 occurrences (historical audit) | Inventory 392 WebP, 53 PNG, 11 JPG; 49 large PNG originals retained; 26 WebP optimized without format or URL changes. | Actual browser format usage pending |
+| I03 | P1 | Images over 100 KB: 40 (historical audit) | 43/43 source-used WebP assets reviewed, 33 optimized, 10 retained; 401,382 bytes saved; projected 575 static occurrences/38 assets; zero unreviewed; 49 legacy originals retained. | Source review complete; fresh CI and live network/LCP pending |
+| I04 | P2 | Non-WebP/AVIF: 90 occurrences (historical audit) | Inventory 392 WebP, 53 PNG, 11 JPG; 49 large PNG originals retained; 33 WebP optimized without format or URL changes. | Actual browser format usage pending |
 | I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
 | S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | Source review 178/178; 3 corrected in WF-SEO-02N; 177 in advisory range, 1 intentional approved homepage exception (63 chars); zero duplicate titles | Live pixel-width/CTR pending |
 | S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | Source review 178/178; 8 corrected in WF-SEO-02N; 178 in advisory range; zero duplicate descriptions | Live pixel-width/CTR pending |
@@ -440,3 +440,19 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 - `assets/roman-concept-1440.webp`: retained original, 244066 bytes; no tested candidate passed all gates.
 - `assets/blinds_showcase_2.webp`: 133092 → 120692 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.983222, PSNR 41.146 dB, 7 static occurrences.
 - `assets/printed-blinds-concept-1440.webp`: retained original, 174456 bytes; no tested candidate passed all gates.
+
+2027-01-02 — WF-IMG-03D: Previous commit 2f7b1a4c64992b9adcda31fb1c7f609432a8b6f4 CI observed: Final production release QA 53302104956: in_progress; Resume integrity 53302104800: success; Content distribution feeds 53302104792: success; AdSense content audit 53302104808: success; Product and media inventory 53302104888: success; Wall panel product acceptance 53302104794: success. Baseline source QA artifact 18465410003: 178 pages, 2,093 img tags, 695 static >100 KiB occurrences across 43 distinct WebP assets, zero source errors. Reviewed final 13 original source-used WebP assets, verified original Git hashes and sizes. Seven qualified for same-resolution WebP recompression: identical dimensions/channels/colorspace, SSIM >=0.981463, PSNR >=40.129 dB, >=5% smaller, no obvious change in thumbnail comparison. Six retained unchanged because tested variants did not satisfy all gates: assets/turnkey-products/artificial-hedge-tiles-concept-wide.webp, assets/wf-wallpaper.webp, assets/wf-flooring.webp, assets/composite-cladding-concept-1440.webp, assets/turnkey-products/landscaping-concept-wide.webp, assets/wooden-wall-panels-sample-collection.webp. 970,044 to 890,376 bytes (79,668 saved, 8.21%); 19 static occurrences across 10 distinct pages. Cumulative 43/43 reviewed, 33 optimized, 10 retained, 401,382 bytes saved and zero original assets unreviewed. One further asset now below 100 KiB (wall-cushioning-concept-wide), removing four static threshold occurrences; projected 575 occurrences/38 distinct assets, fresh QA pending. 49 legacy >300 KiB originals retained. Source optimization review complete, actual browser network/LCP, live format usage, deployment and live crawl pending. No HTML, URL, format, responsive variant or sitemap changes. Fresh CI pending.
+
+- `assets/blog_pu_moulding_wainscoting.webp`: 181180 → 167258 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.986138, PSNR 40.129 dB, 2 static occurrences.
+- `assets/turnkey-products/artificial-hedge-tiles-concept-wide.webp`: retained original, 148302 bytes; no tested candidate passed all gates.
+- `assets/wf-wallpaper.webp`: retained original, 166092 bytes; no tested candidate passed all gates.
+- `assets/wallpaper_showcase_5.webp`: 120278 → 114058 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.983218, PSNR 42.9293 dB, 6 static occurrences.
+- `assets/wf-flooring.webp`: retained original, 136406 bytes; no tested candidate passed all gates.
+- `assets/composite-cladding-concept-1440.webp`: retained original, 198688 bytes; no tested candidate passed all gates.
+- `assets/composite-cladding-sample-collection.webp`: 131510 → 121662 bytes, 1200x800 srgb  3.0 sRGB, SSIM 0.982714, PSNR 42.66 dB, 2 static occurrences.
+- `assets/turnkey-products/catalogue-hero.webp`: 137686 → 116462 bytes, 1536x864 srgb  3.0 sRGB, SSIM 0.981633, PSNR 41.8106 dB, 2 static occurrences.
+- `assets/turnkey-products/landscaping-concept-wide.webp`: retained original, 149488 bytes; no tested candidate passed all gates.
+- `assets/pu-panel-sample-collection.webp`: 180370 → 171148 bytes, 1200x800 srgb  3.0 sRGB, SSIM 0.984981, PSNR 41.8824 dB, 2 static occurrences.
+- `assets/turnkey-products/wall-cushioning-concept-wide.webp`: 104966 → 92098 bytes, 1221x642 srgb  3.0 sRGB, SSIM 0.981463, PSNR 41.5212 dB, 4 static occurrences.
+- `assets/wallpaper_blog.webp`: 114054 → 107690 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.986685, PSNR 43.2384 dB, 1 static occurrences.
+- `assets/wooden-wall-panels-sample-collection.webp`: retained original, 107284 bytes; no tested candidate passed all gates.
