@@ -69,11 +69,11 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-15
+Batch: WF-DEPLOY-16
 
-Active task: Automatic QA-triggered staging workflow
+Active task: Restricted activation entry point implemented
 
-Next action: Verify CI and default-branch workflow availability; integrate restricted live activation and rollback
+Next action: Test activation and recovery; install verified baseline and gateway; integrate workflow activation and verify production
 
 State: READY
 
@@ -413,3 +413,6 @@ WF-DEPLOY-14: Operator terminal evidence confirms production 9be210d staging run
 
 
 WF-DEPLOY-15: Added workflow_run trigger for successful production QA; exact QA commit provenance, current production head, protected environment and staging-only gateway remain enforced. Default-branch availability and remote execution not verified. Live activation remains disabled.
+
+
+WF-DEPLOY-16: Added restricted activate-release command and journal-backed activation entry point. Requires operator-verified baseline; rejects deletions and collisions; checks public HTTP endpoints. Not installed or tested on Hostinger; independent backup integration, recovery tests and workflow activation remain pending.

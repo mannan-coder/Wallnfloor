@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-15
+Batch: WF-DEPLOY-16
 
-Active task: Automatic QA-triggered staging workflow
+Active task: Restricted activation entry point implemented
 
-Next action: Verify CI and default-branch workflow availability; integrate restricted live activation and rollback
+Next action: Test activation and recovery; install verified baseline and gateway; integrate workflow activation and verify production
 
 State: READY
 
@@ -380,3 +380,6 @@ WF-DEPLOY-14: Operator terminal evidence confirms production 9be210d staging run
 
 
 WF-DEPLOY-15: Added workflow_run trigger for successful production QA; exact QA commit provenance, current production head, protected environment and staging-only gateway remain enforced. Default-branch availability and remote execution not verified. Live activation remains disabled.
+
+
+WF-DEPLOY-16: Added restricted activate-release command and journal-backed activation entry point. Requires operator-verified baseline; rejects deletions and collisions; checks public HTTP endpoints. Not installed or tested on Hostinger; independent backup integration, recovery tests and workflow activation remain pending.

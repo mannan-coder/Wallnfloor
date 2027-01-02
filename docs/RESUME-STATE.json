@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-DEPLOY-15",
-  "base_commit": "3358f2f55f2d2383c6152dca1bc7718234fc5cd3",
-  "active_task": "Automatic QA-triggered staging workflow",
-  "next_action": "Verify CI and default-branch workflow availability; integrate restricted live activation and rollback",
-  "evidence": "Automatic successful production QA trigger added to staging workflow; exact SHA provenance and environment approval retained. Default-branch availability, CI and remote execution pending. No live activation.",
+  "batch_id": "WF-DEPLOY-16",
+  "base_commit": "2eccb91d8549601140adc426e939dfa134459fd8",
+  "active_task": "Restricted activation entry point implemented",
+  "next_action": "Test activation and recovery; install verified baseline and gateway; integrate workflow activation and verify production",
+  "evidence": "Restricted activation entry point and journal integration committed; verified baseline required, deletions/conflicts blocked. Hostinger installation, independent backup integration, tests and workflow activation pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -249,7 +249,8 @@
     "WF-DEPLOY-12": "WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.",
     "WF-DEPLOY-13": "WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.",
     "WF-DEPLOY-14": "Operator evidence: production 9be210d staging run 53329628984 success; manual incremental deployment 459 files, zero deletions, verified backup, four HTTP 200 checks, eleven quarantined paths and seven HTTP 403/404 security probes. Full integrity/CDN and automatic activation pending.",
-    "WF-DEPLOY-15": "Automatic successful production QA trigger added to staging workflow; exact SHA provenance and environment approval retained. Default-branch availability, CI and remote execution pending. No live activation."
+    "WF-DEPLOY-15": "Automatic successful production QA trigger added to staging workflow; exact SHA provenance and environment approval retained. Default-branch availability, CI and remote execution pending. No live activation.",
+    "WF-DEPLOY-16": "Restricted activation entry point and journal integration committed; verified baseline required, deletions/conflicts blocked. Hostinger installation, independent backup integration, tests and workflow activation pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1604,7 +1605,7 @@
     "scripts/deployment/validate-release.py": "100644:05bbc54969c05899ce461c1da6260e88d85730ac",
     "tests/test_deployment.py": "100644:ba27a867faef4e855311c70eeb5357bdeabc3aba",
     "scripts/deployment/TRANSFER.md": "100644:2c729efbdae5ef60830d54e908ebf937408e8d94",
-    "scripts/deployment/gateway.sh": "100644:3b9e745d4a53a17f928aeb0505227cfc0d448a2e",
+    "scripts/deployment/gateway.sh": "100644:a72978cc56577f559b20d0ab8a572147c362ce71",
     "scripts/deployment/receive-release.py": "100644:7c9868ffe3e006bab39beb62bf39d68297a42fba",
     "tests/test_release_transfer.py": "100644:a65673c11789831a658f088ea377cda0de5071ec",
     "scripts/deployment/DELETION-ROLLBACK.md": "100644:57d765b26445577c402486af5af634d4ddfe87b0",
@@ -1621,22 +1622,25 @@
     "tests/test_recovery_journal.py": "100644:c737632d769049b5f214139d3ac54e2b65add5fa",
     ".github/workflows/stage-hostinger.yml": "100644:2f1d3c2a0f1419295ff52d794ff948eac44be2cc",
     "scripts/deployment/verify-candidate.py": "100644:81e6fa2f43f58cd5ed7df4849544a120424cf5cf",
-    "tests/test_verify_candidate.py": "100644:5ce553c913ed4a0bf85bc08c637a89d46018da2e"
+    "tests/test_verify_candidate.py": "100644:5ce553c913ed4a0bf85bc08c637a89d46018da2e",
+    "scripts/deployment/activate-release.py": "100644:35f91313efb38f2a362c1bb26ec2df71ae6e8a9e"
   },
   "tracker_blobs": {
-    "AGENTS.md": "015826d7ffe990d365e3dbb0b0feb40ebc40ed14",
-    "docs/PROJECT-STATUS.md": "55609f8624911b48eb4ab36c79fcb8679bc428b1",
-    "docs/RESUME-LEDGER.md": "89ba96a9dd3185278cea78f863b23a02e9bfcca9",
-    "docs/SEO-ADSENSE-TRACKER.md": "8f1ec85bd0bc8bb38349e7ec3da4a09f32aaeb4e",
-    "docs/PROGRESS.md": "1ce31a9811f1d251795c99776535de8eba742568",
-    "docs/HANDOVER.md": "39fdc204a15ddf6933d1e90e67ad070bbaf4808d",
-    "docs/CHANGELOG.md": "4c8989997e77e9f5c7b72b5d0693043e0ec86fab"
+    "AGENTS.md": "0f4ff3c99bcaf68d000a4a422294fceb08c17627",
+    "docs/PROJECT-STATUS.md": "50211c828395fb2f4b12f272e2094448daa7ad1a",
+    "docs/RESUME-LEDGER.md": "8addfb7da21d536961415cc873f71ef041c13bdd",
+    "docs/SEO-ADSENSE-TRACKER.md": "57bcb6e58b35b1375fd123d970852d0a2287f314",
+    "docs/PROGRESS.md": "b581d3d24acac5e619e4a435b28a3bfb8c0da656",
+    "docs/HANDOVER.md": "ac12e5c22d36d587f3736b600996172a416afd9e",
+    "docs/CHANGELOG.md": "3125eb56ab147bd4917664126a236d0c49b51d0f"
   },
   "last_changes": {
-    "added": [],
+    "added": [
+      "scripts/deployment/activate-release.py"
+    ],
     "deleted": [],
     "modified": [
-      ".github/workflows/stage-hostinger.yml"
+      "scripts/deployment/gateway.sh"
     ]
   },
   "path_reviews": {
