@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-05
+Batch: WF-DEPLOY-06
 
-Active task: Deployment validator regression tests and CI gate
+Active task: Restricted release staging gateway
 
-Next action: Verify CI; implement restricted transfer and tested restore; keep live deployment disabled
+Next action: Test transfer rejection and staging; integrate digest-specific dry run and rollback before installation
 
 State: READY
 
@@ -352,3 +352,6 @@ WF-DEPLOY-04: release validator, locked backup and read-only rsync dry-run utili
 
 
 WF-DEPLOY-05: eight release validator regression cases and shell syntax checks added to resume CI; execution pending. No live changes.
+
+
+WF-DEPLOY-06: bounded checksum-verified ZIP receiver and restricted gateway added; installation, transfer tests and dry-run integration pending. Previous resume CI passed. No live changes.

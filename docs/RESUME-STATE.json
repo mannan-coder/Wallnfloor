@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-DEPLOY-05",
-  "base_commit": "2e30c0df72b47a0b70d6509e0a78fa67ef232063",
-  "active_task": "Deployment validator regression tests and CI gate",
-  "next_action": "Verify CI; implement restricted transfer and tested restore; keep live deployment disabled",
-  "evidence": "Eight release validator regression cases and shell syntax checks added; CI pending. Previous batch four workflows passed, final QA pending.",
+  "batch_id": "WF-DEPLOY-06",
+  "base_commit": "cfd9ec11b9fe504c8de020fe265f6fe6398a7a80",
+  "active_task": "Restricted release staging gateway",
+  "next_action": "Test transfer rejection and staging; integrate digest-specific dry run and rollback before installation",
+  "evidence": "Bounded checksum-verified ZIP receiver and restricted gateway added; installation, transfer tests and dry-run integration pending. Previous resume CI passed.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -239,7 +239,8 @@
     "WF-ALT-01H": "2027-01-02 — WF-ALT-01H: nine blinds and ceiling pages source-reviewed (103 image tags, zero missing ALT; 20 labelled gallery controls with empty image ALT). No confirmed redundant ALT defect; no product HTML changes. Cumulative 70 pages, 979 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.",
     "WF-DEPLOY-03": "Manual production-only SSH preflight and documentation; CI pending; no live transfer.",
     "WF-DEPLOY-04": "Release validator, locked backup and read-only dry-run utilities added; tests and installation pending.",
-    "WF-DEPLOY-05": "Eight release validator regression cases and shell syntax checks added; CI pending. Previous batch four workflows passed, final QA pending."
+    "WF-DEPLOY-05": "Eight release validator regression cases and shell syntax checks added; CI pending. Previous batch four workflows passed, final QA pending.",
+    "WF-DEPLOY-06": "Bounded checksum-verified ZIP receiver and restricted gateway added; installation, transfer tests and dry-run integration pending. Previous resume CI passed."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1592,25 +1593,28 @@
     "scripts/deployment/backup.sh": "100644:2690e926bd511a0d5ae60fec1abde6a9b1936c22",
     "scripts/deployment/dry-run.sh": "100644:63b252fa6b4518b40bf094deed9d83ef07e5267f",
     "scripts/deployment/validate-release.py": "100644:05bbc54969c05899ce461c1da6260e88d85730ac",
-    "tests/test_deployment.py": "100644:ba27a867faef4e855311c70eeb5357bdeabc3aba"
+    "tests/test_deployment.py": "100644:ba27a867faef4e855311c70eeb5357bdeabc3aba",
+    "scripts/deployment/TRANSFER.md": "100644:167f1aa1752efdba137a941d85dd497816c111f1",
+    "scripts/deployment/gateway.sh": "100644:4ad9538ed19dc81d872b74ae226de3f01eae3b52",
+    "scripts/deployment/receive-release.py": "100644:7c9868ffe3e006bab39beb62bf39d68297a42fba"
   },
   "tracker_blobs": {
-    "AGENTS.md": "b2ae4c5731fa01e1d46bd5be0c0124afa375c042",
-    "docs/PROJECT-STATUS.md": "b2196b1eab369708c7aece8fe08de517aea14adf",
-    "docs/RESUME-LEDGER.md": "abab1550924ee831ccbedf94e238eec308ec7c61",
-    "docs/SEO-ADSENSE-TRACKER.md": "bdf3c6835c6af283ba0bc8d45e8653164c8d751b",
-    "docs/PROGRESS.md": "0d3211e88e571f5862fa63ba58d17af115b3fbae",
-    "docs/HANDOVER.md": "f769e105bb1093a9f142d706855629ce2125489f",
-    "docs/CHANGELOG.md": "fb89e7941ebd197a820b4956e3bf19634bbff1ba"
+    "AGENTS.md": "e27b167c6543048dcc098243c918844a02d4d2bc",
+    "docs/PROJECT-STATUS.md": "de3c517f05eaa931327f28d6050ed06ec9698268",
+    "docs/RESUME-LEDGER.md": "67a4927d4bc1f3505548451915d407ede9fbd282",
+    "docs/SEO-ADSENSE-TRACKER.md": "cce8abc0d4ecc06754248192808649af31a57820",
+    "docs/PROGRESS.md": "6eff742c00256785744559f03bb7472e0bd06880",
+    "docs/HANDOVER.md": "8eba821ac64b60558b6181ccfa007e78c052c293",
+    "docs/CHANGELOG.md": "6a12a2578623960afebd606bd7ea01bb7f9c2d12"
   },
   "last_changes": {
     "added": [
-      "tests/test_deployment.py"
+      "scripts/deployment/TRANSFER.md",
+      "scripts/deployment/gateway.sh",
+      "scripts/deployment/receive-release.py"
     ],
     "deleted": [],
-    "modified": [
-      ".github/workflows/resume-integrity.yml"
-    ]
+    "modified": []
   },
   "path_reviews": {
     "idea-warm-modern-living-room.html": {
