@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-DEPLOY-13",
-  "base_commit": "61b4b6bdc41e86d1013089b0438de77289e2e11f",
-  "active_task": "CI release artifact and reviewed CD staging safeguards",
-  "next_action": "Verify CI; confirm production environment approval, server installation and staging preflight; keep live activation blocked; resume website QA independently",
-  "evidence": "WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.",
+  "batch_id": "WF-DEPLOY-14",
+  "base_commit": "9d20363cbc9e16670555f4bfae49b13be153165f",
+  "active_task": "First live deployment verified; automatic activation pending",
+  "next_action": "Integrate and test restricted live activation, rollback and automatic production QA trigger; preserve approval until verified",
+  "evidence": "Operator evidence: production 9be210d staging run 53329628984 success; manual incremental deployment 459 files, zero deletions, verified backup, four HTTP 200 checks, eleven quarantined paths and seven HTTP 403/404 security probes. Full integrity/CDN and automatic activation pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -247,7 +247,8 @@
     "WF-DEPLOY-10": "Offline apply and exception rollback prototype with three tests added; previous five workflows passed; durable recovery and remote activation pending.",
     "WF-DEPLOY-11": "Persistent recovery journal prototype and three regression tests added; previous five workflows passed; apply integration and crash testing pending.",
     "WF-DEPLOY-12": "WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.",
-    "WF-DEPLOY-13": "WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified."
+    "WF-DEPLOY-13": "WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.",
+    "WF-DEPLOY-14": "Operator evidence: production 9be210d staging run 53329628984 success; manual incremental deployment 459 files, zero deletions, verified backup, four HTTP 200 checks, eleven quarantined paths and seven HTTP 403/404 security probes. Full integrity/CDN and automatic activation pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1622,29 +1623,18 @@
     "tests/test_verify_candidate.py": "100644:5ce553c913ed4a0bf85bc08c637a89d46018da2e"
   },
   "tracker_blobs": {
-    "AGENTS.md": "92ce9ce75fbd5da6e5a1ea6b72bb496ccb15bcf8",
-    "docs/PROJECT-STATUS.md": "9e79c1820c1484a6bfb085e9dd4c6f4469f3f3e3",
-    "docs/RESUME-LEDGER.md": "691b97c4f3e72fba0956519166a4f335a00d7c8e",
-    "docs/SEO-ADSENSE-TRACKER.md": "397b9d29fbe630f1d80d02781b3fc84ea3158a89",
-    "docs/PROGRESS.md": "9849a274fd37fb0006a57df97cf1612f508a75c6",
-    "docs/HANDOVER.md": "5554ff13872535b359fa352bb140203a52e8ad8d",
-    "docs/CHANGELOG.md": "6c3e94e6f2bc9c0379bc8f73ef623da99672364f"
+    "AGENTS.md": "a4a868bd479258013f6aebb13e1e7f6bf055a905",
+    "docs/PROJECT-STATUS.md": "5659976e7c3cf7847b8adfaed65c69bb23cc01b8",
+    "docs/RESUME-LEDGER.md": "a3ee29dbe25f6e5ecf817dcd295c1fcb9e0901bb",
+    "docs/SEO-ADSENSE-TRACKER.md": "fa5171f1c8a5f454396501fed010e43085a088af",
+    "docs/PROGRESS.md": "6f465394c246b0680c59295a4c3d14946af9e66a",
+    "docs/HANDOVER.md": "7c06f48a3c099b1504b97d43e75458dfd278ea8e",
+    "docs/CHANGELOG.md": "59bb558d9a4ed84ca59289485af2fcd9f950cf9d"
   },
   "last_changes": {
-    "added": [
-      ".github/workflows/stage-hostinger.yml",
-      "scripts/deployment/verify-candidate.py",
-      "tests/test_verify_candidate.py"
-    ],
+    "added": [],
     "deleted": [],
-    "modified": [
-      ".github/workflows/final-production.yml",
-      ".github/workflows/resume-integrity.yml",
-      "scripts/deployment/JOURNAL.md",
-      "scripts/deployment/TRANSFER.md",
-      "scripts/deployment/recovery-journal.py",
-      "tests/test_recovery_journal.py"
-    ]
+    "modified": []
   },
   "path_reviews": {
     ".github/workflows/final-production.yml": "WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.",

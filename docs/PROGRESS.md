@@ -69,11 +69,11 @@ Remaining: audit remaining image attributes, meaningful ALT, compression, format
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-13
+Batch: WF-DEPLOY-14
 
-Active task: CI release artifact and reviewed CD staging safeguards
+Active task: First live deployment verified; automatic activation pending
 
-Next action: Verify CI; confirm production environment approval, server installation and staging preflight; keep live activation blocked; resume website QA independently
+Next action: Integrate and test restricted live activation, rollback and automatic production QA trigger; preserve approval until verified
 
 State: READY
 
@@ -407,3 +407,6 @@ WF-DEPLOY-11: persistent recovery journal prototype and three regression tests a
 WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.
 
 WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.
+
+
+WF-DEPLOY-14: Operator terminal evidence confirms production 9be210d staging run 53329628984 succeeded, first manual incremental live deployment transferred 459 files with zero deletions, fresh backup checksum verified, four public health checks returned HTTP 200, eleven internal paths quarantined and seven internal URL probes returned 403/404. Full content integrity and CDN verification, automated activation, rollback integration and retention remain pending. No automatic activation enabled.
