@@ -3,7 +3,7 @@
 Current CI evidence (2027-01-02): previous 7bbb4db push workflows 5/6 success, final production QA in progress when checked; fresh WF-ALT-01C CI pending.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-ALT-01F
+Batch: WF-ALT-01G
 
 Active task: Contextual ALT semantics and accessibility review (I01/I05); browser network/LCP (I03/I04) pending
 
@@ -516,3 +516,5 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 2027-01-02 — WF-ALT-01E: six flooring pages source-reviewed (65 image tags, zero missing ALT). Eleven labelled gallery buttons already have empty image ALT; data-preview-alt retained for dynamic preview. No confirmed source defect or product HTML changes. Cumulative 41 pages, 644 tag review occurrences, 121 ALT corrections across 20 pages, 21 captions, 43 visually verified assets. No new visual or browser verification. No deployment.
 
 2027-01-02 — WF-ALT-01F: eight wallpaper and blinds pages source-reviewed (80 image tags, zero missing ALT; 11 labelled gallery thumbnail controls with empty image ALT). No confirmed source defect or product HTML changes. Cumulative 49 pages, 724 tag review occurrences, 121 ALT corrections across 20 pages, 21 captions, 43 visually verified assets. No new visual or browser verification. No deployment.
+
+2027-01-02 — WF-ALT-01G: twelve curtain and ceiling pages source-reviewed (152 image tags, zero missing ALT). Labelled gallery buttons already have empty image ALT. No confirmed redundant ALT defect; no product HTML changes. Cumulative 61 pages, 876 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.
