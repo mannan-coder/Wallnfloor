@@ -69,11 +69,11 @@ Remaining: audit remaining image attributes, meaningful ALT, compression, format
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-07
+Batch: WF-DEPLOY-08
 
-Active task: Transfer regression tests and digest-specific dry run
+Active task: Verified backup recovery preview and deletion policy
 
-Next action: Verify transfer CI; implement safe deletion and tested rollback before server installation
+Next action: Verify recovery CI; implement managed deletion and live rollback transaction before installation
 
 State: READY
 
@@ -391,3 +391,6 @@ WF-DEPLOY-06: bounded checksum-verified ZIP receiver and restricted gateway adde
 
 
 WF-DEPLOY-07: seven transfer regression tests, gateway syntax check and digest-specific read-only dry run added. CI, restore and installation pending. No live changes.
+
+
+WF-DEPLOY-08: checksum-verified private recovery extraction, four regression tests and deletion policy added. Live restore and managed deletion execution pending. No live changes.

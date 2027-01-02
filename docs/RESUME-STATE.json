@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-DEPLOY-07",
-  "base_commit": "d2b9c717742f1bbf00d838c0df6f72ec57cbb908",
-  "active_task": "Transfer regression tests and digest-specific dry run",
-  "next_action": "Verify transfer CI; implement safe deletion and tested rollback before server installation",
-  "evidence": "Seven transfer regression tests and digest-specific dry run added; CI, restore and installation pending.",
+  "batch_id": "WF-DEPLOY-08",
+  "base_commit": "b230c168e0cb32a776d51a3b5a7e620d1b82b2f4",
+  "active_task": "Verified backup recovery preview and deletion policy",
+  "next_action": "Verify recovery CI; implement managed deletion and live rollback transaction before installation",
+  "evidence": "Checksum-verified recovery preview, four regression tests and deletion policy added; live restore and managed deletion execution pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -241,7 +241,8 @@
     "WF-DEPLOY-04": "Release validator, locked backup and read-only dry-run utilities added; tests and installation pending.",
     "WF-DEPLOY-05": "Eight release validator regression cases and shell syntax checks added; CI pending. Previous batch four workflows passed, final QA pending.",
     "WF-DEPLOY-06": "Bounded checksum-verified ZIP receiver and restricted gateway added; installation, transfer tests and dry-run integration pending. Previous resume CI passed.",
-    "WF-DEPLOY-07": "Seven transfer regression tests and digest-specific dry run added; CI, restore and installation pending."
+    "WF-DEPLOY-07": "Seven transfer regression tests and digest-specific dry run added; CI, restore and installation pending.",
+    "WF-DEPLOY-08": "Checksum-verified recovery preview, four regression tests and deletion policy added; live restore and managed deletion execution pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -261,7 +262,7 @@
     ".github/workflows/image-provenance.yml": "100644:66e354d75167a3b6f73019cd50bfe36db5eb9e8c",
     ".github/workflows/mobile-performance-diagnostics.yml": "100644:5ea0c38b7302a163cada1c427c7f8f9882b63612",
     ".github/workflows/release-security.yml": "100644:9a15c5f2bce485940c5290f9f04f7ad0b77a5594",
-    ".github/workflows/resume-integrity.yml": "100644:c8861a9179f32f72918e073e6a3e5a4790aa1a2c",
+    ".github/workflows/resume-integrity.yml": "100644:37b186abc7c7006eab0b67de5ade96606dc2909a",
     ".github/workflows/wall-panel-acceptance.yml": "100644:f008fbcc12445f6ec77be065dc512b03429264be",
     ".gitignore": "100644:72b6013e2d5bb29d078ed18596720c5df4621b07",
     ".htaccess": "100644:c46211836e5797c7c3a652a0e25b8ec24f6b2688",
@@ -1598,27 +1599,29 @@
     "scripts/deployment/TRANSFER.md": "100644:269d8c9befea9366c59e1998fb9d2b2420e652a9",
     "scripts/deployment/gateway.sh": "100644:3b9e745d4a53a17f928aeb0505227cfc0d448a2e",
     "scripts/deployment/receive-release.py": "100644:7c9868ffe3e006bab39beb62bf39d68297a42fba",
-    "tests/test_release_transfer.py": "100644:a65673c11789831a658f088ea377cda0de5071ec"
+    "tests/test_release_transfer.py": "100644:a65673c11789831a658f088ea377cda0de5071ec",
+    "scripts/deployment/DELETION-ROLLBACK.md": "100644:57d765b26445577c402486af5af634d4ddfe87b0",
+    "scripts/deployment/restore-preview.py": "100644:fd22c59a78f7bc63e63d578f9f36f9852efaab33",
+    "tests/test_restore_preview.py": "100644:8edb4cfcdac24996f43b8d3ff611561352a74ee8"
   },
   "tracker_blobs": {
-    "AGENTS.md": "0ed9a269883664b85a4a40a1f8ab1a4b5a86214a",
-    "docs/PROJECT-STATUS.md": "229d3ccb4d39972377eb07a4b0e87bd277872218",
-    "docs/RESUME-LEDGER.md": "b760b7a85808a8324d84d8368fc3748c6f1a8d30",
-    "docs/SEO-ADSENSE-TRACKER.md": "b48322cf78ac5f9a101b92daedc4651cdb64d341",
-    "docs/PROGRESS.md": "0e1ba452d7b44e9d6f0532b011f1d02ef4361313",
-    "docs/HANDOVER.md": "3f2e6bd29849fedb93b329f88c85caf26b4653a3",
-    "docs/CHANGELOG.md": "b042cdd0f545e93862610a94ebf0f6939dd5fa3a"
+    "AGENTS.md": "93a08a0497054cf4b82d8b81fdff5ad406c3f19a",
+    "docs/PROJECT-STATUS.md": "9a5f84a00f7695955131833b3a942dbc0fc082e3",
+    "docs/RESUME-LEDGER.md": "01bfd1f6a6690c1c9ebb2171d8241dd140d117c1",
+    "docs/SEO-ADSENSE-TRACKER.md": "a2f2c98926c36800f6077f5be56e13ab00aba8db",
+    "docs/PROGRESS.md": "d62bb7efbab93dca6752b586bddb3a236601b6a7",
+    "docs/HANDOVER.md": "727642d08463e0b8111127fea874cdba92039d87",
+    "docs/CHANGELOG.md": "f7178511ec520d122cd07a65480884c26b664b9e"
   },
   "last_changes": {
     "added": [
-      "tests/test_release_transfer.py"
+      "scripts/deployment/DELETION-ROLLBACK.md",
+      "scripts/deployment/restore-preview.py",
+      "tests/test_restore_preview.py"
     ],
     "deleted": [],
     "modified": [
-      ".github/workflows/resume-integrity.yml",
-      "scripts/deployment/TRANSFER.md",
-      "scripts/deployment/dry-run.sh",
-      "scripts/deployment/gateway.sh"
+      ".github/workflows/resume-integrity.yml"
     ]
   },
   "path_reviews": {
