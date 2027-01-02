@@ -4,7 +4,7 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit, urljoin
+from urllib.parse import urlsplit, urljoin, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "https://www.wallnfloor.com"
@@ -35,10 +35,34 @@ class Links(HTMLParser):
         super().__init__()
         self.hrefs = []
     def handle_starttag(self, tag, attrs):
-        if tag == "a":
+        if tag in {"a", "area"}:
             href = dict(attrs).get("href")
             if href:
                 self.hrefs.append(href)
+
+def decoded_href(href):
+    """Handle raw, mixed-case and nested percent encoding, with a bounded loop."""
+    for _ in range(4):
+        decoded = unquote(href)
+        if decoded == href:
+            break
+        href = decoded
+    return href
+
+def navigation_issue(page_url, href):
+    """Return a blocking finding for known GSC regressions, otherwise None."""
+    decoded = decoded_href(href)
+    if "{{" in decoded:
+        return "unresolved template href"
+    target = urlsplit(urljoin(page_url, decoded))
+    page = urlsplit(page_url)
+    # The browser QA uses localhost. Treat its own origin as an internal URL.
+    internal = target.hostname in {"wallnfloor.com", "www.wallnfloor.com"} or (
+        page.hostname == "127.0.0.1" and target.netloc == page.netloc
+    )
+    if internal and target.path.lower() == "/curtains.html":
+        return "legacy curtains href"
+    return None
 
 def audit():
     urls = [e.text.strip() for e in ET.parse(ROOT / "sitemap.xml").getroot().findall("{*}url/{*}loc")]
@@ -74,8 +98,9 @@ def audit():
         links = Links()
         links.feed(p.read_text(encoding="utf-8"))
         for href in sorted(set(links.hrefs)):
-            if "{{" in href or "%7b%7b" in href.lower():
-                issues.append([url, "unresolved template href", href])
+            finding = navigation_issue(url, href)
+            if finding:
+                issues.append([url, finding, href])
                 continue
             target = urlsplit(urljoin(url, href))
             if target.hostname not in {"wallnfloor.com", "www.wallnfloor.com"}:

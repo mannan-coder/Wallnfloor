@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-CI-SYNC-01",
-  "base_commit": "6547e65279429128f2510458638def38f8d4d82f",
-  "active_task": "Resolve remaining GSC 404/indexability findings (WF-INDEX-02/03)",
-  "next_action": "Investigate and fix verified template href source findings, verify live curtains redirect, then investigate six unindexed pages (WF-INDEX-04/05).",
-  "evidence": "Verified GitHub Actions push runs for 6547e65279429128f2510458638def38f8d4d82f: Final production release QA 53161259338, Resume integrity 53161259110, Content distribution feeds 53161259056, Product and media inventory 53161259095, AdSense content audit 53161259165; all completed successfully (5/5). GSC template source remediation, legacy curtains live redirect and six unindexed URLs remain open. This checkpoint changes documentation only; no production deployment or live verification.",
+  "batch_id": "WF-INDEX-02B",
+  "base_commit": "8b18bc709fe34b5cfef1f44ac6426d0aa671c20d",
+  "active_task": "Verify rendered navigation regression and legacy curtains live redirect (WF-INDEX-02/03)",
+  "next_action": "Verify fresh inventory and browser CI, confirm live curtains.html 301 and destination 200, then inspect exact six unindexed GSC URLs (WF-INDEX-04/05).",
+  "evidence": "At 8b18bc7, checked all 192 tracked HTML and 20 non-vendored selected JavaScript files: zero literal unresolved template or legacy curtains href findings from source scan; 0 fetch failures. Existing .htaccess 301 retained. Hardened canonical gate for mixed/nested percent encoding and image-map links; legacy curtains href is now blocking; added rendered navigation audit after hydration and homepage section reveal to existing full-site browser QA. Four local Python regression test groups and Python syntax compilation passed; full browser and fresh CI pending. Prior checkpoint push: 4/5 workflows successful; final production release QA still running at last observation. Live redirect and GSC recrawl not verified; no public files or production deployment changed.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -208,22 +208,22 @@
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "AdSense content audit passed on 6547e65; run 53161259165. Prior production source evidence retained in history.",
+    "CI-SEO-01": "AdSense content audit passed on 8b18bc7 run 53293140548; fresh batch pending.",
     "CI-WALL-PANEL": "Passed on 3b83cf9; run 53143001002",
-    "WF-SEO-02K": "Inventory workflow passed on 6547e65; run 53161259095. Detailed source-used media prioritization and remediation remain pending.",
+    "WF-SEO-02K": "Inventory passed on 8b18bc7 run 53293140586; heavy media remediation remains pending; fresh batch pending.",
     "I03/I04": "Assets/ includes 456 images, 49 over 300KiB; prioritize actual page usage; compression pending",
     "WF-SEO-02L": "Inventory CI passed",
     "WF-SEO-02M": "Expanded inventory workflow passed on 6547e65; run 53161259095. Browser network verification pending.",
     "WF-SEO-03A": "CI passed 178/178",
     "WF-SEO-03B": "No static canonical exceptions",
-    "WF-SEO-03C": "Internal link diagnostics implemented; runtime pending",
-    "WF-INDEX-02": "Template href regression gate implemented; source remediation pending",
-    "WF-INDEX-03": "Legacy curtains 301 configured; live verification pending",
+    "WF-SEO-03C": "Internal link diagnostics retained; rendered navigation gate implemented; fresh browser CI pending.",
+    "WF-INDEX-02": "Static source scan clear (192 HTML + 20 JS); regression strengthened and local tests passed; rendered CI and GSC recrawl pending.",
+    "WF-INDEX-03": "Legacy curtains 301 configured; no literal old href in source scan; blocking static/rendered href gate added; live 301/200 verification pending.",
     "WF-INDEX-04": "Two crawled unindexed blogs pending",
     "WF-INDEX-05": "Four discovered unindexed pages pending",
-    "CI-FINAL-BLOG": "Final production release QA passed on 6547e65; run 53161259338; blog H1/browser assertion repair verified.",
-    "CI-RESUME": "Resume integrity passed on 6547e65; run 53161259110.",
-    "CI-FEEDS": "Content distribution feeds passed on 6547e65; run 53161259056."
+    "CI-FINAL-BLOG": "Final production release QA last confirmed passed on 6547e65 run 53161259338; run 53293140620 on 8b18bc7 still in progress at checkpoint; fresh batch pending.",
+    "CI-RESUME": "Resume integrity passed on 8b18bc7 run 53293140546; fresh batch pending.",
+    "CI-FEEDS": "Content distribution feeds passed on 8b18bc7 run 53293140626; fresh batch pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1236,7 +1236,7 @@
     "scripts/batch05_security.py": "100644:a118dc964b63ee3f4ef69f167513775f61301dad",
     "scripts/batch06_icons.cjs": "100644:5fc7b76601cca30e9de036d184cc941fa4f8903d",
     "scripts/batch06_mobile.py": "100644:767b3e6a2dd0c721cfa0ec2d593b86dd9ab10afe",
-    "scripts/batch06_render.py": "100644:6cd399b0e75b3f4eafccf8b5061d37724003441d",
+    "scripts/batch06_render.py": "100644:547413ab3f69396c4fd46c31130d264938071317",
     "scripts/batch06_responsive.py": "100644:e5ff8a68977c04103545e071c63f75b306f6a8f6",
     "scripts/brand_browser.py": "100644:cf328d1e4fc0fac572616d6322962472abd1772b",
     "scripts/brand_prepare.py": "100644:2796f7a01af9747c6a317034e461abf3870bfc84",
@@ -1566,22 +1566,46 @@
     "wpc-panel.html": "100644:20838aaad3dd3f32b20b454060278a8840f4d2dd",
     "zain-ashraf.html": "100644:843ee627da03c9f9f8e0fdc43b3809671bc05035",
     "zebra-blinds.html": "100644:9624960f21490a9e456d7d1044e1ceb36776c1c5",
-    ".github/workflows/wf-inventory.yml": "100644:68ec0f081c85b30f4472a28986b6ece0f52b808a",
-    "scripts/wf_canonical_audit.py": "100644:fc79bc41696bcd30e00c0353d4b66ea49b9133e6"
+    ".github/workflows/wf-inventory.yml": "100644:eb4118b56ea9a7e7b2208de07e40e7a2af2451bb",
+    "scripts/wf_canonical_audit.py": "100644:5decd1824746fed0c16bad562533da3ff5c2d12e",
+    "tests/test_wf_canonical_audit.py": "100644:7c230c2943f20d063cf783c9d4ac351b90246692"
   },
   "tracker_blobs": {
-    "AGENTS.md": "a78a9981b67e91eb43534af37c2c7c26122ba584",
-    "docs/PROJECT-STATUS.md": "b7883218f86803039bb356932b18d92fb0a75b70",
-    "docs/RESUME-LEDGER.md": "103f016b6ec4b7ba6ed128ff0850867b3fcb8c17",
-    "docs/SEO-ADSENSE-TRACKER.md": "7a6aa363228cd291c4e86ccbdb8e9c0cfdb203dd",
-    "docs/PROGRESS.md": "75c9ff17fe880da86faf89ead8702c0ea5a0f79e",
-    "docs/HANDOVER.md": "19145f4f78658b0dd3f2bd88c2ea8f3904d52a0d",
-    "docs/CHANGELOG.md": "03ccca1b32b7850907afa158093857ff98838ef6"
+    "AGENTS.md": "1c3d64e966306c6caf9cd43dea47cd28ab9b7b01",
+    "docs/PROJECT-STATUS.md": "cc9829b268a26cfb17505bc0571a03ad5653f762",
+    "docs/RESUME-LEDGER.md": "73ba8446e244814af929ede786c4a6293fb257e3",
+    "docs/SEO-ADSENSE-TRACKER.md": "d3746491e9b5605a053ce5848721318b14df4fe9",
+    "docs/PROGRESS.md": "3797c88a18a81110e65158349a6ad210a6b25f50",
+    "docs/HANDOVER.md": "8755cf8122a27565e6ad45491b661d8f40752b0f",
+    "docs/CHANGELOG.md": "79e428c3b3b7f0afdbb6db9c75c75f0a841f6bff"
   },
   "last_changes": {
-    "added": [],
+    "added": [
+      "tests/test_wf_canonical_audit.py"
+    ],
     "deleted": [],
-    "modified": []
+    "modified": [
+      ".github/workflows/wf-inventory.yml",
+      "scripts/batch06_render.py",
+      "scripts/wf_canonical_audit.py"
+    ]
   },
-  "path_reviews": {}
+  "path_reviews": {
+    ".github/workflows/wf-inventory.yml": {
+      "review": "WF-INDEX-02B: navigation regression hardening; Python fixture tests and syntax checks passed; fresh CI pending.",
+      "evidence": "eb4118b56ea9a7e7b2208de07e40e7a2af2451bb"
+    },
+    "scripts/batch06_render.py": {
+      "review": "WF-INDEX-02B: navigation regression hardening; Python fixture tests and syntax checks passed; fresh CI pending.",
+      "evidence": "547413ab3f69396c4fd46c31130d264938071317"
+    },
+    "scripts/wf_canonical_audit.py": {
+      "review": "WF-INDEX-02B: navigation regression hardening; Python fixture tests and syntax checks passed; fresh CI pending.",
+      "evidence": "5decd1824746fed0c16bad562533da3ff5c2d12e"
+    },
+    "tests/test_wf_canonical_audit.py": {
+      "review": "WF-INDEX-02B: navigation regression hardening; Python fixture tests and syntax checks passed; fresh CI pending.",
+      "evidence": "7c230c2943f20d063cf783c9d4ac351b90246692"
+    }
+  }
 }

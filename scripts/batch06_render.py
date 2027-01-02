@@ -3,6 +3,7 @@ This checks rendering/navigation and resource availability; not exhaustive visua
 from pathlib import Path
 from playwright.async_api import async_playwright
 from urllib.parse import urlsplit
+from wf_canonical_audit import navigation_issue
 import asyncio,json,re,sys
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1];BASE='http://127.0.0.1:8765/'
@@ -49,6 +50,12 @@ async def run():
                                     await target.scroll_into_view_if_needed(timeout=10000)
                                     await p.wait_for_function('(id)=>{const e=document.getElementById(id);return e && Number(getComputedStyle(e).opacity)>0.9}',arg=section,timeout=5000)
                                 await p.evaluate('window.scrollTo(0,0)')
+                            # Inspect rendered navigation after hydration and homepage lazy sections.
+                            hrefs=await p.locator('a[href],area[href]').evaluate_all(
+                                "(els)=>els.map(el=>[el.getAttribute('href'),el.href?.baseVal ?? el.href ?? el.getAttribute('href')])")
+                            for raw,resolved in hrefs:
+                                finding=navigation_issue(p.url,raw) or navigation_issue(p.url,resolved)
+                                if finding:issues.append(key+['navigation',finding,raw])
                             if errors:issues.append(key+['page errors',errors[:4]])
                             if missing:issues.append(key+['missing local resources',missing[:6]])
                             results.append(key)
