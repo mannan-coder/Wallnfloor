@@ -3,11 +3,11 @@
 Current CI evidence (2027-01-02): previous 7bbb4db push workflows 5/6 success, final production QA in progress when checked; fresh WF-ALT-01C CI pending.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-ALT-01C
+Batch: WF-ALT-01D
 
 Active task: Contextual ALT semantics and accessibility review (I01/I05); browser network/LCP (I03/I04) pending
 
-Next action: Continue visually verified product and related-card ALT review; test browser LCP and accessibility; GSC live revalidation pending.
+Next action: Continue remaining product and related-card source and visual review; browser LCP, accessibility and live GSC verification pending.
 
 State: READY
 
@@ -539,3 +539,5 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 
 
 2027-01-02 — WF-ALT-01C: inspected six product HTML files (PVC, PU, WPC, SPC, laminate and herringbone; 77 static img tags). Removed redundant ALT text from four WPC thumbnail images nested within buttons that already have descriptive aria-labels. Preserved accessible button names, main image ALT, scripts, images, dimensions, captions, site layout and pricing. Other five product galleries already use alt="" thumbnail images inside labelled controls. Additional product/related-card visual checking and browser testing remain pending. Previous 7bbb4db CI: 5 of 6 success; final production QA still running when checked. Fresh CI pending. No deployment.
+
+2027-01-02 — WF-ALT-01D: reconciled WF-ALT-01C WPC correction and six additional product source reviews (marble sheet, charcoal, PS solid, fluted, 3D and bamboo charcoal). 99 image tags, 30 labelled thumbnail controls and 18 related article images reviewed; no missing ALT or confirmed source defect. Cumulative 35 distinct pages, 579 tag review occurrences, 121 ALT corrections across 20 pages, 21 caption corrections and 43 visually verified assets. No new visual verification or product HTML changes in this checkpoint. Previous ce3f135 Resume Integrity, AdSense, inventory and feeds passed; remaining CI not confirmed. No deployment.
