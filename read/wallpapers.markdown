@@ -144,7 +144,7 @@ Count full drops first. Only deduct material where the shorter pieces above and 
 
 ## Wallpaper design guides
 
-Explore practical ideas and material advice for your project.
+Explore practical ideas and material advice for your project. Planning a feature wall? Read our guide to [choosing 3D mural artwork and scale](https://www.wallnfloor.com/blog-customized-3d-wallpapers-living-room-bedroom.html).
 
 ### Floral or Geometric Wallpaper? Design Ideas for Homes and Offices
 

@@ -98,7 +98,7 @@ Start with a budget
 
 ### Plan before purchasing.
 
-Use our calculators to explore indicative material quantities and costs, then discuss a measured quote with the team.
+Use our calculators to explore indicative material quantities and costs, then use our [interior buyer’s guide](https://www.wallnfloor.com/compare-interior-quotes.html) to compare itemised quotations before discussing a measured quote with the team.
 
 Frequently asked questions
 

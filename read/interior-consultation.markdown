@@ -33,7 +33,7 @@ A useful design conversation starts with what stays. Mark the existing sofa, flo
 
 For a lounge with glare on the TV, bring two photos taken from the same seat, one in the afternoon and one after dark. Ask for a window treatment option and an alternative furniture arrangement before pricing a new feature wall.
 
-Record your measurements · Buyer’s Guide
+Record your measurements · Buyer’s Guide · [Orders and installation FAQ](https://www.wallnfloor.com/faq.html)
 
 ## Details to confirm in writing
 
@@ -45,7 +45,7 @@ Record your measurements · Buyer’s Guide
 
 - Optional extras · Confirm the cost of drawings and revisions
 
-Bring a measured floor plan, photographs of existing finishes and a list of budget priorities to the consultation. Ask whether the deliverable is verbal advice, a material schedule or dimensioned drawings, and whether revisions and site visits are included. A useful outcome is a shortlist of options with trade-offs rather than a single unexplained recommendation.
+Bring a measured floor plan, photographs of existing finishes and a list of budget priorities to the consultation. Ask whether the deliverable is verbal advice, a material schedule or dimensioned drawings, and whether revisions and site visits are included. Our guide to [questions to ask an interior designer](https://www.wallnfloor.com/blog-best-interior-designer-islamabad-rawalpindi.html) can help you compare proposals. A useful outcome is a shortlist of options with trade-offs rather than a single unexplained recommendation.
 
 ## Where to consider it
 

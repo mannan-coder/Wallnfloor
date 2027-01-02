@@ -13,3 +13,5 @@ AI-generated before/after concepts using consistent rooms and camera positions. 
 - [Premium reception](https://www.wallnfloor.com/idea-premium-reception.html): Warm modern; PKR 33,000–79,200.
 
 Open a design to explore material quantities, an editable supplier-rate calculator, alternatives, matching products and room-specific FAQs. Labour, delivery, furniture, lighting and taxes are excluded. Confirm supplier prices.
+
+Browse our [room design gallery](https://www.wallnfloor.com/gallery.html) for more illustrative ideas and read [how to interpret our price estimates and design references](https://www.wallnfloor.com/guide-standards.html) before sharing measurements for a tailored quotation.
