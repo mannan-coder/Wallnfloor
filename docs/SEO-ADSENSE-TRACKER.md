@@ -153,11 +153,11 @@ Baseline: 2026-12-31, two live audits, 178 pages. Counts overlap; do not add acr
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-04
+Batch: WF-DEPLOY-05
 
-Active task: Release validation, backup and dry-run operator utilities
+Active task: Deployment validator regression tests and CI gate
 
-Next action: Test utilities in CI and staging; implement restricted transfer and verified restore before live activation
+Next action: Verify CI; implement restricted transfer and tested restore; keep live deployment disabled
 
 State: READY
 
@@ -478,3 +478,6 @@ WF-DEPLOY-03: manual production-only SSH preflight and security documentation ad
 
 
 WF-DEPLOY-04: release validator, locked backup and read-only rsync dry-run utilities added; server installation, tests, transfer and rollback pending.
+
+
+WF-DEPLOY-05: eight release validator regression cases and shell syntax checks added to resume CI; execution pending. No live changes.
