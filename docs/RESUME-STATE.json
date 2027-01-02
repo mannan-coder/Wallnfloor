@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-IMG-03D",
-  "base_commit": "2f7b1a4c64992b9adcda31fb1c7f609432a8b6f4",
+  "batch_id": "WF-ALT-01A",
+  "base_commit": "84daf98f36e87bf64c81c059dac5a42d2921be91",
   "active_task": "Meaningful ALT text and accessibility review (I01/I05); verify browser network/LCP (I03/I04)",
-  "next_action": "Start a focused contextual ALT review across sitemap pages, preserve decorative empty ALT, and measure browser network/LCP; GSC revalidation pending.",
-  "evidence": "Previous commit 2f7b1a4c64992b9adcda31fb1c7f609432a8b6f4 CI observed: Final production release QA 53302104956: in_progress; Resume integrity 53302104800: success; Content distribution feeds 53302104792: success; AdSense content audit 53302104808: success; Product and media inventory 53302104888: success; Wall panel product acceptance 53302104794: success. Baseline source QA artifact 18465410003: 178 pages, 2,093 img tags, 695 static >100 KiB occurrences across 43 distinct WebP assets, zero source errors. Reviewed final 13 original source-used WebP assets, verified original Git hashes and sizes. Seven qualified for same-resolution WebP recompression: identical dimensions/channels/colorspace, SSIM >=0.981463, PSNR >=40.129 dB, >=5% smaller, no obvious change in thumbnail comparison. Six retained unchanged because tested variants did not satisfy all gates: assets/turnkey-products/artificial-hedge-tiles-concept-wide.webp, assets/wf-wallpaper.webp, assets/wf-flooring.webp, assets/composite-cladding-concept-1440.webp, assets/turnkey-products/landscaping-concept-wide.webp, assets/wooden-wall-panels-sample-collection.webp. 970,044 to 890,376 bytes (79,668 saved, 8.21%); 19 static occurrences across 10 distinct pages. Cumulative 43/43 reviewed, 33 optimized, 10 retained, 401,382 bytes saved and zero original assets unreviewed. One further asset now below 100 KiB (wall-cushioning-concept-wide), removing four static threshold occurrences; projected 575 occurrences/38 distinct assets, fresh QA pending. 49 legacy >300 KiB originals retained. Source optimization review complete, actual browser network/LCP, live format usage, deployment and live crawl pending. No HTML, URL, format, responsive variant or sitemap changes. Fresh CI pending.",
+  "next_action": "Continue contextual ALT review of other category and room-idea pages, verify underlying photos before editing, preserve decorative empty ALT, and measure browser network/LCP; GSC revalidation pending.",
+  "evidence": "Previous commit 84daf98f36e87bf64c81c059dac5a42d2921be91 CI observed: Resume integrity 53302632401: success; AdSense content audit 53302632344: success; Product and media inventory 53302632308: success; Content distribution feeds 53302632354: success; Final production release QA 53302632341: in_progress; Wall panel product acceptance 53302632330: success. Source-triaged 12 sitemap pages (index.html, gallery.html, about-us.html, contact-us.html, interior-ideas.html, blog.html, wall-panels.html, flooring.html, wallpapers.html, wall-blinds.html, ceiling.html, turnkey-products.html) with 227 source img tags (including any template/comment markup); contextual visual verification targeted 20 exact repository asset binaries with matching Git hashes. Improved 37 ALT attributes and 15 paired gallery captions on seven pages. Removed unsupported material, motorization and room-type labels where the visible image did not establish them, replacing with visual descriptions. Five empty ALT blog navigation thumbnails have adjacent accessible text and were preserved. Other source descriptions were left for later targeted visual checks where not independently confirmed. Local diff gate: all modified pages retained identical img tag counts and no missing ALT; stripping ALT and figcaption text yields byte-identical HTML, so links, src/srcset, dimensions, metadata, layout and scripts unchanged. No full-site ALT semantics coverage or WCAG conformance claimed; live browser testing and deployment pending. Heavy-image source review remains 43/43; fresh CI pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -202,15 +202,15 @@
     "S01/S02": "178/178 source title and description review complete: 177/178 titles within advisory 45–60 (approved 63-char homepage exception), 178/178 descriptions within 130–155, zero duplicates; live pixel width/CTR pending.",
     "S03/S04": "178/178 static pages reviewed; 91 corrected; heading length and specific visual styling review pending",
     "I02": "paused; 312 reported fixes",
-    "I01/I03/I04/I05": "I03 source compression review complete (43/43, 33 optimized, 10 retained); meaningful ALT, accessibility and live format/performance checks pending.",
+    "I01/I03/I04/I05": "I03 source compression review complete (43/43); I01/I05 contextual ALT batch 12 pages source-triaged, 20 assets visually checked, 37 ALT and 15 captions corrected across seven pages; accessibility and live format/performance checks pending.",
     "T01/T02/T03/T04": "pending verification",
     "V01": "pending",
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "success on 2f7b1a4 run 53302104808; fresh batch pending.",
-    "CI-WALL-PANEL": "success on 2f7b1a4 run 53302104794; fresh batch pending.",
-    "WF-SEO-02K": "success on 2f7b1a4 run 53302104888; fresh batch pending.",
+    "CI-SEO-01": "success on 84daf98 run 53302632344; fresh batch pending.",
+    "CI-WALL-PANEL": "success on 84daf98 run 53302632330; fresh batch pending.",
+    "WF-SEO-02K": "success on 84daf98 run 53302632308; fresh batch pending.",
     "I03/I04": "43/43 original source-used WebP assets reviewed, 33 optimized, 10 retained; 401,382 bytes saved, zero unreviewed; projected threshold 575 occurrences/38 assets. 49 >300 KiB originals retained; browser runtime/LCP and format usage pending.",
     "WF-SEO-02L": "Inventory CI passed",
     "WF-SEO-02M": "Expanded inventory workflow passed on 6547e65; run 53161259095. Browser network verification pending.",
@@ -221,14 +221,15 @@
     "WF-INDEX-03": "Live browser navigation reaches intended motorized-curtains.html content; source 301 configured; raw HTTP status still unverified.",
     "WF-INDEX-04": "Two historical candidate blog URLs recovered from prior assistant report; self-canonical, indexable source and sitemap verified; two contextual links added; fresh GSC verification pending.",
     "WF-INDEX-05": "Four historical candidate URLs recovered from prior assistant report; self-canonical, indexable source and sitemap verified; four contextual links added; fresh GSC verification pending.",
-    "CI-FINAL-BLOG": "in_progress on 2f7b1a4 run 53302104956; fresh batch pending.",
-    "CI-RESUME": "success on 2f7b1a4 run 53302104800; fresh batch pending.",
-    "CI-FEEDS": "success on 2f7b1a4 run 53302104792; fresh batch pending.",
+    "CI-FINAL-BLOG": "in_progress on 84daf98 run 53302632341; fresh batch pending.",
+    "CI-RESUME": "success on 84daf98 run 53302632401; fresh batch pending.",
+    "CI-FEEDS": "success on 84daf98 run 53302632354; fresh batch pending.",
     "WF-SEO-02N": "Nine HTML pages improved; 3 titles, 8 descriptions, 33 metadata/social tags, 14 schema fields and eight Markdown summaries synchronized; local validation passed.",
     "WF-IMG-03A": "Seven same-resolution WebP binaries optimized; one reviewed retained; Git hash and quality checks passed. Actual network/LCP pending.",
     "WF-IMG-03B": "Nine further WebP binaries optimized; exact hashes, SSIM/PSNR, dimensions and thumbnail review passed. 108,442 bytes saved; actual network/LCP pending.",
     "WF-IMG-03C": "13 further assets reviewed; ten optimized, three retained; 100,292 bytes saved; hash/quality/thumbnail gates passed for optimized assets; live network/LCP pending.",
-    "WF-IMG-03D": "Final 13 assets reviewed; seven optimized, six retained; 79,668 bytes saved; hash/quality/thumbnail gates passed for optimized assets; browser network/LCP pending."
+    "WF-IMG-03D": "Final 13 assets reviewed; seven optimized, six retained; 79,668 bytes saved; hash/quality/thumbnail gates passed for optimized assets; browser network/LCP pending.",
+    "WF-ALT-01A": "12 pages source-triaged, 20 repository image assets visually verified; 37 ALT attributes and 15 captions corrected across seven pages; 5 decorative empty ALT preserved; remaining contextual review pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -905,7 +906,7 @@
     "blog-waterproof-pvc-wpc-marble.html": "100644:4f3d4e85337c6e236401824aaaf9a6ab6308ba67",
     "blog-wooden-ps-charcoal-panels.html": "100644:f349579bdead6e4b054b70563d31f9802287b2c7",
     "blog-zebra-roller-motorized-office-blinds.html": "100644:c1788643eef94284d740a4d265199ec1a0f136e7",
-    "blog.html": "100644:13d1beae508469d1c659cf4edbc90f24c1605382",
+    "blog.html": "100644:346b8d843daae65af2321f48c513a1f3d08991cb",
     "border-strips.html": "100644:0cc2230aa504b12267d01cf8d101bdd37105d1c6",
     "brick-stone-look.html": "100644:df6945b5289a297d5f644bf7e72f1d3cadd59867",
     "business-listing-info.txt": "100644:c7df3159d1a1cb15e8e57887dd9201899c845ef0",
@@ -914,7 +915,7 @@
     "ceiling-calculator.html": "100644:ed55bbdb934688e1d3c8f4db841157f82a5c9ebb",
     "ceiling-moulding.html": "100644:a089fbf847a2f1324defcda270480297352079dc",
     "ceiling-panels.html": "100644:4c797ed74a45c03e45f0a63a49cbdd3669d65c20",
-    "ceiling.html": "100644:4f064c7eea03800e26468a09842fcc94f73bad2b",
+    "ceiling.html": "100644:60430efdddbd8d156d594058ef84dd1a88ef7729",
     "charcoal-panels.html": "100644:f20ba0daf913a5ad74e1c212f8b751c23b17be98",
     "classic-wall-frames.html": "100644:3dde7a8a47dd00fad87ac67c7dc01f5492627358",
     "commercial-interior.html": "100644:c1586018fcfa2fa2476dcbb92d9acde5b649ae1e",
@@ -939,7 +940,7 @@
     "favicon.ico": "100644:da22c3e5cb8eaa3d80583d53322408dd7ab8cfe2",
     "fix_encoding.py": "100644:cedd7143ceaaf8e5c96b3f73ee72ea1feca7d79d",
     "flooring-calculator.html": "100644:484511417138034770dc91f7ed87eeb6b632fa8f",
-    "flooring.html": "100644:37cf7c298031e945482f13c2ddefa996038cf8f9",
+    "flooring.html": "100644:00fee5df7fa77e0be0044a9fa99ffd097916913a",
     "floral-wallpapers.html": "100644:f9b59cf9fb4220f701f568aa5ec9a91b4b8dc79b",
     "fluted-wall-panels.html": "100644:18fbc42bfa873a1beba06b608d5da438e7e4daa4",
     "full-renovation.html": "100644:77093d29b4d6d533cab6cf01407f5033ff3a7b20",
@@ -964,7 +965,7 @@
     "idea-rental-home-office.html": "100644:58113f14f595091ba3ee10fe5431c44861d1ade8",
     "idea-warm-modern-living-room.html": "100644:c3f17db385661e6655bea864d8b783c952662703",
     "image-sitemap.xml": "100644:b08df6e9bcb5338c15243253bdd5db7ef9eb06e2",
-    "index.html": "100644:25b4b203647640add775557be07aa036e997a131",
+    "index.html": "100644:28e080feb2d68af84036869b2081e7211b7ab0d3",
     "installation-services.html": "100644:e6d0bec74b18e859e392f39d000f4c65c53d152e",
     "interior-consultation.html": "100644:4ebba97fc6cc17ded5ab3a1e0f59d80ebcfbb08b",
     "interior-cost-calculator.html": "100644:7773b717365c6f103f9a9764e470d2d5c9609e14",
@@ -1554,14 +1555,14 @@
     "vinyl-flooring.html": "100644:9628dca34851e8f06212cf50ef850f2ca3aa2af1",
     "vinyl-paper.html": "100644:b7d348ead53bf2cfd92cbe167fa8701eb1d67b02",
     "voice-controlled-curtains.html": "100644:67baa052ffb3d45e388b7a66b099cf3f3035bab7",
-    "wall-blinds.html": "100644:3983a024158c5e0d7d2129c82077bdf343f5bd36",
+    "wall-blinds.html": "100644:d2d3bd7b5b443c60ce48ceac462262dc854a5854",
     "wall-cushioning.html": "100644:e9961a958513b36146c890c171f86cd2fe2e584c",
     "wall-moulding.html": "100644:c9c9d130fdb1a66e72fef5051a1f7b6aafdb4ba6",
     "wall-murals.html": "100644:762ca7db7beb0bc919059e0b882eadd06a72521e",
     "wall-panel-calculator.html": "100644:c85bd9b87921c0249e21aed8f47fc5d605920dfe",
-    "wall-panels.html": "100644:2d221b2cdaf81bb42fc387241ed43a7bb46110b8",
+    "wall-panels.html": "100644:53f197c1fe800409dc7deb3c771a95340fcb412e",
     "wallpaper-calculator.html": "100644:b398bee0e11c340c2cf2b815455faa745bc022e5",
-    "wallpapers.html": "100644:41b06175b853879643b9234a6f916b47589df3ba",
+    "wallpapers.html": "100644:e9d00bcdee60c3a01dc4139415703c20204cc170",
     "waterproof-flooring.html": "100644:9abb3cb1e51a92e6b9c5c39174e6c4d5c5712262",
     "waterproof-panels.html": "100644:2e0c011dfe0006f3dd73783f276359b549f7fd76",
     "wooden-blinds.html": "100644:55faf5d050d385097681da186e61be359009975a",
@@ -1576,55 +1577,55 @@
     "tests/test_wf_canonical_audit.py": "100644:7c230c2943f20d063cf783c9d4ac351b90246692"
   },
   "tracker_blobs": {
-    "AGENTS.md": "c8e397e77c07641979efd87953262b599e995dd0",
-    "docs/PROJECT-STATUS.md": "a0af7d5ba08c3986d5f18899339159ae4933f2af",
-    "docs/RESUME-LEDGER.md": "4a22d61a67a624386d37fbfd54694d9c214f5ed6",
-    "docs/SEO-ADSENSE-TRACKER.md": "6e574832060f82274102d5e4c53a8c182c8bbd64",
-    "docs/PROGRESS.md": "637f65c4739b5cee6e34d5aa1b10f7640037f881",
-    "docs/HANDOVER.md": "e1ff086850e148a82d05c576fbdb352dc975f19c",
-    "docs/CHANGELOG.md": "0a22245766f125167dba94f5e236e8b065db686b"
+    "AGENTS.md": "00d1bfce51137d92f9288fd5da93a6d7142110ca",
+    "docs/PROJECT-STATUS.md": "3664972ec0b2ca6c6ad344463c9919b1edee3f6f",
+    "docs/RESUME-LEDGER.md": "054e7a7b75e889cb98281e53e9e24c8da764d401",
+    "docs/SEO-ADSENSE-TRACKER.md": "16015eb4c7bfa984def3b14c12d223d02ff4ecd1",
+    "docs/PROGRESS.md": "2b97d58364d494827f3217fccc9f6484babcc06e",
+    "docs/HANDOVER.md": "77858d4f0c234c0c0cc6423df78a37c475ad48ac",
+    "docs/CHANGELOG.md": "0425416c94871dd493265a1a6c925c68c48bce82"
   },
   "last_changes": {
     "added": [],
     "deleted": [],
     "modified": [
-      "assets/blog_pu_moulding_wainscoting.webp",
-      "assets/composite-cladding-sample-collection.webp",
-      "assets/pu-panel-sample-collection.webp",
-      "assets/turnkey-products/catalogue-hero.webp",
-      "assets/turnkey-products/wall-cushioning-concept-wide.webp",
-      "assets/wallpaper_blog.webp",
-      "assets/wallpaper_showcase_5.webp"
+      "blog.html",
+      "ceiling.html",
+      "flooring.html",
+      "index.html",
+      "wall-blinds.html",
+      "wall-panels.html",
+      "wallpapers.html"
     ]
   },
   "path_reviews": {
-    "assets/blog_pu_moulding_wainscoting.webp": {
-      "review": "WF-IMG-03D: 181180 -> 167258 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.986138, PSNR 40.129 dB; source refs 2; visual thumbnail and format/dimension checks passed.",
-      "evidence": "b657b9369d95e96b06d5f14b491fec7f075e4add"
+    "index.html": {
+      "review": "WF-ALT-01A: 8 source ALT attributes and 0 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
+      "evidence": "28e080feb2d68af84036869b2081e7211b7ab0d3"
     },
-    "assets/wallpaper_showcase_5.webp": {
-      "review": "WF-IMG-03D: 120278 -> 114058 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.983218, PSNR 42.9293 dB; source refs 6; visual thumbnail and format/dimension checks passed.",
-      "evidence": "dcb6710d25f5b9c31c1f598109b7269e5c714209"
+    "wall-panels.html": {
+      "review": "WF-ALT-01A: 4 source ALT attributes and 3 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
+      "evidence": "53f197c1fe800409dc7deb3c771a95340fcb412e"
     },
-    "assets/composite-cladding-sample-collection.webp": {
-      "review": "WF-IMG-03D: 131510 -> 121662 bytes; 1200x800 srgb  3.0 sRGB, SSIM 0.982714, PSNR 42.66 dB; source refs 2; visual thumbnail and format/dimension checks passed.",
-      "evidence": "a73f7186cff302245255c73b5fb2c58ca1bb2774"
+    "flooring.html": {
+      "review": "WF-ALT-01A: 4 source ALT attributes and 3 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
+      "evidence": "00fee5df7fa77e0be0044a9fa99ffd097916913a"
     },
-    "assets/turnkey-products/catalogue-hero.webp": {
-      "review": "WF-IMG-03D: 137686 -> 116462 bytes; 1536x864 srgb  3.0 sRGB, SSIM 0.981633, PSNR 41.8106 dB; source refs 2; visual thumbnail and format/dimension checks passed.",
-      "evidence": "3ca8b40106f27df3a0fb8210311916e1792ad5b5"
+    "wallpapers.html": {
+      "review": "WF-ALT-01A: 6 source ALT attributes and 3 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
+      "evidence": "e9d00bcdee60c3a01dc4139415703c20204cc170"
     },
-    "assets/pu-panel-sample-collection.webp": {
-      "review": "WF-IMG-03D: 180370 -> 171148 bytes; 1200x800 srgb  3.0 sRGB, SSIM 0.984981, PSNR 41.8824 dB; source refs 2; visual thumbnail and format/dimension checks passed.",
-      "evidence": "e26b6aeaba4870f6a2b044ef39b27468ccf5cc76"
+    "wall-blinds.html": {
+      "review": "WF-ALT-01A: 5 source ALT attributes and 3 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
+      "evidence": "d2d3bd7b5b443c60ce48ceac462262dc854a5854"
     },
-    "assets/turnkey-products/wall-cushioning-concept-wide.webp": {
-      "review": "WF-IMG-03D: 104966 -> 92098 bytes; 1221x642 srgb  3.0 sRGB, SSIM 0.981463, PSNR 41.5212 dB; source refs 4; visual thumbnail and format/dimension checks passed.",
-      "evidence": "e298b1734e6e5347788d50307f987b61c70d117e"
+    "ceiling.html": {
+      "review": "WF-ALT-01A: 9 source ALT attributes and 3 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
+      "evidence": "60430efdddbd8d156d594058ef84dd1a88ef7729"
     },
-    "assets/wallpaper_blog.webp": {
-      "review": "WF-IMG-03D: 114054 -> 107690 bytes; 1024x1024 srgb  3.0 sRGB, SSIM 0.986685, PSNR 43.2384 dB; source refs 1; visual thumbnail and format/dimension checks passed.",
-      "evidence": "3d8f814d59c5c2f4aad1117ac08a3ddb35998e95"
+    "blog.html": {
+      "review": "WF-ALT-01A: 1 source ALT attributes and 0 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
+      "evidence": "346b8d843daae65af2321f48c513a1f3d08991cb"
     }
   },
   "media_optimization": {
@@ -1694,5 +1695,36 @@
       "assets": 38,
       "occurrences": 575
     }
+  },
+  "alt_context_review": {
+    "source_triaged_pages": [
+      "about-us.html",
+      "blog.html",
+      "ceiling.html",
+      "contact-us.html",
+      "flooring.html",
+      "gallery.html",
+      "index.html",
+      "interior-ideas.html",
+      "turnkey-products.html",
+      "wall-blinds.html",
+      "wall-panels.html",
+      "wallpapers.html"
+    ],
+    "modified_pages": [
+      "blog.html",
+      "ceiling.html",
+      "flooring.html",
+      "index.html",
+      "wall-blinds.html",
+      "wall-panels.html",
+      "wallpapers.html"
+    ],
+    "source_img_tags_triaged": 227,
+    "visually_verified_asset_count": 20,
+    "alt_attributes_corrected": 37,
+    "paired_captions_corrected": 15,
+    "decorative_empty_alt_preserved": 5,
+    "scope": "Focused source triage and selected asset visual verification; full page-by-page contextual coverage not claimed."
   }
 }

@@ -1,6 +1,6 @@
 # Batch changelog
 
-Current CI evidence (2027-01-02): 5/6 push workflows passed on 2f7b1a4; remaining status as recorded below. Fresh WF-IMG-03D CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+Current CI evidence (2027-01-02): 5/6 push workflows passed on 84daf98; remaining status recorded below. Fresh WF-ALT-01A CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
 
@@ -69,11 +69,11 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-IMG-03D
+Batch: WF-ALT-01A
 
 Active task: Meaningful ALT text and accessibility review (I01/I05); verify browser network/LCP (I03/I04)
 
-Next action: Start a focused contextual ALT review across sitemap pages, preserve decorative empty ALT, and measure browser network/LCP; GSC revalidation pending.
+Next action: Continue contextual ALT review of other category and room-idea pages, verify underlying photos before editing, preserve decorative empty ALT, and measure browser network/LCP; GSC revalidation pending.
 
 State: READY
 
@@ -309,3 +309,39 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 - `assets/turnkey-products/wall-cushioning-concept-wide.webp`: 104966 → 92098 bytes, 1221x642 srgb  3.0 sRGB, SSIM 0.981463, PSNR 41.5212 dB, 4 static occurrences.
 - `assets/wallpaper_blog.webp`: 114054 → 107690 bytes, 1024x1024 srgb  3.0 sRGB, SSIM 0.986685, PSNR 43.2384 dB, 1 static occurrences.
 - `assets/wooden-wall-panels-sample-collection.webp`: retained original, 107284 bytes; no tested candidate passed all gates.
+
+2027-01-02 — WF-ALT-01A: Previous commit 84daf98f36e87bf64c81c059dac5a42d2921be91 CI observed: Resume integrity 53302632401: success; AdSense content audit 53302632344: success; Product and media inventory 53302632308: success; Content distribution feeds 53302632354: success; Final production release QA 53302632341: in_progress; Wall panel product acceptance 53302632330: success. Source-triaged 12 sitemap pages (index.html, gallery.html, about-us.html, contact-us.html, interior-ideas.html, blog.html, wall-panels.html, flooring.html, wallpapers.html, wall-blinds.html, ceiling.html, turnkey-products.html) with 227 source img tags (including any template/comment markup); contextual visual verification targeted 20 exact repository asset binaries with matching Git hashes. Improved 37 ALT attributes and 15 paired gallery captions on seven pages. Removed unsupported material, motorization and room-type labels where the visible image did not establish them, replacing with visual descriptions. Five empty ALT blog navigation thumbnails have adjacent accessible text and were preserved. Other source descriptions were left for later targeted visual checks where not independently confirmed. Local diff gate: all modified pages retained identical img tag counts and no missing ALT; stripping ALT and figcaption text yields byte-identical HTML, so links, src/srcset, dimensions, metadata, layout and scripts unchanged. No full-site ALT semantics coverage or WCAG conformance claimed; live browser testing and deployment pending. Heavy-image source review remains 43/43; fresh CI pending.
+
+- `index.html` / `wallpaper_showcase.webp`: 1 ALT change(s); "Wallpapers" → "Large floral wallcovering behind a cream sofa".
+- `index.html` / `cat_panels.webp`: 1 ALT change(s); "Wall Panels" → "Wood-look wall panels and a dark media wall in a lounge".
+- `index.html` / `wf-blinds.webp`: 1 ALT change(s); "Wall Blinds" → "Horizontal wood-look blinds across a bedroom window".
+- `index.html` / `wf-ceiling.webp`: 1 ALT change(s); "Ceiling" → "Rectangular recessed ceiling with warm cove lighting".
+- `index.html` / `wf-moulding-poster.webp`: 1 ALT change(s); "Moulding" → "Cream picture-frame wall mouldings around a console and mirror".
+- `index.html` / `flooring_showcase.webp`: 1 ALT change(s); "Flooring" → "Dark herringbone floor in a bright contemporary lounge".
+- `index.html` / `cat_curtains.webp`: 1 ALT change(s); "Motorized Curtains" → "Full-height sheer curtains and gathered drapes in a bedroom".
+- `index.html` / `wf-turnkey-poster.webp`: 1 ALT change(s); "Coordinated turnkey interior services" → "Open-plan lounge with warm lighting and coordinated timber finishes".
+- `wall-panels.html` / `cat_panels.webp`: 1 ALT change(s); "Decorative wall panelling" → "Wood-look wall panels and a dark media wall in a lounge".
+- `wall-panels.html` / `tv_panel_showcase.webp`: 1 ALT change(s), paired caption corrected; "Fluted TV Wall Panel Design" → "Marble-look television surround framed by vertical timber-look panels".
+- `wall-panels.html` / `tv_panel_showcase_2.webp`: 1 ALT change(s), paired caption corrected; "PU &amp; Wooden Wall Panel Finish" → "Dark vertical media-wall slats above a floating cabinet".
+- `wall-panels.html` / `cat_panels.webp`: 1 ALT change(s), paired caption corrected; "WPC &amp; PVC Cladding Wall Panels" → "Lounge with flat timber-look wall panels and dark media-wall details".
+- `flooring.html` / `flooring_showcase.webp`: 1 ALT change(s); "Floor finish in a furnished interior" → "Dark herringbone floor in a light contemporary lounge".
+- `flooring.html` / `flooring_showcase.webp`: 1 ALT change(s), paired caption corrected; "SPC Rigid Core Flooring Installation" → "Dark herringbone floor in a furnished lounge".
+- `flooring.html` / `flooring_blog.webp`: 1 ALT change(s), paired caption corrected; "Laminate Wooden Flooring Finish" → "Close view of workers laying wood-look floor planks".
+- `flooring.html` / `cat_flooring.webp`: 1 ALT change(s), paired caption corrected; "Herringbone SPC Parquet Flooring" → "Light wood-look herringbone flooring in a glazed commercial lobby".
+- `wallpapers.html` / `wallpaper_showcase.webp`: 1 ALT change(s); "Patterned wall finish in a room" → "Large floral wallcovering behind a cream sofa".
+- `wallpapers.html` / `wallpaper_showcase.webp`: 1 ALT change(s), paired caption corrected; "Luxury Textured Wallpapers" → "Large floral wallcovering with a cream sofa and warm lighting".
+- `wallpapers.html` / `wallpaper_showcase_2.webp`: 1 ALT change(s), paired caption corrected; "Floral & Geometric Patterns" → "Dark patterned accent wall behind a neutral bed".
+- `wallpapers.html` / `wallpaper_showcase_2.webp`: 2 ALT change(s); "Dark geometric wall pattern with fine gold lines in a bedroom" → "Dark patterned accent wall behind a neutral bed".
+- `wallpapers.html` / `wallpaper_blog.webp`: 1 ALT change(s), paired caption corrected; "Customized Mural Wallpapers" → "Large angular geometric wall pattern behind a cream sofa".
+- `wall-blinds.html` / `wf-blinds.webp`: 1 ALT change(s); "Window shading in a furnished room" → "Horizontal wood-look blinds across a bedroom window".
+- `wall-blinds.html` / `blinds_showcase_2.webp`: 1 ALT change(s); "Window shading in a furnished room" → "Dark horizontal blinds beside a bed".
+- `wall-blinds.html` / `blinds_showcase.webp`: 1 ALT change(s), paired caption corrected; "Motorized Zebra Blinds" → "Layered horizontal zebra blinds in a bright bedroom".
+- `wall-blinds.html` / `blinds_showcase_2.webp`: 1 ALT change(s), paired caption corrected; "Roller Blinds for Office" → "Dark horizontal blinds in a bedroom".
+- `wall-blinds.html` / `cat_blinds.webp`: 1 ALT change(s), paired caption corrected; "Vertical Blinds Design" → "Tall office windows with horizontal shades above workstations".
+- `ceiling.html` / `wf-ceiling.webp`: 2 ALT change(s); "Ceiling detail in a furnished room" → "Rectangular recessed ceiling with warm cove lighting and spotlights".
+- `ceiling.html` / `ceiling_showcase_2.webp`: 2 ALT change(s); "Second decorative ceiling design reference for home interiors" → "Layered ceiling with timber-look slats and illuminated inset panels".
+- `ceiling.html` / `cat_ceiling.webp`: 2 ALT change(s); "Decorative ceiling design inspiration for home interiors" → "Ornate coffered ceiling with warm perimeter lighting in a formal room".
+- `ceiling.html` / `ceiling_showcase.webp`: 1 ALT change(s), paired caption corrected; "Modern False Ceiling with LED Cove Lighting" → "Layered recessed ceiling with warm indirect lighting above a lounge".
+- `ceiling.html` / `ceiling_showcase_2.webp`: 1 ALT change(s), paired caption corrected; "Gypsum False Ceiling Design" → "Layered ceiling with timber-look slats and illuminated inset panels".
+- `ceiling.html` / `cat_ceiling.webp`: 1 ALT change(s), paired caption corrected; "PVC Waterproof Ceiling Panels" → "Ornate coffered ceiling with warm perimeter lighting".
+- `blog.html` / `cat_ceiling.webp`: 1 ALT change(s); "Decorative ceiling design inspiration for home interiors" → "Ornate coffered ceiling with warm perimeter lighting in a formal room".
