@@ -68,11 +68,11 @@ Next: validate homepage metadata and performance; retrieve audit inventory.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-02
+Batch: WF-DEPLOY-03
 
-Active task: Production CI trigger compatibility
+Active task: Restricted SSH preflight workflow
 
-Next action: Verify production PR checks, then implement restricted deployment and dry run
+Next action: Verify PR checks, merge with owner approval, dispatch production preflight; implement transfer and rollback
 
 State: READY
 
@@ -375,3 +375,6 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 
 
 WF-DEPLOY-02: Four CI workflows now include production push and production-targeted pull request triggers. Existing jobs preserved. CI verification and deployment pending.
+
+
+WF-DEPLOY-03: manual production-only SSH preflight and security documentation added; no live transfer. PR and preflight validation pending.
