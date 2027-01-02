@@ -131,6 +131,7 @@ jobs:
     needs: [source-and-package, browser, lighthouse]
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: candidate-package
@@ -138,6 +139,8 @@ jobs:
       - name: Verify ZIP checksum
         working-directory: candidate
         run: sha256sum -c SHA256.txt
+      - name: Verify candidate using deployment receiver
+        run: python3 scripts/deployment/verify-candidate.py candidate
       - uses: actions/upload-artifact@v4
         with:
           name: WallnFloor-production

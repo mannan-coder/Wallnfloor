@@ -6,6 +6,7 @@ import tempfile
 import importlib.util
 import fcntl
 import stat
+import re
 from contextlib import contextmanager
 
 spec = importlib.util.spec_from_file_location("apply", pathlib.Path(__file__).with_name("apply-release.py"))
@@ -19,14 +20,17 @@ def sync_dir(path):
     finally:
         os.close(fd)
 
-def write_state(root, state):
+def write_json(root, filename, state):
     fd, name = tempfile.mkstemp(dir=str(root))
     with os.fdopen(fd, "w") as out:
         json.dump(state, out, sort_keys=True)
         out.flush()
         os.fsync(out.fileno())
-    os.replace(name, str(root / "journal.json"))
+    os.replace(name, str(root / filename))
     sync_dir(root)
+
+def write_state(root, state):
+    write_json(root, "journal.json", state)
 
 def prepare(stage, live, previous, journal, approved, approved_adoptions=()):
     stage, live, journal = map(pathlib.Path, (stage, live, journal))
@@ -59,7 +63,7 @@ def prepare(stage, live, previous, journal, approved, approved_adoptions=()):
                 if parent == journal:
                     break
         records[name] = before
-    write_state(journal, {"status":"prepared", "live":str(live.resolve()), "before":records, "after":manifest})
+    write_state(journal, {"status":"prepared", "live":str(live.resolve()), "before":records, "after":manifest, "previous":previous})
     return plan, manifest
 
 def recover(live, journal):
@@ -135,6 +139,9 @@ def apply_transaction(stage, live, previous, approved_deletions, verify, approve
     with locked_control(live) as journal:
         if journal.exists() or journal.is_symlink():
             raise ValueError("Existing journal requires recovery or reviewed archival")
+        stored = read_manifest(journal.parent, live)
+        if stored is not None and stored != previous:
+            raise ValueError("Previous manifest differs from promoted manifest")
         plan, manifest = prepare(stage, live, previous, journal, approved_deletions, approved_adoptions)
         try:
             if apply.planner.validator.validate(stage) != manifest:
@@ -170,3 +177,78 @@ def recover_transaction(live):
     live = pathlib.Path(live)
     with locked_control(live) as journal:
         recover(live.resolve(), journal)
+
+def validate_manifest(live, manifest):
+    if not isinstance(manifest, dict):
+        raise ValueError("Invalid stored manifest")
+    for name, digest in manifest.items():
+        apply.planner.safe_path(live, name)
+        if not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest):
+            raise ValueError("Invalid stored manifest digest")
+    return manifest
+
+def read_manifest(control, live):
+    path = control / "manifest.json"
+    if path.is_symlink():
+        raise ValueError("Unsafe stored manifest")
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text())
+    if data["live"] != str(live.resolve()):
+        raise ValueError("Stored manifest destination mismatch")
+    return validate_manifest(live, data["files"])
+
+def finalize_transaction(live, archive_id, *, approve_incomplete=False):
+    """Explicit offline operator action: verify, promote committed manifest, archive.
+
+    Retry with the same ID if interrupted. Never discard a prepared/recovering
+    transaction, and never overwrite an archive.
+    """
+    if not isinstance(archive_id, str) or not re.fullmatch("[a-zA-Z0-9_-]{1,64}", archive_id):
+        raise ValueError("Invalid archive ID")
+    live = pathlib.Path(live)
+    with locked_control(live) as journal:
+        live = live.resolve()
+        control = journal.parent
+        archive = control / ("archive-" + archive_id)
+        if archive.exists() or archive.is_symlink():
+            raise ValueError("Archive already exists; inspect prior result")
+        if journal.is_symlink() or not journal.is_dir():
+            raise ValueError("No safe active journal")
+        marker = journal / "journal.json"
+        if marker.is_symlink():
+            raise ValueError("Unsafe journal marker")
+        if not marker.exists():
+            # prepare writes the canonical marker before any live mutation.
+            # Unknown/corrupt markers must never be treated as incomplete prepare.
+            if not approve_incomplete:
+                raise ValueError("Incomplete prepare requires explicit approval")
+            status = "incomplete-prepare"
+        else:
+            state = json.loads(marker.read_text())
+            status = state["status"]
+            if state["live"] != str(live) or status not in ("committed", "recovered"):
+                raise ValueError("Journal cannot be archived")
+            before = state["before"]
+            after = validate_manifest(live, state["after"])
+            previous = state.get("previous")
+            if previous is not None:
+                previous = validate_manifest(live, previous)
+            if status == "committed":
+                expected = dict(after)
+                expected.update({name: None for name in before if name not in after})
+            else:
+                expected = before
+            for name, digest in expected.items():
+                if apply.planner.digest(apply.planner.safe_path(live, name)) != digest:
+                    raise ValueError("Archive verification mismatch: " + name)
+            stored = read_manifest(control, live)
+            if status == "committed":
+                if stored is not None and stored != previous and stored != after:
+                    raise ValueError("Manifest promotion conflict")
+                write_json(control, "manifest.json", {"live":str(live), "files":after})
+            elif stored is not None and previous != stored:
+                raise ValueError("Recovered manifest conflict")
+        os.rename(str(journal), str(archive))
+        sync_dir(control)
+        return status

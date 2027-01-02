@@ -1,6 +1,6 @@
 # Wallnfloor working rules
 
-Current CI evidence (2027-01-02): WF-DEPLOY-11 c844fa8 five push workflows completed successfully; WF-DEPLOY-12 targeted local tests 12/12 passed; fresh CI pending.
+Current CI evidence (2027-01-02): WF-DEPLOY-12 61b4b6b five push workflows completed successfully; WF-DEPLOY-13 targeted local tests 21/21 passed; fresh CI pending.
 
 ## Short status request protocol — WF-20261231-STATUS-01
 Trigger: any request for Wallnfloor latest branch progress, remaining errors, project status, or equivalent Roman Urdu wording, including "Wallnfloor latest branch progress aur remaining errors batao." No long prompt required. This applies to status-only requests as well as implementation requests.
@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-12
+Batch: WF-DEPLOY-13
 
-Active task: Durable offline apply lifecycle
+Active task: CI release artifact and reviewed CD staging safeguards
 
-Next action: Verify CI; implement reviewed journal archival, incomplete-prepare handling and persisted manifest promotion
+Next action: Verify CI; confirm production environment approval, server installation and staging preflight; keep live activation blocked; resume website QA independently
 
 State: READY
 
@@ -372,3 +372,5 @@ WF-DEPLOY-10: offline incremental apply and exception rollback prototype with th
 WF-DEPLOY-11: persistent recovery journal prototype and three regression tests added; previous five workflows passed. Apply integration and crash testing pending. No live changes.
 
 WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.
+
+WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.

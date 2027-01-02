@@ -1,6 +1,6 @@
 # Resume here
 
-Current CI evidence (2027-01-02): WF-DEPLOY-11 c844fa8 five push workflows completed successfully; WF-DEPLOY-12 targeted local tests 12/12 passed; fresh CI pending.
+Current CI evidence (2027-01-02): WF-DEPLOY-12 61b4b6b five push workflows completed successfully; WF-DEPLOY-13 targeted local tests 21/21 passed; fresh CI pending.
 
 Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
 
@@ -68,11 +68,11 @@ Next: validate homepage metadata and performance; retrieve audit inventory.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-12
+Batch: WF-DEPLOY-13
 
-Active task: Durable offline apply lifecycle
+Active task: CI release artifact and reviewed CD staging safeguards
 
-Next action: Verify CI; implement reviewed journal archival, incomplete-prepare handling and persisted manifest promotion
+Next action: Verify CI; confirm production environment approval, server installation and staging preflight; keep live activation blocked; resume website QA independently
 
 State: READY
 
@@ -404,3 +404,5 @@ WF-DEPLOY-10: offline incremental apply and exception rollback prototype with th
 WF-DEPLOY-11: persistent recovery journal prototype and three regression tests added; previous five workflows passed. Apply integration and crash testing pending. No live changes.
 
 WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.
+
+WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.

@@ -88,3 +88,46 @@ class JournalTests(unittest.TestCase):
         mod.recover_transaction(self.live)
         self.assertEqual((self.live/"index.html").read_text(), "old")
         self.assertFalse((self.live/"robots.txt").exists())
+
+    def test_finalize_commit_then_next_release(self):
+        manifest = mod.apply_transaction(self.stage, self.live, self.previous, [], lambda: True)
+        self.assertEqual(mod.finalize_transaction(self.live, "first"), "committed")
+        control = mod.control_path(self.live)
+        self.assertTrue((control/"archive-first/journal.json").is_file())
+        self.assertEqual(mod.read_manifest(control, self.live), manifest)
+        (self.stage/"index.html").write_text("next")
+        with self.assertRaisesRegex(ValueError, "promoted manifest"):
+            mod.apply_transaction(self.stage, self.live, self.previous, [], lambda: True)
+        self.assertEqual((self.live/"index.html").read_text(), "new")
+        mod.apply_transaction(self.stage, self.live, manifest, [], lambda: True)
+
+    def test_finalize_refuses_drift(self):
+        mod.apply_transaction(self.stage, self.live, self.previous, [], lambda: True)
+        (self.live/"index.html").write_text("drift")
+        with self.assertRaisesRegex(ValueError, "verification mismatch"):
+            mod.finalize_transaction(self.live, "drift")
+        self.assertFalse((mod.control_path(self.live)/"manifest.json").exists())
+
+    def test_finalize_refuses_prepared(self):
+        with mod.locked_control(self.live) as journal:
+            mod.prepare(self.stage, self.live, self.previous, journal, [])
+        with self.assertRaisesRegex(ValueError, "cannot be archived"):
+            mod.finalize_transaction(self.live, "prepared", approve_incomplete=True)
+        mod.recover_transaction(self.live)
+        self.assertEqual(mod.finalize_transaction(self.live, "recovered"), "recovered")
+        self.assertFalse((mod.control_path(self.live)/"manifest.json").exists())
+
+    def test_incomplete_prepare_requires_approval(self):
+        with mod.locked_control(self.live) as journal:
+            journal.mkdir(mode=0o700)
+        with self.assertRaisesRegex(ValueError, "explicit approval"):
+            mod.finalize_transaction(self.live, "partial")
+        self.assertEqual(mod.finalize_transaction(self.live, "partial", approve_incomplete=True), "incomplete-prepare")
+
+    def test_retry_manifest_promotion(self):
+        manifest = mod.apply_transaction(self.stage, self.live, self.previous, [], lambda: True)
+        control = mod.control_path(self.live)
+        mod.write_json(control, "manifest.json", {"live":str(self.live), "files":manifest})
+        self.assertEqual(mod.finalize_transaction(self.live, "retry"), "committed")
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            mod.finalize_transaction(self.live, "retry")

@@ -30,3 +30,4 @@ jobs:
       - run: python3 -m unittest discover -s tests -p test_apply_release.py
 
       - run: python3 -m unittest discover -s tests -p test_recovery_journal.py
+      - run: python3 -m unittest discover -s tests -p test_verify_candidate.py
