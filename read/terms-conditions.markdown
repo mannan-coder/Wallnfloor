@@ -2,7 +2,7 @@
 
 [View the full page](https://www.wallnfloor.com/terms-conditions.html)
 
-Review the terms for Wall & Floor enquiries, quotations, orders, installation and use of the website.
+Review Wall & Floor’s terms for website use, interior quotations, orders, payments, site preparation, installation, warranties and returns before ordering.
 
 Last updated: December 2026
 

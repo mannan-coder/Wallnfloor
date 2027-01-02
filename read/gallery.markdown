@@ -2,7 +2,7 @@
 
 [View the full page](https://www.wallnfloor.com/gallery.html)
 
-Explore illustrative interior schemes and measured examples. These references show how to plan a room and do not represent completed client installations.
+Explore illustrative design ideas for walls, floors, ceilings and window treatments in Islamabad and Rawalpindi. Not completed client installations.
 
 ## A media wall with accessible services
 

@@ -2,7 +2,7 @@
 
 [View the full page](https://www.wallnfloor.com/cookie-policy.html)
 
-Learn how Wall and Floor uses Google Analytics, what your browser can store and how to limit measurement.
+Learn how Wall & Floor uses cookies, browser storage and Google Analytics, what advertising choices are available, and how to manage device settings.
 
 ## What your browser stores
 

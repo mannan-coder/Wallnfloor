@@ -2,7 +2,7 @@
 
 [View the full page](https://www.wallnfloor.com/blog-remote-living-curtains.html)
 
-Plan a remote-operated track around the window, fabric and furniture, and understand what should be included in a motorized curtain quotation.
+Plan remote control curtains for your living room. Compare motor options, track placement, fabric requirements and clearance before requesting a quote.
 
 - — Choose the fabric and motorized track together, taking the actual curtain weight into account.
 

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-INDEX-04-05A",
-  "base_commit": "18c14a90817ef7fd3bc5e244ac12c8589a6c5421",
-  "active_task": "Complete repository metadata and heavy-media remediation while awaiting GSC revalidation",
-  "next_action": "Review the remaining title/description lengths and prioritize referenced heavy media; obtain fresh GSC URL Inspection results for six historical URLs and confirm live redirect HTTP status.",
-  "evidence": "Verified all five push workflows passed on 18c14a9: final production release QA 53293759451, resume integrity 53293759506, inventory 53293759479, content distribution feeds 53293759460, AdSense content audit 53293759453. Browser navigation from live /curtains.html reached /motorized-curtains.html with destination content rendered; raw HTTP 301/200 codes not captured. Prior Jan 1 assistant report supplied six historical URLs (not a fresh GSC export): blog-customized-3d-wallpapers-living-room-bedroom.html, blog-best-interior-designer-islamabad-rawalpindi.html, compare-interior-quotes.html, faq.html, gallery.html, guide-standards.html. All six have exact self-canonical, index/follow, one H1 and sitemap inclusion; robots permits Googlebot. Six contextual crawlable links added across four relevant HTML pages, mirrored in four read/*.markdown files. Ten source pages passed local HTML parser checks; existing anchors, scripts and schema preserved; six corresponding Markdown links checked. Sitemap remains 178 URLs, no URLs added/deleted. No deployment; actual Google indexing and exact HTTP statuses still pending. Fresh CI pending.",
+  "batch_id": "WF-SEO-02N",
+  "base_commit": "4dbbe1e32ffe5cfd429274b78b2f2ce0a37f3e93",
+  "active_task": "Prioritize and optimize source-used heavy image assets (I03/I04)",
+  "next_action": "Review source-used assets over 300 KiB, verify binary dimensions and compression quality, optimize a small high-impact batch without changing URLs, then verify mobile performance; GSC revalidation remains pending.",
+  "evidence": "Source metadata audit of all 178 sitemap HTML pages at 4dbbe1e32ffe5cfd429274b78b2f2ce0a37f3e93: no fetch/blob mismatches. Project advisory ranges title 45–60, description 130–155 characters. Before: 4 title flags, 8 description flags; after: 177/178 title lengths in range, 178/178 description lengths in range; one intentionally retained approved homepage title (63 chars), no duplicate titles/descriptions. Nine public HTML pages changed: three titles and eight descriptions (33 title/description and social tag occurrences, 14 page/article schema fields), eight Markdown summaries aligned; Article headlines, body content, canonicals, URLs, sitemap, approved homepage unchanged. Python HTML parsing and JSON-LD checks passed 9/9; mirror matches checked and all 178 metadata values rechecked for length/uniqueness. This is character-range review, not Google pixel width, CTR, or index verification. Prior commit CI 5/6 success at checkpoint: Resume integrity 53294852896 success; Content distribution feeds 53294852965 success; AdSense content audit 53294853042 success; Final production release QA 53294852934 in_progress; Product and media inventory 53294853028 success; Wall panel product acceptance 53294852961 success. Fresh CI pending; no hosting deployment.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -199,7 +199,7 @@
     "R01": "QA pending",
     "C01": "QA pending",
     "E01": "QA pending",
-    "S01/S02": "reported implemented; validation pending",
+    "S01/S02": "178/178 source title and description review complete: 177/178 titles within advisory 45–60 (approved 63-char homepage exception), 178/178 descriptions within 130–155, zero duplicates; live pixel width/CTR pending.",
     "S03/S04": "178/178 static pages reviewed; 91 corrected; heading length and specific visual styling review pending",
     "I02": "paused; 312 reported fixes",
     "I01/I03/I04/I05": "pending",
@@ -208,9 +208,9 @@
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "Passed on 18c14a9 run 53293759453; fresh batch pending.",
-    "CI-WALL-PANEL": "Passed on 3b83cf9; run 53143001002",
-    "WF-SEO-02K": "Inventory passed on 18c14a9 run 53293759479; heavy media remediation remains pending.",
+    "CI-SEO-01": "success on 4dbbe1e run 53294853042; fresh batch pending.",
+    "CI-WALL-PANEL": "success on 4dbbe1e run 53294852961; fresh batch pending.",
+    "WF-SEO-02K": "success on 4dbbe1e run 53294853028; fresh batch pending. Heavy media remediation remains pending.",
     "I03/I04": "Assets/ includes 456 images, 49 over 300KiB; prioritize actual page usage; compression pending",
     "WF-SEO-02L": "Inventory CI passed",
     "WF-SEO-02M": "Expanded inventory workflow passed on 6547e65; run 53161259095. Browser network verification pending.",
@@ -221,9 +221,10 @@
     "WF-INDEX-03": "Live browser navigation reaches intended motorized-curtains.html content; source 301 configured; raw HTTP status still unverified.",
     "WF-INDEX-04": "Two historical candidate blog URLs recovered from prior assistant report; self-canonical, indexable source and sitemap verified; two contextual links added; fresh GSC verification pending.",
     "WF-INDEX-05": "Four historical candidate URLs recovered from prior assistant report; self-canonical, indexable source and sitemap verified; four contextual links added; fresh GSC verification pending.",
-    "CI-FINAL-BLOG": "Final production release QA passed on 18c14a9 run 53293759451; fresh batch pending.",
-    "CI-RESUME": "Passed on 18c14a9 run 53293759506; fresh batch pending.",
-    "CI-FEEDS": "Passed on 18c14a9 run 53293759460; fresh batch pending."
+    "CI-FINAL-BLOG": "in_progress on 4dbbe1e run 53294852934; fresh batch pending.",
+    "CI-RESUME": "success on 4dbbe1e run 53294852896; fresh batch pending.",
+    "CI-FEEDS": "success on 4dbbe1e run 53294852965; fresh batch pending.",
+    "WF-SEO-02N": "Nine HTML pages improved; 3 titles, 8 descriptions, 33 metadata/social tags, 14 schema fields and eight Markdown summaries synchronized; local validation passed."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -296,7 +297,7 @@
     "_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/responsive.css": "100644:508e2fe616361fe8807dc757222665431d24d681",
     "_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/spacing.css": "100644:e4f3025282c8c00bc405c8781ca2b33433344aed",
     "_ds/wall-floor-design-system-f3f6a496-d4b9-4248-9532-ce0106af83b1/tokens/typography.css": "100644:def9cac5fdf4981d9166b774db22703bd82166d6",
-    "about-us.html": "100644:57bb416b18897c16252ad755e3d9a02cc0e56798",
+    "about-us.html": "100644:5e155c27ef5d77fb57985249b83a925e6b6365f5",
     "acrylic-mirror-tiles.html": "100644:0c1cd7a7ed0ccf4b844e6b576995574601e43307",
     "ads.txt": "100644:a804f301ccbe1ea8a4fa1543fadc541e3e108f8e",
     "apartment-interior.html": "100644:5139984269d03aa0d402407fcd31b6ee06f91e5d",
@@ -888,7 +889,7 @@
     "blog-office-outdoor-wooden.html": "100644:5d9c1b1c15c638c9ccbf9256906ed97b97d5a17a",
     "blog-pu-moulding-classic-wall-frames-wainscoting.html": "100644:fd6160d57fa6050763f43d85b1a81918fafc2887",
     "blog-pvc-wpc-ps-fluted-wall-panel-cost-guide.html": "100644:2f7b266fe4f30194a999ebabd0dd468480e9f6a9",
-    "blog-remote-living-curtains.html": "100644:6ae724d2e3ed4750a21abc6ae1ca8c6f6f020a49",
+    "blog-remote-living-curtains.html": "100644:f0bd0933bdaefa5832db1bd76b74b36d6c026d50",
     "blog-smart-motorized-curtains-home-automation.html": "100644:31ba9abeb753dd9c6237c8a82b24ab3f55d70900",
     "blog-spc-herringbone-carpet.html": "100644:4324c612d6a9e09edb94885875da5b1713f34c18",
     "blog-spc-vs-laminate-vs-vinyl-flooring.html": "100644:a855468c8847a0fa19d5dccc923b4d96cbc4306d",
@@ -914,18 +915,18 @@
     "classic-wall-frames.html": "100644:3dde7a8a47dd00fad87ac67c7dc01f5492627358",
     "commercial-interior.html": "100644:c1586018fcfa2fa2476dcbb92d9acde5b649ae1e",
     "compare-interior-quotes.html": "100644:e5eb8a6e9c7179d95bd80b5a3facfd046dc411bb",
-    "complete-home-interior.html": "100644:0008befaffdda0f2a9d3ac8b4db51099f955aa9b",
+    "complete-home-interior.html": "100644:ab59f3b7c74bfd4607e020df919efd11abf28e76",
     "composite-cladding.html": "100644:47f97b598b6014aca1dcbd1cfc05e74fede1ccea",
     "contact-us.html": "100644:ca16bfe69da26d3a19ac4c148dab22304e44d017",
     "contemporary-furniture.html": "100644:f5e16ad2a04bab45cae7d665e5efbbc762f85414",
-    "cookie-policy.html": "100644:876fa5988b3de044b210cc002f017f0c9fe6d631",
+    "cookie-policy.html": "100644:2902d51a4f1737f3f6f2f66f1ba7ca6dd83c2f3c",
     "corner-moulding.html": "100644:83b5421b8e7d5ddaee924c5b83decc29a0ca93f6",
     "cove-lighting.html": "100644:f43412fa9947fca9b77d9751d40c514e9711c5a9",
     "curtains-calculator.html": "100644:4c64cd6d42104db7ec8d57d76d1705b8be2476d5",
     "customized-pictures.html": "100644:2a5a92df02e0ee2669d058e04648622b8d2b77c2",
     "decorative-trims.html": "100644:d043f0ed48641beb12d0b489b6a9f32fca31eccc",
     "disclaimer.html": "100644:233bb97a63db6063018332034cf2a6b29ba56592",
-    "editorial-policy.html": "100644:465d88c3e662d0dc027ecb592407c6b6bf7451b4",
+    "editorial-policy.html": "100644:99356ad1f0de581458c37f647f06917ae9b72217",
     "fabric-wallpaper.html": "100644:14bf42e1b23a0b038c749c768dd904d8cb0327dd",
     "false-ceiling.html": "100644:84194d081309bf65121a31884a7018b26c3b8727",
     "faq.html": "100644:045e8930ae1151961183b253fea63e98c482b890",
@@ -938,7 +939,7 @@
     "floral-wallpapers.html": "100644:f9b59cf9fb4220f701f568aa5ec9a91b4b8dc79b",
     "fluted-wall-panels.html": "100644:18fbc42bfa873a1beba06b608d5da438e7e4daa4",
     "full-renovation.html": "100644:77093d29b4d6d533cab6cf01407f5033ff3a7b20",
-    "gallery.html": "100644:ebc07743a9aadf6055b626086a445b02eefdecf8",
+    "gallery.html": "100644:ef06e8e41215bab8185645280f7ef08047bce3ae",
     "geometric-wallpapers.html": "100644:64def036edac69fb9a1c4c6b6dbab078d7f08cbe",
     "gold-accent-trims.html": "100644:372f055c401b259a9c4d316406a767ade8f95fd4",
     "google0dedb0d477b3384b.html": "100644:a7e831f300f5dc3f057941b5b1dbfc4d4f5aa0cb",
@@ -978,7 +979,7 @@
     "modern-wall-frames.html": "100644:ee27bef60a3eb7da2615c934b479097619f7a788",
     "motorized-blinds.html": "100644:9eb73625874718a4fc4709040ef7336b8cf536ca",
     "motorized-curtains.html": "100644:e4605ce192b9dccb4c67554501e40103e94b1b24",
-    "moulding-calculator.html": "100644:cf7a5e67a10362e1003c36be7dfa68d2389e4943",
+    "moulding-calculator.html": "100644:9e695ad79e9819561994ac6c39c2999920b8b24c",
     "moulding.html": "100644:db97bb21589ee21f3f88a676929f9c3ea2f9a5bd",
     "non-woven.html": "100644:c292294ca92539682cd9b7e7e6832dedd5315aba",
     "office-blinds.html": "100644:38e5d4c137d86c32736eadbddb34b7c67252e1f8",
@@ -1005,7 +1006,7 @@
     "preview/motion-gallery.html": "100644:0fd615961ccfe908b58aeb937e0d5abb98f55d04",
     "preview/motion-gallery.js": "100644:1f529d69298a8a1d6b1cb3194ce282c3d39d7327",
     "printed-blinds.html": "100644:52ec1abe80d847d4c6aaff7ac21d0bbebf5faedc",
-    "privacy-policy.html": "100644:14b31539af2b923dd67810812a36ab39c12c9602",
+    "privacy-policy.html": "100644:969ac39589d1ec373177ebadca939314df3152ea",
     "ps-solid-panel.html": "100644:8f46e331fb3fbda117ac9f8b53da9a1a1e84f3c7",
     "pu-panel.html": "100644:5519833e02965c2ca32d72e9ef301b340e6a7db0",
     "pvc-ceiling-panels.html": "100644:15f443c8621d6c657fb44c5740a8a4d4062798dd",
@@ -1014,7 +1015,7 @@
     "pvc-panel.html": "100644:f76bbe0f57eeb1902f3cbc06474aafdf5656b319",
     "read/3d-ceiling-designs.markdown": "100644:72b16c970fa94eed7d46432aecd309d5cb2a1681",
     "read/3d-wall-panel.markdown": "100644:20fc29cf91813978f3ecbe89ebf8b0ae97cc60b6",
-    "read/about-us.markdown": "100644:95a67ffc275609d7e3b562ec094d66e4e188aecd",
+    "read/about-us.markdown": "100644:9df6738d427d24a2b97b6e92c994307f0db7aa96",
     "read/acrylic-mirror-tiles.markdown": "100644:92e4158956623786a39467405611d311c0299f6e",
     "read/apartment-interior.markdown": "100644:2c4de09da590b9ceea94f1af4d5740bf9c6bc682",
     "read/app-controlled-curtains.markdown": "100644:3f7d45cf9aaadbb335ee8682a70465872db0af7b",
@@ -1050,7 +1051,7 @@
     "read/blog-office-outdoor-wooden.markdown": "100644:d4dce59442b456577dd5c881d6c51b4cf22f898b",
     "read/blog-pu-moulding-classic-wall-frames-wainscoting.markdown": "100644:d9fd5bb9e498c1bb7005c6295808b33f4ed95dfc",
     "read/blog-pvc-wpc-ps-fluted-wall-panel-cost-guide.markdown": "100644:ed19bf91766748d5e7f94ec9abda4c58ece3bdf1",
-    "read/blog-remote-living-curtains.markdown": "100644:75bfe0b17e7eb5376e9db18da9284e376c7d2510",
+    "read/blog-remote-living-curtains.markdown": "100644:297d97681ccc959c90d86d8292f70e5d08c20b16",
     "read/blog-smart-motorized-curtains-home-automation.markdown": "100644:ff91a695c48206d9e30a7e68e389bd920b60c24e",
     "read/blog-spc-herringbone-carpet.markdown": "100644:c6dbabca95024553b5a0eda2ec1a111d276246d2",
     "read/blog-spc-vs-laminate-vs-vinyl-flooring.markdown": "100644:b4cb5620ce0d84ee9ea32009eea248b6473abe43",
@@ -1075,11 +1076,11 @@
     "read/classic-wall-frames.markdown": "100644:6dc725acc8b506e04e0c40e4e96e989d21327b9b",
     "read/commercial-interior.markdown": "100644:e5abc4f4db0f085b1ef0e25fe16b1e55e0ee3c6f",
     "read/compare-interior-quotes.markdown": "100644:f32ac72cb8e9b37607e65fe604be7957897456ee",
-    "read/complete-home-interior.markdown": "100644:2e755605c43c79f5a3c59448c0ba2fa9cd84cba2",
+    "read/complete-home-interior.markdown": "100644:fb41e0eabe2154fb9b339ee646c854f12f455a09",
     "read/composite-cladding.markdown": "100644:e9948420e60598923394d147f0db6bc70abc0343",
     "read/contact-us.markdown": "100644:3d1d631f27b9d5725c2faec660f434385c411692",
     "read/contemporary-furniture.markdown": "100644:395e4322d3da43b4d3a99882d8c7d6526a2c2d93",
-    "read/cookie-policy.markdown": "100644:cac7786ad1ebbd4a6c6ca0a3e150e066f331a62f",
+    "read/cookie-policy.markdown": "100644:75b2bb08cb2f01d48cdc3e3d9f0bf4240db015e6",
     "read/corner-moulding.markdown": "100644:1b1bc75a6de308be05a24743debac71419fd4196",
     "read/cove-lighting.markdown": "100644:593932f1514feec2b658a9679ff70406b9746540",
     "read/curtains-calculator.markdown": "100644:cf416a116e69badd7b40e57b8fcea5c4a22a21e4",
@@ -1094,7 +1095,7 @@
     "read/floral-wallpapers.markdown": "100644:8b81056561d23244d000e12be7780491114ec21e",
     "read/fluted-wall-panels.markdown": "100644:04f6b25a6bcfe6fa305372e06c147f01f1d2f7fa",
     "read/full-renovation.markdown": "100644:cbeb8e2a9d5fa5166989e8007a46f67350523111",
-    "read/gallery.markdown": "100644:b0d5968d6dc48a6b47ce1430670b02c62c8879ad",
+    "read/gallery.markdown": "100644:bff5bacb887e675566c8cf44a39efc1025b3d2d2",
     "read/geometric-wallpapers.markdown": "100644:25a08181a0fa74a56162cc69fddb82d636dcb5cf",
     "read/gold-accent-trims.markdown": "100644:cc360c4553826a3abcf571d62fe609450d2e5537",
     "read/grass-cloth-jute.markdown": "100644:d1f236c2ea1f0cf546606c91e52227752f700191",
@@ -1129,7 +1130,7 @@
     "read/modern-wall-frames.markdown": "100644:9bb5dc69b77ee2903f1f17595d5d1cf16feae6bf",
     "read/motorized-blinds.markdown": "100644:2a74b8ec74a3a8a99b09f30a999c30998a4d175f",
     "read/motorized-curtains.markdown": "100644:24af02ac935cc9e70ec7867e607d7557277698a9",
-    "read/moulding-calculator.markdown": "100644:b71bf79dd31eae4f0d58c869b8b4fc43e663fc33",
+    "read/moulding-calculator.markdown": "100644:bf8ea3c4122c526b735c1e814602b961f4c15f31",
     "read/moulding.markdown": "100644:6a6ecd98f2e2f36b94b3ff1e442ef7cefc301ee9",
     "read/non-woven.markdown": "100644:a4697e4dcf1008942bf78c81003ce78a978c38b7",
     "read/office-blinds.markdown": "100644:56adef19d76ac2e52148e782f9242b426a280219",
@@ -1142,7 +1143,7 @@
     "read/pleated.markdown": "100644:43317ccbc43ed2f17716ab6b255d1baf18433872",
     "read/premium-metallic.markdown": "100644:461937493c8cbac7b4ad9d0afd62de31025cbcc3",
     "read/printed-blinds.markdown": "100644:17717f7a957c30bd19988fb0c8aaafb2449b24f4",
-    "read/privacy-policy.markdown": "100644:1756e26a15afb40b0c0f196cd348e0307016f272",
+    "read/privacy-policy.markdown": "100644:315cd8a9bd3eaad699a5ed70033aaf7e42c1306d",
     "read/ps-solid-panel.markdown": "100644:6e58c2945ceaf0f00cad4054466d14d77de13872",
     "read/pu-panel.markdown": "100644:16af1bb82eef2c56c0a80f2c43aecfc26d872b99",
     "read/pvc-ceiling-panels.markdown": "100644:bf1434808686430c413051cf8f3471733b77acee",
@@ -1162,7 +1163,7 @@
     "read/spc-flooring.markdown": "100644:c26117ee825738a74349d3d033c68ab336ae6c0c",
     "read/ss-metallic-gold-strips.markdown": "100644:1cc72314da3bf4dbf9add15c7305acd1b2e3c9f6",
     "read/suede-paper.markdown": "100644:15fc57b025a0cd1e981fd2006de28add764f2207",
-    "read/terms-conditions.markdown": "100644:91bb280def7f7652599fd600ec6db8c5f26781f8",
+    "read/terms-conditions.markdown": "100644:73d97c3b37ea13ea54645e74723c64ee2fcab6d4",
     "read/turnkey-interior-works.markdown": "100644:3cc14a1d88d2ae1c357ffb4f228660aaca0c47e1",
     "read/turnkey-products.markdown": "100644:ed2420853c2ddb7f061ccfe280266865218fb456",
     "read/tv-lounge-interior.markdown": "100644:bcdf3c61a0ec817405048d2051c9750561b0177e",
@@ -1443,7 +1444,7 @@
     "ss-metallic-gold-strips.html": "100644:19a24480e275b0775fb058ce608c873920c4b63f",
     "suede-paper.html": "100644:19d07967d414f92b8ead6ed1b64037757ddb7c9f",
     "support.js": "100644:da1cdea49ea60e9bf5cb187657c6231ad7c34927",
-    "terms-conditions.html": "100644:8deb3ab981d5b2a5c543d5a9d15d01b04fb73633",
+    "terms-conditions.html": "100644:87f13b6d7b862e08ae7b5a5e152b8494ecad076b",
     "tests/agent-tools.cjs": "100644:c5e4ff378890480b08254ebe41da623f5cfd332b",
     "tests/calculator-regression.cjs": "100644:5663e3b15ea4513e7600601b8b5a426393211a3f",
     "tests/calculator.test.cjs": "100644:ca7791b50ad94197d52b8a679fa1b0e536869adc",
@@ -1571,60 +1572,105 @@
     "tests/test_wf_canonical_audit.py": "100644:7c230c2943f20d063cf783c9d4ac351b90246692"
   },
   "tracker_blobs": {
-    "AGENTS.md": "3164a4eda9fbd42761e5a3cefc161af4e36b7e95",
-    "docs/PROJECT-STATUS.md": "3bbeb1ac50e8d529baa3482f993179faa54655a3",
-    "docs/RESUME-LEDGER.md": "1c4afd5b1b1ec39e027e3a82153e19f9342edf1e",
-    "docs/SEO-ADSENSE-TRACKER.md": "5ae26739874773de85bc5b001e99662cd65a9734",
-    "docs/PROGRESS.md": "b7d3422c03e7eac10ab081d9d91ce3733f4d7711",
-    "docs/HANDOVER.md": "d15d2ec9b8c99b64ef39a62e3c2799decfc736b5",
-    "docs/CHANGELOG.md": "9c3fa3a6d5eef8d49829b56323a45ee134451000"
+    "AGENTS.md": "c2259f56072a12e038d7c0ad79f3349d566875ae",
+    "docs/PROJECT-STATUS.md": "da98a0dc2410869316a0f9f734538f7e7cc19e4e",
+    "docs/RESUME-LEDGER.md": "32b0f8c989dcedba60363744087732ef21764669",
+    "docs/SEO-ADSENSE-TRACKER.md": "ae57d8218194d96b8549ad8bcae57a051303348c",
+    "docs/PROGRESS.md": "ae5aa676fe948806e3fc699c805ed8d512fefdd1",
+    "docs/HANDOVER.md": "3c14394460b7deb791814be49258270f5eb8b301",
+    "docs/CHANGELOG.md": "3088363ba0200e6fd7ded52e3f0c1b1d8b7fd868"
   },
   "last_changes": {
     "added": [],
     "deleted": [],
     "modified": [
       "about-us.html",
-      "interior-consultation.html",
-      "interior-ideas.html",
+      "blog-remote-living-curtains.html",
+      "complete-home-interior.html",
+      "cookie-policy.html",
+      "editorial-policy.html",
+      "gallery.html",
+      "moulding-calculator.html",
+      "privacy-policy.html",
       "read/about-us.markdown",
-      "read/interior-consultation.markdown",
-      "read/interior-ideas.markdown",
-      "read/wallpapers.markdown",
-      "wallpapers.html"
+      "read/blog-remote-living-curtains.markdown",
+      "read/complete-home-interior.markdown",
+      "read/cookie-policy.markdown",
+      "read/gallery.markdown",
+      "read/moulding-calculator.markdown",
+      "read/privacy-policy.markdown",
+      "read/terms-conditions.markdown",
+      "terms-conditions.html"
     ]
   },
   "path_reviews": {
     "about-us.html": {
-      "review": "WF-INDEX-04-05A: add relevant contextual links, preserve authored content/anchors/schema; matching HTML and Markdown verification passed.",
-      "evidence": "57bb416b18897c16252ad755e3d9a02cc0e56798"
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "5e155c27ef5d77fb57985249b83a925e6b6365f5"
     },
-    "interior-consultation.html": {
-      "review": "WF-INDEX-04-05A: add relevant contextual links, preserve authored content/anchors/schema; matching HTML and Markdown verification passed.",
-      "evidence": "4ebba97fc6cc17ded5ab3a1e0f59d80ebcfbb08b"
+    "blog-remote-living-curtains.html": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "f0bd0933bdaefa5832db1bd76b74b36d6c026d50"
     },
-    "interior-ideas.html": {
-      "review": "WF-INDEX-04-05A: add relevant contextual links, preserve authored content/anchors/schema; matching HTML and Markdown verification passed.",
-      "evidence": "2eb624941cadc555ce1d82499cb6da2adda9b2a3"
+    "complete-home-interior.html": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "ab59f3b7c74bfd4607e020df919efd11abf28e76"
+    },
+    "cookie-policy.html": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "2902d51a4f1737f3f6f2f66f1ba7ca6dd83c2f3c"
+    },
+    "editorial-policy.html": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "99356ad1f0de581458c37f647f06917ae9b72217"
+    },
+    "gallery.html": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "ef06e8e41215bab8185645280f7ef08047bce3ae"
+    },
+    "moulding-calculator.html": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "9e695ad79e9819561994ac6c39c2999920b8b24c"
+    },
+    "privacy-policy.html": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "969ac39589d1ec373177ebadca939314df3152ea"
     },
     "read/about-us.markdown": {
-      "review": "WF-INDEX-04-05A: add relevant contextual links, preserve authored content/anchors/schema; matching HTML and Markdown verification passed.",
-      "evidence": "95a67ffc275609d7e3b562ec094d66e4e188aecd"
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "9df6738d427d24a2b97b6e92c994307f0db7aa96"
     },
-    "read/interior-consultation.markdown": {
-      "review": "WF-INDEX-04-05A: add relevant contextual links, preserve authored content/anchors/schema; matching HTML and Markdown verification passed.",
-      "evidence": "a28793492ef67223288d22df935d457f9421acc5"
+    "read/blog-remote-living-curtains.markdown": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "297d97681ccc959c90d86d8292f70e5d08c20b16"
     },
-    "read/interior-ideas.markdown": {
-      "review": "WF-INDEX-04-05A: add relevant contextual links, preserve authored content/anchors/schema; matching HTML and Markdown verification passed.",
-      "evidence": "40d44587d6620007cd02a920de7ec7ef74cf3cb2"
+    "read/complete-home-interior.markdown": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "fb41e0eabe2154fb9b339ee646c854f12f455a09"
     },
-    "read/wallpapers.markdown": {
-      "review": "WF-INDEX-04-05A: add relevant contextual links, preserve authored content/anchors/schema; matching HTML and Markdown verification passed.",
-      "evidence": "e462f4cf5e582bf80261562ca30dd75320d1168d"
+    "read/cookie-policy.markdown": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "75b2bb08cb2f01d48cdc3e3d9f0bf4240db015e6"
     },
-    "wallpapers.html": {
-      "review": "WF-INDEX-04-05A: add relevant contextual links, preserve authored content/anchors/schema; matching HTML and Markdown verification passed.",
-      "evidence": "41b06175b853879643b9234a6f916b47589df3ba"
+    "read/gallery.markdown": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "bff5bacb887e675566c8cf44a39efc1025b3d2d2"
+    },
+    "read/moulding-calculator.markdown": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "bf8ea3c4122c526b735c1e814602b961f4c15f31"
+    },
+    "read/privacy-policy.markdown": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "315cd8a9bd3eaad699a5ed70033aaf7e42c1306d"
+    },
+    "read/terms-conditions.markdown": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "73d97c3b37ea13ea54645e74723c64ee2fcab6d4"
+    },
+    "terms-conditions.html": {
+      "review": "WF-SEO-02N: metadata/Markdown consistency, length, unique values, unchanged page body and canonical; local validation passed.",
+      "evidence": "87f13b6d7b862e08ae7b5a5e152b8494ecad076b"
     }
   }
 }

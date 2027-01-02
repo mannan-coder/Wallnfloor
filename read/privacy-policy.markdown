@@ -2,7 +2,7 @@
 
 [View the full page](https://www.wallnfloor.com/privacy-policy.html)
 
-Read how Wall & Floor handles website information, customer enquiries, cookies and privacy.
+Learn how Wall & Floor handles website data, customer enquiries, cookies, analytics, data retention, privacy choices and requests about your information.
 
 Last updated: December 2026
 

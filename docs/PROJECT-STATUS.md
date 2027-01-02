@@ -1,13 +1,13 @@
 # Wallnfloor — single project status and remaining work
 
-Current CI evidence (2027-01-02): All five push workflows passed on 18c14a9. Fresh WF-INDEX-04-05A CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+Current CI evidence (2027-01-02): 5/6 workflows successful on 4dbbe1e at checkpoint. Fresh WF-SEO-02N CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-INDEX-04-05A
+Batch: WF-SEO-02N
 
-Active task: Complete repository metadata and heavy-media remediation while awaiting GSC revalidation
+Active task: Prioritize and optimize source-used heavy image assets (I03/I04)
 
-Next action: Review the remaining title/description lengths and prioritize referenced heavy media; obtain fresh GSC URL Inspection results for six historical URLs and confirm live redirect HTTP status.
+Next action: Review source-used assets over 300 KiB, verify binary dimensions and compression quality, optimize a small high-impact batch without changing URLs, then verify mobile performance; GSC revalidation remains pending.
 
 State: READY
 
@@ -53,7 +53,7 @@ Trigger: any request for Wallnfloor latest branch progress, remaining errors, pr
 | R01 | Room Ideas | 9 detail pages plus collection; 9/9 attribute audit closed | Before/after consistency, budgets, related products, responsive/filter/CTA QA. |
 | C01 | Calculators | 8/8 pages attribute audit closed; functionality historically implemented | Verify formulas, units, examples, Quick Estimate/Budget Planner, mobile; no separate Room Planner. |
 | E01 | Business/E-E-A-T | About, Zain Ashraf author page and editorial policy exist in sitemap | Verify factual business details, reviews, contact/footer consistency, author/date evidence. |
-| S01/S02 | Metadata and CTR | 178/178 planned implementation reported | Independent title/meta/canonical/duplicate validation; CTR after live deployment. |
+| S01/S02 | Metadata and CTR | 178/178 source length and uniqueness review complete; title 177/178 advisory range, approved homepage exception; descriptions 178/178 | Live pixel-width, CTR and indexed snippet validation pending. |
 | I02 | Image dimensions | 312/312 identified fixes reported; 95 named closed paths, one reviewed exception, 82 unreconciled; 147/178 provisional | General/service and other unreconciled paths, actual dimension accuracy. |
 | I01/I03/I04/I05 | ALT, compression, formats | Pending current defect inventory | Meaningful ALT, photo optimization, preserve decorative ALT and SVG. |
 | S03/S04/T02/T03/T04 | Headings, readability, links | Pending current defect inventory | Fix verified semantic/link/content defects. |
@@ -79,8 +79,8 @@ Original 31 Dec scores: overall 90, AdSense 92, SEO 79, technical 93, content 10
 | I03 | P1 | Images over 100 KB: 40 | [ ] Source inventory: 49 assets/ files over 300 KiB (not comparable to historical live 40); identify actual page usage before compression. | Pending |
 | I04 | P2 | Non-WebP/AVIF: 90 occurrences | [ ] Source inventory: 392 WebP, 53 PNG and 11 JPG files under assets/; review actual usage and preserve logos/originals. | Pending |
 | I05 | P2 | ALT over 100 chars: 3 | [ ] Review clarity, not arbitrary length | Pending |
-| S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | [ ] Planned implementation reported 178/178; validation only | Pending |
-| S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | [ ] Planned implementation reported 178/178; validation only | Pending |
+| S01 | P1 | Title length/pixels: 51 long, 5 short, 46 wide, 1 narrow; second audit 37 flagged | Source review 178/178; 3 corrected in WF-SEO-02N; 177 in advisory range, 1 intentional approved homepage exception (63 chars); zero duplicate titles | Live pixel-width/CTR pending |
+| S02 | P1 | Meta length/pixels: 97 long, 1 short, 90 wide, 1 narrow; second audit 77 long | Source review 178/178; 8 corrected in WF-SEO-02N; 178 in advisory range; zero duplicate descriptions | Live pixel-width/CTR pending |
 | S03 | P1 | H1 sequence 50; H2 sequence 88 | [ ] 178/178 static pages checked; 91 pages corrected across heading audit; specific rendered QA pending | Pending |
 | S04 | P2 | Duplicate H2 42; long H1 26; long H2 3 | [ ] 178/178 static pages checked; heading length review pending | Pending |
 | T01 | P1 | Incorrect content type 21 | [ ] JS/MJS MIME mapping added 1af2bef; confirm actual flagged URLs and live headers | Pending |
@@ -404,3 +404,7 @@ WF-HEADINGS-23: final six pages reviewed: idea-kids-bedroom.html, idea-executive
 2027-01-02 — WF-INDEX-04-05A: Verified all five push workflows passed on 18c14a9: final production release QA 53293759451, resume integrity 53293759506, inventory 53293759479, content distribution feeds 53293759460, AdSense content audit 53293759453. Browser navigation from live /curtains.html reached /motorized-curtains.html with destination content rendered; raw HTTP 301/200 codes not captured. Prior Jan 1 assistant report supplied six historical URLs (not a fresh GSC export): blog-customized-3d-wallpapers-living-room-bedroom.html, blog-best-interior-designer-islamabad-rawalpindi.html, compare-interior-quotes.html, faq.html, gallery.html, guide-standards.html. All six have exact self-canonical, index/follow, one H1 and sitemap inclusion; robots permits Googlebot. Six contextual crawlable links added across four relevant HTML pages, mirrored in four read/*.markdown files. Ten source pages passed local HTML parser checks; existing anchors, scripts and schema preserved; six corresponding Markdown links checked. Sitemap remains 178 URLs, no URLs added/deleted. No deployment; actual Google indexing and exact HTTP statuses still pending. Fresh CI pending.
 
 Contextual source links: wallpapers.html → blog-customized-3d-wallpapers-living-room-bedroom.html; interior-consultation.html → blog-best-interior-designer-islamabad-rawalpindi.html, faq.html; about-us.html → compare-interior-quotes.html; interior-ideas.html → gallery.html, guide-standards.html.
+
+2027-01-02 — WF-SEO-02N: Source metadata audit of all 178 sitemap HTML pages at 4dbbe1e32ffe5cfd429274b78b2f2ce0a37f3e93: no fetch/blob mismatches. Project advisory ranges title 45–60, description 130–155 characters. Before: 4 title flags, 8 description flags; after: 177/178 title lengths in range, 178/178 description lengths in range; one intentionally retained approved homepage title (63 chars), no duplicate titles/descriptions. Nine public HTML pages changed: three titles and eight descriptions (33 title/description and social tag occurrences, 14 page/article schema fields), eight Markdown summaries aligned; Article headlines, body content, canonicals, URLs, sitemap, approved homepage unchanged. Python HTML parsing and JSON-LD checks passed 9/9; mirror matches checked and all 178 metadata values rechecked for length/uniqueness. This is character-range review, not Google pixel width, CTR, or index verification. Prior commit CI 5/6 success at checkpoint: Resume integrity 53294852896 success; Content distribution feeds 53294852965 success; AdSense content audit 53294853042 success; Final production release QA 53294852934 in_progress; Product and media inventory 53294853028 success; Wall panel product acceptance 53294852961 success. Fresh CI pending; no hosting deployment.
+
+Per-page character counts: about-us.html title 56→56, description 158→153; blog-remote-living-curtains.html title 51→51, description 156→151; complete-home-interior.html title 55→55, description 158→145; cookie-policy.html title 46→46, description 117→149; editorial-policy.html title 63→55, description 137→137; gallery.html title 54→54, description 157→148; moulding-calculator.html title 47→47, description 125→152; privacy-policy.html title 29→55, description 92→153; terms-conditions.html title 33→56, description 99→155.

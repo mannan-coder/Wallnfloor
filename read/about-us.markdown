@@ -2,7 +2,7 @@
 
 [View the full page](https://www.wallnfloor.com/about-us.html)
 
-Discover Wall & Floor Home Interior in Rawalpindi: wallpaper, panels, flooring, curtains, ceilings and coordinated interior finishing for homes and businesses.
+Discover Wall & Floor’s interior product guides, design ideas and planning tools, plus interior finishing services in Islamabad and Rawalpindi, Pakistan.
 
 About Wall & Floor · Home Interior
 

@@ -2,7 +2,7 @@
 
 [View the full page](https://www.wallnfloor.com/moulding-calculator.html)
 
-Estimate perimeter trim length, cutting allowance, stock quantities and indicative installation costs in PKR.
+Calculate wall trim length, stock quantities and cutting allowance. Compare indicative material and installation costs in PKR before requesting a quote.
 
 Estimate wall trim, skirting and moulding length, cutting allowance and installation in PKR for Islamabad and Rawalpindi.
 

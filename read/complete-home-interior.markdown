@@ -2,7 +2,7 @@
 
 [View the full page](https://www.wallnfloor.com/complete-home-interior.html)
 
-Plan room-by-room home finishes, wall treatments, flooring and window coverings. Coordinate the scope and installation. Available for projects in Islamabad and Rawalpindi.
+Plan your home interior room by room, from wall treatments and flooring to curtains. Coordinate materials and fitting in Islamabad or Rawalpindi.
 
 Build the house quotation room by room so you can move money between finishes without losing track of essential work.
 
