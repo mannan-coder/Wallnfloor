@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-DEPLOY-14",
-  "base_commit": "9d20363cbc9e16670555f4bfae49b13be153165f",
-  "active_task": "First live deployment verified; automatic activation pending",
-  "next_action": "Integrate and test restricted live activation, rollback and automatic production QA trigger; preserve approval until verified",
-  "evidence": "Operator evidence: production 9be210d staging run 53329628984 success; manual incremental deployment 459 files, zero deletions, verified backup, four HTTP 200 checks, eleven quarantined paths and seven HTTP 403/404 security probes. Full integrity/CDN and automatic activation pending.",
+  "batch_id": "WF-DEPLOY-15",
+  "base_commit": "3358f2f55f2d2383c6152dca1bc7718234fc5cd3",
+  "active_task": "Automatic QA-triggered staging workflow",
+  "next_action": "Verify CI and default-branch workflow availability; integrate restricted live activation and rollback",
+  "evidence": "Automatic successful production QA trigger added to staging workflow; exact SHA provenance and environment approval retained. Default-branch availability, CI and remote execution pending. No live activation.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -248,7 +248,8 @@
     "WF-DEPLOY-11": "Persistent recovery journal prototype and three regression tests added; previous five workflows passed; apply integration and crash testing pending.",
     "WF-DEPLOY-12": "WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.",
     "WF-DEPLOY-13": "WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.",
-    "WF-DEPLOY-14": "Operator evidence: production 9be210d staging run 53329628984 success; manual incremental deployment 459 files, zero deletions, verified backup, four HTTP 200 checks, eleven quarantined paths and seven HTTP 403/404 security probes. Full integrity/CDN and automatic activation pending."
+    "WF-DEPLOY-14": "Operator evidence: production 9be210d staging run 53329628984 success; manual incremental deployment 459 files, zero deletions, verified backup, four HTTP 200 checks, eleven quarantined paths and seven HTTP 403/404 security probes. Full integrity/CDN and automatic activation pending.",
+    "WF-DEPLOY-15": "Automatic successful production QA trigger added to staging workflow; exact SHA provenance and environment approval retained. Default-branch availability, CI and remote execution pending. No live activation."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1618,23 +1619,25 @@
     "scripts/deployment/JOURNAL.md": "100644:96b156c1927e64b2cd1525ebc191feba5cdc035e",
     "scripts/deployment/recovery-journal.py": "100644:8c6ac9369098e7ceee1f2401ca38ff32b429477d",
     "tests/test_recovery_journal.py": "100644:c737632d769049b5f214139d3ac54e2b65add5fa",
-    ".github/workflows/stage-hostinger.yml": "100644:5ec06f3ef2b893eaa3064bd2c8779ffc91cbb4fc",
+    ".github/workflows/stage-hostinger.yml": "100644:2f1d3c2a0f1419295ff52d794ff948eac44be2cc",
     "scripts/deployment/verify-candidate.py": "100644:81e6fa2f43f58cd5ed7df4849544a120424cf5cf",
     "tests/test_verify_candidate.py": "100644:5ce553c913ed4a0bf85bc08c637a89d46018da2e"
   },
   "tracker_blobs": {
-    "AGENTS.md": "a4a868bd479258013f6aebb13e1e7f6bf055a905",
-    "docs/PROJECT-STATUS.md": "5659976e7c3cf7847b8adfaed65c69bb23cc01b8",
-    "docs/RESUME-LEDGER.md": "a3ee29dbe25f6e5ecf817dcd295c1fcb9e0901bb",
-    "docs/SEO-ADSENSE-TRACKER.md": "fa5171f1c8a5f454396501fed010e43085a088af",
-    "docs/PROGRESS.md": "6f465394c246b0680c59295a4c3d14946af9e66a",
-    "docs/HANDOVER.md": "7c06f48a3c099b1504b97d43e75458dfd278ea8e",
-    "docs/CHANGELOG.md": "59bb558d9a4ed84ca59289485af2fcd9f950cf9d"
+    "AGENTS.md": "015826d7ffe990d365e3dbb0b0feb40ebc40ed14",
+    "docs/PROJECT-STATUS.md": "55609f8624911b48eb4ab36c79fcb8679bc428b1",
+    "docs/RESUME-LEDGER.md": "89ba96a9dd3185278cea78f863b23a02e9bfcca9",
+    "docs/SEO-ADSENSE-TRACKER.md": "8f1ec85bd0bc8bb38349e7ec3da4a09f32aaeb4e",
+    "docs/PROGRESS.md": "1ce31a9811f1d251795c99776535de8eba742568",
+    "docs/HANDOVER.md": "39fdc204a15ddf6933d1e90e67ad070bbaf4808d",
+    "docs/CHANGELOG.md": "4c8989997e77e9f5c7b72b5d0693043e0ec86fab"
   },
   "last_changes": {
     "added": [],
     "deleted": [],
-    "modified": []
+    "modified": [
+      ".github/workflows/stage-hostinger.yml"
+    ]
   },
   "path_reviews": {
     ".github/workflows/final-production.yml": "WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.",

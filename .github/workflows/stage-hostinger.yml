@@ -1,5 +1,9 @@
 name: Hostinger reviewed release staging
 on:
+  workflow_run:
+    workflows: [Final production release QA]
+    types: [completed]
+    branches: [production]
   workflow_dispatch:
     inputs:
       qa_run_id:
@@ -14,7 +18,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   stage:
-    if: github.ref == 'refs/heads/production'
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/production') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'production')
     environment: production
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -24,8 +30,8 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.qa_run_id }}
-          EXPECTED_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.qa_run_id }}
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           set -euo pipefail
           [[ "$RUN_ID" =~ ^[0-9]+$ ]]
@@ -40,7 +46,7 @@ jobs:
           echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
@@ -54,7 +60,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_SHA: ${{ github.sha }}
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
           SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
           SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
           SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}

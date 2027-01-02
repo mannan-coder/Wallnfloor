@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-14
+Batch: WF-DEPLOY-15
 
-Active task: First live deployment verified; automatic activation pending
+Active task: Automatic QA-triggered staging workflow
 
-Next action: Integrate and test restricted live activation, rollback and automatic production QA trigger; preserve approval until verified
+Next action: Verify CI and default-branch workflow availability; integrate restricted live activation and rollback
 
 State: READY
 
@@ -377,3 +377,6 @@ WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, c
 
 
 WF-DEPLOY-14: Operator terminal evidence confirms production 9be210d staging run 53329628984 succeeded, first manual incremental live deployment transferred 459 files with zero deletions, fresh backup checksum verified, four public health checks returned HTTP 200, eleven internal paths quarantined and seven internal URL probes returned 403/404. Full content integrity and CDN verification, automated activation, rollback integration and retention remain pending. No automatic activation enabled.
+
+
+WF-DEPLOY-15: Added workflow_run trigger for successful production QA; exact QA commit provenance, current production head, protected environment and staging-only gateway remain enforced. Default-branch availability and remote execution not verified. Live activation remains disabled.
