@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-ALT-01B",
-  "base_commit": "dc72006b90928addfff8758dac032eef0b223b4b",
-  "active_task": "Meaningful ALT text and accessibility review (I01/I05); verify browser network/LCP (I03/I04)",
-  "next_action": "Continue targeted contextual ALT review of product pages and linked product cards; preserve decorative empty ALT, verify underlying assets, and measure browser network/LCP; GSC revalidation pending.",
-  "evidence": "Previous commit dc72006b90928addfff8758dac032eef0b223b4b CI observed: Content distribution feeds 53302999886: success; AdSense content audit 53302999856: success; Product and media inventory 53302999945: success; Resume integrity 53302999889: success; Wall panel product acceptance 53302999862: success; Final production release QA 53302999922: in_progress. Reviewed 12 pages with 176 source img tags (11 newly triaged pages and the previously triaged room-ideas index); visual verification of 25 exact repository asset binaries via matching Git hashes, including all 18 room before/after images. Corrected 80 ALT attributes across all 12 pages and six paired gallery captions (moulding and motorized curtains); 36 corrections are before/after concept occurrences, also improved nine hero and 27 related room previews. Kept explicit design-concept wording rather than suggesting completed installations; avoided unsupported material/control labels. Local validation: image counts unchanged, no missing ALT, stripping ALT and figcaption text yields identical HTML. Cumulative 23 distinct pages source-triaged (403 source-tag review occurrences including repeated index), 117 ALT attributes and 21 paired captions corrected across 19 distinct pages. Other image descriptions not visually checked remain open for targeted review, including product recommendation cards. Source WebP review unchanged 43/43, browser performance, full accessibility, GSC and live checks pending. No deployment. Fresh CI pending.",
+  "batch_id": "WF-ALT-01C",
+  "base_commit": "7bbb4db6d675b492f7393447a480fe0ccbbc3537",
+  "active_task": "Contextual ALT semantics and accessibility review (I01/I05); browser network/LCP (I03/I04) pending",
+  "next_action": "Continue visually verified product and related-card ALT review; test browser LCP and accessibility; GSC live revalidation pending.",
+  "evidence": "WF-ALT-01C focused implementation: inspected PVC, PU, WPC, SPC, laminate and herringbone product HTML (77 img tags). Found four WPC gallery thumbnails with duplicate image ALT within buttons already carrying meaningful aria-label; changed those four image ALT attributes to empty, keeping controls labelled. The other five product gallery button thumbnails already had empty image ALT and labelled buttons. No asset binaries, image URLs, image counts, image dimensions, captions, scripts or layout changed. Previous WF-ALT-01B 7bbb4db push CI: 5/6 success, final production QA in progress at observation. Source image optimization 43/43 remains complete. Full product and related-card visual audit, browser performance, accessibility and live GSC verification pending. No deployment.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -202,7 +202,7 @@
     "S01/S02": "178/178 source title and description review complete: 177/178 titles within advisory 45–60 (approved 63-char homepage exception), 178/178 descriptions within 130–155, zero duplicates; live pixel width/CTR pending.",
     "S03/S04": "178/178 static pages reviewed; 91 corrected; heading length and specific visual styling review pending",
     "I02": "paused; 312 reported fixes",
-    "I01/I03/I04/I05": "I03 source compression review complete (43/43); I01/I05 contextual ALT: 23 distinct pages source-triaged, 117 ALT and 21 captions corrected across 19 pages; accessibility and live format/performance pending.",
+    "I01/I03/I04/I05": "I03 source compression 43/43 complete. I01/I05: previous 23 distinct source-triaged pages with 117 ALT and 21 caption corrections; WF-ALT-01C six further product pages source-inspected and four redundant image ALT removed. Browser accessibility and further contextual/related-card audits pending.",
     "T01/T02/T03/T04": "pending verification",
     "V01": "pending",
     "SOC01": "pending; Blogger deferred",
@@ -230,7 +230,8 @@
     "WF-IMG-03C": "13 further assets reviewed; ten optimized, three retained; 100,292 bytes saved; hash/quality/thumbnail gates passed for optimized assets; live network/LCP pending.",
     "WF-IMG-03D": "Final 13 assets reviewed; seven optimized, six retained; 79,668 bytes saved; hash/quality/thumbnail gates passed for optimized assets; browser network/LCP pending.",
     "WF-ALT-01A": "12 pages source-triaged, 20 repository image assets visually verified; 37 ALT attributes and 15 captions corrected across seven pages; 5 decorative empty ALT preserved; remaining contextual review pending.",
-    "WF-ALT-01B": "12 pages, 176 source img tags, 25 visually checked assets including 18 before/after concepts; 80 ALT and 6 captions corrected; product-card review pending."
+    "WF-ALT-01B": "12 pages, 176 source img tags, 25 visually checked assets including 18 before/after concepts; 80 ALT and 6 captions corrected; product-card review pending.",
+    "WF-ALT-01C": "Six product HTML pages source-reviewed (77 img tags). Four WPC gallery thumbnail image ALT values made decorative because their parent buttons have meaningful aria-label. Additional product and related-card visual verification pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1570,7 +1571,7 @@
     "wooden-ceiling.html": "100644:ca3d08a89ad83eb6d5259f301ca682b4cc7105ef",
     "wooden-flooring.html": "100644:fa5ffa7f2b5fa2d5061edcc5cba2819f1a58f929",
     "wooden-wall-panels.html": "100644:7e791cfb9b39dcd2d4ea1490cf3c7e8e30628de5",
-    "wpc-panel.html": "100644:20838aaad3dd3f32b20b454060278a8840f4d2dd",
+    "wpc-panel.html": "100644:ce57dc16ef858dfaa085c00f0d393c12ae78d816",
     "zain-ashraf.html": "100644:843ee627da03c9f9f8e0fdc43b3809671bc05035",
     "zebra-blinds.html": "100644:9624960f21490a9e456d7d1044e1ceb36776c1c5",
     ".github/workflows/wf-inventory.yml": "100644:eb4118b56ea9a7e7b2208de07e40e7a2af2451bb",
@@ -1578,13 +1579,13 @@
     "tests/test_wf_canonical_audit.py": "100644:7c230c2943f20d063cf783c9d4ac351b90246692"
   },
   "tracker_blobs": {
-    "AGENTS.md": "56c0d868e649d3a029f5cd805071ec9b8730dbb2",
-    "docs/PROJECT-STATUS.md": "fca4b857729e89d7db65495b5e2877f9f343aec2",
-    "docs/RESUME-LEDGER.md": "911850bb82444d4c7797eda8d467f70600f520d9",
-    "docs/SEO-ADSENSE-TRACKER.md": "aac892b09e8c0d34f1e4286b55a75ca9fc21ccaf",
-    "docs/PROGRESS.md": "5dc1d9240bbe9d93b6c60ab4a10f146d9532bf60",
-    "docs/HANDOVER.md": "6cb5ff62090f3ba484c6a17d6b4c87c6e0973a53",
-    "docs/CHANGELOG.md": "5a31b5e120543880624006bafa69bed31915bddb"
+    "AGENTS.md": "4bfea60b639d2b198caead6b92c60f17a9d3293f",
+    "docs/PROJECT-STATUS.md": "60b082549a851d5f4595dd858c661a8adc4b86f8",
+    "docs/RESUME-LEDGER.md": "c6d6f0c3db71a3085f2de82b39dc1ecd0a48b719",
+    "docs/SEO-ADSENSE-TRACKER.md": "2031e1d5f9fdf3f820395242e65020f1bd4ae323",
+    "docs/PROGRESS.md": "bca8e88560c62eca251f5d17561c740b01056198",
+    "docs/HANDOVER.md": "c4a51edd762e8f4065f29fca0480ab46e38fb776",
+    "docs/CHANGELOG.md": "fc72cb8e9caabc967bd8a124ec55954c56e2c4ae"
   },
   "last_changes": {
     "added": [],

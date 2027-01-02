@@ -1,13 +1,13 @@
 # Wallnfloor — single project status and remaining work
 
-Current CI evidence (2027-01-02): 5/6 push workflows passed on dc72006; remaining status recorded below. Fresh WF-ALT-01B CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+Current CI evidence (2027-01-02): previous 7bbb4db push workflows 5/6 success, final production QA in progress when checked; fresh WF-ALT-01C CI pending.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-ALT-01B
+Batch: WF-ALT-01C
 
-Active task: Meaningful ALT text and accessibility review (I01/I05); verify browser network/LCP (I03/I04)
+Active task: Contextual ALT semantics and accessibility review (I01/I05); browser network/LCP (I03/I04) pending
 
-Next action: Continue targeted contextual ALT review of product pages and linked product cards; preserve decorative empty ALT, verify underlying assets, and measure browser network/LCP; GSC revalidation pending.
+Next action: Continue visually verified product and related-card ALT review; test browser LCP and accessibility; GSC live revalidation pending.
 
 State: READY
 
@@ -507,3 +507,6 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 - `moulding.html`: 4 ALT attributes and 3 captions updated.
 - `motorized-curtains.html`: 4 ALT attributes and 3 captions updated.
 - `interior-ideas.html`: 18 ALT attributes and 0 captions updated.
+
+
+2027-01-02 — WF-ALT-01C: inspected six product HTML files (PVC, PU, WPC, SPC, laminate and herringbone; 77 static img tags). Removed redundant ALT text from four WPC thumbnail images nested within buttons that already have descriptive aria-labels. Preserved accessible button names, main image ALT, scripts, images, dimensions, captions, site layout and pricing. Other five product galleries already use alt="" thumbnail images inside labelled controls. Additional product/related-card visual checking and browser testing remain pending. Previous 7bbb4db CI: 5 of 6 success; final production QA still running when checked. Fresh CI pending. No deployment.
