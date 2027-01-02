@@ -24,3 +24,5 @@ jobs:
       - run: python3 -m unittest discover -s tests -p test_release_transfer.py
 
       - run: python3 -m unittest discover -s tests -p test_restore_preview.py
+
+      - run: python3 -m unittest discover -s tests -p test_release_plan.py

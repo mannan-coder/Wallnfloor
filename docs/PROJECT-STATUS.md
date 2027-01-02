@@ -3,11 +3,11 @@
 Current CI evidence (2027-01-02): previous 7bbb4db push workflows 5/6 success, final production QA in progress when checked; fresh WF-ALT-01C CI pending.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-08
+Batch: WF-DEPLOY-09
 
-Active task: Verified backup recovery preview and deletion policy
+Active task: Managed incremental release planning
 
-Next action: Verify recovery CI; implement managed deletion and live rollback transaction before installation
+Next action: Verify planner CI; implement reviewed adoption, apply and rollback transaction
 
 State: READY
 
@@ -541,3 +541,6 @@ WF-DEPLOY-07: seven transfer regression tests, gateway syntax check and digest-s
 
 
 WF-DEPLOY-08: checksum-verified private recovery extraction, four regression tests and deletion policy added. Live restore and managed deletion execution pending. No live changes.
+
+
+WF-DEPLOY-09: read-only manifest-based release planner and six regression tests added. Apply, rollback and installation pending. No live changes.
