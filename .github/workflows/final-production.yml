@@ -22,6 +22,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Deployment transaction regression
+        run: |
+          python3 -m unittest discover -s tests -p test_activate_release.py
+          python3 -m unittest discover -s tests -p test_recovery_journal.py
+          python3 -m unittest discover -s tests -p test_release_transfer.py
+          python3 -m unittest discover -s tests -p test_verify_candidate.py
       - name: Calculator regression
         run: |
           node --check assets/js/cost-calculator.js
@@ -145,3 +151,4 @@ jobs:
         with:
           name: WallnFloor-production
           path: candidate/
+

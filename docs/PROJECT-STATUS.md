@@ -3,11 +3,11 @@
 Current CI evidence (2027-01-02): WF-DEPLOY-12 61b4b6b five push workflows completed successfully; WF-DEPLOY-13 targeted local tests 21/21 passed; fresh CI pending.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-16
+Batch: WF-DEPLOY-17
 
-Active task: Restricted activation entry point implemented
+Active task: Activation safeguards and targeted regression tests implemented
 
-Next action: Test activation and recovery; install verified baseline and gateway; integrate workflow activation and verify production
+Next action: Complete CI; install the reviewed gateway and exact live baseline on Hostinger; integrate protected activation workflow and verify a production deployment
 
 State: READY
 
@@ -563,3 +563,5 @@ WF-DEPLOY-15: Added workflow_run trigger for successful production QA; exact QA 
 
 
 WF-DEPLOY-16: Added restricted activate-release command and journal-backed activation entry point. Requires operator-verified baseline; rejects deletions and collisions; checks public HTTP endpoints. Not installed or tested on Hostinger; independent backup integration, recovery tests and workflow activation remain pending.
+
+WF-DEPLOY-17: upload receipt binds staged bytes to verified ZIP digest; operator-only baseline requires exact live hashes; independent private tar backup and checksum precede activation; deletion/conflict/unmanaged adoption blocked; 36 targeted local tests passed (8 activation, 3 apply, 14 journal, 7 transfer, 4 candidate), shell syntax and two YAML workflows parsed. Previous 765471b four push workflows passed, final production QA running. No server installation, automatic activation or live mutation; full production QA, install and verified live baseline remain pending.
