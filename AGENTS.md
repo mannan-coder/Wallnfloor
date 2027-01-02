@@ -36,7 +36,7 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-ALT-01G
+Batch: WF-ALT-01H
 
 Active task: Contextual ALT semantics and accessibility review (I01/I05); browser network/LCP (I03/I04) pending
 
@@ -338,3 +338,5 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 2027-01-02 — WF-ALT-01F: eight wallpaper and blinds pages source-reviewed (80 image tags, zero missing ALT; 11 labelled gallery thumbnail controls with empty image ALT). No confirmed source defect or product HTML changes. Cumulative 49 pages, 724 tag review occurrences, 121 ALT corrections across 20 pages, 21 captions, 43 visually verified assets. No new visual or browser verification. No deployment.
 
 2027-01-02 — WF-ALT-01G: twelve curtain and ceiling pages source-reviewed (152 image tags, zero missing ALT). Labelled gallery buttons already have empty image ALT. No confirmed redundant ALT defect; no product HTML changes. Cumulative 61 pages, 876 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.
+
+2027-01-02 — WF-ALT-01H: nine blinds and ceiling pages source-reviewed (103 image tags, zero missing ALT; 20 labelled gallery controls with empty image ALT). No confirmed redundant ALT defect; no product HTML changes. Cumulative 70 pages, 979 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.
