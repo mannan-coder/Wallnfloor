@@ -3,7 +3,7 @@
 Current CI evidence (2027-01-02): previous 7bbb4db push workflows 5/6 success, final production QA in progress when checked; fresh WF-ALT-01C CI pending.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-ALT-01E
+Batch: WF-ALT-01F
 
 Active task: Contextual ALT semantics and accessibility review (I01/I05); browser network/LCP (I03/I04) pending
 
@@ -543,3 +543,5 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 2027-01-02 — WF-ALT-01D: reconciled WF-ALT-01C WPC correction and six additional product source reviews (marble sheet, charcoal, PS solid, fluted, 3D and bamboo charcoal). 99 image tags, 30 labelled thumbnail controls and 18 related article images reviewed; no missing ALT or confirmed source defect. Cumulative 35 distinct pages, 579 tag review occurrences, 121 ALT corrections across 20 pages, 21 caption corrections and 43 visually verified assets. No new visual verification or product HTML changes in this checkpoint. Previous ce3f135 Resume Integrity, AdSense, inventory and feeds passed; remaining CI not confirmed. No deployment.
 
 2027-01-02 — WF-ALT-01E: six flooring pages source-reviewed (65 image tags, zero missing ALT). Eleven labelled gallery buttons already have empty image ALT; data-preview-alt retained for dynamic preview. No confirmed source defect or product HTML changes. Cumulative 41 pages, 644 tag review occurrences, 121 ALT corrections across 20 pages, 21 captions, 43 visually verified assets. No new visual or browser verification. No deployment.
+
+2027-01-02 — WF-ALT-01F: eight wallpaper and blinds pages source-reviewed (80 image tags, zero missing ALT; 11 labelled gallery thumbnail controls with empty image ALT). No confirmed source defect or product HTML changes. Cumulative 49 pages, 724 tag review occurrences, 121 ALT corrections across 20 pages, 21 captions, 43 visually verified assets. No new visual or browser verification. No deployment.
