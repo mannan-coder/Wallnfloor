@@ -3,11 +3,11 @@
 Current CI evidence (2027-01-02): WF-DEPLOY-12 61b4b6b five push workflows completed successfully; WF-DEPLOY-13 targeted local tests 21/21 passed; fresh CI pending.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-13
+Batch: WF-DEPLOY-18
 
-Active task: CI release artifact and reviewed CD staging safeguards
+Active task: Production QA dependent activation integrated
 
-Next action: Verify CI; confirm production environment approval, server installation and staging preflight; keep live activation blocked; resume website QA independently
+Next action: Verify CI, merge protected production PR, approve deployment and verify activation
 
 State: READY
 
@@ -554,3 +554,17 @@ WF-DEPLOY-11: persistent recovery journal prototype and three regression tests a
 WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.
 
 WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.
+
+
+WF-DEPLOY-14: Operator terminal evidence confirms production 9be210d staging run 53329628984 succeeded, first manual incremental live deployment transferred 459 files with zero deletions, fresh backup checksum verified, four public health checks returned HTTP 200, eleven internal paths quarantined and seven internal URL probes returned 403/404. Full content integrity and CDN verification, automated activation, rollback integration and retention remain pending. No automatic activation enabled.
+
+
+WF-DEPLOY-15: Added workflow_run trigger for successful production QA; exact QA commit provenance, current production head, protected environment and staging-only gateway remain enforced. Default-branch availability and remote execution not verified. Live activation remains disabled.
+
+
+WF-DEPLOY-16: Added restricted activate-release command and journal-backed activation entry point. Requires operator-verified baseline; rejects deletions and collisions; checks public HTTP endpoints. Not installed or tested on Hostinger; independent backup integration, recovery tests and workflow activation remain pending.
+
+WF-DEPLOY-17: upload receipt binds staged bytes to verified ZIP digest; operator-only baseline requires exact live hashes; independent private tar backup and checksum precede activation; deletion/conflict/unmanaged adoption blocked; 36 targeted local tests passed (8 activation, 3 apply, 14 journal, 7 transfer, 4 candidate), shell syntax and two YAML workflows parsed. Previous 765471b four push workflows passed, final production QA running. No server installation, automatic activation or live mutation; full production QA, install and verified live baseline remain pending.
+
+
+WF-DEPLOY-18: Operator verified 969 baseline files, installed ten pinned scripts and activated restricted gateway; four HTTP 200 checks passed. Previous CI 5/5 passed. Production push deployment now depends on release QA, retains environment approval and checks production HEAD before activation. Manual staging remains separate. End-to-end deployment and retention pending.

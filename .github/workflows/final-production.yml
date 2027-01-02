@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: final-production-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   source-and-package:
     runs-on: ubuntu-24.04
@@ -22,6 +22,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Deployment transaction regression
+        run: |
+          python3 -m unittest discover -s tests -p test_activate_release.py
+          python3 -m unittest discover -s tests -p test_recovery_journal.py
+          python3 -m unittest discover -s tests -p test_release_transfer.py
+          python3 -m unittest discover -s tests -p test_verify_candidate.py
       - name: Calculator regression
         run: |
           node --check assets/js/cost-calculator.js
@@ -145,3 +151,57 @@ jobs:
         with:
           name: WallnFloor-production
           path: candidate/
+
+  deploy:
+    needs: release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/production'
+    concurrency:
+      group: hostinger-production
+      cancel-in-progress: false
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: WallnFloor-production
+          path: candidate
+      - name: Verify exact candidate bundle
+        run: python3 scripts/deployment/verify-candidate.py candidate
+      - name: Preflight, stage and activate reviewed release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.sha }}
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          SSH_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/production" --jq '.object.sha')" == "$EXPECTED_SHA" ]]
+          [[ "$SSH_HOST" =~ ^[a-zA-Z0-9.-]+$ && "$SSH_PORT" =~ ^[0-9]+$ && "$SSH_USER" =~ ^[a-zA-Z0-9_]+$ ]]
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$d/key"
+          printf '%s\n' "$SSH_HOSTS" > "$d/known_hosts"
+          opts=(-F /dev/null -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$d/known_hosts" -o GlobalKnownHostsFile=/dev/null -o ConnectTimeout=15 -i "$d/key" -p "$SSH_PORT")
+          target="$SSH_USER@$SSH_HOST"
+          [[ "$(ssh "${opts[@]}" -- "$target" healthcheck)" == WALLNFLOOR_DEPLOY_GATEWAY_OK ]]
+          rc=0
+          ssh "${opts[@]}" -- "$target" whoami > "$d/denied" 2>&1 || rc=$?
+          [[ "$rc" == 126 ]]
+          grep -Fxq 'Access denied: unauthorized command' "$d/denied"
+          digest=$(cut -d ' ' -f1 candidate/SHA256.txt)
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$(ssh "${opts[@]}" -- "$target" "stage-release $digest" < candidate/WallnFloor-production.zip)" == "STAGED $digest" ]]
+          ssh "${opts[@]}" -- "$target" "dry-run $digest" > "$d/dry-run"
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/production" --jq '.object.sha')" == "$EXPECTED_SHA" ]]
+          [[ "$(ssh "${opts[@]}" -- "$target" "activate-release $digest")" == "ACTIVATED $digest" ]]
+          echo "Production activation succeeded for $digest."

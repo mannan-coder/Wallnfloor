@@ -32,11 +32,13 @@ def write_json(root, filename, state):
 def write_state(root, state):
     write_json(root, "journal.json", state)
 
-def prepare(stage, live, previous, journal, approved, approved_adoptions=()):
+def prepare(stage, live, previous, journal, approved, approved_adoptions=(), expected_manifest=None):
     stage, live, journal = map(pathlib.Path, (stage, live, journal))
     if journal.resolve() == live.resolve() or live.resolve() in journal.resolve().parents or stage.resolve() in journal.resolve().parents:
         raise ValueError("Journal must be outside release and live roots")
     manifest = apply.planner.validator.validate(stage)
+    if expected_manifest is not None and manifest != expected_manifest:
+        raise ValueError("Stage differs from reviewed manifest")
     plan = apply.planner.plan(stage, live, previous)
     if manifest != apply.planner.validator.validate(stage):
         raise ValueError("Stage changed during planning")
@@ -125,7 +127,7 @@ def sync_ancestry(path, live):
             break
         path = path.parent
 
-def apply_transaction(stage, live, previous, approved_deletions, verify, approved_adoptions=()):
+def apply_transaction(stage, live, previous, approved_deletions, verify, approved_adoptions=(), expected_manifest=None):
     """Durable offline apply; one active journal per destination. No remote entry point."""
     stage, live = map(pathlib.Path, (stage, live))
     if stage.is_symlink() or live.is_symlink():
@@ -142,7 +144,7 @@ def apply_transaction(stage, live, previous, approved_deletions, verify, approve
         stored = read_manifest(journal.parent, live)
         if stored is not None and stored != previous:
             raise ValueError("Previous manifest differs from promoted manifest")
-        plan, manifest = prepare(stage, live, previous, journal, approved_deletions, approved_adoptions)
+        plan, manifest = prepare(stage, live, previous, journal, approved_deletions, approved_adoptions, expected_manifest)
         try:
             if apply.planner.validator.validate(stage) != manifest:
                 raise ValueError("Stage changed after prepare")
@@ -252,3 +254,4 @@ def finalize_transaction(live, archive_id, *, approve_incomplete=False):
         os.rename(str(journal), str(archive))
         sync_dir(control)
         return status
+
