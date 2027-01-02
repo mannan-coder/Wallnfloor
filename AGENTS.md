@@ -1,6 +1,6 @@
 # Wallnfloor working rules
 
-Current CI evidence (2027-01-02): previous 7bbb4db push workflows 5/6 success, final production QA in progress when checked; fresh WF-ALT-01C CI pending.
+Current CI evidence (2027-01-02): WF-DEPLOY-12 61b4b6b five push workflows completed successfully; WF-DEPLOY-13 targeted local tests 21/21 passed; fresh CI pending.
 
 ## Short status request protocol — WF-20261231-STATUS-01
 Trigger: any request for Wallnfloor latest branch progress, remaining errors, project status, or equivalent Roman Urdu wording, including "Wallnfloor latest branch progress aur remaining errors batao." No long prompt required. This applies to status-only requests as well as implementation requests.
@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-ALT-01H
+Batch: WF-DEPLOY-13
 
-Active task: Contextual ALT semantics and accessibility review (I01/I05); browser network/LCP (I03/I04) pending
+Active task: CI release artifact and reviewed CD staging safeguards
 
-Next action: Continue remaining product and related-card source and visual review; browser LCP, accessibility and live GSC verification pending.
+Next action: Verify CI; confirm production environment approval, server installation and staging preflight; keep live activation blocked; resume website QA independently
 
 State: READY
 
@@ -340,3 +340,37 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 2027-01-02 — WF-ALT-01G: twelve curtain and ceiling pages source-reviewed (152 image tags, zero missing ALT). Labelled gallery buttons already have empty image ALT. No confirmed redundant ALT defect; no product HTML changes. Cumulative 61 pages, 876 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.
 
 2027-01-02 — WF-ALT-01H: nine blinds and ceiling pages source-reviewed (103 image tags, zero missing ALT; 20 labelled gallery controls with empty image ALT). No confirmed redundant ALT defect; no product HTML changes. Cumulative 70 pages, 979 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.
+
+
+WF-DEPLOY-02: Four CI workflows now include production push and production-targeted pull request triggers. Existing jobs preserved. CI verification and deployment pending.
+
+
+WF-DEPLOY-03: manual production-only SSH preflight and security documentation added; no live transfer. PR and preflight validation pending.
+
+
+WF-DEPLOY-04: release validator, locked backup and read-only rsync dry-run utilities added; server installation, tests, transfer and rollback pending.
+
+
+WF-DEPLOY-05: eight release validator regression cases and shell syntax checks added to resume CI; execution pending. No live changes.
+
+
+WF-DEPLOY-06: bounded checksum-verified ZIP receiver and restricted gateway added; installation, transfer tests and dry-run integration pending. Previous resume CI passed. No live changes.
+
+
+WF-DEPLOY-07: seven transfer regression tests, gateway syntax check and digest-specific read-only dry run added. CI, restore and installation pending. No live changes.
+
+
+WF-DEPLOY-08: checksum-verified private recovery extraction, four regression tests and deletion policy added. Live restore and managed deletion execution pending. No live changes.
+
+
+WF-DEPLOY-09: read-only manifest-based release planner and six regression tests added. Apply, rollback and installation pending. No live changes.
+
+
+WF-DEPLOY-10: offline incremental apply and exception rollback prototype with three regression tests added. Previous five workflows passed. Durable recovery, adoption and remote activation pending.
+
+
+WF-DEPLOY-11: persistent recovery journal prototype and three regression tests added; previous five workflows passed. Apply integration and crash testing pending. No live changes.
+
+WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.
+
+WF-DEPLOY-13: explicit terminal journal archival, incomplete-prepare approval, committed manifest promotion and stale manifest rejection; exact candidate validation through the deployment receiver, production QA release gate and manual exact-commit private staging/dry-run workflow. 21/21 targeted local tests passed; three workflow YAML files parsed and explicit Bash steps syntax checked. WF-DEPLOY-12 five push workflows all passed. Fresh CI and approved remote setup/staging/activation not yet verified.
