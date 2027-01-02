@@ -1,6 +1,6 @@
 # Progress checkpoint — 2026-12-31
 
-Current CI evidence (2027-01-02): 5/6 push workflows passed on 84daf98; remaining status recorded below. Fresh WF-ALT-01A CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+Current CI evidence (2027-01-02): 5/6 push workflows passed on dc72006; remaining status recorded below. Fresh WF-ALT-01B CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
 
@@ -69,11 +69,11 @@ Remaining: audit remaining image attributes, meaningful ALT, compression, format
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-ALT-01A
+Batch: WF-ALT-01B
 
 Active task: Meaningful ALT text and accessibility review (I01/I05); verify browser network/LCP (I03/I04)
 
-Next action: Continue contextual ALT review of other category and room-idea pages, verify underlying photos before editing, preserve decorative empty ALT, and measure browser network/LCP; GSC revalidation pending.
+Next action: Continue targeted contextual ALT review of product pages and linked product cards; preserve decorative empty ALT, verify underlying assets, and measure browser network/LCP; GSC revalidation pending.
 
 State: READY
 
@@ -345,3 +345,18 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 - `ceiling.html` / `ceiling_showcase_2.webp`: 1 ALT change(s), paired caption corrected; "Gypsum False Ceiling Design" → "Layered ceiling with timber-look slats and illuminated inset panels".
 - `ceiling.html` / `cat_ceiling.webp`: 1 ALT change(s), paired caption corrected; "PVC Waterproof Ceiling Panels" → "Ornate coffered ceiling with warm perimeter lighting".
 - `blog.html` / `cat_ceiling.webp`: 1 ALT change(s); "Decorative ceiling design inspiration for home interiors" → "Ornate coffered ceiling with warm perimeter lighting in a formal room".
+
+2027-01-02 — WF-ALT-01B: Previous commit dc72006b90928addfff8758dac032eef0b223b4b CI observed: Content distribution feeds 53302999886: success; AdSense content audit 53302999856: success; Product and media inventory 53302999945: success; Resume integrity 53302999889: success; Wall panel product acceptance 53302999862: success; Final production release QA 53302999922: in_progress. Reviewed 12 pages with 176 source img tags (11 newly triaged pages and the previously triaged room-ideas index); visual verification of 25 exact repository asset binaries via matching Git hashes, including all 18 room before/after images. Corrected 80 ALT attributes across all 12 pages and six paired gallery captions (moulding and motorized curtains); 36 corrections are before/after concept occurrences, also improved nine hero and 27 related room previews. Kept explicit design-concept wording rather than suggesting completed installations; avoided unsupported material/control labels. Local validation: image counts unchanged, no missing ALT, stripping ALT and figcaption text yields identical HTML. Cumulative 23 distinct pages source-triaged (403 source-tag review occurrences including repeated index), 117 ALT attributes and 21 paired captions corrected across 19 distinct pages. Other image descriptions not visually checked remain open for targeted review, including product recommendation cards. Source WebP review unchanged 43/43, browser performance, full accessibility, GSC and live checks pending. No deployment. Fresh CI pending.
+
+- `idea-warm-modern-living-room.html`: 6 ALT attributes and 0 captions updated.
+- `idea-minimalist-bedroom.html`: 6 ALT attributes and 0 captions updated.
+- `idea-rental-home-office.html`: 6 ALT attributes and 0 captions updated.
+- `idea-luxury-tv-lounge.html`: 6 ALT attributes and 0 captions updated.
+- `idea-modern-dining-room.html`: 6 ALT attributes and 0 captions updated.
+- `idea-kids-bedroom.html`: 6 ALT attributes and 0 captions updated.
+- `idea-executive-office.html`: 6 ALT attributes and 0 captions updated.
+- `idea-modern-apartment.html`: 6 ALT attributes and 0 captions updated.
+- `idea-premium-reception.html`: 6 ALT attributes and 0 captions updated.
+- `moulding.html`: 4 ALT attributes and 3 captions updated.
+- `motorized-curtains.html`: 4 ALT attributes and 3 captions updated.
+- `interior-ideas.html`: 18 ALT attributes and 0 captions updated.

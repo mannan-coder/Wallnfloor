@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-ALT-01A",
-  "base_commit": "84daf98f36e87bf64c81c059dac5a42d2921be91",
+  "batch_id": "WF-ALT-01B",
+  "base_commit": "dc72006b90928addfff8758dac032eef0b223b4b",
   "active_task": "Meaningful ALT text and accessibility review (I01/I05); verify browser network/LCP (I03/I04)",
-  "next_action": "Continue contextual ALT review of other category and room-idea pages, verify underlying photos before editing, preserve decorative empty ALT, and measure browser network/LCP; GSC revalidation pending.",
-  "evidence": "Previous commit 84daf98f36e87bf64c81c059dac5a42d2921be91 CI observed: Resume integrity 53302632401: success; AdSense content audit 53302632344: success; Product and media inventory 53302632308: success; Content distribution feeds 53302632354: success; Final production release QA 53302632341: in_progress; Wall panel product acceptance 53302632330: success. Source-triaged 12 sitemap pages (index.html, gallery.html, about-us.html, contact-us.html, interior-ideas.html, blog.html, wall-panels.html, flooring.html, wallpapers.html, wall-blinds.html, ceiling.html, turnkey-products.html) with 227 source img tags (including any template/comment markup); contextual visual verification targeted 20 exact repository asset binaries with matching Git hashes. Improved 37 ALT attributes and 15 paired gallery captions on seven pages. Removed unsupported material, motorization and room-type labels where the visible image did not establish them, replacing with visual descriptions. Five empty ALT blog navigation thumbnails have adjacent accessible text and were preserved. Other source descriptions were left for later targeted visual checks where not independently confirmed. Local diff gate: all modified pages retained identical img tag counts and no missing ALT; stripping ALT and figcaption text yields byte-identical HTML, so links, src/srcset, dimensions, metadata, layout and scripts unchanged. No full-site ALT semantics coverage or WCAG conformance claimed; live browser testing and deployment pending. Heavy-image source review remains 43/43; fresh CI pending.",
+  "next_action": "Continue targeted contextual ALT review of product pages and linked product cards; preserve decorative empty ALT, verify underlying assets, and measure browser network/LCP; GSC revalidation pending.",
+  "evidence": "Previous commit dc72006b90928addfff8758dac032eef0b223b4b CI observed: Content distribution feeds 53302999886: success; AdSense content audit 53302999856: success; Product and media inventory 53302999945: success; Resume integrity 53302999889: success; Wall panel product acceptance 53302999862: success; Final production release QA 53302999922: in_progress. Reviewed 12 pages with 176 source img tags (11 newly triaged pages and the previously triaged room-ideas index); visual verification of 25 exact repository asset binaries via matching Git hashes, including all 18 room before/after images. Corrected 80 ALT attributes across all 12 pages and six paired gallery captions (moulding and motorized curtains); 36 corrections are before/after concept occurrences, also improved nine hero and 27 related room previews. Kept explicit design-concept wording rather than suggesting completed installations; avoided unsupported material/control labels. Local validation: image counts unchanged, no missing ALT, stripping ALT and figcaption text yields identical HTML. Cumulative 23 distinct pages source-triaged (403 source-tag review occurrences including repeated index), 117 ALT attributes and 21 paired captions corrected across 19 distinct pages. Other image descriptions not visually checked remain open for targeted review, including product recommendation cards. Source WebP review unchanged 43/43, browser performance, full accessibility, GSC and live checks pending. No deployment. Fresh CI pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -202,15 +202,15 @@
     "S01/S02": "178/178 source title and description review complete: 177/178 titles within advisory 45–60 (approved 63-char homepage exception), 178/178 descriptions within 130–155, zero duplicates; live pixel width/CTR pending.",
     "S03/S04": "178/178 static pages reviewed; 91 corrected; heading length and specific visual styling review pending",
     "I02": "paused; 312 reported fixes",
-    "I01/I03/I04/I05": "I03 source compression review complete (43/43); I01/I05 contextual ALT batch 12 pages source-triaged, 20 assets visually checked, 37 ALT and 15 captions corrected across seven pages; accessibility and live format/performance checks pending.",
+    "I01/I03/I04/I05": "I03 source compression review complete (43/43); I01/I05 contextual ALT: 23 distinct pages source-triaged, 117 ALT and 21 captions corrected across 19 pages; accessibility and live format/performance pending.",
     "T01/T02/T03/T04": "pending verification",
     "V01": "pending",
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
     "QA/DEPLOY/LIVE": "pending; deployment approval required",
-    "CI-SEO-01": "success on 84daf98 run 53302632344; fresh batch pending.",
-    "CI-WALL-PANEL": "success on 84daf98 run 53302632330; fresh batch pending.",
-    "WF-SEO-02K": "success on 84daf98 run 53302632308; fresh batch pending.",
+    "CI-SEO-01": "success on dc72006 run 53302999856; fresh batch pending.",
+    "CI-WALL-PANEL": "success on dc72006 run 53302999862; fresh batch pending.",
+    "WF-SEO-02K": "success on dc72006 run 53302999945; fresh batch pending.",
     "I03/I04": "43/43 original source-used WebP assets reviewed, 33 optimized, 10 retained; 401,382 bytes saved, zero unreviewed; projected threshold 575 occurrences/38 assets. 49 >300 KiB originals retained; browser runtime/LCP and format usage pending.",
     "WF-SEO-02L": "Inventory CI passed",
     "WF-SEO-02M": "Expanded inventory workflow passed on 6547e65; run 53161259095. Browser network verification pending.",
@@ -221,15 +221,16 @@
     "WF-INDEX-03": "Live browser navigation reaches intended motorized-curtains.html content; source 301 configured; raw HTTP status still unverified.",
     "WF-INDEX-04": "Two historical candidate blog URLs recovered from prior assistant report; self-canonical, indexable source and sitemap verified; two contextual links added; fresh GSC verification pending.",
     "WF-INDEX-05": "Four historical candidate URLs recovered from prior assistant report; self-canonical, indexable source and sitemap verified; four contextual links added; fresh GSC verification pending.",
-    "CI-FINAL-BLOG": "in_progress on 84daf98 run 53302632341; fresh batch pending.",
-    "CI-RESUME": "success on 84daf98 run 53302632401; fresh batch pending.",
-    "CI-FEEDS": "success on 84daf98 run 53302632354; fresh batch pending.",
+    "CI-FINAL-BLOG": "in_progress on dc72006 run 53302999922; fresh batch pending.",
+    "CI-RESUME": "success on dc72006 run 53302999889; fresh batch pending.",
+    "CI-FEEDS": "success on dc72006 run 53302999886; fresh batch pending.",
     "WF-SEO-02N": "Nine HTML pages improved; 3 titles, 8 descriptions, 33 metadata/social tags, 14 schema fields and eight Markdown summaries synchronized; local validation passed.",
     "WF-IMG-03A": "Seven same-resolution WebP binaries optimized; one reviewed retained; Git hash and quality checks passed. Actual network/LCP pending.",
     "WF-IMG-03B": "Nine further WebP binaries optimized; exact hashes, SSIM/PSNR, dimensions and thumbnail review passed. 108,442 bytes saved; actual network/LCP pending.",
     "WF-IMG-03C": "13 further assets reviewed; ten optimized, three retained; 100,292 bytes saved; hash/quality/thumbnail gates passed for optimized assets; live network/LCP pending.",
     "WF-IMG-03D": "Final 13 assets reviewed; seven optimized, six retained; 79,668 bytes saved; hash/quality/thumbnail gates passed for optimized assets; browser network/LCP pending.",
-    "WF-ALT-01A": "12 pages source-triaged, 20 repository image assets visually verified; 37 ALT attributes and 15 captions corrected across seven pages; 5 decorative empty ALT preserved; remaining contextual review pending."
+    "WF-ALT-01A": "12 pages source-triaged, 20 repository image assets visually verified; 37 ALT attributes and 15 captions corrected across seven pages; 5 decorative empty ALT preserved; remaining contextual review pending.",
+    "WF-ALT-01B": "12 pages, 176 source img tags, 25 visually checked assets including 18 before/after concepts; 80 ALT and 6 captions corrected; product-card review pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -955,21 +956,21 @@
     "gypsum-ceiling.html": "100644:6111636f019651392c94400d459b53c7ad19360a",
     "herringbone-flooring.html": "100644:18dd625805096a9af798b8cdca07d5016267d834",
     "hotel-curtains.html": "100644:003ebf7ce1f222dce4d55a153b4a0b9069eaf839",
-    "idea-executive-office.html": "100644:9baa022fb24175580c20cdfce3dc280fafed27b2",
-    "idea-kids-bedroom.html": "100644:4fc12e13ff83346e91cdc02df4dfce83cc43c414",
-    "idea-luxury-tv-lounge.html": "100644:55428360ab674e4a78f104baaddcdd4f6af6ca96",
-    "idea-minimalist-bedroom.html": "100644:b5e352c6c44923ede70587bd00a8d3ac2ad87804",
-    "idea-modern-apartment.html": "100644:f87694b4150a81cffa9de236a4ceb627cbac7466",
-    "idea-modern-dining-room.html": "100644:d118e06ad5e878ab87b31fcfc719a904ebf1beb2",
-    "idea-premium-reception.html": "100644:822d9a95c660955709ed771f3e39f2261e203aa8",
-    "idea-rental-home-office.html": "100644:58113f14f595091ba3ee10fe5431c44861d1ade8",
-    "idea-warm-modern-living-room.html": "100644:c3f17db385661e6655bea864d8b783c952662703",
+    "idea-executive-office.html": "100644:c18a5ced16b610c1799be0c88f0a0a2e3633a2e4",
+    "idea-kids-bedroom.html": "100644:01a817333a7608fe29a5fdc06f94e72d3b8b786a",
+    "idea-luxury-tv-lounge.html": "100644:cf5c5a7d277636bd8aa090065197ded28727a3b3",
+    "idea-minimalist-bedroom.html": "100644:78dc022956da1637f5af2bb9cc5edc5a423dae9e",
+    "idea-modern-apartment.html": "100644:2381ee773783bc27c71636a8b1a32ca9ec1202f4",
+    "idea-modern-dining-room.html": "100644:66dbdb2082a183d58192ce16ea5145b06f27a9fe",
+    "idea-premium-reception.html": "100644:f9c3cd9a6de7f07128149f1117ac1a3816d9cecf",
+    "idea-rental-home-office.html": "100644:0ca22b9a8aafd8fd1cabda809c622455f78e2b6d",
+    "idea-warm-modern-living-room.html": "100644:1fd5075f1d3708bc45d23e9c430833f6235ebecb",
     "image-sitemap.xml": "100644:b08df6e9bcb5338c15243253bdd5db7ef9eb06e2",
     "index.html": "100644:28e080feb2d68af84036869b2081e7211b7ab0d3",
     "installation-services.html": "100644:e6d0bec74b18e859e392f39d000f4c65c53d152e",
     "interior-consultation.html": "100644:4ebba97fc6cc17ded5ab3a1e0f59d80ebcfbb08b",
     "interior-cost-calculator.html": "100644:7773b717365c6f103f9a9764e470d2d5c9609e14",
-    "interior-ideas.html": "100644:2eb624941cadc555ce1d82499cb6da2adda9b2a3",
+    "interior-ideas.html": "100644:5cc05138690e3a7910de372827f6ab38fe9d8fc5",
     "kids-wallpapers.html": "100644:30bc25f6e4de271ad0f209320be9036ad84386b6",
     "kitchen-finishing.html": "100644:12cfa75a25c45d553d267561f5b04513c6ca1300",
     "laminate-flooring.html": "100644:f84e043081d33a8162157744f4f6697e1c896265",
@@ -983,9 +984,9 @@
     "modern-concepts.html": "100644:e64af2aedc1ac9184ed7443aad666da17d832254",
     "modern-wall-frames.html": "100644:ee27bef60a3eb7da2615c934b479097619f7a788",
     "motorized-blinds.html": "100644:9eb73625874718a4fc4709040ef7336b8cf536ca",
-    "motorized-curtains.html": "100644:e4605ce192b9dccb4c67554501e40103e94b1b24",
+    "motorized-curtains.html": "100644:6d8084860e8850c1915522ab8eb9c5df1c1ace4e",
     "moulding-calculator.html": "100644:9e695ad79e9819561994ac6c39c2999920b8b24c",
-    "moulding.html": "100644:db97bb21589ee21f3f88a676929f9c3ea2f9a5bd",
+    "moulding.html": "100644:feae51655d5d93d5957ffde9c46fb2a39da8abb0",
     "non-woven.html": "100644:c292294ca92539682cd9b7e7e6832dedd5315aba",
     "office-blinds.html": "100644:38e5d4c137d86c32736eadbddb34b7c67252e1f8",
     "office-flooring.html": "100644:81270faa53fadba126abcf44decea520e6dd5638",
@@ -1577,55 +1578,80 @@
     "tests/test_wf_canonical_audit.py": "100644:7c230c2943f20d063cf783c9d4ac351b90246692"
   },
   "tracker_blobs": {
-    "AGENTS.md": "00d1bfce51137d92f9288fd5da93a6d7142110ca",
-    "docs/PROJECT-STATUS.md": "3664972ec0b2ca6c6ad344463c9919b1edee3f6f",
-    "docs/RESUME-LEDGER.md": "054e7a7b75e889cb98281e53e9e24c8da764d401",
-    "docs/SEO-ADSENSE-TRACKER.md": "16015eb4c7bfa984def3b14c12d223d02ff4ecd1",
-    "docs/PROGRESS.md": "2b97d58364d494827f3217fccc9f6484babcc06e",
-    "docs/HANDOVER.md": "77858d4f0c234c0c0cc6423df78a37c475ad48ac",
-    "docs/CHANGELOG.md": "0425416c94871dd493265a1a6c925c68c48bce82"
+    "AGENTS.md": "56c0d868e649d3a029f5cd805071ec9b8730dbb2",
+    "docs/PROJECT-STATUS.md": "fca4b857729e89d7db65495b5e2877f9f343aec2",
+    "docs/RESUME-LEDGER.md": "911850bb82444d4c7797eda8d467f70600f520d9",
+    "docs/SEO-ADSENSE-TRACKER.md": "aac892b09e8c0d34f1e4286b55a75ca9fc21ccaf",
+    "docs/PROGRESS.md": "5dc1d9240bbe9d93b6c60ab4a10f146d9532bf60",
+    "docs/HANDOVER.md": "6cb5ff62090f3ba484c6a17d6b4c87c6e0973a53",
+    "docs/CHANGELOG.md": "5a31b5e120543880624006bafa69bed31915bddb"
   },
   "last_changes": {
     "added": [],
     "deleted": [],
     "modified": [
-      "blog.html",
-      "ceiling.html",
-      "flooring.html",
-      "index.html",
-      "wall-blinds.html",
-      "wall-panels.html",
-      "wallpapers.html"
+      "idea-executive-office.html",
+      "idea-kids-bedroom.html",
+      "idea-luxury-tv-lounge.html",
+      "idea-minimalist-bedroom.html",
+      "idea-modern-apartment.html",
+      "idea-modern-dining-room.html",
+      "idea-premium-reception.html",
+      "idea-rental-home-office.html",
+      "idea-warm-modern-living-room.html",
+      "interior-ideas.html",
+      "motorized-curtains.html",
+      "moulding.html"
     ]
   },
   "path_reviews": {
-    "index.html": {
-      "review": "WF-ALT-01A: 8 source ALT attributes and 0 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
-      "evidence": "28e080feb2d68af84036869b2081e7211b7ab0d3"
+    "idea-warm-modern-living-room.html": {
+      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "1fd5075f1d3708bc45d23e9c430833f6235ebecb"
     },
-    "wall-panels.html": {
-      "review": "WF-ALT-01A: 4 source ALT attributes and 3 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
-      "evidence": "53f197c1fe800409dc7deb3c771a95340fcb412e"
+    "idea-minimalist-bedroom.html": {
+      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "78dc022956da1637f5af2bb9cc5edc5a423dae9e"
     },
-    "flooring.html": {
-      "review": "WF-ALT-01A: 4 source ALT attributes and 3 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
-      "evidence": "00fee5df7fa77e0be0044a9fa99ffd097916913a"
+    "idea-rental-home-office.html": {
+      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "0ca22b9a8aafd8fd1cabda809c622455f78e2b6d"
     },
-    "wallpapers.html": {
-      "review": "WF-ALT-01A: 6 source ALT attributes and 3 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
-      "evidence": "e9d00bcdee60c3a01dc4139415703c20204cc170"
+    "idea-luxury-tv-lounge.html": {
+      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "cf5c5a7d277636bd8aa090065197ded28727a3b3"
     },
-    "wall-blinds.html": {
-      "review": "WF-ALT-01A: 5 source ALT attributes and 3 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
-      "evidence": "d2d3bd7b5b443c60ce48ceac462262dc854a5854"
+    "idea-modern-dining-room.html": {
+      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "66dbdb2082a183d58192ce16ea5145b06f27a9fe"
     },
-    "ceiling.html": {
-      "review": "WF-ALT-01A: 9 source ALT attributes and 3 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
-      "evidence": "60430efdddbd8d156d594058ef84dd1a88ef7729"
+    "idea-kids-bedroom.html": {
+      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "01a817333a7608fe29a5fdc06f94e72d3b8b786a"
     },
-    "blog.html": {
-      "review": "WF-ALT-01A: 1 source ALT attributes and 0 captions corrected; matched visual asset checks; no source/size/link/meta changes; image count and ALT presence validated.",
-      "evidence": "346b8d843daae65af2321f48c513a1f3d08991cb"
+    "idea-executive-office.html": {
+      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "c18a5ced16b610c1799be0c88f0a0a2e3633a2e4"
+    },
+    "idea-modern-apartment.html": {
+      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "2381ee773783bc27c71636a8b1a32ca9ec1202f4"
+    },
+    "idea-premium-reception.html": {
+      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "f9c3cd9a6de7f07128149f1117ac1a3816d9cecf"
+    },
+    "moulding.html": {
+      "review": "WF-ALT-01B: 4 ALT and 3 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "feae51655d5d93d5957ffde9c46fb2a39da8abb0"
+    },
+    "motorized-curtains.html": {
+      "review": "WF-ALT-01B: 4 ALT and 3 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "6d8084860e8850c1915522ab8eb9c5df1c1ace4e"
+    },
+    "interior-ideas.html": {
+      "review": "WF-ALT-01B: 18 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
+      "evidence": "5cc05138690e3a7910de372827f6ab38fe9d8fc5"
     }
   },
   "media_optimization": {
@@ -1704,8 +1730,19 @@
       "contact-us.html",
       "flooring.html",
       "gallery.html",
+      "idea-executive-office.html",
+      "idea-kids-bedroom.html",
+      "idea-luxury-tv-lounge.html",
+      "idea-minimalist-bedroom.html",
+      "idea-modern-apartment.html",
+      "idea-modern-dining-room.html",
+      "idea-premium-reception.html",
+      "idea-rental-home-office.html",
+      "idea-warm-modern-living-room.html",
       "index.html",
       "interior-ideas.html",
+      "motorized-curtains.html",
+      "moulding.html",
       "turnkey-products.html",
       "wall-blinds.html",
       "wall-panels.html",
@@ -1715,16 +1752,56 @@
       "blog.html",
       "ceiling.html",
       "flooring.html",
+      "idea-executive-office.html",
+      "idea-kids-bedroom.html",
+      "idea-luxury-tv-lounge.html",
+      "idea-minimalist-bedroom.html",
+      "idea-modern-apartment.html",
+      "idea-modern-dining-room.html",
+      "idea-premium-reception.html",
+      "idea-rental-home-office.html",
+      "idea-warm-modern-living-room.html",
       "index.html",
+      "interior-ideas.html",
+      "motorized-curtains.html",
+      "moulding.html",
       "wall-blinds.html",
       "wall-panels.html",
       "wallpapers.html"
     ],
-    "source_img_tags_triaged": 227,
-    "visually_verified_asset_count": 20,
-    "alt_attributes_corrected": 37,
-    "paired_captions_corrected": 15,
+    "source_img_tags_triaged": 403,
+    "visually_verified_asset_count": 43,
+    "alt_attributes_corrected": 117,
+    "paired_captions_corrected": 21,
     "decorative_empty_alt_preserved": 5,
-    "scope": "Focused source triage and selected asset visual verification; full page-by-page contextual coverage not claimed."
+    "scope": "Focused source triage (403 tag review occurrences, including repeated index) and selected asset visual verification; full page-by-page contextual coverage not claimed.",
+    "visual_asset_review_occurrences": 45,
+    "last_batch_visual_paths": [
+      "assets/room-ideas/living-room-after.webp",
+      "assets/room-ideas/living-room-before.webp",
+      "assets/room-ideas/luxury-tv-lounge-after.webp",
+      "assets/room-ideas/modern-apartment-after.webp",
+      "assets/room-ideas/modern-dining-room-after.webp",
+      "assets/room-ideas/minimalist-bedroom-after.webp",
+      "assets/room-ideas/minimalist-bedroom-before.webp",
+      "assets/room-ideas/kids-bedroom-after.webp",
+      "assets/room-ideas/home-office-after.webp",
+      "assets/room-ideas/home-office-before.webp",
+      "assets/room-ideas/executive-office-after.webp",
+      "assets/room-ideas/premium-reception-after.webp",
+      "assets/room-ideas/luxury-tv-lounge-before.webp",
+      "assets/room-ideas/modern-dining-room-before.webp",
+      "assets/room-ideas/kids-bedroom-before.webp",
+      "assets/room-ideas/executive-office-before.webp",
+      "assets/room-ideas/modern-apartment-before.webp",
+      "assets/room-ideas/premium-reception-before.webp",
+      "assets/wf-moulding.webp",
+      "assets/wf-moulding-crop.webp",
+      "assets/cat_moulding.webp",
+      "assets/wf-curtains.webp",
+      "assets/blog_smart_motorized_curtains.webp",
+      "assets/cat_curtains.webp",
+      "assets/wf-moulding-poster.webp"
+    ]
   }
 }
