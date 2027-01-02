@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-DEPLOY-17",
-  "base_commit": "765471ba02d146bf4405af9e888db78ba45cb5ca",
-  "active_task": "Activation safeguards and targeted regression tests implemented",
-  "next_action": "Complete CI; install the reviewed gateway and exact live baseline on Hostinger; integrate protected activation workflow and verify a production deployment",
-  "evidence": "WF-DEPLOY-17: upload receipt binds staged bytes to verified ZIP digest; operator-only baseline requires exact live hashes; independent private tar backup and checksum precede activation; deletion/conflict/unmanaged adoption blocked; 36 targeted local tests passed (8 activation, 3 apply, 14 journal, 7 transfer, 4 candidate), shell syntax and two YAML workflows parsed. Previous 765471b four push workflows passed, final production QA running. No server installation, automatic activation or live mutation; full production QA, install and verified live baseline remain pending.",
+  "batch_id": "WF-DEPLOY-18",
+  "base_commit": "e21799e764d173b1c9604967a69951c4efa5a624",
+  "active_task": "Production QA dependent activation integrated",
+  "next_action": "Verify CI, merge protected production PR, approve deployment and verify activation",
+  "evidence": "Operator verified 969 baseline files, ten scripts installed, restricted gateway activated, four HTTP 200 checks; previous CI 5/5 passed. Production push activation integrated after release QA, approval retained. End-to-end deployment and retention pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -251,7 +251,8 @@
     "WF-DEPLOY-14": "Operator evidence: production 9be210d staging run 53329628984 success; manual incremental deployment 459 files, zero deletions, verified backup, four HTTP 200 checks, eleven quarantined paths and seven HTTP 403/404 security probes. Full integrity/CDN and automatic activation pending.",
     "WF-DEPLOY-15": "Automatic successful production QA trigger added to staging workflow; exact SHA provenance and environment approval retained. Default-branch availability, CI and remote execution pending. No live activation.",
     "WF-DEPLOY-16": "Restricted activation entry point and journal integration committed; verified baseline required, deletions/conflicts blocked. Hostinger installation, independent backup integration, tests and workflow activation pending.",
-    "WF-DEPLOY-17": "WF-DEPLOY-17: upload receipt binds staged bytes to verified ZIP digest; operator-only baseline requires exact live hashes; independent private tar backup and checksum precede activation; deletion/conflict/unmanaged adoption blocked; 36 targeted local tests passed (8 activation, 3 apply, 14 journal, 7 transfer, 4 candidate), shell syntax and two YAML workflows parsed. Previous 765471b four push workflows passed, final production QA running. No server installation, automatic activation or live mutation; full production QA, install and verified live baseline remain pending."
+    "WF-DEPLOY-17": "WF-DEPLOY-17: upload receipt binds staged bytes to verified ZIP digest; operator-only baseline requires exact live hashes; independent private tar backup and checksum precede activation; deletion/conflict/unmanaged adoption blocked; 36 targeted local tests passed (8 activation, 3 apply, 14 journal, 7 transfer, 4 candidate), shell syntax and two YAML workflows parsed. Previous 765471b four push workflows passed, final production QA running. No server installation, automatic activation or live mutation; full production QA, install and verified live baseline remain pending.",
+    "WF-DEPLOY-18": "Operator verified 969 baseline files, ten scripts installed, restricted gateway activated, four HTTP 200 checks; previous CI 5/5 passed. Production push activation integrated after release QA, approval retained. End-to-end deployment and retention pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -266,7 +267,7 @@
     ".github/workflows/calculator-acceptance.yml": "100644:7cebe5c9bcb249a9e5ea30376272f7128bb9f21e",
     ".github/workflows/content-feeds.yml": "100644:5ad47b390f14ce5231e983958ae15a648fca3d27",
     ".github/workflows/featured-blog-rotation.yml": "100644:905fec1c569a436d3ca13486d0549766a1ce07fa",
-    ".github/workflows/final-production.yml": "100644:b4c2f0719cdee911e917b5c09694e827cb305b40",
+    ".github/workflows/final-production.yml": "100644:009856be6a703d0cf9e993a236dc85ee1b05292c",
     ".github/workflows/functional-acceptance.yml": "100644:79b9f34b74274d44813ab6c295b41953ac7bdc6c",
     ".github/workflows/image-provenance.yml": "100644:66e354d75167a3b6f73019cd50bfe36db5eb9e8c",
     ".github/workflows/mobile-performance-diagnostics.yml": "100644:5ea0c38b7302a163cada1c427c7f8f9882b63612",
@@ -1621,7 +1622,7 @@
     "scripts/deployment/JOURNAL.md": "100644:96b156c1927e64b2cd1525ebc191feba5cdc035e",
     "scripts/deployment/recovery-journal.py": "100644:cc685cf15aa9820f09c3020c26acebf6e9ee1d16",
     "tests/test_recovery_journal.py": "100644:c737632d769049b5f214139d3ac54e2b65add5fa",
-    ".github/workflows/stage-hostinger.yml": "100644:2f1d3c2a0f1419295ff52d794ff948eac44be2cc",
+    ".github/workflows/stage-hostinger.yml": "100644:5ec06f3ef2b893eaa3064bd2c8779ffc91cbb4fc",
     "scripts/deployment/verify-candidate.py": "100644:81e6fa2f43f58cd5ed7df4849544a120424cf5cf",
     "tests/test_verify_candidate.py": "100644:5ce553c913ed4a0bf85bc08c637a89d46018da2e",
     "scripts/deployment/activate-release.py": "100644:d36ccf8d48dffb442364b7362a2ca57bdcef62ba",
@@ -1629,27 +1630,21 @@
     "tests/test_activate_release.py": "100644:9edb20815e36aaa661c4a22ecf7cbee8f1ed8f8d"
   },
   "tracker_blobs": {
-    "AGENTS.md": "8d0c085b5654ce37e1c1f34a5f2db8f9dbc9ec12",
-    "docs/PROJECT-STATUS.md": "79b093be43a8be580a37811442dec09b8f97552e",
-    "docs/RESUME-LEDGER.md": "75934238bb25223978925f7f7864a67d457ff93a",
-    "docs/SEO-ADSENSE-TRACKER.md": "4ff693868a3f9a64d2939c8738ab1a2141b47d39",
-    "docs/PROGRESS.md": "afd311d52126b343ff70b0230eed76a98264c2b5",
-    "docs/HANDOVER.md": "f233f9044d166e9471d65073180ad6e55e51215c",
-    "docs/CHANGELOG.md": "ffa993618c52f44085c8fff32f530f67e17dc6b5"
+    "AGENTS.md": "ba3e3144f9a424a75503f053e9c7bacd5ce3cd52",
+    "docs/PROJECT-STATUS.md": "26ded199e12da567b9d65d9dafc7585c31ff5164",
+    "docs/RESUME-LEDGER.md": "1dfda4f164715cdc482f57b694b56361579e828d",
+    "docs/SEO-ADSENSE-TRACKER.md": "7a604c174483c7809e2b692bb5d96e6e39954613",
+    "docs/PROGRESS.md": "72f7bc5a07556ee6ee0c07785741d2e4ee4b928c",
+    "docs/HANDOVER.md": "727dc6ad1d396db97529875a04300c2c51c5e951",
+    "docs/CHANGELOG.md": "0172e021f797319c75cfe3f84ee750cc7351102b"
   },
   "last_changes": {
-    "added": [
-      "scripts/deployment/install-baseline.py",
-      "tests/test_activate_release.py"
-    ],
+    "added": [],
+    "deleted": [],
     "modified": [
       ".github/workflows/final-production.yml",
-      ".github/workflows/resume-integrity.yml",
-      "scripts/deployment/activate-release.py",
-      "scripts/deployment/receive-release.py",
-      "scripts/deployment/recovery-journal.py"
-    ],
-    "deleted": []
+      ".github/workflows/stage-hostinger.yml"
+    ]
   },
   "path_reviews": {
     ".github/workflows/final-production.yml": "WF-DEPLOY-17: upload receipt binds staged bytes to verified ZIP digest; operator-only baseline requires exact live hashes; independent private tar backup and checksum precede activation; deletion/conflict/unmanaged adoption blocked; 36 targeted local tests passed (8 activation, 3 apply, 14 journal, 7 transfer, 4 candidate), shell syntax and two YAML workflows parsed. Previous 765471b four push workflows passed, final production QA running. No server installation, automatic activation or live mutation; full production QA, install and verified live baseline remain pending.",
