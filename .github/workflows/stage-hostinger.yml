@@ -1,0 +1,83 @@
+name: Hostinger reviewed release staging
+on:
+  workflow_dispatch:
+    inputs:
+      qa_run_id:
+        description: Successful Final production release QA run ID for this production commit
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hostinger-production
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/production'
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify QA provenance
+        id: provenance
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.qa_run_id }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          workflow_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/final-production.yml" --jq '.id')
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" |
+            jq -e --arg sha "$EXPECTED_SHA" --arg repo "$GITHUB_REPOSITORY" --argjson wid "$workflow_id" '
+              .workflow_id == $wid and .status == "completed" and .conclusion == "success" and
+              .head_branch == "production" and .head_sha == $sha and
+              .head_repository.full_name == $repo and
+              (.event == "push" or .event == "workflow_dispatch")' >/dev/null
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/production" --jq '.object.sha')" == "$EXPECTED_SHA" ]]
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: WallnFloor-production
+          path: candidate
+          run-id: ${{ steps.provenance.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify exact candidate bundle
+        run: python3 scripts/deployment/verify-candidate.py candidate
+      - name: Preflight, transfer to private staging and dry-run only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.sha }}
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          SSH_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/production" --jq '.object.sha')" == "$EXPECTED_SHA" ]]
+          [[ "$SSH_HOST" =~ ^[a-zA-Z0-9.-]+$ && "$SSH_PORT" =~ ^[0-9]+$ && "$SSH_USER" =~ ^[a-zA-Z0-9_]+$ ]]
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$d/key"
+          printf '%s\n' "$SSH_HOSTS" > "$d/known_hosts"
+          opts=(-F /dev/null -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$d/known_hosts" -o GlobalKnownHostsFile=/dev/null -o ConnectTimeout=15 -i "$d/key" -p "$SSH_PORT")
+          target="$SSH_USER@$SSH_HOST"
+          [[ "$(ssh "${opts[@]}" -- "$target" healthcheck)" == WALLNFLOOR_DEPLOY_GATEWAY_OK ]]
+          rc=0
+          ssh "${opts[@]}" -- "$target" whoami > "$d/denied" 2>&1 || rc=$?
+          [[ "$rc" == 126 ]]
+          grep -Fxq 'Access denied: unauthorized command' "$d/denied"
+          digest=$(cut -d ' ' -f1 candidate/SHA256.txt)
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$(ssh "${opts[@]}" -- "$target" "stage-release $digest" < candidate/WallnFloor-production.zip)" == "STAGED $digest" ]]
+          ssh "${opts[@]}" -- "$target" "dry-run $digest" > "$d/dry-run"
+          echo "Private staging and read-only comparison succeeded for $digest; no live files changed."
