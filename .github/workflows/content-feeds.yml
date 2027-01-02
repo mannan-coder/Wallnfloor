@@ -1,7 +1,9 @@
 name: Content distribution feeds
 on:
   push:
-    branches: ['improvements/faq-recovery-completion-20261226']
+    branches: ['improvements/faq-recovery-completion-20261226', 'production']
+  pull_request:
+    branches: [production]
   workflow_dispatch:
 permissions:
   contents: read

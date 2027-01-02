@@ -1,7 +1,9 @@
 name: Final production release QA
 on:
   push:
-    branches: ['release/final-production-20261216', 'improvements/faq-recovery-completion-20261226']
+    branches: ['release/final-production-20261216', 'improvements/faq-recovery-completion-20261226', 'production']
+  pull_request:
+    branches: [production]
   workflow_dispatch:
 permissions:
   contents: read

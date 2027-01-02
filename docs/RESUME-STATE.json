@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-ALT-01H",
-  "base_commit": "3d833a1c5401c89a455292469d23af730ba2d494",
-  "active_task": "Contextual ALT semantics and accessibility review (I01/I05); browser network/LCP (I03/I04) pending",
-  "next_action": "Continue remaining product and related-card source and visual review; browser LCP, accessibility and live GSC verification pending.",
-  "evidence": "2027-01-02 — WF-ALT-01H: nine blinds and ceiling pages source-reviewed (103 image tags, zero missing ALT; 20 labelled gallery controls with empty image ALT). No confirmed redundant ALT defect; no product HTML changes. Cumulative 70 pages, 979 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.",
+  "batch_id": "WF-DEPLOY-02",
+  "base_commit": "581d4bcdc873e7b4acb1b773f6cdfd82ff92063c",
+  "active_task": "Production CI trigger compatibility",
+  "next_action": "Verify production PR checks, then implement restricted deployment and dry run",
+  "evidence": "Four workflow trigger updates; CI pending; no live deployment.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -240,7 +240,7 @@
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
-    ".github/workflows/adsense-content-audit.yml": "100644:4a5400b4064a9b206f77cae69e1c038f4206fc58",
+    ".github/workflows/adsense-content-audit.yml": "100644:414bfd8af70cc101f969a4a9420517339fe69f91",
     ".github/workflows/adsense-production.yml": "100644:878aea51d275504b019116af1758b80a4157cba8",
     ".github/workflows/batch02-editorial.yml": "100644:a1114efb9f072829e43542bf584a80f7e3504a60",
     ".github/workflows/batch03-seo.yml": "100644:af3a5c4adf9a0fd7ae1d1fa3a25a656ed8af2d21",
@@ -249,9 +249,9 @@
     ".github/workflows/batch06-readiness.yml": "100644:f9ab17b9c70c15e7beed327077eb35a8fbefe733",
     ".github/workflows/brand-pages.yml": "100644:c8b0d028c2f6fb7087f7137a798354d86fa8df5a",
     ".github/workflows/calculator-acceptance.yml": "100644:7cebe5c9bcb249a9e5ea30376272f7128bb9f21e",
-    ".github/workflows/content-feeds.yml": "100644:0c1def75bc275b6cb8dd0d2e79870bc72bc98702",
+    ".github/workflows/content-feeds.yml": "100644:5ad47b390f14ce5231e983958ae15a648fca3d27",
     ".github/workflows/featured-blog-rotation.yml": "100644:905fec1c569a436d3ca13486d0549766a1ce07fa",
-    ".github/workflows/final-production.yml": "100644:06e9a554b2e62f8a3f03842415e319cf9e2069c7",
+    ".github/workflows/final-production.yml": "100644:b27a3a9f2102cd935509896549b4bbe17624e319",
     ".github/workflows/functional-acceptance.yml": "100644:79b9f34b74274d44813ab6c295b41953ac7bdc6c",
     ".github/workflows/image-provenance.yml": "100644:66e354d75167a3b6f73019cd50bfe36db5eb9e8c",
     ".github/workflows/mobile-performance-diagnostics.yml": "100644:5ea0c38b7302a163cada1c427c7f8f9882b63612",
@@ -1579,23 +1579,28 @@
     "wpc-panel.html": "100644:ce57dc16ef858dfaa085c00f0d393c12ae78d816",
     "zain-ashraf.html": "100644:843ee627da03c9f9f8e0fdc43b3809671bc05035",
     "zebra-blinds.html": "100644:9624960f21490a9e456d7d1044e1ceb36776c1c5",
-    ".github/workflows/wf-inventory.yml": "100644:eb4118b56ea9a7e7b2208de07e40e7a2af2451bb",
+    ".github/workflows/wf-inventory.yml": "100644:f636878cb6d2ff18dd72d3df91e3af10f6c7a311",
     "scripts/wf_canonical_audit.py": "100644:5decd1824746fed0c16bad562533da3ff5c2d12e",
     "tests/test_wf_canonical_audit.py": "100644:7c230c2943f20d063cf783c9d4ac351b90246692"
   },
   "tracker_blobs": {
-    "AGENTS.md": "97589704d62aa286a371eb951ae2d58502bc5fb4",
-    "docs/PROJECT-STATUS.md": "5046683be913c940395ccc205b553b39aa974bb2",
-    "docs/RESUME-LEDGER.md": "14952741f5e1451c8b63e4174a96c11ef03be59a",
-    "docs/SEO-ADSENSE-TRACKER.md": "94119866cd4348c0aef5a2d87c760092a94fd3c5",
-    "docs/PROGRESS.md": "52d3132448dca4815adf9f3bc4838c798c657716",
-    "docs/HANDOVER.md": "9b0812a9aec346e4330e2bf23646e86b752e0222",
-    "docs/CHANGELOG.md": "751dd030819669f55fc7318195c1f352fdf0e7b9"
+    "AGENTS.md": "d092bd5e40bfba19da3314ad640135619baac8fb",
+    "docs/PROJECT-STATUS.md": "907acaa9da6fdfc5d80681750d0528501b3bf6b8",
+    "docs/RESUME-LEDGER.md": "225f275987bbd5aa17a63d4a028d306a13f8c2a5",
+    "docs/SEO-ADSENSE-TRACKER.md": "0ed07ebda153d07e182c23ddf02f564c8d7b1705",
+    "docs/PROGRESS.md": "e44ef6e65610df46ed41d151368909625d373f74",
+    "docs/HANDOVER.md": "1c08cdee0e1949aa250c004303e01663a0dedff8",
+    "docs/CHANGELOG.md": "bacd8ac93285e53b89144704768728b4c8caddfd"
   },
   "last_changes": {
     "added": [],
     "deleted": [],
-    "modified": []
+    "modified": [
+      ".github/workflows/adsense-content-audit.yml",
+      ".github/workflows/content-feeds.yml",
+      ".github/workflows/final-production.yml",
+      ".github/workflows/wf-inventory.yml"
+    ]
   },
   "path_reviews": {
     "idea-warm-modern-living-room.html": {

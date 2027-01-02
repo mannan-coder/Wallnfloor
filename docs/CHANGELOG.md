@@ -69,11 +69,11 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-ALT-01H
+Batch: WF-DEPLOY-02
 
-Active task: Contextual ALT semantics and accessibility review (I01/I05); browser network/LCP (I03/I04) pending
+Active task: Production CI trigger compatibility
 
-Next action: Continue remaining product and related-card source and visual review; browser LCP, accessibility and live GSC verification pending.
+Next action: Verify production PR checks, then implement restricted deployment and dry run
 
 State: READY
 
@@ -373,3 +373,6 @@ Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→2
 2027-01-02 — WF-ALT-01G: twelve curtain and ceiling pages source-reviewed (152 image tags, zero missing ALT). Labelled gallery buttons already have empty image ALT. No confirmed redundant ALT defect; no product HTML changes. Cumulative 61 pages, 876 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.
 
 2027-01-02 — WF-ALT-01H: nine blinds and ceiling pages source-reviewed (103 image tags, zero missing ALT; 20 labelled gallery controls with empty image ALT). No confirmed redundant ALT defect; no product HTML changes. Cumulative 70 pages, 979 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.
+
+
+WF-DEPLOY-02: Four CI workflows now include production push and production-targeted pull request triggers. Existing jobs preserved. CI verification and deployment pending.
