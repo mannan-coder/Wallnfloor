@@ -1,13 +1,13 @@
 # Wallnfloor — single project status and remaining work
 
-Current CI evidence (2027-01-02): previous 7bbb4db push workflows 5/6 success, final production QA in progress when checked; fresh WF-ALT-01C CI pending.
+Current CI evidence (2027-01-02): WF-DEPLOY-11 c844fa8 five push workflows completed successfully; WF-DEPLOY-12 targeted local tests 12/12 passed; fresh CI pending.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-11
+Batch: WF-DEPLOY-12
 
-Active task: Persistent recovery journal prototype
+Active task: Durable offline apply lifecycle
 
-Next action: Verify journal CI; integrate apply lifecycle, committed state, locking and adoption
+Next action: Verify CI; implement reviewed journal archival, incomplete-prepare handling and persisted manifest promotion
 
 State: READY
 
@@ -60,7 +60,7 @@ Trigger: any request for Wallnfloor latest branch progress, remaining errors, pr
 | V01 | Sitemap, schema, RSS/Pinterest | 178 sitemap URLs verified; prior image sitemap/RSS work reported | Validate actual feeds, image sitemap, schema, robots, MIME and internal links. |
 | SOC01 | Social | Instagram handle wallnfloorinteriors reported; Pinterest RSS requested | Verify footer and feed; Blogger automation deferred by owner. |
 | A01-A06 | AdSense | Partial repo policy fixes; live approval not established | Privacy, cookie, ads.txt, CMP/robots owner decisions, dashboard, fresh review. |
-| QA/DEPLOY/LIVE | Release | No live verification in current batch | Responsive/browser/performance/accessibility, approved Hostinger deployment, fresh crawl/GSC. |
+| QA/DEPLOY/LIVE | Release | Durable offline apply tested; no live verification | Journal archival, manifest promotion, remote preflight, responsive/browser/performance/accessibility, approved Hostinger deployment, fresh crawl/GSC. |
 
 ## Audit report progress — WF-20261231-AUDIT-01
 Sources: Library wallnfloor.com-seo-adsense-audit.md (31 Dec 2026, 178 live pages); duplicate (1) is the same report, not a separate crawl. Other audit baseline counts below are retained from GitHub tracker; original second technical report not independently recovered in this session. Older Library deep content audit (21 Dec, 148 pages) and branch URL audit CSV (28 Dec, source 6ddd114c) are separate historical snapshots.
@@ -550,3 +550,5 @@ WF-DEPLOY-10: offline incremental apply and exception rollback prototype with th
 
 
 WF-DEPLOY-11: persistent recovery journal prototype and three regression tests added; previous five workflows passed. Apply integration and crash testing pending. No live changes.
+
+WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.

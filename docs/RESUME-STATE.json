@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-DEPLOY-11",
-  "base_commit": "b9e60ae25e6aee61f008c4db767edb6f3ab6a232",
-  "active_task": "Persistent recovery journal prototype",
-  "next_action": "Verify journal CI; integrate apply lifecycle, committed state, locking and adoption",
-  "evidence": "Persistent recovery journal prototype and three regression tests added; previous five workflows passed; apply integration and crash testing pending.",
+  "batch_id": "WF-DEPLOY-12",
+  "base_commit": "c844fa8716d8773fc67116c6af686e405583649b",
+  "active_task": "Durable offline apply lifecycle",
+  "next_action": "Verify CI; implement reviewed journal archival, incomplete-prepare handling and persisted manifest promotion",
+  "evidence": "WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -207,7 +207,7 @@
     "V01": "pending",
     "SOC01": "pending; Blogger deferred",
     "A01-A06": "partial",
-    "QA/DEPLOY/LIVE": "pending; deployment approval required",
+    "QA/DEPLOY/LIVE": "Offline durable transaction prototype tested; journal archival, trusted manifest promotion, remote installation/preflight, responsive/browser/performance/accessibility, approved Hostinger deployment and fresh live crawl/GSC pending.",
     "CI-SEO-01": "success on dc72006 run 53302999856; fresh batch pending.",
     "CI-WALL-PANEL": "success on dc72006 run 53302999862; fresh batch pending.",
     "WF-SEO-02K": "success on dc72006 run 53302999945; fresh batch pending.",
@@ -245,7 +245,8 @@
     "WF-DEPLOY-08": "Checksum-verified recovery preview, four regression tests and deletion policy added; live restore and managed deletion execution pending.",
     "WF-DEPLOY-09": "Read-only manifest-based release planner and six regression tests added; apply, rollback and installation pending.",
     "WF-DEPLOY-10": "Offline apply and exception rollback prototype with three tests added; previous five workflows passed; durable recovery and remote activation pending.",
-    "WF-DEPLOY-11": "Persistent recovery journal prototype and three regression tests added; previous five workflows passed; apply integration and crash testing pending."
+    "WF-DEPLOY-11": "Persistent recovery journal prototype and three regression tests added; previous five workflows passed; apply integration and crash testing pending.",
+    "WF-DEPLOY-12": "WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1609,82 +1610,37 @@
     "scripts/deployment/PLAN.md": "100644:ece97f03e17e08652d04399c3aa962a5881bd23e",
     "scripts/deployment/plan-release.py": "100644:442f7b8f06dac5ce0416f38fbe04e482c882911e",
     "tests/test_release_plan.py": "100644:b577d649314dc7a2470580f399cea167c4922024",
-    "scripts/deployment/APPLY.md": "100644:a9a0c54042625fd42df95bd9d9fe3b48385cd339",
+    "scripts/deployment/APPLY.md": "100644:e2813e7dac301f87caac2ae8d9962f95513d1695",
     "scripts/deployment/apply-release.py": "100644:30c015d85765b57961f947779049ab837358c335",
     "tests/test_apply_release.py": "100644:ec2c9cfda9c57d8ecfcb7db8fed18a03aefe5558",
-    "scripts/deployment/JOURNAL.md": "100644:bb6e85860583969cdfaf3807ed0dee78b2dee641",
-    "scripts/deployment/recovery-journal.py": "100644:18bdb25efa54a61fda70e14519caaf61db65aaf8",
-    "tests/test_recovery_journal.py": "100644:c20d22bf2d894f1c3b763e783a87de0d509fd367"
+    "scripts/deployment/JOURNAL.md": "100644:ad45671f2c47ccf4af2419a3ecd32bc94a065b41",
+    "scripts/deployment/recovery-journal.py": "100644:4b9eea14a23026fa49256efa4429204cac7c1905",
+    "tests/test_recovery_journal.py": "100644:ee84c34b285f24fc78d54a24d9fb486d4a8cd72d"
   },
   "tracker_blobs": {
-    "AGENTS.md": "92f7fefdb79e23fec67c5c4b9b34cfabd96098ae",
-    "docs/PROJECT-STATUS.md": "f658e2717b5b59b07a29de43e2468da7aa1854e5",
-    "docs/RESUME-LEDGER.md": "39c060b90e49e070a3c512b2117463955bd25a5c",
-    "docs/SEO-ADSENSE-TRACKER.md": "209c608a8daf97fd3b72c2a139bd1fd7daa41a15",
-    "docs/PROGRESS.md": "892449edcdcc2f6101ff657a9e7f8fd333f6b2b8",
-    "docs/HANDOVER.md": "7af8c40822cf0859cc53ffa7d01a4b7623c1c2c3",
-    "docs/CHANGELOG.md": "bc48b8a1b337211bd3057580a209b163566baef4"
+    "AGENTS.md": "584acff69a457171b0f31f26a34b1e9dc37f2516",
+    "docs/PROJECT-STATUS.md": "6b9110161c98b6513dabd60969ae2e5bb7f00810",
+    "docs/RESUME-LEDGER.md": "71b2c36e65e4abf60b0efacfbb01596c1d9a0451",
+    "docs/SEO-ADSENSE-TRACKER.md": "29f015a5a9fde714025d819732d916918bd656f9",
+    "docs/PROGRESS.md": "bfa9b95aa63fda52043ad9d9e0c3d61c6cd6cc1c",
+    "docs/HANDOVER.md": "62b8c7f162d6f120e560cbbf12292a8d47e8de3a",
+    "docs/CHANGELOG.md": "b5fb06b5f8ba05a3e4562ba07ccd94ae726eba49"
   },
   "last_changes": {
-    "added": [
+    "added": [],
+    "deleted": [],
+    "modified": [
+      "scripts/deployment/APPLY.md",
       "scripts/deployment/JOURNAL.md",
       "scripts/deployment/recovery-journal.py",
       "tests/test_recovery_journal.py"
-    ],
-    "deleted": [],
-    "modified": [
-      ".github/workflows/resume-integrity.yml"
     ]
   },
   "path_reviews": {
-    "idea-warm-modern-living-room.html": {
-      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "1fd5075f1d3708bc45d23e9c430833f6235ebecb"
-    },
-    "idea-minimalist-bedroom.html": {
-      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "78dc022956da1637f5af2bb9cc5edc5a423dae9e"
-    },
-    "idea-rental-home-office.html": {
-      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "0ca22b9a8aafd8fd1cabda809c622455f78e2b6d"
-    },
-    "idea-luxury-tv-lounge.html": {
-      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "cf5c5a7d277636bd8aa090065197ded28727a3b3"
-    },
-    "idea-modern-dining-room.html": {
-      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "66dbdb2082a183d58192ce16ea5145b06f27a9fe"
-    },
-    "idea-kids-bedroom.html": {
-      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "01a817333a7608fe29a5fdc06f94e72d3b8b786a"
-    },
-    "idea-executive-office.html": {
-      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "c18a5ced16b610c1799be0c88f0a0a2e3633a2e4"
-    },
-    "idea-modern-apartment.html": {
-      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "2381ee773783bc27c71636a8b1a32ca9ec1202f4"
-    },
-    "idea-premium-reception.html": {
-      "review": "WF-ALT-01B: 6 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "f9c3cd9a6de7f07128149f1117ac1a3816d9cecf"
-    },
-    "moulding.html": {
-      "review": "WF-ALT-01B: 4 ALT and 3 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "feae51655d5d93d5957ffde9c46fb2a39da8abb0"
-    },
-    "motorized-curtains.html": {
-      "review": "WF-ALT-01B: 4 ALT and 3 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "6d8084860e8850c1915522ab8eb9c5df1c1ace4e"
-    },
-    "interior-ideas.html": {
-      "review": "WF-ALT-01B: 18 ALT and 0 captions clarified using visually verified assets; no non-ALT/caption HTML changes; image counts and ALT presence validated.",
-      "evidence": "5cc05138690e3a7910de372827f6ab38fe9d8fc5"
-    }
+    "scripts/deployment/APPLY.md": "WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.",
+    "scripts/deployment/JOURNAL.md": "WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.",
+    "scripts/deployment/recovery-journal.py": "WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.",
+    "tests/test_recovery_journal.py": "WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending."
   },
   "media_optimization": {
     "baseline_artifact": 18465410003,

@@ -34,3 +34,57 @@ class JournalTests(unittest.TestCase):
         mod.prepare(self.stage,self.live,self.previous,self.journal,[])
         with self.assertRaises(FileExistsError):
             mod.prepare(self.stage,self.live,self.previous,self.journal,[])
+
+
+    def test_transaction_commits_and_blocks_recovery(self):
+        manifest = mod.apply_transaction(self.stage, self.live, self.previous, [], lambda: True)
+        self.assertEqual(manifest["index.html"], hashlib.sha256(b"new").hexdigest())
+        journal = mod.control_path(self.live) / "active"
+        self.assertEqual(mod.json.loads((journal/"journal.json").read_text())["status"], "committed")
+        with self.assertRaises(ValueError):
+            mod.recover_transaction(self.live)
+        with self.assertRaises(ValueError):
+            mod.apply_transaction(self.stage, self.live, manifest, [], lambda: True)
+
+    def test_health_failure_recovers(self):
+        with self.assertRaisesRegex(ValueError, "Health check"):
+            mod.apply_transaction(self.stage, self.live, self.previous, [], lambda: False)
+        self.assertEqual((self.live/"index.html").read_text(), "old")
+        self.assertFalse((self.live/"robots.txt").exists())
+        journal = mod.control_path(self.live) / "active"
+        self.assertEqual(mod.json.loads((journal/"journal.json").read_text())["status"], "recovered")
+
+    def test_concurrent_lock_blocks(self):
+        with mod.locked_control(self.live):
+            with self.assertRaises(BlockingIOError):
+                mod.apply_transaction(self.stage, self.live, self.previous, [], lambda: True)
+        self.assertEqual((self.live/"index.html").read_text(), "old")
+
+    def test_matching_unmanaged_requires_adoption(self):
+        (self.live/"robots.txt").write_text("new")
+        with self.assertRaisesRegex(ValueError, "Adoption"):
+            mod.apply_transaction(self.stage, self.live, self.previous, [], lambda: True)
+        mod.apply_transaction(self.stage, self.live, self.previous, [], lambda: True, ["robots.txt"])
+        self.assertEqual((self.live/"robots.txt").read_text(), "new")
+
+    def test_interrupted_transaction_recovery(self):
+        with mod.locked_control(self.live) as journal:
+            mod.prepare(self.stage, self.live, self.previous, journal, [])
+            (self.live/"index.html").write_text("new")
+        mod.recover_transaction(self.live)
+        self.assertEqual((self.live/"index.html").read_text(), "old")
+
+    def test_process_exit_before_commit(self):
+        import os
+        pid = os.fork()
+        if pid == 0:
+            try:
+                mod.apply_transaction(self.stage, self.live, self.previous, [], lambda: os._exit(23))
+            finally:
+                os._exit(99)
+        _, status = os.waitpid(pid, 0)
+        self.assertEqual(os.WEXITSTATUS(status), 23)
+        self.assertEqual((self.live/"index.html").read_text(), "new")
+        mod.recover_transaction(self.live)
+        self.assertEqual((self.live/"index.html").read_text(), "old")
+        self.assertFalse((self.live/"robots.txt").exists())

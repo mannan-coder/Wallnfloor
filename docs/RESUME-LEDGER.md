@@ -1,13 +1,13 @@
 # Canonical resume ledger
 
-Current CI evidence (2027-01-02): previous 7bbb4db push workflows 5/6 success, final production QA in progress when checked; fresh WF-ALT-01C CI pending.
+Current CI evidence (2027-01-02): WF-DEPLOY-11 c844fa8 five push workflows completed successfully; WF-DEPLOY-12 targeted local tests 12/12 passed; fresh CI pending.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-11
+Batch: WF-DEPLOY-12
 
-Active task: Persistent recovery journal prototype
+Active task: Durable offline apply lifecycle
 
-Next action: Verify journal CI; integrate apply lifecycle, committed state, locking and adoption
+Next action: Verify CI; implement reviewed journal archival, incomplete-prepare handling and persisted manifest promotion
 
 State: READY
 
@@ -579,3 +579,5 @@ WF-DEPLOY-10: offline incremental apply and exception rollback prototype with th
 
 
 WF-DEPLOY-11: persistent recovery journal prototype and three regression tests added; previous five workflows passed. Apply integration and crash testing pending. No live changes.
+
+WF-DEPLOY-12: durable offline apply transaction, fixed per-destination exclusive lock, explicit matching-file adoption, committed state, backup hash checks and recovery; six new regression tests; 12/12 targeted local tests passed including fork process exit. Previous WF-DEPLOY-11 push workflows 5/5 passed. No production deployment. Fresh CI pending.
