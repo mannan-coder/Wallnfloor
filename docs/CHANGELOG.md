@@ -1,6 +1,6 @@
 # Batch changelog
 
-Current CI evidence (2027-01-02): All six push workflows passed on 0b6896b. Fresh WF-IMG-03A CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
+Current CI evidence (2027-01-02): All six push workflows passed on 62e96bb. Fresh WF-IMG-03B CI pending. Historical evidence (2027-01-01): production run 53143001112 audited 178 pages and 2093 image tags with zero source gate errors; wall-panel run 53143001002 passed. Lighthouse mobile LCP homepage 8.82s, blog 6.76s, contact 4.82s, wallpaper calculator 3.75s. Detailed inventory and live crawl pending. Historical entries below are retained for traceability, not current tasks.
 
 Master project overview: `docs/PROJECT-STATUS.md` (WF-20261231-MASTER-01). Read first and synchronize after every batch; includes product PVC acceptance and all non-SEO workstreams.
 
@@ -69,11 +69,11 @@ Documentation-only reconciliation; no website files changed.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-IMG-03A
+Batch: WF-IMG-03B
 
 Active task: Continue source-used WebP optimization and verify mobile performance (I03/I04)
 
-Next action: Review the remaining 35 source-used images above 100 KiB from source QA artifact 18465410003, preserve already-reviewed assets, and run mobile network/LCP measurements; GSC revalidation pending.
+Next action: Review the remaining 26 original source-used >100 KiB assets, preserve 17 already reviewed, and measure browser network/LCP; GSC revalidation pending.
 
 State: READY
 
@@ -265,3 +265,15 @@ Per-page character counts: about-us.html title 56→56, description 158→153; b
 2027-01-02 — WF-IMG-03A: All six previous push workflows passed on 0b6896b1b78206c4a7039db89ac18ef85211cf71: Resume integrity 53295479102; Product and media inventory 53295478947; Content distribution feeds 53295478997; AdSense content audit 53295478946; Wall panel product acceptance 53295478943; Final production release QA 53295478942. Exact GitHub CI inventory artifact 18464992058: 456 assets/ raster files, 76,231,699 bytes, 49 PNG originals over 300 KiB; zero static or literal source references detected to those 49, all retained because dynamic usage and original rights/history are not proven absent. Source QA artifact 18465410003: 178 public pages, 2,093 img tags, 695 static >100 KiB occurrences across 43 distinct WebP assets; 0 source errors, 178 unique titles/descriptions, only approved homepage title advisory. Reviewed 8 source-used WebP candidates; verified original binary Git hashes and exact source bytes. Seven recompressed at same dimensions, channel count and sRGB; SSIM >=0.981097, PSNR >=38.8567 dB, at least 5% size reduction each, and side-by-side thumbnail review showed no obvious visual change. 1,276,784 to 1,163,804 bytes (112,980 saved, 8.85%); 212 static source occurrences across 112 distinct sitemap pages. grass-cloth-jute-concept-1440.webp retained unchanged because tested smaller candidates did not meet quality/size acceptance. All 7 still exceed 100 KiB, so the static threshold count remains 695 occurrences/43 assets; 35 other assets remain unreviewed, not 35 outstanding defects. URLs, dimensions, responsive variants, metadata, images sitemap and public HTML unchanged; no deployment, browser network or LCP gains claimed. Fresh CI pending.
 
 Per-asset verification: assets/batch02-artificial-grass-terrace.webp: 269822→246486 bytes; 960x1280; SSIM 0.982082; PSNR 40.0887 dB; 29 occurrences, 21 pages; assets/blog_modern_false_ceiling.webp: 201988→182392 bytes; 1024x1024; SSIM 0.983633; PSNR 38.8567 dB; 24 occurrences, 13 pages; assets/cat_ceiling.webp: 183166→166936 bytes; 1024x1024; SSIM 0.982324; PSNR 39.9773 dB; 33 occurrences, 23 pages; assets/cat_flooring.webp: 152758→144472 bytes; 1024x1024; SSIM 0.981097; PSNR 41.3586 dB; 36 occurrences, 21 pages; assets/cat_moulding.webp: 136106→122090 bytes; 1024x1024; SSIM 0.983867; PSNR 40.0971 dB; 37 occurrences, 36 pages; assets/wallpaper_showcase.webp: 159962→143386 bytes; 1024x1024; SSIM 0.981502; PSNR 39.6618 dB; 30 occurrences, 23 pages; assets/wf-blinds.webp: 172982→158042 bytes; 1448x1086; SSIM 0.981308; PSNR 41.7583 dB; 23 occurrences, 17 pages.
+
+2027-01-02 — WF-IMG-03B: All six push workflows passed on 62e96bbc96d7ac6ed040581af555a690df8ecf15: Resume integrity 53298838408; AdSense content audit 53298838370; Content distribution feeds 53298838442; Product and media inventory 53298838406; Wall panel acceptance 53298838347; Final production release QA 53298838428. Baseline source QA artifact 18465410003: 178 pages, 2,093 img tags, 695 static >100 KiB occurrences across 43 distinct WebP assets, zero source errors. Reviewed nine further original source-used WebP assets; exact source hashes and bytes verified. All nine passed identical dimensions, channel count and colorspace, SSIM >=0.98039, PSNR >=39.4867 dB and >=5% size reduction; no obvious visual change in side-by-side thumbnails. 1,174,904 to 1,066,462 bytes (108,442 saved, 9.23%); 270 static occurrences across 106 distinct pages. Cumulative 17/43 reviewed, 16 optimized, one retained, 221,422 bytes saved and 26 remain unreviewed. Two assets now below 100 KiB (apartment renovation and wf-ceiling), removing 71 static threshold occurrences; projected 624 occurrences/41 distinct assets, fresh QA pending. 49 legacy >300 KiB originals retained. No HTML, URL, format, responsive variant or sitemap changes; browser network/LCP, deployment and live crawl not verified. Fresh CI pending.
+
+- `assets/blog_apartment_renovation_dha.webp`: 109364 → 100646 bytes, 1024x1024, SSIM 0.982534, PSNR 42.5008 dB, 45 static occurrences.
+- `assets/blinds_showcase.webp`: 128700 → 115594 bytes, 1024x1024, SSIM 0.983406, PSNR 41.2543 dB, 24 static occurrences.
+- `assets/blog_best_interior_designer_islamabad.webp`: 122604 → 116226 bytes, 1024x1024, SSIM 0.985721, PSNR 42.47 dB, 29 static occurrences.
+- `assets/blog_commercial_office_fitout.webp`: 116676 → 102990 bytes, 1024x1024, SSIM 0.984631, PSNR 40.6683 dB, 32 static occurrences.
+- `assets/cat_blinds.webp`: 148590 → 130138 bytes, 1024x1024, SSIM 0.980959, PSNR 40.044 dB, 23 static occurrences.
+- `assets/cat_wallpapers.webp`: 153810 → 138158 bytes, 1024x1024, SSIM 0.980873, PSNR 39.4867 dB, 22 static occurrences.
+- `assets/wallpaper_showcase_3.webp`: 166330 → 156746 bytes, 1024x1024, SSIM 0.98039, PSNR 41.8175 dB, 28 static occurrences.
+- `assets/wf-ceiling.webp`: 111242 → 101376 bytes, 1448x1086, SSIM 0.982507, PSNR 42.9086 dB, 26 static occurrences.
+- `assets/wf-turnkey.webp`: 117588 → 104588 bytes, 1448x1086, SSIM 0.981243, PSNR 43.1514 dB, 41 static occurrences.
