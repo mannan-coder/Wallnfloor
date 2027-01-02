@@ -68,11 +68,11 @@ Next: validate homepage metadata and performance; retrieve audit inventory.
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-03
+Batch: WF-DEPLOY-04
 
-Active task: Restricted SSH preflight workflow
+Active task: Release validation, backup and dry-run operator utilities
 
-Next action: Verify PR checks, merge with owner approval, dispatch production preflight; implement transfer and rollback
+Next action: Test utilities in CI and staging; implement restricted transfer and verified restore before live activation
 
 State: READY
 
@@ -378,3 +378,6 @@ WF-DEPLOY-02: Four CI workflows now include production push and production-targe
 
 
 WF-DEPLOY-03: manual production-only SSH preflight and security documentation added; no live transfer. PR and preflight validation pending.
+
+
+WF-DEPLOY-04: release validator, locked backup and read-only rsync dry-run utilities added; server installation, tests, transfer and rollback pending.

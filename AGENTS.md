@@ -36,11 +36,11 @@ Mandatory audit synchronization: update detailed issue table in PROJECT-STATUS.m
 Before work run `python3 scripts/resume_validator.py` on a clean checkout. For a batch, stage changes and run `python3 scripts/resume_validator.py --changes` to reconcile additions, modifications and deletions. Update docs/RESUME-STATE.json inventory from staged git ls-files --stage (excluding the seven tracker documents and state JSON), preserve all workstreams, update affected evidence and counts, set base_commit to the batch starting HEAD, and replace the RESUME-SYNC block in every tracker. Stage documents and record their git hash-object blob IDs in tracker_blobs. Stage the state and run validator plus unit tests before committing. Never refresh inventory blindly: review every changed path and reopen affected checks; deleted audited paths must be removed from current coverage. Commit code and synchronized state together; CI rejects stale inventory, mismatched blocks or tracker hashes and incomplete state. No deployment. Historical narrative is retained; canonical machine-readable current status is RESUME-STATE.json.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-03
+Batch: WF-DEPLOY-04
 
-Active task: Restricted SSH preflight workflow
+Active task: Release validation, backup and dry-run operator utilities
 
-Next action: Verify PR checks, merge with owner approval, dispatch production preflight; implement transfer and rollback
+Next action: Test utilities in CI and staging; implement restricted transfer and verified restore before live activation
 
 State: READY
 
@@ -346,3 +346,6 @@ WF-DEPLOY-02: Four CI workflows now include production push and production-targe
 
 
 WF-DEPLOY-03: manual production-only SSH preflight and security documentation added; no live transfer. PR and preflight validation pending.
+
+
+WF-DEPLOY-04: release validator, locked backup and read-only rsync dry-run utilities added; server installation, tests, transfer and rollback pending.

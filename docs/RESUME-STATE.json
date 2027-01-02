@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-DEPLOY-03",
-  "base_commit": "2136e6e61e8289fdd53142878145f29855c39c0a",
-  "active_task": "Restricted SSH preflight workflow",
-  "next_action": "Verify PR checks, merge with owner approval, dispatch production preflight; implement transfer and rollback",
-  "evidence": "Manual production-only SSH preflight and documentation; CI pending; no live transfer.",
+  "batch_id": "WF-DEPLOY-04",
+  "base_commit": "10bc7edd7fbf5fccc03c801d2deef159a147c9d0",
+  "active_task": "Release validation, backup and dry-run operator utilities",
+  "next_action": "Test utilities in CI and staging; implement restricted transfer and verified restore before live activation",
+  "evidence": "Release validator, locked backup and read-only dry-run utilities added; tests and installation pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -237,7 +237,8 @@
     "WF-ALT-01F": "2027-01-02 — WF-ALT-01F: eight wallpaper and blinds pages source-reviewed (80 image tags, zero missing ALT; 11 labelled gallery thumbnail controls with empty image ALT). No confirmed source defect or product HTML changes. Cumulative 49 pages, 724 tag review occurrences, 121 ALT corrections across 20 pages, 21 captions, 43 visually verified assets. No new visual or browser verification. No deployment.",
     "WF-ALT-01G": "2027-01-02 — WF-ALT-01G: twelve curtain and ceiling pages source-reviewed (152 image tags, zero missing ALT). Labelled gallery buttons already have empty image ALT. No confirmed redundant ALT defect; no product HTML changes. Cumulative 61 pages, 876 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.",
     "WF-ALT-01H": "2027-01-02 — WF-ALT-01H: nine blinds and ceiling pages source-reviewed (103 image tags, zero missing ALT; 20 labelled gallery controls with empty image ALT). No confirmed redundant ALT defect; no product HTML changes. Cumulative 70 pages, 979 tag review occurrences, 121 ALT corrections, 21 captions, 43 visually verified assets. Visual and browser review pending. No deployment.",
-    "WF-DEPLOY-03": "Manual production-only SSH preflight and documentation; CI pending; no live transfer."
+    "WF-DEPLOY-03": "Manual production-only SSH preflight and documentation; CI pending; no live transfer.",
+    "WF-DEPLOY-04": "Release validator, locked backup and read-only dry-run utilities added; tests and installation pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -1585,22 +1586,27 @@
     "tests/test_wf_canonical_audit.py": "100644:7c230c2943f20d063cf783c9d4ac351b90246692",
     ".github/workflows/deploy-hostinger.yml": "100644:cb1fcef03edc9ae28007db77b5e8b5b2c89fdf74",
     "docs/DEPLOYMENT-SECURITY.md": "100644:c310d911275e57d9767f78f1c4028c83d19b76b9",
-    "docs/DEPLOYMENT.md": "100644:6d560f3c98053d99cdd85e05fa10f3ab122c8e07"
+    "docs/DEPLOYMENT.md": "100644:6d560f3c98053d99cdd85e05fa10f3ab122c8e07",
+    "scripts/deployment/README.md": "100644:c988d5e6227dc4e040c3d8d346d6c903650bc41d",
+    "scripts/deployment/backup.sh": "100644:2690e926bd511a0d5ae60fec1abde6a9b1936c22",
+    "scripts/deployment/dry-run.sh": "100644:63b252fa6b4518b40bf094deed9d83ef07e5267f",
+    "scripts/deployment/validate-release.py": "100644:05bbc54969c05899ce461c1da6260e88d85730ac"
   },
   "tracker_blobs": {
-    "AGENTS.md": "8dbcd3c6494ea807cffb9f4242b92ef07a548ab3",
-    "docs/PROJECT-STATUS.md": "063cce3130c0c27fd9c6e85cc4ed2342d1ffb90e",
-    "docs/RESUME-LEDGER.md": "c08dd552fa86f6269e955f9ebdb86b311a3d1846",
-    "docs/SEO-ADSENSE-TRACKER.md": "c40de413b177428ce8a3a1dc9dc99704ccb80f8f",
-    "docs/PROGRESS.md": "85d488055e18b3213fef8a84cd93f2787741b915",
-    "docs/HANDOVER.md": "9379f8a5bb700ba8f8fcee23bb2b5397a371cffe",
-    "docs/CHANGELOG.md": "ce3d22c1f96d70d39a1553db58f5c1abf8fdf79b"
+    "AGENTS.md": "b9ff62138264b3a1672ac2f62d9f07371d8289bc",
+    "docs/PROJECT-STATUS.md": "3968eab52b4b1d689364ea6424c4ada8871de9a6",
+    "docs/RESUME-LEDGER.md": "65679cdd5fe39eea10533386bcabe086685ba02c",
+    "docs/SEO-ADSENSE-TRACKER.md": "11f590573b5353b81b4a3372cc178858e048f038",
+    "docs/PROGRESS.md": "c6952adaf841dd6ce2eb6c2d55ed07476f25ef05",
+    "docs/HANDOVER.md": "59bfbc657f2cd8c804a68cf517ba39d62ed9ad14",
+    "docs/CHANGELOG.md": "e25e5d1cd4dd885de5cf02835f9b6dcd39086786"
   },
   "last_changes": {
     "added": [
-      ".github/workflows/deploy-hostinger.yml",
-      "docs/DEPLOYMENT-SECURITY.md",
-      "docs/DEPLOYMENT.md"
+      "scripts/deployment/README.md",
+      "scripts/deployment/backup.sh",
+      "scripts/deployment/dry-run.sh",
+      "scripts/deployment/validate-release.py"
     ],
     "deleted": [],
     "modified": []

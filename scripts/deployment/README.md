@@ -1,0 +1,3 @@
+# Operator utilities
+
+These scripts are not installed on Hostinger and are not callable through the SSH gateway. Validate the generated public directory, stage it outside public_html, and inspect the dry-run output (including proposed deletions). The dry run never writes live files. Backup uses the same lock planned for deployment, gzip verification and a SHA-256 sidecar. Existing mcp.php is intentionally allowed because the current release builder includes it; executable content requires separate review. Actual transfer, safe deletion policy, restore testing and live activation remain pending. Do not run rsync without dry-run flags.
