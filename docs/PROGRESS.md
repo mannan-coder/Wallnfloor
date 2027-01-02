@@ -69,11 +69,11 @@ Remaining: audit remaining image attributes, meaningful ALT, compression, format
 Automated resume integrity gate added; canonical current state is docs/RESUME-STATE.json. Heading audit remains paused until validator setup is verified.
 
 <!-- RESUME-SYNC START -->
-Batch: WF-DEPLOY-09
+Batch: WF-DEPLOY-10
 
-Active task: Managed incremental release planning
+Active task: Offline incremental apply and rollback prototype
 
-Next action: Verify planner CI; implement reviewed adoption, apply and rollback transaction
+Next action: Verify CI; implement durable recovery journal and adoption review before remote activation
 
 State: READY
 
@@ -397,3 +397,6 @@ WF-DEPLOY-08: checksum-verified private recovery extraction, four regression tes
 
 
 WF-DEPLOY-09: read-only manifest-based release planner and six regression tests added. Apply, rollback and installation pending. No live changes.
+
+
+WF-DEPLOY-10: offline incremental apply and exception rollback prototype with three regression tests added. Previous five workflows passed. Durable recovery, adoption and remote activation pending.

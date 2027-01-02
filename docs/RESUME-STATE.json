@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "READY",
-  "batch_id": "WF-DEPLOY-09",
-  "base_commit": "3d51fbbad9d885462ac2188520d9fb908ae9fa38",
-  "active_task": "Managed incremental release planning",
-  "next_action": "Verify planner CI; implement reviewed adoption, apply and rollback transaction",
-  "evidence": "Read-only manifest-based release planner and six regression tests added; apply, rollback and installation pending.",
+  "batch_id": "WF-DEPLOY-10",
+  "base_commit": "0431ba21d3e3a1d08c4f5e8108c871500019696e",
+  "active_task": "Offline incremental apply and rollback prototype",
+  "next_action": "Verify CI; implement durable recovery journal and adoption review before remote activation",
+  "evidence": "Offline apply and exception rollback prototype with three tests added; previous five workflows passed; durable recovery and remote activation pending.",
   "progress": {
     "heading_checked": 178,
     "sitemap_pages": 178,
@@ -243,7 +243,8 @@
     "WF-DEPLOY-06": "Bounded checksum-verified ZIP receiver and restricted gateway added; installation, transfer tests and dry-run integration pending. Previous resume CI passed.",
     "WF-DEPLOY-07": "Seven transfer regression tests and digest-specific dry run added; CI, restore and installation pending.",
     "WF-DEPLOY-08": "Checksum-verified recovery preview, four regression tests and deletion policy added; live restore and managed deletion execution pending.",
-    "WF-DEPLOY-09": "Read-only manifest-based release planner and six regression tests added; apply, rollback and installation pending."
+    "WF-DEPLOY-09": "Read-only manifest-based release planner and six regression tests added; apply, rollback and installation pending.",
+    "WF-DEPLOY-10": "Offline apply and exception rollback prototype with three tests added; previous five workflows passed; durable recovery and remote activation pending."
   },
   "inventory": {
     ".github/research/wall-panel-reference-data-2026-12-30.md": "100644:f1236607590746b5decc45719b21eda073b531e3",
@@ -263,7 +264,7 @@
     ".github/workflows/image-provenance.yml": "100644:66e354d75167a3b6f73019cd50bfe36db5eb9e8c",
     ".github/workflows/mobile-performance-diagnostics.yml": "100644:5ea0c38b7302a163cada1c427c7f8f9882b63612",
     ".github/workflows/release-security.yml": "100644:9a15c5f2bce485940c5290f9f04f7ad0b77a5594",
-    ".github/workflows/resume-integrity.yml": "100644:030703ca78fc46d17356f0d47a80647e02bd2fba",
+    ".github/workflows/resume-integrity.yml": "100644:15dda26d9356cb20f11f1b4be133133ef3d51a49",
     ".github/workflows/wall-panel-acceptance.yml": "100644:f008fbcc12445f6ec77be065dc512b03429264be",
     ".gitignore": "100644:72b6013e2d5bb29d078ed18596720c5df4621b07",
     ".htaccess": "100644:c46211836e5797c7c3a652a0e25b8ec24f6b2688",
@@ -1606,22 +1607,25 @@
     "tests/test_restore_preview.py": "100644:8edb4cfcdac24996f43b8d3ff611561352a74ee8",
     "scripts/deployment/PLAN.md": "100644:ece97f03e17e08652d04399c3aa962a5881bd23e",
     "scripts/deployment/plan-release.py": "100644:442f7b8f06dac5ce0416f38fbe04e482c882911e",
-    "tests/test_release_plan.py": "100644:b577d649314dc7a2470580f399cea167c4922024"
+    "tests/test_release_plan.py": "100644:b577d649314dc7a2470580f399cea167c4922024",
+    "scripts/deployment/APPLY.md": "100644:a9a0c54042625fd42df95bd9d9fe3b48385cd339",
+    "scripts/deployment/apply-release.py": "100644:30c015d85765b57961f947779049ab837358c335",
+    "tests/test_apply_release.py": "100644:ec2c9cfda9c57d8ecfcb7db8fed18a03aefe5558"
   },
   "tracker_blobs": {
-    "AGENTS.md": "d18093b0898a02c401b151deca5ab8150173a4b7",
-    "docs/PROJECT-STATUS.md": "605c02a047305641f61f21b7aaa3271a64c31b7e",
-    "docs/RESUME-LEDGER.md": "8d1ebdfd0adf8a1f3b2a1199373b260118a307e9",
-    "docs/SEO-ADSENSE-TRACKER.md": "c5c3dbafa75d4f38ef433b29fe057d42bf79d6d5",
-    "docs/PROGRESS.md": "49c532e68c85463df198e54cf09d86f9919644f0",
-    "docs/HANDOVER.md": "bd8ed50992c2f138b459b5ab9c59e0a76ac5688e",
-    "docs/CHANGELOG.md": "bf57330911ae7c7003a8a71f587c18d7c2281197"
+    "AGENTS.md": "1ccc78b153d544e860e4be1529fec653f03b0484",
+    "docs/PROJECT-STATUS.md": "f525e831db1dc3152cfd116fd28c67e487fae342",
+    "docs/RESUME-LEDGER.md": "82fe1a89d6e5cd68f682b236a591ddf1bd43396c",
+    "docs/SEO-ADSENSE-TRACKER.md": "30c3128c0111fd2dd9e9ae3d8cea67fbda6b2fb4",
+    "docs/PROGRESS.md": "2edacde61b0a2906b87a06841077542b76288bce",
+    "docs/HANDOVER.md": "1b27ba15661e2e8b71f53c30991ebb91d695badd",
+    "docs/CHANGELOG.md": "1be8697595aafc1c09e5bea19b29090fc2d3e3d9"
   },
   "last_changes": {
     "added": [
-      "scripts/deployment/PLAN.md",
-      "scripts/deployment/plan-release.py",
-      "tests/test_release_plan.py"
+      "scripts/deployment/APPLY.md",
+      "scripts/deployment/apply-release.py",
+      "tests/test_apply_release.py"
     ],
     "deleted": [],
     "modified": [
